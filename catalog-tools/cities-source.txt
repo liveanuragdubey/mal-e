@@ -1,0 +1,174 @@
+# name | state | lat | lng | zone | aka (comma separated)
+# Source list for src/catalog/core/cities.json; rebuild with: node catalog-tools/build-cities.mjs
+Delhi | Delhi | 28.61 | 77.21 | north-plains | New Delhi, Dilli
+Gurugram | Haryana | 28.46 | 77.03 | north-plains | Gurgaon
+Faridabad | Haryana | 28.41 | 77.32 | north-plains |
+Noida | Uttar Pradesh | 28.54 | 77.39 | north-plains | Greater Noida
+Ghaziabad | Uttar Pradesh | 28.67 | 77.45 | north-plains |
+Sonipat | Haryana | 28.99 | 77.02 | north-plains | Sonepat
+Panipat | Haryana | 29.39 | 76.97 | north-plains |
+Rohtak | Haryana | 28.90 | 76.61 | north-plains |
+Hisar | Haryana | 29.15 | 75.72 | north-plains | Hissar
+Karnal | Haryana | 29.69 | 76.99 | north-plains |
+Ambala | Haryana | 30.38 | 76.78 | north-plains |
+Chandigarh | Chandigarh | 30.73 | 76.78 | north-plains |
+Mohali | Punjab | 30.70 | 76.72 | north-plains | Sahibzada Ajit Singh Nagar
+Panchkula | Haryana | 30.69 | 76.86 | north-plains |
+Ludhiana | Punjab | 30.90 | 75.86 | north-plains |
+Amritsar | Punjab | 31.63 | 74.87 | north-plains |
+Jalandhar | Punjab | 31.33 | 75.58 | north-plains | Jullundur
+Patiala | Punjab | 30.34 | 76.39 | north-plains |
+Bathinda | Punjab | 30.21 | 74.95 | north-plains | Bhatinda
+Jammu | Jammu and Kashmir | 32.73 | 74.86 | north-plains |
+Lucknow | Uttar Pradesh | 26.85 | 80.95 | north-plains |
+Kanpur | Uttar Pradesh | 26.45 | 80.33 | north-plains | Cawnpore
+Agra | Uttar Pradesh | 27.18 | 78.01 | north-plains |
+Varanasi | Uttar Pradesh | 25.32 | 82.97 | north-plains | Banaras, Benares, Kashi
+Prayagraj | Uttar Pradesh | 25.44 | 81.85 | north-plains | Allahabad
+Meerut | Uttar Pradesh | 28.98 | 77.71 | north-plains |
+Bareilly | Uttar Pradesh | 28.37 | 79.43 | north-plains |
+Aligarh | Uttar Pradesh | 27.88 | 78.08 | north-plains |
+Moradabad | Uttar Pradesh | 28.84 | 78.77 | north-plains |
+Gorakhpur | Uttar Pradesh | 26.76 | 83.37 | north-plains |
+Saharanpur | Uttar Pradesh | 29.97 | 77.55 | north-plains |
+Jhansi | Uttar Pradesh | 25.45 | 78.57 | north-plains |
+Mathura | Uttar Pradesh | 27.49 | 77.67 | north-plains |
+Ayodhya | Uttar Pradesh | 26.80 | 82.20 | north-plains | Faizabad
+Haridwar | Uttarakhand | 29.95 | 78.16 | north-plains | Hardwar
+Rishikesh | Uttarakhand | 30.09 | 78.27 | north-plains |
+Haldwani | Uttarakhand | 29.22 | 79.51 | north-plains |
+Patna | Bihar | 25.59 | 85.14 | north-plains |
+Gaya | Bihar | 24.79 | 85.00 | north-plains |
+Bhagalpur | Bihar | 25.24 | 86.97 | north-plains |
+Muzaffarpur | Bihar | 26.12 | 85.39 | north-plains |
+Jaipur | Rajasthan | 26.91 | 75.79 | north-plains | Pink City
+Kota | Rajasthan | 25.21 | 75.86 | north-plains |
+Alwar | Rajasthan | 27.55 | 76.63 | north-plains |
+Bhopal | Madhya Pradesh | 23.26 | 77.41 | north-plains |
+Indore | Madhya Pradesh | 22.72 | 75.86 | north-plains |
+Jabalpur | Madhya Pradesh | 23.18 | 79.99 | north-plains | Jubbulpore
+Gwalior | Madhya Pradesh | 26.22 | 78.18 | north-plains |
+Ujjain | Madhya Pradesh | 23.18 | 75.78 | north-plains |
+Sagar | Madhya Pradesh | 23.84 | 78.74 | north-plains | Saugor
+Jodhpur | Rajasthan | 26.24 | 73.02 | west-arid |
+Bikaner | Rajasthan | 28.02 | 73.31 | west-arid |
+Jaisalmer | Rajasthan | 26.92 | 70.91 | west-arid |
+Udaipur | Rajasthan | 24.59 | 73.71 | west-arid |
+Ajmer | Rajasthan | 26.45 | 74.64 | west-arid |
+Bhilwara | Rajasthan | 25.35 | 74.63 | west-arid |
+Ahmedabad | Gujarat | 23.02 | 72.57 | west-arid | Amdavad
+Gandhinagar | Gujarat | 23.22 | 72.65 | west-arid |
+Vadodara | Gujarat | 22.31 | 73.18 | west-arid | Baroda
+Rajkot | Gujarat | 22.30 | 70.80 | west-arid |
+Bhavnagar | Gujarat | 21.76 | 72.15 | west-arid |
+Jamnagar | Gujarat | 22.47 | 70.06 | west-arid |
+Junagadh | Gujarat | 21.52 | 70.46 | west-arid |
+Bhuj | Gujarat | 23.24 | 69.67 | west-arid | Kutch, Kachchh
+Mumbai | Maharashtra | 19.08 | 72.88 | coastal-humid | Bombay
+Thane | Maharashtra | 19.22 | 72.98 | coastal-humid |
+Navi Mumbai | Maharashtra | 19.03 | 73.03 | coastal-humid | New Bombay
+Kalyan | Maharashtra | 19.24 | 73.13 | coastal-humid | Kalyan-Dombivli, Dombivli
+Vasai-Virar | Maharashtra | 19.39 | 72.84 | coastal-humid | Vasai, Virar
+Surat | Gujarat | 21.17 | 72.83 | coastal-humid |
+Daman | Dadra and Nagar Haveli and Daman and Diu | 20.40 | 72.83 | coastal-humid |
+Silvassa | Dadra and Nagar Haveli and Daman and Diu | 20.27 | 73.01 | coastal-humid |
+Panaji | Goa | 15.49 | 73.83 | coastal-humid | Panjim, Goa
+Margao | Goa | 15.27 | 73.96 | coastal-humid | Madgaon
+Mangaluru | Karnataka | 12.91 | 74.86 | coastal-humid | Mangalore
+Udupi | Karnataka | 13.34 | 74.75 | coastal-humid |
+Kochi | Kerala | 9.93 | 76.27 | coastal-humid | Cochin, Ernakulam
+Thiruvananthapuram | Kerala | 8.52 | 76.94 | coastal-humid | Trivandrum
+Kozhikode | Kerala | 11.26 | 75.78 | coastal-humid | Calicut
+Thrissur | Kerala | 10.53 | 76.21 | coastal-humid | Trichur
+Kollam | Kerala | 8.89 | 76.61 | coastal-humid | Quilon
+Kannur | Kerala | 11.87 | 75.37 | coastal-humid | Cannanore
+Chennai | Tamil Nadu | 13.08 | 80.27 | coastal-humid | Madras
+Puducherry | Puducherry | 11.94 | 79.81 | coastal-humid | Pondicherry, Pondy
+Visakhapatnam | Andhra Pradesh | 17.69 | 83.22 | coastal-humid | Vizag, Vishakhapatnam
+Vijayawada | Andhra Pradesh | 16.51 | 80.65 | coastal-humid | Bezawada
+Amaravati | Andhra Pradesh | 16.57 | 80.36 | coastal-humid |
+Guntur | Andhra Pradesh | 16.31 | 80.44 | coastal-humid |
+Nellore | Andhra Pradesh | 14.44 | 79.99 | coastal-humid |
+Rajahmundry | Andhra Pradesh | 17.00 | 81.80 | coastal-humid | Rajamahendravaram
+Kakinada | Andhra Pradesh | 16.99 | 82.25 | coastal-humid |
+Port Blair | Andaman and Nicobar Islands | 11.62 | 92.73 | coastal-humid | Sri Vijaya Puram
+Kavaratti | Lakshadweep | 10.57 | 72.64 | coastal-humid |
+Pune | Maharashtra | 18.52 | 73.86 | deccan | Poona
+Pimpri-Chinchwad | Maharashtra | 18.63 | 73.80 | deccan | Pimpri, Chinchwad
+Nagpur | Maharashtra | 21.15 | 79.09 | deccan |
+Nashik | Maharashtra | 20.00 | 73.79 | deccan | Nasik
+Chhatrapati Sambhajinagar | Maharashtra | 19.88 | 75.34 | deccan | Aurangabad
+Solapur | Maharashtra | 17.66 | 75.91 | deccan | Sholapur
+Kolhapur | Maharashtra | 16.70 | 74.24 | deccan |
+Amravati | Maharashtra | 20.93 | 77.75 | deccan |
+Bengaluru | Karnataka | 12.97 | 77.59 | deccan | Bangalore
+Mysuru | Karnataka | 12.30 | 76.64 | deccan | Mysore
+Hubballi | Karnataka | 15.36 | 75.12 | deccan | Hubli, Hubli-Dharwad, Dharwad
+Belagavi | Karnataka | 15.85 | 74.50 | deccan | Belgaum
+Kalaburagi | Karnataka | 17.33 | 76.83 | deccan | Gulbarga
+Davanagere | Karnataka | 14.46 | 75.92 | deccan | Davangere
+Shivamogga | Karnataka | 13.93 | 75.57 | deccan | Shimoga
+Hyderabad | Telangana | 17.39 | 78.49 | deccan | Bhagyanagar
+Secunderabad | Telangana | 17.44 | 78.50 | deccan |
+Warangal | Telangana | 17.97 | 79.59 | deccan |
+Karimnagar | Telangana | 18.44 | 79.13 | deccan |
+Nizamabad | Telangana | 18.67 | 78.09 | deccan |
+Tirupati | Andhra Pradesh | 13.63 | 79.42 | deccan |
+Kurnool | Andhra Pradesh | 15.83 | 78.04 | deccan |
+Coimbatore | Tamil Nadu | 11.02 | 76.96 | deccan | Kovai
+Madurai | Tamil Nadu | 9.93 | 78.12 | deccan |
+Tiruchirappalli | Tamil Nadu | 10.79 | 78.70 | deccan | Trichy
+Salem | Tamil Nadu | 11.66 | 78.15 | deccan |
+Tiruppur | Tamil Nadu | 11.11 | 77.34 | deccan | Tirupur
+Vellore | Tamil Nadu | 12.92 | 79.13 | deccan |
+Tirunelveli | Tamil Nadu | 8.71 | 77.76 | deccan |
+Hosur | Tamil Nadu | 12.74 | 77.83 | deccan |
+Raipur | Chhattisgarh | 21.25 | 81.63 | deccan |
+Bhilai | Chhattisgarh | 21.21 | 81.38 | deccan | Durg
+Bilaspur | Chhattisgarh | 22.08 | 82.15 | deccan |
+Kolkata | West Bengal | 22.57 | 88.36 | east-humid | Calcutta
+Howrah | West Bengal | 22.59 | 88.31 | east-humid |
+Durgapur | West Bengal | 23.52 | 87.31 | east-humid |
+Asansol | West Bengal | 23.68 | 86.98 | east-humid |
+Siliguri | West Bengal | 26.73 | 88.40 | east-humid |
+Bhubaneswar | Odisha | 20.30 | 85.82 | east-humid | Bhubaneshwar
+Cuttack | Odisha | 20.46 | 85.88 | east-humid |
+Rourkela | Odisha | 22.26 | 84.85 | east-humid |
+Puri | Odisha | 19.81 | 85.83 | east-humid |
+Berhampur | Odisha | 19.31 | 84.79 | east-humid | Brahmapur
+Ranchi | Jharkhand | 23.34 | 85.31 | east-humid |
+Jamshedpur | Jharkhand | 22.80 | 86.20 | east-humid | Tatanagar
+Dhanbad | Jharkhand | 23.80 | 86.43 | east-humid |
+Bokaro | Jharkhand | 23.67 | 86.15 | east-humid | Bokaro Steel City
+Guwahati | Assam | 26.14 | 91.74 | east-humid | Gauhati
+Dispur | Assam | 26.14 | 91.79 | east-humid |
+Dibrugarh | Assam | 27.47 | 94.91 | east-humid |
+Silchar | Assam | 24.83 | 92.78 | east-humid |
+Jorhat | Assam | 26.75 | 94.20 | east-humid |
+Agartala | Tripura | 23.83 | 91.29 | east-humid |
+Shimla | Himachal Pradesh | 31.10 | 77.17 | hills | Simla
+Dharamshala | Himachal Pradesh | 32.22 | 76.32 | hills | Dharamsala, McLeod Ganj
+Manali | Himachal Pradesh | 32.24 | 77.19 | hills |
+Solan | Himachal Pradesh | 30.90 | 77.10 | hills |
+Dehradun | Uttarakhand | 30.32 | 78.03 | hills | Dehra Dun
+Mussoorie | Uttarakhand | 30.46 | 78.07 | hills |
+Nainital | Uttarakhand | 29.38 | 79.46 | hills | Naini Tal
+Srinagar | Jammu and Kashmir | 34.08 | 74.80 | hills |
+Leh | Ladakh | 34.15 | 77.58 | hills |
+Darjeeling | West Bengal | 27.04 | 88.26 | hills | Darjiling
+Gangtok | Sikkim | 27.33 | 88.61 | hills |
+Shillong | Meghalaya | 25.58 | 91.89 | hills |
+Itanagar | Arunachal Pradesh | 27.08 | 93.61 | hills |
+Kohima | Nagaland | 25.67 | 94.11 | hills |
+Imphal | Manipur | 24.82 | 93.94 | hills |
+Aizawl | Mizoram | 23.73 | 92.72 | hills |
+Ooty | Tamil Nadu | 11.41 | 76.70 | hills | Udhagamandalam, Ootacamund
+Coonoor | Tamil Nadu | 11.35 | 76.80 | hills |
+Kodaikanal | Tamil Nadu | 10.24 | 77.49 | hills | Kodai
+Munnar | Kerala | 10.09 | 77.06 | hills |
+Kalpetta | Kerala | 11.61 | 76.08 | hills | Wayanad
+Madikeri | Karnataka | 12.42 | 75.74 | hills | Coorg, Kodagu, Mercara
+Mahabaleshwar | Maharashtra | 17.92 | 73.66 | hills |
+Lonavala | Maharashtra | 18.75 | 73.41 | hills | Khandala
+Mount Abu | Rajasthan | 24.59 | 72.71 | hills |
+Pachmarhi | Madhya Pradesh | 22.47 | 78.43 | hills |

@@ -1,0 +1,108 @@
+[
+ {
+  "id": "money-plant",
+  "botanical": "Epipremnum aureum",
+  "english": "Money plant (Pothos)",
+  "hinglish": [
+   "money plant",
+   "mani plant",
+   "pothos"
+  ],
+  "aliases": [
+   "mony plant"
+  ],
+  "group": "foliage",
+  "kind": "climber",
+  "easy": 1,
+  "where": [
+   "indoor",
+   "balcony"
+  ],
+  "light": {
+   "text": "Keep it a step back from a bright window. Pale, small new leaves mean it wants more light.",
+   "why": "Leaves scorch in hard afternoon sun but stretch thin in a dark corner.",
+   "need": "bright-indirect",
+   "ok": [
+    "part-sun",
+    "bright-indirect",
+    "low"
+   ]
+  },
+  "water": {
+   "text": "Push a finger 2 cm into the soil; water only when it comes out dry.",
+   "why": "Roots rot fast in soil that stays wet for days at a time.",
+   "everyDays": {
+    "summer": 4,
+    "monsoon": 8,
+    "autumn": 6,
+    "winter": 10
+   },
+   "overSigns": "Yellow lower leaves and a sour smell from the pot.",
+   "underSigns": "Limp leaves that perk up within an hour of watering."
+  },
+  "soil": {
+   "text": "Use a loose, airy mix that drains within a minute of watering.",
+   "why": "Heavy garden soil packs down and keeps the roots short of air.",
+   "mix": "2 garden soil : 1 cocopeat : 1 compost"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm of soil with a fork once a month.",
+   "why": "A crust on top stops water and air from reaching the roots evenly."
+  },
+  "fertiliser": {
+   "text": "Mix a spoon of vermicompost into the top soil every month in the growing season.",
+   "why": "Steady light feeding keeps the leaves large and the vine full.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut a long vine just above a node (the bump where a leaf grows) to make it bushier.",
+   "why": "Each cut wakes up a sleeping bud and gives you two new shoots.",
+   "months": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "repotting": {
+   "text": "Move it to a pot 5 cm wider when roots poke out of the drainage hole.",
+   "why": "A root-bound plant dries out within a day and stops growing.",
+   "everyMonths": 18
+  },
+  "propagation": {
+   "text": "Put a cutting with two nodes in a glass of water until roots are 3 cm long.",
+   "why": "Pothos roots so readily in water that most cuttings take within weeks.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "Give it a moss stick or let it trail from a shelf.",
+   "why": "Climbing vines grow bigger leaves when they have something to hold on to."
+  },
+  "pests": {
+   "text": "Wipe mealybugs off with cotton dipped in soap water, then spray neem oil weekly.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic if chewed: the sap burns the mouth. Keep it out of reach of pets and children.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Grown for its leaves; it rarely flowers in a pot."
+  }
+ }
+]

@@ -1,0 +1,1608 @@
+[
+ {
+  "id": "delhi",
+  "name": "Delhi",
+  "state": "Delhi",
+  "lat": 28.61,
+  "lng": 77.21,
+  "zone": "north-plains",
+  "aka": [
+   "New Delhi",
+   "Dilli"
+  ]
+ },
+ {
+  "id": "gurugram",
+  "name": "Gurugram",
+  "state": "Haryana",
+  "lat": 28.46,
+  "lng": 77.03,
+  "zone": "north-plains",
+  "aka": [
+   "Gurgaon"
+  ]
+ },
+ {
+  "id": "faridabad",
+  "name": "Faridabad",
+  "state": "Haryana",
+  "lat": 28.41,
+  "lng": 77.32,
+  "zone": "north-plains"
+ },
+ {
+  "id": "noida",
+  "name": "Noida",
+  "state": "Uttar Pradesh",
+  "lat": 28.54,
+  "lng": 77.39,
+  "zone": "north-plains",
+  "aka": [
+   "Greater Noida"
+  ]
+ },
+ {
+  "id": "ghaziabad",
+  "name": "Ghaziabad",
+  "state": "Uttar Pradesh",
+  "lat": 28.67,
+  "lng": 77.45,
+  "zone": "north-plains"
+ },
+ {
+  "id": "sonipat",
+  "name": "Sonipat",
+  "state": "Haryana",
+  "lat": 28.99,
+  "lng": 77.02,
+  "zone": "north-plains",
+  "aka": [
+   "Sonepat"
+  ]
+ },
+ {
+  "id": "panipat",
+  "name": "Panipat",
+  "state": "Haryana",
+  "lat": 29.39,
+  "lng": 76.97,
+  "zone": "north-plains"
+ },
+ {
+  "id": "rohtak",
+  "name": "Rohtak",
+  "state": "Haryana",
+  "lat": 28.9,
+  "lng": 76.61,
+  "zone": "north-plains"
+ },
+ {
+  "id": "hisar",
+  "name": "Hisar",
+  "state": "Haryana",
+  "lat": 29.15,
+  "lng": 75.72,
+  "zone": "north-plains",
+  "aka": [
+   "Hissar"
+  ]
+ },
+ {
+  "id": "karnal",
+  "name": "Karnal",
+  "state": "Haryana",
+  "lat": 29.69,
+  "lng": 76.99,
+  "zone": "north-plains"
+ },
+ {
+  "id": "ambala",
+  "name": "Ambala",
+  "state": "Haryana",
+  "lat": 30.38,
+  "lng": 76.78,
+  "zone": "north-plains"
+ },
+ {
+  "id": "chandigarh",
+  "name": "Chandigarh",
+  "state": "Chandigarh",
+  "lat": 30.73,
+  "lng": 76.78,
+  "zone": "north-plains"
+ },
+ {
+  "id": "mohali",
+  "name": "Mohali",
+  "state": "Punjab",
+  "lat": 30.7,
+  "lng": 76.72,
+  "zone": "north-plains",
+  "aka": [
+   "Sahibzada Ajit Singh Nagar"
+  ]
+ },
+ {
+  "id": "panchkula",
+  "name": "Panchkula",
+  "state": "Haryana",
+  "lat": 30.69,
+  "lng": 76.86,
+  "zone": "north-plains"
+ },
+ {
+  "id": "ludhiana",
+  "name": "Ludhiana",
+  "state": "Punjab",
+  "lat": 30.9,
+  "lng": 75.86,
+  "zone": "north-plains"
+ },
+ {
+  "id": "amritsar",
+  "name": "Amritsar",
+  "state": "Punjab",
+  "lat": 31.63,
+  "lng": 74.87,
+  "zone": "north-plains"
+ },
+ {
+  "id": "jalandhar",
+  "name": "Jalandhar",
+  "state": "Punjab",
+  "lat": 31.33,
+  "lng": 75.58,
+  "zone": "north-plains",
+  "aka": [
+   "Jullundur"
+  ]
+ },
+ {
+  "id": "patiala",
+  "name": "Patiala",
+  "state": "Punjab",
+  "lat": 30.34,
+  "lng": 76.39,
+  "zone": "north-plains"
+ },
+ {
+  "id": "bathinda",
+  "name": "Bathinda",
+  "state": "Punjab",
+  "lat": 30.21,
+  "lng": 74.95,
+  "zone": "north-plains",
+  "aka": [
+   "Bhatinda"
+  ]
+ },
+ {
+  "id": "jammu",
+  "name": "Jammu",
+  "state": "Jammu and Kashmir",
+  "lat": 32.73,
+  "lng": 74.86,
+  "zone": "north-plains"
+ },
+ {
+  "id": "lucknow",
+  "name": "Lucknow",
+  "state": "Uttar Pradesh",
+  "lat": 26.85,
+  "lng": 80.95,
+  "zone": "north-plains"
+ },
+ {
+  "id": "kanpur",
+  "name": "Kanpur",
+  "state": "Uttar Pradesh",
+  "lat": 26.45,
+  "lng": 80.33,
+  "zone": "north-plains",
+  "aka": [
+   "Cawnpore"
+  ]
+ },
+ {
+  "id": "agra",
+  "name": "Agra",
+  "state": "Uttar Pradesh",
+  "lat": 27.18,
+  "lng": 78.01,
+  "zone": "north-plains"
+ },
+ {
+  "id": "varanasi",
+  "name": "Varanasi",
+  "state": "Uttar Pradesh",
+  "lat": 25.32,
+  "lng": 82.97,
+  "zone": "north-plains",
+  "aka": [
+   "Banaras",
+   "Benares",
+   "Kashi"
+  ]
+ },
+ {
+  "id": "prayagraj",
+  "name": "Prayagraj",
+  "state": "Uttar Pradesh",
+  "lat": 25.44,
+  "lng": 81.85,
+  "zone": "north-plains",
+  "aka": [
+   "Allahabad"
+  ]
+ },
+ {
+  "id": "meerut",
+  "name": "Meerut",
+  "state": "Uttar Pradesh",
+  "lat": 28.98,
+  "lng": 77.71,
+  "zone": "north-plains"
+ },
+ {
+  "id": "bareilly",
+  "name": "Bareilly",
+  "state": "Uttar Pradesh",
+  "lat": 28.37,
+  "lng": 79.43,
+  "zone": "north-plains"
+ },
+ {
+  "id": "aligarh",
+  "name": "Aligarh",
+  "state": "Uttar Pradesh",
+  "lat": 27.88,
+  "lng": 78.08,
+  "zone": "north-plains"
+ },
+ {
+  "id": "moradabad",
+  "name": "Moradabad",
+  "state": "Uttar Pradesh",
+  "lat": 28.84,
+  "lng": 78.77,
+  "zone": "north-plains"
+ },
+ {
+  "id": "gorakhpur",
+  "name": "Gorakhpur",
+  "state": "Uttar Pradesh",
+  "lat": 26.76,
+  "lng": 83.37,
+  "zone": "north-plains"
+ },
+ {
+  "id": "saharanpur",
+  "name": "Saharanpur",
+  "state": "Uttar Pradesh",
+  "lat": 29.97,
+  "lng": 77.55,
+  "zone": "north-plains"
+ },
+ {
+  "id": "jhansi",
+  "name": "Jhansi",
+  "state": "Uttar Pradesh",
+  "lat": 25.45,
+  "lng": 78.57,
+  "zone": "north-plains"
+ },
+ {
+  "id": "mathura",
+  "name": "Mathura",
+  "state": "Uttar Pradesh",
+  "lat": 27.49,
+  "lng": 77.67,
+  "zone": "north-plains"
+ },
+ {
+  "id": "ayodhya",
+  "name": "Ayodhya",
+  "state": "Uttar Pradesh",
+  "lat": 26.8,
+  "lng": 82.2,
+  "zone": "north-plains",
+  "aka": [
+   "Faizabad"
+  ]
+ },
+ {
+  "id": "haridwar",
+  "name": "Haridwar",
+  "state": "Uttarakhand",
+  "lat": 29.95,
+  "lng": 78.16,
+  "zone": "north-plains",
+  "aka": [
+   "Hardwar"
+  ]
+ },
+ {
+  "id": "rishikesh",
+  "name": "Rishikesh",
+  "state": "Uttarakhand",
+  "lat": 30.09,
+  "lng": 78.27,
+  "zone": "north-plains"
+ },
+ {
+  "id": "haldwani",
+  "name": "Haldwani",
+  "state": "Uttarakhand",
+  "lat": 29.22,
+  "lng": 79.51,
+  "zone": "north-plains"
+ },
+ {
+  "id": "patna",
+  "name": "Patna",
+  "state": "Bihar",
+  "lat": 25.59,
+  "lng": 85.14,
+  "zone": "north-plains"
+ },
+ {
+  "id": "gaya",
+  "name": "Gaya",
+  "state": "Bihar",
+  "lat": 24.79,
+  "lng": 85,
+  "zone": "north-plains"
+ },
+ {
+  "id": "bhagalpur",
+  "name": "Bhagalpur",
+  "state": "Bihar",
+  "lat": 25.24,
+  "lng": 86.97,
+  "zone": "north-plains"
+ },
+ {
+  "id": "muzaffarpur",
+  "name": "Muzaffarpur",
+  "state": "Bihar",
+  "lat": 26.12,
+  "lng": 85.39,
+  "zone": "north-plains"
+ },
+ {
+  "id": "jaipur",
+  "name": "Jaipur",
+  "state": "Rajasthan",
+  "lat": 26.91,
+  "lng": 75.79,
+  "zone": "north-plains",
+  "aka": [
+   "Pink City"
+  ]
+ },
+ {
+  "id": "kota",
+  "name": "Kota",
+  "state": "Rajasthan",
+  "lat": 25.21,
+  "lng": 75.86,
+  "zone": "north-plains"
+ },
+ {
+  "id": "alwar",
+  "name": "Alwar",
+  "state": "Rajasthan",
+  "lat": 27.55,
+  "lng": 76.63,
+  "zone": "north-plains"
+ },
+ {
+  "id": "bhopal",
+  "name": "Bhopal",
+  "state": "Madhya Pradesh",
+  "lat": 23.26,
+  "lng": 77.41,
+  "zone": "north-plains"
+ },
+ {
+  "id": "indore",
+  "name": "Indore",
+  "state": "Madhya Pradesh",
+  "lat": 22.72,
+  "lng": 75.86,
+  "zone": "north-plains"
+ },
+ {
+  "id": "jabalpur",
+  "name": "Jabalpur",
+  "state": "Madhya Pradesh",
+  "lat": 23.18,
+  "lng": 79.99,
+  "zone": "north-plains",
+  "aka": [
+   "Jubbulpore"
+  ]
+ },
+ {
+  "id": "gwalior",
+  "name": "Gwalior",
+  "state": "Madhya Pradesh",
+  "lat": 26.22,
+  "lng": 78.18,
+  "zone": "north-plains"
+ },
+ {
+  "id": "ujjain",
+  "name": "Ujjain",
+  "state": "Madhya Pradesh",
+  "lat": 23.18,
+  "lng": 75.78,
+  "zone": "north-plains"
+ },
+ {
+  "id": "sagar",
+  "name": "Sagar",
+  "state": "Madhya Pradesh",
+  "lat": 23.84,
+  "lng": 78.74,
+  "zone": "north-plains",
+  "aka": [
+   "Saugor"
+  ]
+ },
+ {
+  "id": "jodhpur",
+  "name": "Jodhpur",
+  "state": "Rajasthan",
+  "lat": 26.24,
+  "lng": 73.02,
+  "zone": "west-arid"
+ },
+ {
+  "id": "bikaner",
+  "name": "Bikaner",
+  "state": "Rajasthan",
+  "lat": 28.02,
+  "lng": 73.31,
+  "zone": "west-arid"
+ },
+ {
+  "id": "jaisalmer",
+  "name": "Jaisalmer",
+  "state": "Rajasthan",
+  "lat": 26.92,
+  "lng": 70.91,
+  "zone": "west-arid"
+ },
+ {
+  "id": "udaipur",
+  "name": "Udaipur",
+  "state": "Rajasthan",
+  "lat": 24.59,
+  "lng": 73.71,
+  "zone": "west-arid"
+ },
+ {
+  "id": "ajmer",
+  "name": "Ajmer",
+  "state": "Rajasthan",
+  "lat": 26.45,
+  "lng": 74.64,
+  "zone": "west-arid"
+ },
+ {
+  "id": "bhilwara",
+  "name": "Bhilwara",
+  "state": "Rajasthan",
+  "lat": 25.35,
+  "lng": 74.63,
+  "zone": "west-arid"
+ },
+ {
+  "id": "ahmedabad",
+  "name": "Ahmedabad",
+  "state": "Gujarat",
+  "lat": 23.02,
+  "lng": 72.57,
+  "zone": "west-arid",
+  "aka": [
+   "Amdavad"
+  ]
+ },
+ {
+  "id": "gandhinagar",
+  "name": "Gandhinagar",
+  "state": "Gujarat",
+  "lat": 23.22,
+  "lng": 72.65,
+  "zone": "west-arid"
+ },
+ {
+  "id": "vadodara",
+  "name": "Vadodara",
+  "state": "Gujarat",
+  "lat": 22.31,
+  "lng": 73.18,
+  "zone": "west-arid",
+  "aka": [
+   "Baroda"
+  ]
+ },
+ {
+  "id": "rajkot",
+  "name": "Rajkot",
+  "state": "Gujarat",
+  "lat": 22.3,
+  "lng": 70.8,
+  "zone": "west-arid"
+ },
+ {
+  "id": "bhavnagar",
+  "name": "Bhavnagar",
+  "state": "Gujarat",
+  "lat": 21.76,
+  "lng": 72.15,
+  "zone": "west-arid"
+ },
+ {
+  "id": "jamnagar",
+  "name": "Jamnagar",
+  "state": "Gujarat",
+  "lat": 22.47,
+  "lng": 70.06,
+  "zone": "west-arid"
+ },
+ {
+  "id": "junagadh",
+  "name": "Junagadh",
+  "state": "Gujarat",
+  "lat": 21.52,
+  "lng": 70.46,
+  "zone": "west-arid"
+ },
+ {
+  "id": "bhuj",
+  "name": "Bhuj",
+  "state": "Gujarat",
+  "lat": 23.24,
+  "lng": 69.67,
+  "zone": "west-arid",
+  "aka": [
+   "Kutch",
+   "Kachchh"
+  ]
+ },
+ {
+  "id": "mumbai",
+  "name": "Mumbai",
+  "state": "Maharashtra",
+  "lat": 19.08,
+  "lng": 72.88,
+  "zone": "coastal-humid",
+  "aka": [
+   "Bombay"
+  ]
+ },
+ {
+  "id": "thane",
+  "name": "Thane",
+  "state": "Maharashtra",
+  "lat": 19.22,
+  "lng": 72.98,
+  "zone": "coastal-humid"
+ },
+ {
+  "id": "navi-mumbai",
+  "name": "Navi Mumbai",
+  "state": "Maharashtra",
+  "lat": 19.03,
+  "lng": 73.03,
+  "zone": "coastal-humid",
+  "aka": [
+   "New Bombay"
+  ]
+ },
+ {
+  "id": "kalyan",
+  "name": "Kalyan",
+  "state": "Maharashtra",
+  "lat": 19.24,
+  "lng": 73.13,
+  "zone": "coastal-humid",
+  "aka": [
+   "Kalyan-Dombivli",
+   "Dombivli"
+  ]
+ },
+ {
+  "id": "vasai-virar",
+  "name": "Vasai-Virar",
+  "state": "Maharashtra",
+  "lat": 19.39,
+  "lng": 72.84,
+  "zone": "coastal-humid",
+  "aka": [
+   "Vasai",
+   "Virar"
+  ]
+ },
+ {
+  "id": "surat",
+  "name": "Surat",
+  "state": "Gujarat",
+  "lat": 21.17,
+  "lng": 72.83,
+  "zone": "coastal-humid"
+ },
+ {
+  "id": "daman",
+  "name": "Daman",
+  "state": "Dadra and Nagar Haveli and Daman and Diu",
+  "lat": 20.4,
+  "lng": 72.83,
+  "zone": "coastal-humid"
+ },
+ {
+  "id": "silvassa",
+  "name": "Silvassa",
+  "state": "Dadra and Nagar Haveli and Daman and Diu",
+  "lat": 20.27,
+  "lng": 73.01,
+  "zone": "coastal-humid"
+ },
+ {
+  "id": "panaji",
+  "name": "Panaji",
+  "state": "Goa",
+  "lat": 15.49,
+  "lng": 73.83,
+  "zone": "coastal-humid",
+  "aka": [
+   "Panjim",
+   "Goa"
+  ]
+ },
+ {
+  "id": "margao",
+  "name": "Margao",
+  "state": "Goa",
+  "lat": 15.27,
+  "lng": 73.96,
+  "zone": "coastal-humid",
+  "aka": [
+   "Madgaon"
+  ]
+ },
+ {
+  "id": "mangaluru",
+  "name": "Mangaluru",
+  "state": "Karnataka",
+  "lat": 12.91,
+  "lng": 74.86,
+  "zone": "coastal-humid",
+  "aka": [
+   "Mangalore"
+  ]
+ },
+ {
+  "id": "udupi",
+  "name": "Udupi",
+  "state": "Karnataka",
+  "lat": 13.34,
+  "lng": 74.75,
+  "zone": "coastal-humid"
+ },
+ {
+  "id": "kochi",
+  "name": "Kochi",
+  "state": "Kerala",
+  "lat": 9.93,
+  "lng": 76.27,
+  "zone": "coastal-humid",
+  "aka": [
+   "Cochin",
+   "Ernakulam"
+  ]
+ },
+ {
+  "id": "thiruvananthapuram",
+  "name": "Thiruvananthapuram",
+  "state": "Kerala",
+  "lat": 8.52,
+  "lng": 76.94,
+  "zone": "coastal-humid",
+  "aka": [
+   "Trivandrum"
+  ]
+ },
+ {
+  "id": "kozhikode",
+  "name": "Kozhikode",
+  "state": "Kerala",
+  "lat": 11.26,
+  "lng": 75.78,
+  "zone": "coastal-humid",
+  "aka": [
+   "Calicut"
+  ]
+ },
+ {
+  "id": "thrissur",
+  "name": "Thrissur",
+  "state": "Kerala",
+  "lat": 10.53,
+  "lng": 76.21,
+  "zone": "coastal-humid",
+  "aka": [
+   "Trichur"
+  ]
+ },
+ {
+  "id": "kollam",
+  "name": "Kollam",
+  "state": "Kerala",
+  "lat": 8.89,
+  "lng": 76.61,
+  "zone": "coastal-humid",
+  "aka": [
+   "Quilon"
+  ]
+ },
+ {
+  "id": "kannur",
+  "name": "Kannur",
+  "state": "Kerala",
+  "lat": 11.87,
+  "lng": 75.37,
+  "zone": "coastal-humid",
+  "aka": [
+   "Cannanore"
+  ]
+ },
+ {
+  "id": "chennai",
+  "name": "Chennai",
+  "state": "Tamil Nadu",
+  "lat": 13.08,
+  "lng": 80.27,
+  "zone": "coastal-humid",
+  "aka": [
+   "Madras"
+  ]
+ },
+ {
+  "id": "puducherry",
+  "name": "Puducherry",
+  "state": "Puducherry",
+  "lat": 11.94,
+  "lng": 79.81,
+  "zone": "coastal-humid",
+  "aka": [
+   "Pondicherry",
+   "Pondy"
+  ]
+ },
+ {
+  "id": "visakhapatnam",
+  "name": "Visakhapatnam",
+  "state": "Andhra Pradesh",
+  "lat": 17.69,
+  "lng": 83.22,
+  "zone": "coastal-humid",
+  "aka": [
+   "Vizag",
+   "Vishakhapatnam"
+  ]
+ },
+ {
+  "id": "vijayawada",
+  "name": "Vijayawada",
+  "state": "Andhra Pradesh",
+  "lat": 16.51,
+  "lng": 80.65,
+  "zone": "coastal-humid",
+  "aka": [
+   "Bezawada"
+  ]
+ },
+ {
+  "id": "amaravati",
+  "name": "Amaravati",
+  "state": "Andhra Pradesh",
+  "lat": 16.57,
+  "lng": 80.36,
+  "zone": "coastal-humid"
+ },
+ {
+  "id": "guntur",
+  "name": "Guntur",
+  "state": "Andhra Pradesh",
+  "lat": 16.31,
+  "lng": 80.44,
+  "zone": "coastal-humid"
+ },
+ {
+  "id": "nellore",
+  "name": "Nellore",
+  "state": "Andhra Pradesh",
+  "lat": 14.44,
+  "lng": 79.99,
+  "zone": "coastal-humid"
+ },
+ {
+  "id": "rajahmundry",
+  "name": "Rajahmundry",
+  "state": "Andhra Pradesh",
+  "lat": 17,
+  "lng": 81.8,
+  "zone": "coastal-humid",
+  "aka": [
+   "Rajamahendravaram"
+  ]
+ },
+ {
+  "id": "kakinada",
+  "name": "Kakinada",
+  "state": "Andhra Pradesh",
+  "lat": 16.99,
+  "lng": 82.25,
+  "zone": "coastal-humid"
+ },
+ {
+  "id": "port-blair",
+  "name": "Port Blair",
+  "state": "Andaman and Nicobar Islands",
+  "lat": 11.62,
+  "lng": 92.73,
+  "zone": "coastal-humid",
+  "aka": [
+   "Sri Vijaya Puram"
+  ]
+ },
+ {
+  "id": "kavaratti",
+  "name": "Kavaratti",
+  "state": "Lakshadweep",
+  "lat": 10.57,
+  "lng": 72.64,
+  "zone": "coastal-humid"
+ },
+ {
+  "id": "pune",
+  "name": "Pune",
+  "state": "Maharashtra",
+  "lat": 18.52,
+  "lng": 73.86,
+  "zone": "deccan",
+  "aka": [
+   "Poona"
+  ]
+ },
+ {
+  "id": "pimpri-chinchwad",
+  "name": "Pimpri-Chinchwad",
+  "state": "Maharashtra",
+  "lat": 18.63,
+  "lng": 73.8,
+  "zone": "deccan",
+  "aka": [
+   "Pimpri",
+   "Chinchwad"
+  ]
+ },
+ {
+  "id": "nagpur",
+  "name": "Nagpur",
+  "state": "Maharashtra",
+  "lat": 21.15,
+  "lng": 79.09,
+  "zone": "deccan"
+ },
+ {
+  "id": "nashik",
+  "name": "Nashik",
+  "state": "Maharashtra",
+  "lat": 20,
+  "lng": 73.79,
+  "zone": "deccan",
+  "aka": [
+   "Nasik"
+  ]
+ },
+ {
+  "id": "chhatrapati-sambhajinagar",
+  "name": "Chhatrapati Sambhajinagar",
+  "state": "Maharashtra",
+  "lat": 19.88,
+  "lng": 75.34,
+  "zone": "deccan",
+  "aka": [
+   "Aurangabad"
+  ]
+ },
+ {
+  "id": "solapur",
+  "name": "Solapur",
+  "state": "Maharashtra",
+  "lat": 17.66,
+  "lng": 75.91,
+  "zone": "deccan",
+  "aka": [
+   "Sholapur"
+  ]
+ },
+ {
+  "id": "kolhapur",
+  "name": "Kolhapur",
+  "state": "Maharashtra",
+  "lat": 16.7,
+  "lng": 74.24,
+  "zone": "deccan"
+ },
+ {
+  "id": "amravati",
+  "name": "Amravati",
+  "state": "Maharashtra",
+  "lat": 20.93,
+  "lng": 77.75,
+  "zone": "deccan"
+ },
+ {
+  "id": "bengaluru",
+  "name": "Bengaluru",
+  "state": "Karnataka",
+  "lat": 12.97,
+  "lng": 77.59,
+  "zone": "deccan",
+  "aka": [
+   "Bangalore"
+  ]
+ },
+ {
+  "id": "mysuru",
+  "name": "Mysuru",
+  "state": "Karnataka",
+  "lat": 12.3,
+  "lng": 76.64,
+  "zone": "deccan",
+  "aka": [
+   "Mysore"
+  ]
+ },
+ {
+  "id": "hubballi",
+  "name": "Hubballi",
+  "state": "Karnataka",
+  "lat": 15.36,
+  "lng": 75.12,
+  "zone": "deccan",
+  "aka": [
+   "Hubli",
+   "Hubli-Dharwad",
+   "Dharwad"
+  ]
+ },
+ {
+  "id": "belagavi",
+  "name": "Belagavi",
+  "state": "Karnataka",
+  "lat": 15.85,
+  "lng": 74.5,
+  "zone": "deccan",
+  "aka": [
+   "Belgaum"
+  ]
+ },
+ {
+  "id": "kalaburagi",
+  "name": "Kalaburagi",
+  "state": "Karnataka",
+  "lat": 17.33,
+  "lng": 76.83,
+  "zone": "deccan",
+  "aka": [
+   "Gulbarga"
+  ]
+ },
+ {
+  "id": "davanagere",
+  "name": "Davanagere",
+  "state": "Karnataka",
+  "lat": 14.46,
+  "lng": 75.92,
+  "zone": "deccan",
+  "aka": [
+   "Davangere"
+  ]
+ },
+ {
+  "id": "shivamogga",
+  "name": "Shivamogga",
+  "state": "Karnataka",
+  "lat": 13.93,
+  "lng": 75.57,
+  "zone": "deccan",
+  "aka": [
+   "Shimoga"
+  ]
+ },
+ {
+  "id": "hyderabad",
+  "name": "Hyderabad",
+  "state": "Telangana",
+  "lat": 17.39,
+  "lng": 78.49,
+  "zone": "deccan",
+  "aka": [
+   "Bhagyanagar"
+  ]
+ },
+ {
+  "id": "secunderabad",
+  "name": "Secunderabad",
+  "state": "Telangana",
+  "lat": 17.44,
+  "lng": 78.5,
+  "zone": "deccan"
+ },
+ {
+  "id": "warangal",
+  "name": "Warangal",
+  "state": "Telangana",
+  "lat": 17.97,
+  "lng": 79.59,
+  "zone": "deccan"
+ },
+ {
+  "id": "karimnagar",
+  "name": "Karimnagar",
+  "state": "Telangana",
+  "lat": 18.44,
+  "lng": 79.13,
+  "zone": "deccan"
+ },
+ {
+  "id": "nizamabad",
+  "name": "Nizamabad",
+  "state": "Telangana",
+  "lat": 18.67,
+  "lng": 78.09,
+  "zone": "deccan"
+ },
+ {
+  "id": "tirupati",
+  "name": "Tirupati",
+  "state": "Andhra Pradesh",
+  "lat": 13.63,
+  "lng": 79.42,
+  "zone": "deccan"
+ },
+ {
+  "id": "kurnool",
+  "name": "Kurnool",
+  "state": "Andhra Pradesh",
+  "lat": 15.83,
+  "lng": 78.04,
+  "zone": "deccan"
+ },
+ {
+  "id": "coimbatore",
+  "name": "Coimbatore",
+  "state": "Tamil Nadu",
+  "lat": 11.02,
+  "lng": 76.96,
+  "zone": "deccan",
+  "aka": [
+   "Kovai"
+  ]
+ },
+ {
+  "id": "madurai",
+  "name": "Madurai",
+  "state": "Tamil Nadu",
+  "lat": 9.93,
+  "lng": 78.12,
+  "zone": "deccan"
+ },
+ {
+  "id": "tiruchirappalli",
+  "name": "Tiruchirappalli",
+  "state": "Tamil Nadu",
+  "lat": 10.79,
+  "lng": 78.7,
+  "zone": "deccan",
+  "aka": [
+   "Trichy"
+  ]
+ },
+ {
+  "id": "salem",
+  "name": "Salem",
+  "state": "Tamil Nadu",
+  "lat": 11.66,
+  "lng": 78.15,
+  "zone": "deccan"
+ },
+ {
+  "id": "tiruppur",
+  "name": "Tiruppur",
+  "state": "Tamil Nadu",
+  "lat": 11.11,
+  "lng": 77.34,
+  "zone": "deccan",
+  "aka": [
+   "Tirupur"
+  ]
+ },
+ {
+  "id": "vellore",
+  "name": "Vellore",
+  "state": "Tamil Nadu",
+  "lat": 12.92,
+  "lng": 79.13,
+  "zone": "deccan"
+ },
+ {
+  "id": "tirunelveli",
+  "name": "Tirunelveli",
+  "state": "Tamil Nadu",
+  "lat": 8.71,
+  "lng": 77.76,
+  "zone": "deccan"
+ },
+ {
+  "id": "hosur",
+  "name": "Hosur",
+  "state": "Tamil Nadu",
+  "lat": 12.74,
+  "lng": 77.83,
+  "zone": "deccan"
+ },
+ {
+  "id": "raipur",
+  "name": "Raipur",
+  "state": "Chhattisgarh",
+  "lat": 21.25,
+  "lng": 81.63,
+  "zone": "deccan"
+ },
+ {
+  "id": "bhilai",
+  "name": "Bhilai",
+  "state": "Chhattisgarh",
+  "lat": 21.21,
+  "lng": 81.38,
+  "zone": "deccan",
+  "aka": [
+   "Durg"
+  ]
+ },
+ {
+  "id": "bilaspur",
+  "name": "Bilaspur",
+  "state": "Chhattisgarh",
+  "lat": 22.08,
+  "lng": 82.15,
+  "zone": "deccan"
+ },
+ {
+  "id": "kolkata",
+  "name": "Kolkata",
+  "state": "West Bengal",
+  "lat": 22.57,
+  "lng": 88.36,
+  "zone": "east-humid",
+  "aka": [
+   "Calcutta"
+  ]
+ },
+ {
+  "id": "howrah",
+  "name": "Howrah",
+  "state": "West Bengal",
+  "lat": 22.59,
+  "lng": 88.31,
+  "zone": "east-humid"
+ },
+ {
+  "id": "durgapur",
+  "name": "Durgapur",
+  "state": "West Bengal",
+  "lat": 23.52,
+  "lng": 87.31,
+  "zone": "east-humid"
+ },
+ {
+  "id": "asansol",
+  "name": "Asansol",
+  "state": "West Bengal",
+  "lat": 23.68,
+  "lng": 86.98,
+  "zone": "east-humid"
+ },
+ {
+  "id": "siliguri",
+  "name": "Siliguri",
+  "state": "West Bengal",
+  "lat": 26.73,
+  "lng": 88.4,
+  "zone": "east-humid"
+ },
+ {
+  "id": "bhubaneswar",
+  "name": "Bhubaneswar",
+  "state": "Odisha",
+  "lat": 20.3,
+  "lng": 85.82,
+  "zone": "east-humid",
+  "aka": [
+   "Bhubaneshwar"
+  ]
+ },
+ {
+  "id": "cuttack",
+  "name": "Cuttack",
+  "state": "Odisha",
+  "lat": 20.46,
+  "lng": 85.88,
+  "zone": "east-humid"
+ },
+ {
+  "id": "rourkela",
+  "name": "Rourkela",
+  "state": "Odisha",
+  "lat": 22.26,
+  "lng": 84.85,
+  "zone": "east-humid"
+ },
+ {
+  "id": "puri",
+  "name": "Puri",
+  "state": "Odisha",
+  "lat": 19.81,
+  "lng": 85.83,
+  "zone": "east-humid"
+ },
+ {
+  "id": "berhampur",
+  "name": "Berhampur",
+  "state": "Odisha",
+  "lat": 19.31,
+  "lng": 84.79,
+  "zone": "east-humid",
+  "aka": [
+   "Brahmapur"
+  ]
+ },
+ {
+  "id": "ranchi",
+  "name": "Ranchi",
+  "state": "Jharkhand",
+  "lat": 23.34,
+  "lng": 85.31,
+  "zone": "east-humid"
+ },
+ {
+  "id": "jamshedpur",
+  "name": "Jamshedpur",
+  "state": "Jharkhand",
+  "lat": 22.8,
+  "lng": 86.2,
+  "zone": "east-humid",
+  "aka": [
+   "Tatanagar"
+  ]
+ },
+ {
+  "id": "dhanbad",
+  "name": "Dhanbad",
+  "state": "Jharkhand",
+  "lat": 23.8,
+  "lng": 86.43,
+  "zone": "east-humid"
+ },
+ {
+  "id": "bokaro",
+  "name": "Bokaro",
+  "state": "Jharkhand",
+  "lat": 23.67,
+  "lng": 86.15,
+  "zone": "east-humid",
+  "aka": [
+   "Bokaro Steel City"
+  ]
+ },
+ {
+  "id": "guwahati",
+  "name": "Guwahati",
+  "state": "Assam",
+  "lat": 26.14,
+  "lng": 91.74,
+  "zone": "east-humid",
+  "aka": [
+   "Gauhati"
+  ]
+ },
+ {
+  "id": "dispur",
+  "name": "Dispur",
+  "state": "Assam",
+  "lat": 26.14,
+  "lng": 91.79,
+  "zone": "east-humid"
+ },
+ {
+  "id": "dibrugarh",
+  "name": "Dibrugarh",
+  "state": "Assam",
+  "lat": 27.47,
+  "lng": 94.91,
+  "zone": "east-humid"
+ },
+ {
+  "id": "silchar",
+  "name": "Silchar",
+  "state": "Assam",
+  "lat": 24.83,
+  "lng": 92.78,
+  "zone": "east-humid"
+ },
+ {
+  "id": "jorhat",
+  "name": "Jorhat",
+  "state": "Assam",
+  "lat": 26.75,
+  "lng": 94.2,
+  "zone": "east-humid"
+ },
+ {
+  "id": "agartala",
+  "name": "Agartala",
+  "state": "Tripura",
+  "lat": 23.83,
+  "lng": 91.29,
+  "zone": "east-humid"
+ },
+ {
+  "id": "shimla",
+  "name": "Shimla",
+  "state": "Himachal Pradesh",
+  "lat": 31.1,
+  "lng": 77.17,
+  "zone": "hills",
+  "aka": [
+   "Simla"
+  ]
+ },
+ {
+  "id": "dharamshala",
+  "name": "Dharamshala",
+  "state": "Himachal Pradesh",
+  "lat": 32.22,
+  "lng": 76.32,
+  "zone": "hills",
+  "aka": [
+   "Dharamsala",
+   "McLeod Ganj"
+  ]
+ },
+ {
+  "id": "manali",
+  "name": "Manali",
+  "state": "Himachal Pradesh",
+  "lat": 32.24,
+  "lng": 77.19,
+  "zone": "hills"
+ },
+ {
+  "id": "solan",
+  "name": "Solan",
+  "state": "Himachal Pradesh",
+  "lat": 30.9,
+  "lng": 77.1,
+  "zone": "hills"
+ },
+ {
+  "id": "dehradun",
+  "name": "Dehradun",
+  "state": "Uttarakhand",
+  "lat": 30.32,
+  "lng": 78.03,
+  "zone": "hills",
+  "aka": [
+   "Dehra Dun"
+  ]
+ },
+ {
+  "id": "mussoorie",
+  "name": "Mussoorie",
+  "state": "Uttarakhand",
+  "lat": 30.46,
+  "lng": 78.07,
+  "zone": "hills"
+ },
+ {
+  "id": "nainital",
+  "name": "Nainital",
+  "state": "Uttarakhand",
+  "lat": 29.38,
+  "lng": 79.46,
+  "zone": "hills",
+  "aka": [
+   "Naini Tal"
+  ]
+ },
+ {
+  "id": "srinagar",
+  "name": "Srinagar",
+  "state": "Jammu and Kashmir",
+  "lat": 34.08,
+  "lng": 74.8,
+  "zone": "hills"
+ },
+ {
+  "id": "leh",
+  "name": "Leh",
+  "state": "Ladakh",
+  "lat": 34.15,
+  "lng": 77.58,
+  "zone": "hills"
+ },
+ {
+  "id": "darjeeling",
+  "name": "Darjeeling",
+  "state": "West Bengal",
+  "lat": 27.04,
+  "lng": 88.26,
+  "zone": "hills",
+  "aka": [
+   "Darjiling"
+  ]
+ },
+ {
+  "id": "gangtok",
+  "name": "Gangtok",
+  "state": "Sikkim",
+  "lat": 27.33,
+  "lng": 88.61,
+  "zone": "hills"
+ },
+ {
+  "id": "shillong",
+  "name": "Shillong",
+  "state": "Meghalaya",
+  "lat": 25.58,
+  "lng": 91.89,
+  "zone": "hills"
+ },
+ {
+  "id": "itanagar",
+  "name": "Itanagar",
+  "state": "Arunachal Pradesh",
+  "lat": 27.08,
+  "lng": 93.61,
+  "zone": "hills"
+ },
+ {
+  "id": "kohima",
+  "name": "Kohima",
+  "state": "Nagaland",
+  "lat": 25.67,
+  "lng": 94.11,
+  "zone": "hills"
+ },
+ {
+  "id": "imphal",
+  "name": "Imphal",
+  "state": "Manipur",
+  "lat": 24.82,
+  "lng": 93.94,
+  "zone": "hills"
+ },
+ {
+  "id": "aizawl",
+  "name": "Aizawl",
+  "state": "Mizoram",
+  "lat": 23.73,
+  "lng": 92.72,
+  "zone": "hills"
+ },
+ {
+  "id": "ooty",
+  "name": "Ooty",
+  "state": "Tamil Nadu",
+  "lat": 11.41,
+  "lng": 76.7,
+  "zone": "hills",
+  "aka": [
+   "Udhagamandalam",
+   "Ootacamund"
+  ]
+ },
+ {
+  "id": "coonoor",
+  "name": "Coonoor",
+  "state": "Tamil Nadu",
+  "lat": 11.35,
+  "lng": 76.8,
+  "zone": "hills"
+ },
+ {
+  "id": "kodaikanal",
+  "name": "Kodaikanal",
+  "state": "Tamil Nadu",
+  "lat": 10.24,
+  "lng": 77.49,
+  "zone": "hills",
+  "aka": [
+   "Kodai"
+  ]
+ },
+ {
+  "id": "munnar",
+  "name": "Munnar",
+  "state": "Kerala",
+  "lat": 10.09,
+  "lng": 77.06,
+  "zone": "hills"
+ },
+ {
+  "id": "kalpetta",
+  "name": "Kalpetta",
+  "state": "Kerala",
+  "lat": 11.61,
+  "lng": 76.08,
+  "zone": "hills",
+  "aka": [
+   "Wayanad"
+  ]
+ },
+ {
+  "id": "madikeri",
+  "name": "Madikeri",
+  "state": "Karnataka",
+  "lat": 12.42,
+  "lng": 75.74,
+  "zone": "hills",
+  "aka": [
+   "Coorg",
+   "Kodagu",
+   "Mercara"
+  ]
+ },
+ {
+  "id": "mahabaleshwar",
+  "name": "Mahabaleshwar",
+  "state": "Maharashtra",
+  "lat": 17.92,
+  "lng": 73.66,
+  "zone": "hills"
+ },
+ {
+  "id": "lonavala",
+  "name": "Lonavala",
+  "state": "Maharashtra",
+  "lat": 18.75,
+  "lng": 73.41,
+  "zone": "hills",
+  "aka": [
+   "Khandala"
+  ]
+ },
+ {
+  "id": "mount-abu",
+  "name": "Mount Abu",
+  "state": "Rajasthan",
+  "lat": 24.59,
+  "lng": 72.71,
+  "zone": "hills"
+ },
+ {
+  "id": "pachmarhi",
+  "name": "Pachmarhi",
+  "state": "Madhya Pradesh",
+  "lat": 22.47,
+  "lng": 78.43,
+  "zone": "hills"
+ }
+]

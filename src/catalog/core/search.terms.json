@@ -1,0 +1,302 @@
+[
+ {
+  "q": "ocimum",
+  "id": "tulsi",
+  "kind": "botanical"
+ },
+ {
+  "q": "epipremnum aureum",
+  "id": "money-plant",
+  "kind": "botanical"
+ },
+ {
+  "q": "dracaena trifasciata",
+  "id": "snake-plant",
+  "kind": "botanical"
+ },
+ {
+  "q": "zamioculcas",
+  "id": "zz-plant",
+  "kind": "botanical"
+ },
+ {
+  "q": "hibiscus rosa-sinensis",
+  "id": "hibiscus",
+  "kind": "botanical"
+ },
+ {
+  "q": "jasminum sambac",
+  "id": "mogra",
+  "kind": "botanical"
+ },
+ {
+  "q": "murraya koenigii",
+  "id": "curry-leaf",
+  "kind": "botanical"
+ },
+ {
+  "q": "mentha spicata",
+  "id": "mint",
+  "kind": "botanical"
+ },
+ {
+  "q": "spathiphyllum",
+  "id": "peace-lily",
+  "kind": "botanical"
+ },
+ {
+  "q": "nyctanthes arbor-tristis",
+  "id": "parijat",
+  "kind": "botanical"
+ },
+ {
+  "q": "catharanthus",
+  "id": "sadabahar",
+  "kind": "botanical"
+ },
+ {
+  "q": "monstera deliciosa",
+  "id": "monstera",
+  "kind": "botanical"
+ },
+ {
+  "q": "holy basil",
+  "id": "tulsi",
+  "kind": "english"
+ },
+ {
+  "q": "money plant",
+  "id": "money-plant",
+  "kind": "english"
+ },
+ {
+  "q": "snake plant",
+  "id": "snake-plant",
+  "kind": "english"
+ },
+ {
+  "q": "peace lily",
+  "id": "peace-lily",
+  "kind": "english"
+ },
+ {
+  "q": "curry leaf",
+  "id": "curry-leaf",
+  "kind": "english"
+ },
+ {
+  "q": "spinach",
+  "id": "palak",
+  "kind": "english"
+ },
+ {
+  "q": "fenugreek",
+  "id": "methi",
+  "kind": "english"
+ },
+ {
+  "q": "rangoon creeper",
+  "id": "madhumalti",
+  "kind": "english"
+ },
+ {
+  "q": "frangipani",
+  "id": "champa",
+  "kind": "english"
+ },
+ {
+  "q": "periwinkle",
+  "id": "sadabahar",
+  "kind": "english"
+ },
+ {
+  "q": "drumstick",
+  "id": "moringa",
+  "kind": "english"
+ },
+ {
+  "q": "passion flower",
+  "id": "krishna-kamal",
+  "kind": "english"
+ },
+ {
+  "q": "तुलसी",
+  "id": "tulsi",
+  "kind": "devanagari"
+ },
+ {
+  "q": "गुड़हल",
+  "id": "hibiscus",
+  "kind": "devanagari"
+ },
+ {
+  "q": "गुडहल",
+  "id": "hibiscus",
+  "kind": "devanagari"
+ },
+ {
+  "q": "गुलाब",
+  "id": "rose",
+  "kind": "devanagari"
+ },
+ {
+  "q": "मोगरा",
+  "id": "mogra",
+  "kind": "devanagari"
+ },
+ {
+  "q": "पुदीना",
+  "id": "mint",
+  "kind": "devanagari"
+ },
+ {
+  "q": "करी पत्ता",
+  "id": "curry-leaf",
+  "kind": "devanagari"
+ },
+ {
+  "q": "मनी प्लांट",
+  "id": "money-plant",
+  "kind": "devanagari"
+ },
+ {
+  "q": "घृतकुमारी",
+  "id": "aloe-vera",
+  "kind": "devanagari"
+ },
+ {
+  "q": "गेंदा",
+  "id": "marigold",
+  "kind": "devanagari"
+ },
+ {
+  "q": "नीम",
+  "id": "neem",
+  "kind": "devanagari"
+ },
+ {
+  "q": "धनिया",
+  "id": "coriander",
+  "kind": "devanagari"
+ },
+ {
+  "q": "tulsi",
+  "id": "tulsi",
+  "kind": "hinglish"
+ },
+ {
+  "q": "tulasi",
+  "id": "tulsi",
+  "kind": "hinglish"
+ },
+ {
+  "q": "gudhal",
+  "id": "hibiscus",
+  "kind": "hinglish"
+ },
+ {
+  "q": "pudina",
+  "id": "mint",
+  "kind": "hinglish"
+ },
+ {
+  "q": "dhaniya",
+  "id": "coriander",
+  "kind": "hinglish"
+ },
+ {
+  "q": "kadi patta",
+  "id": "curry-leaf",
+  "kind": "hinglish"
+ },
+ {
+  "q": "gulab",
+  "id": "rose",
+  "kind": "hinglish"
+ },
+ {
+  "q": "genda",
+  "id": "marigold",
+  "kind": "hinglish"
+ },
+ {
+  "q": "bhindi",
+  "id": "okra",
+  "kind": "hinglish"
+ },
+ {
+  "q": "lauki",
+  "id": "bottle-gourd",
+  "kind": "hinglish"
+ },
+ {
+  "q": "gwarpatha",
+  "id": "aloe-vera",
+  "kind": "hinglish"
+ },
+ {
+  "q": "raat ki rani",
+  "id": "raat-ki-rani",
+  "kind": "hinglish"
+ },
+ {
+  "q": "mony plant",
+  "id": "money-plant",
+  "kind": "misspelt"
+ },
+ {
+  "q": "alovera",
+  "id": "aloe-vera",
+  "kind": "misspelt"
+ },
+ {
+  "q": "arica palm",
+  "id": "areca-palm",
+  "kind": "misspelt"
+ },
+ {
+  "q": "snek plant",
+  "id": "snake-plant",
+  "kind": "misspelt"
+ },
+ {
+  "q": "bouganvillea",
+  "id": "bougainvillea",
+  "kind": "misspelt"
+ },
+ {
+  "q": "crysanthemum",
+  "id": "chrysanthemum",
+  "kind": "misspelt"
+ },
+ {
+  "q": "pudhina",
+  "id": "mint",
+  "kind": "misspelt"
+ },
+ {
+  "q": "spidr plant",
+  "id": "spider-plant",
+  "kind": "misspelt"
+ },
+ {
+  "q": "geranum",
+  "id": "geranium",
+  "kind": "misspelt"
+ },
+ {
+  "q": "lemangrass",
+  "id": "lemongrass",
+  "kind": "misspelt"
+ },
+ {
+  "q": "tulsii",
+  "id": "tulsi",
+  "kind": "misspelt"
+ },
+ {
+  "q": "hibiskus",
+  "id": "hibiscus",
+  "kind": "misspelt"
+ }
+]

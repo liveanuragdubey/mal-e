@@ -1,0 +1,11 @@
+{
+ "good": null,
+ "bad-missing-topic": "aeration: missing topic",
+ "bad-missing-hindi": "hindi: missing Hindi name",
+ "bad-duplicate-id": "duplicate id",
+ "bad-id-not-listed": "id not in the foliage list",
+ "bad-summer-gap": "summer gap longer",
+ "bad-safe-word": "toxicity.text: says \"safe\"",
+ "bad-chemical-flag": "pests.chemical",
+ "bad-shared-text": "water.text text shared with"
+}

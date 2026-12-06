@@ -1,0 +1,2632 @@
+[
+ {
+  "id": "money-plant",
+  "botanical": "Epipremnum aureum",
+  "english": "Money plant (Pothos)",
+  "hindi": "मनी प्लांट",
+  "hinglish": [
+   "money plant",
+   "mani plant",
+   "pothos"
+  ],
+  "aliases": [
+   "mony plant",
+   "moneyplant",
+   "devils ivy",
+   "golden pothos"
+  ],
+  "group": "foliage"
+ },
+ {
+  "id": "snake-plant",
+  "botanical": "Dracaena trifasciata",
+  "english": "Snake plant",
+  "hindi": "स्नेक प्लांट",
+  "hinglish": [
+   "snake plant",
+   "sansevieria",
+   "saas ki zubaan"
+  ],
+  "aliases": [
+   "snek plant",
+   "sansiveria",
+   "sanseveria",
+   "mother in law tongue"
+  ],
+  "group": "foliage"
+ },
+ {
+  "id": "zz-plant",
+  "botanical": "Zamioculcas zamiifolia",
+  "english": "ZZ plant",
+  "hindi": "ज़ेड ज़ेड प्लांट",
+  "hinglish": [
+   "zz",
+   "zamia",
+   "zanzibar gem"
+  ],
+  "aliases": [
+   "zee zee plant",
+   "zz plant"
+  ],
+  "group": "foliage"
+ },
+ {
+  "id": "areca-palm",
+  "botanical": "Dypsis lutescens",
+  "english": "Areca palm",
+  "hindi": "एरेका पाम",
+  "hinglish": [
+   "areca",
+   "arica palm",
+   "butterfly palm"
+  ],
+  "aliases": [
+   "areca plam",
+   "arika palm",
+   "erica palm"
+  ],
+  "group": "foliage"
+ },
+ {
+  "id": "rubber-plant",
+  "botanical": "Ficus elastica",
+  "english": "Rubber plant",
+  "hindi": "रबर प्लांट",
+  "hinglish": [
+   "rubber plant",
+   "rubber tree"
+  ],
+  "aliases": [
+   "rubber",
+   "ficus elastica"
+  ],
+  "group": "foliage"
+ },
+ {
+  "id": "peace-lily",
+  "botanical": "Spathiphyllum wallisii",
+  "english": "Peace lily",
+  "hindi": "पीस लिली",
+  "hinglish": [
+   "peace lily",
+   "spathiphyllum"
+  ],
+  "aliases": [
+   "peace lilly",
+   "pis lily"
+  ],
+  "group": "foliage"
+ },
+ {
+  "id": "spider-plant",
+  "botanical": "Chlorophytum comosum",
+  "english": "Spider plant",
+  "hindi": "स्पाइडर प्लांट",
+  "hinglish": [
+   "spider plant",
+   "chlorophytum"
+  ],
+  "aliases": [
+   "spidar plant"
+  ],
+  "group": "foliage"
+ },
+ {
+  "id": "aloe-vera",
+  "botanical": "Aloe vera",
+  "english": "Aloe vera",
+  "hindi": "घृतकुमारी",
+  "hinglish": [
+   "aloe vera",
+   "gwarpatha",
+   "ghritkumari",
+   "ghikanwar"
+  ],
+  "aliases": [
+   "alovera",
+   "aloevera",
+   "elovera",
+   "aloe",
+   "gheekuar",
+   "ghee kanwar"
+  ],
+  "group": "foliage"
+ },
+ {
+  "id": "jade-plant",
+  "botanical": "Crassula ovata",
+  "english": "Jade plant",
+  "hindi": "जेड प्लांट",
+  "hinglish": [
+   "jade",
+   "crassula",
+   "kuber plant"
+  ],
+  "aliases": [
+   "jed plant",
+   "kuber"
+  ],
+  "group": "foliage"
+ },
+ {
+  "id": "lucky-bamboo",
+  "botanical": "Dracaena sanderiana",
+  "english": "Lucky bamboo",
+  "hindi": "लकी बैम्बू",
+  "hinglish": [
+   "lucky bamboo",
+   "bamboo plant"
+  ],
+  "aliases": [
+   "lucky bambu",
+   "bambu"
+  ],
+  "group": "foliage"
+ },
+ {
+  "id": "syngonium",
+  "botanical": "Syngonium podophyllum",
+  "english": "Syngonium (Arrowhead plant)",
+  "hindi": "सिंगोनियम",
+  "hinglish": [
+   "syngonium",
+   "arrowhead"
+  ],
+  "aliases": [
+   "singonium",
+   "syngonium plant"
+  ],
+  "group": "foliage"
+ },
+ {
+  "id": "monstera",
+  "botanical": "Monstera deliciosa",
+  "english": "Monstera",
+  "hindi": "मॉन्स्टेरा",
+  "hinglish": [
+   "monstera",
+   "swiss cheese plant"
+  ],
+  "aliases": [
+   "monstra",
+   "monestra"
+  ],
+  "group": "foliage"
+ },
+ {
+  "id": "philodendron-heartleaf",
+  "botanical": "Philodendron hederaceum",
+  "english": "Heartleaf philodendron",
+  "hindi": "फिलोडेंड्रॉन",
+  "hinglish": [
+   "philodendron",
+   "oxycardium"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "aglaonema",
+  "botanical": "Aglaonema commutatum",
+  "english": "Aglaonema (Chinese evergreen)",
+  "hindi": "एग्लोनिमा",
+  "hinglish": [
+   "aglaonema",
+   "chinese evergreen"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "dieffenbachia",
+  "botanical": "Dieffenbachia seguine",
+  "english": "Dieffenbachia (Dumb cane)",
+  "hindi": "डिफेनबेकिया",
+  "hinglish": [
+   "dieffenbachia",
+   "dumb cane"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "boston-fern",
+  "botanical": "Nephrolepis exaltata",
+  "english": "Boston fern",
+  "hindi": "बोस्टन फर्न",
+  "hinglish": [
+   "fern",
+   "boston fern"
+  ],
+  "aliases": [
+   "bostan fern"
+  ],
+  "group": "foliage"
+ },
+ {
+  "id": "croton",
+  "botanical": "Codiaeum variegatum",
+  "english": "Croton",
+  "hindi": "क्रोटन",
+  "hinglish": [
+   "croton"
+  ],
+  "aliases": [
+   "crotan",
+   "kroton"
+  ],
+  "group": "foliage"
+ },
+ {
+  "id": "song-of-india",
+  "botanical": "Dracaena reflexa",
+  "english": "Song of India",
+  "hindi": "सॉन्ग ऑफ इंडिया",
+  "hinglish": [
+   "song of india",
+   "pleomele"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "corn-plant",
+  "botanical": "Dracaena fragrans",
+  "english": "Corn plant (Dracaena)",
+  "hindi": "ड्रेसीना",
+  "hinglish": [
+   "dracaena",
+   "corn plant",
+   "massangeana"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "fiddle-leaf-fig",
+  "botanical": "Ficus lyrata",
+  "english": "Fiddle leaf fig",
+  "hindi": "फिडल लीफ फिग",
+  "hinglish": [
+   "fiddle leaf",
+   "ficus lyrata"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "weeping-fig",
+  "botanical": "Ficus benjamina",
+  "english": "Weeping fig (Ficus)",
+  "hindi": "फाइकस",
+  "hinglish": [
+   "ficus",
+   "benjamina"
+  ],
+  "aliases": [
+   "ficus benjamin"
+  ],
+  "group": "foliage"
+ },
+ {
+  "id": "schefflera",
+  "botanical": "Heptapleurum arboricola",
+  "english": "Schefflera (Umbrella plant)",
+  "hindi": "शेफलेरा",
+  "hinglish": [
+   "schefflera",
+   "umbrella plant"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "peacock-plant",
+  "botanical": "Goeppertia makoyana",
+  "english": "Calathea (Peacock plant)",
+  "hindi": "कैलाथिया",
+  "hinglish": [
+   "calathea",
+   "peacock plant"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "prayer-plant",
+  "botanical": "Maranta leuconeura",
+  "english": "Prayer plant",
+  "hindi": "मरांटा",
+  "hinglish": [
+   "maranta",
+   "prayer plant"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "peperomia",
+  "botanical": "Peperomia obtusifolia",
+  "english": "Peperomia (Baby rubber plant)",
+  "hindi": "पेपेरोमिया",
+  "hinglish": [
+   "peperomia"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "english-ivy",
+  "botanical": "Hedera helix",
+  "english": "English ivy",
+  "hindi": "आइवी",
+  "hinglish": [
+   "ivy",
+   "english ivy"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "wandering-dude",
+  "botanical": "Tradescantia zebrina",
+  "english": "Wandering dude (Tradescantia)",
+  "hindi": "ट्रेडस्कैंशिया",
+  "hinglish": [
+   "tradescantia",
+   "wandering jew",
+   "zebrina"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "rhoeo",
+  "botanical": "Tradescantia spathacea",
+  "english": "Rhoeo (Boat lily)",
+  "hindi": "रियो",
+  "hinglish": [
+   "rhoeo",
+   "boat lily",
+   "moses in the cradle"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "coleus",
+  "botanical": "Coleus scutellarioides",
+  "english": "Coleus",
+  "hindi": "कोलियस",
+  "hinglish": [
+   "coleus"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "asparagus-fern",
+  "botanical": "Asparagus densiflorus",
+  "english": "Asparagus fern",
+  "hindi": "एस्पैरेगस फर्न",
+  "hinglish": [
+   "asparagus fern",
+   "foxtail fern"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "ponytail-palm",
+  "botanical": "Beaucarnea recurvata",
+  "english": "Ponytail palm",
+  "hindi": "पोनीटेल पाम",
+  "hinglish": [
+   "ponytail palm",
+   "nolina"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "lady-palm",
+  "botanical": "Rhapis excelsa",
+  "english": "Lady palm (Rhapis)",
+  "hindi": "रैपिस पाम",
+  "hinglish": [
+   "rhapis",
+   "lady palm"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "sago-palm",
+  "botanical": "Cycas revoluta",
+  "english": "Sago palm (Cycas)",
+  "hindi": "साइकस",
+  "hinglish": [
+   "cycas",
+   "sago palm"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "anthurium",
+  "botanical": "Anthurium andraeanum",
+  "english": "Anthurium",
+  "hindi": "एंथूरियम",
+  "hinglish": [
+   "anthurium",
+   "flamingo flower"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "echeveria",
+  "botanical": "Echeveria elegans",
+  "english": "Echeveria",
+  "hindi": "एचेवेरिया",
+  "hinglish": [
+   "echeveria",
+   "succulent",
+   "rosette succulent"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "zebra-haworthia",
+  "botanical": "Haworthiopsis attenuata",
+  "english": "Zebra haworthia",
+  "hindi": "हावर्थिया",
+  "hinglish": [
+   "haworthia",
+   "zebra plant"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "kalanchoe",
+  "botanical": "Kalanchoe blossfeldiana",
+  "english": "Kalanchoe",
+  "hindi": "कलेंचो",
+  "hinglish": [
+   "kalanchoe"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "patharchatta",
+  "botanical": "Kalanchoe pinnata",
+  "english": "Patharchatta (Miracle leaf)",
+  "hindi": "पत्थरचट्टा",
+  "hinglish": [
+   "patharchatta",
+   "pattharchatta",
+   "bryophyllum"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "christmas-cactus",
+  "botanical": "Schlumbergera truncata",
+  "english": "Christmas cactus",
+  "hindi": "क्रिसमस कैक्टस",
+  "hinglish": [
+   "christmas cactus",
+   "zygo cactus"
+  ],
+  "aliases": [],
+  "group": "foliage"
+ },
+ {
+  "id": "bunny-ear-cactus",
+  "botanical": "Opuntia microdasys",
+  "english": "Bunny ear cactus",
+  "hindi": "नागफनी",
+  "hinglish": [
+   "cactus",
+   "nagphani",
+   "opuntia"
+  ],
+  "aliases": [
+   "nagfani"
+  ],
+  "group": "foliage"
+ },
+ {
+  "id": "hibiscus",
+  "botanical": "Hibiscus rosa-sinensis",
+  "english": "Hibiscus",
+  "hindi": "गुड़हल",
+  "hinglish": [
+   "gudhal",
+   "gurhal",
+   "jaswand",
+   "japa",
+   "china rose"
+  ],
+  "aliases": [
+   "hibiskus",
+   "gudhal phool",
+   "joba",
+   "jaba"
+  ],
+  "group": "flowering"
+ },
+ {
+  "id": "rose",
+  "botanical": "Rosa chinensis",
+  "english": "Rose",
+  "hindi": "गुलाब",
+  "hinglish": [
+   "gulab",
+   "gulaab",
+   "desi gulab"
+  ],
+  "aliases": [
+   "gulab phool"
+  ],
+  "group": "flowering"
+ },
+ {
+  "id": "mogra",
+  "botanical": "Jasminum sambac",
+  "english": "Mogra (Arabian jasmine)",
+  "hindi": "मोगरा",
+  "hinglish": [
+   "mogra",
+   "bela",
+   "mallige",
+   "motia"
+  ],
+  "aliases": [
+   "mogara",
+   "mograa"
+  ],
+  "group": "flowering"
+ },
+ {
+  "id": "chameli",
+  "botanical": "Jasminum grandiflorum",
+  "english": "Chameli (Jasmine)",
+  "hindi": "चमेली",
+  "hinglish": [
+   "chameli",
+   "jasmine",
+   "jai"
+  ],
+  "aliases": [
+   "chamely",
+   "jasmin"
+  ],
+  "group": "flowering"
+ },
+ {
+  "id": "raat-ki-rani",
+  "botanical": "Cestrum nocturnum",
+  "english": "Raat ki rani (Night jasmine)",
+  "hindi": "रात की रानी",
+  "hinglish": [
+   "raat ki rani",
+   "rat ki rani",
+   "night queen"
+  ],
+  "aliases": [
+   "raatrani",
+   "raat rani"
+  ],
+  "group": "flowering"
+ },
+ {
+  "id": "parijat",
+  "botanical": "Nyctanthes arbor-tristis",
+  "english": "Parijat (Harsingar)",
+  "hindi": "पारिजात",
+  "hinglish": [
+   "parijat",
+   "harsingar",
+   "shiuli",
+   "night flowering jasmine"
+  ],
+  "aliases": [
+   "parijaat",
+   "harshringar"
+  ],
+  "group": "flowering"
+ },
+ {
+  "id": "madhumalti",
+  "botanical": "Combretum indicum",
+  "english": "Madhumalti (Rangoon creeper)",
+  "hindi": "मधुमालती",
+  "hinglish": [
+   "madhumalti",
+   "rangoon creeper"
+  ],
+  "aliases": [
+   "madhu malti",
+   "madhumalati"
+  ],
+  "group": "flowering"
+ },
+ {
+  "id": "bougainvillea",
+  "botanical": "Bougainvillea glabra",
+  "english": "Bougainvillea",
+  "hindi": "बोगनवेलिया",
+  "hinglish": [
+   "bougainvillea",
+   "boganvel",
+   "baganvilas",
+   "kagaz ke phool"
+  ],
+  "aliases": [
+   "bouganvillea",
+   "bougainvilla",
+   "bogainvillea",
+   "boganvilla"
+  ],
+  "group": "flowering"
+ },
+ {
+  "id": "marigold",
+  "botanical": "Tagetes erecta",
+  "english": "Marigold",
+  "hindi": "गेंदा",
+  "hinglish": [
+   "genda",
+   "gainda",
+   "marigold"
+  ],
+  "aliases": [
+   "marigol",
+   "marygold",
+   "genda phool",
+   "gende ka phool"
+  ],
+  "group": "flowering"
+ },
+ {
+  "id": "chrysanthemum",
+  "botanical": "Chrysanthemum morifolium",
+  "english": "Chrysanthemum",
+  "hindi": "गुलदाउदी",
+  "hinglish": [
+   "guldaudi",
+   "sevanti",
+   "shevanti",
+   "mums"
+  ],
+  "aliases": [
+   "chrysanthimum",
+   "krisanthemum",
+   "guldawdi"
+  ],
+  "group": "flowering"
+ },
+ {
+  "id": "petunia",
+  "botanical": "Petunia atkinsiana",
+  "english": "Petunia",
+  "hindi": "पिटूनिया",
+  "hinglish": [
+   "petunia"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "sadabahar",
+  "botanical": "Catharanthus roseus",
+  "english": "Sadabahar (Periwinkle)",
+  "hindi": "सदाबहार",
+  "hinglish": [
+   "sadabahar",
+   "vinca",
+   "periwinkle",
+   "nayantara"
+  ],
+  "aliases": [
+   "sadabhar",
+   "sada bahar"
+  ],
+  "group": "flowering"
+ },
+ {
+  "id": "portulaca",
+  "botanical": "Portulaca grandiflora",
+  "english": "Portulaca (Nau baje)",
+  "hindi": "नौ बजे",
+  "hinglish": [
+   "nau baje",
+   "9 o clock",
+   "moss rose",
+   "portulaca"
+  ],
+  "aliases": [
+   "nau baje ka phool",
+   "nine o clock"
+  ],
+  "group": "flowering"
+ },
+ {
+  "id": "ixora",
+  "botanical": "Ixora coccinea",
+  "english": "Ixora",
+  "hindi": "रुक्मिणी",
+  "hinglish": [
+   "ixora",
+   "rugmini",
+   "jungle flame"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "adenium",
+  "botanical": "Adenium obesum",
+  "english": "Adenium (Desert rose)",
+  "hindi": "एडेनियम",
+  "hinglish": [
+   "adenium",
+   "desert rose"
+  ],
+  "aliases": [
+   "adinium"
+  ],
+  "group": "flowering"
+ },
+ {
+  "id": "champa",
+  "botanical": "Plumeria rubra",
+  "english": "Champa (Frangipani)",
+  "hindi": "चंपा",
+  "hinglish": [
+   "champa",
+   "frangipani",
+   "plumeria"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "kaner",
+  "botanical": "Nerium oleander",
+  "english": "Kaner (Oleander)",
+  "hindi": "कनेर",
+  "hinglish": [
+   "kaner",
+   "oleander"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "tecoma",
+  "botanical": "Tecoma stans",
+  "english": "Tecoma (Yellow bells)",
+  "hindi": "टिकोमा",
+  "hinglish": [
+   "tecoma",
+   "yellow bells"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "gandharaj",
+  "botanical": "Gardenia jasminoides",
+  "english": "Gandharaj (Gardenia)",
+  "hindi": "गंधराज",
+  "hinglish": [
+   "gandharaj",
+   "gardenia"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "chandni",
+  "botanical": "Tabernaemontana divaricata",
+  "english": "Chandni (Crepe jasmine)",
+  "hindi": "चांदनी",
+  "hinglish": [
+   "chandni",
+   "tagar",
+   "crepe jasmine"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "aparajita",
+  "botanical": "Clitoria ternatea",
+  "english": "Aparajita (Butterfly pea)",
+  "hindi": "अपराजिता",
+  "hinglish": [
+   "aparajita",
+   "shankhpushpi",
+   "butterfly pea"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "lantana",
+  "botanical": "Lantana camara",
+  "english": "Lantana",
+  "hindi": "लैंटाना",
+  "hinglish": [
+   "lantana",
+   "raimuniya"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "pentas",
+  "botanical": "Pentas lanceolata",
+  "english": "Pentas",
+  "hindi": "पेंटास",
+  "hinglish": [
+   "pentas",
+   "star cluster"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "geranium",
+  "botanical": "Pelargonium hortorum",
+  "english": "Geranium",
+  "hindi": "जेरेनियम",
+  "hinglish": [
+   "geranium"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "dahlia",
+  "botanical": "Dahlia pinnata",
+  "english": "Dahlia",
+  "hindi": "डहेलिया",
+  "hinglish": [
+   "dahlia",
+   "dalia"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "zinnia",
+  "botanical": "Zinnia elegans",
+  "english": "Zinnia",
+  "hindi": "ज़िनिया",
+  "hinglish": [
+   "zinnia"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "balsam",
+  "botanical": "Impatiens balsamina",
+  "english": "Balsam (Gul mehndi)",
+  "hindi": "गुल मेहंदी",
+  "hinglish": [
+   "gul mehndi",
+   "balsam"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "cosmos",
+  "botanical": "Cosmos bipinnatus",
+  "english": "Cosmos",
+  "hindi": "कॉसमॉस",
+  "hinglish": [
+   "cosmos"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "sunflower",
+  "botanical": "Helianthus annuus",
+  "english": "Sunflower",
+  "hindi": "सूरजमुखी",
+  "hinglish": [
+   "surajmukhi",
+   "sunflower"
+  ],
+  "aliases": [
+   "surajmukhi phool",
+   "suraj mukhi"
+  ],
+  "group": "flowering"
+ },
+ {
+  "id": "pansy",
+  "botanical": "Viola wittrockiana",
+  "english": "Pansy",
+  "hindi": "पैंज़ी",
+  "hinglish": [
+   "pansy"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "dianthus",
+  "botanical": "Dianthus chinensis",
+  "english": "Dianthus (Pinks)",
+  "hindi": "डायन्थस",
+  "hinglish": [
+   "dianthus",
+   "pinks"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "gerbera",
+  "botanical": "Gerbera jamesonii",
+  "english": "Gerbera",
+  "hindi": "जरबेरा",
+  "hinglish": [
+   "gerbera"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "rain-lily",
+  "botanical": "Zephyranthes rosea",
+  "english": "Rain lily",
+  "hindi": "रेन लिली",
+  "hinglish": [
+   "rain lily",
+   "zephyranthes"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "amaryllis",
+  "botanical": "Hippeastrum puniceum",
+  "english": "Amaryllis lily",
+  "hindi": "एमेरिलिस लिली",
+  "hinglish": [
+   "amaryllis",
+   "lily"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "water-lily",
+  "botanical": "Nymphaea nouchali",
+  "english": "Water lily",
+  "hindi": "कुमुदिनी",
+  "hinglish": [
+   "kumudini",
+   "water lily",
+   "kumud",
+   "nilofar"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "crown-of-thorns",
+  "botanical": "Euphorbia milii",
+  "english": "Crown of thorns",
+  "hindi": "यूफोर्बिया मिली",
+  "hinglish": [
+   "euphorbia",
+   "crown of thorns"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "poinsettia",
+  "botanical": "Euphorbia pulcherrima",
+  "english": "Poinsettia",
+  "hindi": "पॉइन्सेटिया",
+  "hinglish": [
+   "poinsettia",
+   "lal patta"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "allamanda",
+  "botanical": "Allamanda cathartica",
+  "english": "Allamanda",
+  "hindi": "अलामांडा",
+  "hinglish": [
+   "allamanda",
+   "golden trumpet"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "rajnigandha",
+  "botanical": "Agave amica",
+  "english": "Rajnigandha (Tuberose)",
+  "hindi": "रजनीगंधा",
+  "hinglish": [
+   "rajnigandha",
+   "tuberose",
+   "nishigandha"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "dendrobium-orchid",
+  "botanical": "Dendrobium nobile",
+  "english": "Dendrobium orchid",
+  "hindi": "ऑर्किड",
+  "hinglish": [
+   "orchid",
+   "dendrobium"
+  ],
+  "aliases": [],
+  "group": "flowering"
+ },
+ {
+  "id": "tulsi",
+  "botanical": "Ocimum tenuiflorum",
+  "english": "Tulsi (Holy basil)",
+  "hindi": "तुलसी",
+  "hinglish": [
+   "tulsi",
+   "tulasi",
+   "holy basil"
+  ],
+  "aliases": [
+   "tulsee",
+   "tulshi",
+   "tulsi plant"
+  ],
+  "group": "edible"
+ },
+ {
+  "id": "curry-leaf",
+  "botanical": "Murraya koenigii",
+  "english": "Curry leaf (Kadi patta)",
+  "hindi": "करी पत्ता",
+  "hinglish": [
+   "kadi patta",
+   "kari patta",
+   "meetha neem",
+   "curry patta"
+  ],
+  "aliases": [
+   "curry leaves",
+   "curry leef",
+   "kadi pata",
+   "kari pata",
+   "kadipatta"
+  ],
+  "group": "edible"
+ },
+ {
+  "id": "mint",
+  "botanical": "Mentha spicata",
+  "english": "Mint (Pudina)",
+  "hindi": "पुदीना",
+  "hinglish": [
+   "pudina",
+   "podina",
+   "mint"
+  ],
+  "aliases": [
+   "pudeena",
+   "pudinah"
+  ],
+  "group": "edible"
+ },
+ {
+  "id": "coriander",
+  "botanical": "Coriandrum sativum",
+  "english": "Coriander (Dhaniya)",
+  "hindi": "धनिया",
+  "hinglish": [
+   "dhaniya",
+   "dhania",
+   "cilantro"
+  ],
+  "aliases": [
+   "dhaniya patta",
+   "dhanya",
+   "corriander"
+  ],
+  "group": "edible"
+ },
+ {
+  "id": "lemongrass",
+  "botanical": "Cymbopogon citratus",
+  "english": "Lemongrass",
+  "hindi": "नींबू घास",
+  "hinglish": [
+   "lemongrass",
+   "nimbu ghas"
+  ],
+  "aliases": [
+   "lemon grass",
+   "lemongras"
+  ],
+  "group": "edible"
+ },
+ {
+  "id": "ajwain-leaf",
+  "botanical": "Coleus amboinicus",
+  "english": "Ajwain leaf (Indian borage)",
+  "hindi": "अजवाइन पत्ता",
+  "hinglish": [
+   "ajwain patta",
+   "doddapatre",
+   "karpooravalli"
+  ],
+  "aliases": [
+   "ajwain",
+   "ajvain patta",
+   "ajwain ka patta"
+  ],
+  "group": "edible"
+ },
+ {
+  "id": "sweet-basil",
+  "botanical": "Ocimum basilicum",
+  "english": "Sweet basil",
+  "hindi": "बेसिल",
+  "hinglish": [
+   "basil",
+   "sabja",
+   "italian basil"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "methi",
+  "botanical": "Trigonella foenum-graecum",
+  "english": "Fenugreek (Methi)",
+  "hindi": "मेथी",
+  "hinglish": [
+   "methi",
+   "fenugreek"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "palak",
+  "botanical": "Spinacia oleracea",
+  "english": "Spinach (Palak)",
+  "hindi": "पालक",
+  "hinglish": [
+   "palak",
+   "spinach"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "chilli",
+  "botanical": "Capsicum annuum",
+  "english": "Chilli",
+  "hindi": "मिर्च",
+  "hinglish": [
+   "mirch",
+   "mirchi",
+   "hari mirch"
+  ],
+  "aliases": [
+   "chili",
+   "chilly",
+   "mirchi plant"
+  ],
+  "group": "edible"
+ },
+ {
+  "id": "tomato",
+  "botanical": "Solanum lycopersicum",
+  "english": "Tomato",
+  "hindi": "टमाटर",
+  "hinglish": [
+   "tamatar",
+   "tomato"
+  ],
+  "aliases": [
+   "tamater",
+   "tomatoes"
+  ],
+  "group": "edible"
+ },
+ {
+  "id": "brinjal",
+  "botanical": "Solanum melongena",
+  "english": "Brinjal",
+  "hindi": "बैंगन",
+  "hinglish": [
+   "baingan",
+   "brinjal",
+   "eggplant"
+  ],
+  "aliases": [
+   "baigan",
+   "bengan"
+  ],
+  "group": "edible"
+ },
+ {
+  "id": "okra",
+  "botanical": "Abelmoschus esculentus",
+  "english": "Okra (Bhindi)",
+  "hindi": "भिंडी",
+  "hinglish": [
+   "bhindi",
+   "okra",
+   "lady finger"
+  ],
+  "aliases": [
+   "bindi",
+   "ladies finger"
+  ],
+  "group": "edible"
+ },
+ {
+  "id": "capsicum",
+  "botanical": "Capsicum annuum var. grossum",
+  "english": "Capsicum (Shimla mirch)",
+  "hindi": "शिमला मिर्च",
+  "hinglish": [
+   "shimla mirch",
+   "capsicum",
+   "bell pepper"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "bottle-gourd",
+  "botanical": "Lagenaria siceraria",
+  "english": "Bottle gourd (Lauki)",
+  "hindi": "लौकी",
+  "hinglish": [
+   "lauki",
+   "ghiya",
+   "dudhi"
+  ],
+  "aliases": [
+   "loki",
+   "lauki plant"
+  ],
+  "group": "edible"
+ },
+ {
+  "id": "bitter-gourd",
+  "botanical": "Momordica charantia",
+  "english": "Bitter gourd (Karela)",
+  "hindi": "करेला",
+  "hinglish": [
+   "karela"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "cucumber",
+  "botanical": "Cucumis sativus",
+  "english": "Cucumber (Kheera)",
+  "hindi": "खीरा",
+  "hinglish": [
+   "kheera",
+   "khira",
+   "cucumber"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "french-beans",
+  "botanical": "Phaseolus vulgaris",
+  "english": "French beans",
+  "hindi": "फ्रेंच बीन्स",
+  "hinglish": [
+   "beans",
+   "french beans",
+   "faliyan"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "radish",
+  "botanical": "Raphanus sativus",
+  "english": "Radish (Mooli)",
+  "hindi": "मूली",
+  "hinglish": [
+   "mooli",
+   "muli"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "carrot",
+  "botanical": "Daucus carota",
+  "english": "Carrot (Gajar)",
+  "hindi": "गाजर",
+  "hinglish": [
+   "gajar",
+   "carrot"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "spring-onion",
+  "botanical": "Allium fistulosum",
+  "english": "Spring onion",
+  "hindi": "हरा प्याज़",
+  "hinglish": [
+   "hara pyaz",
+   "spring onion"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "garlic",
+  "botanical": "Allium sativum",
+  "english": "Garlic (and garlic greens)",
+  "hindi": "लहसुन",
+  "hinglish": [
+   "lahsun",
+   "lehsun",
+   "garlic"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "ginger",
+  "botanical": "Zingiber officinale",
+  "english": "Ginger",
+  "hindi": "अदरक",
+  "hinglish": [
+   "adrak",
+   "ginger"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "turmeric",
+  "botanical": "Curcuma longa",
+  "english": "Turmeric",
+  "hindi": "हल्दी",
+  "hinglish": [
+   "haldi",
+   "turmeric"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "lettuce",
+  "botanical": "Lactuca sativa",
+  "english": "Lettuce",
+  "hindi": "सलाद पत्ता",
+  "hinglish": [
+   "lettuce",
+   "salad patta"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "lemon",
+  "botanical": "Citrus limon",
+  "english": "Lemon (Nimbu)",
+  "hindi": "नींबू",
+  "hinglish": [
+   "nimbu",
+   "nimboo",
+   "lemon"
+  ],
+  "aliases": [
+   "nimbu plant",
+   "neembu",
+   "lime"
+  ],
+  "group": "edible"
+ },
+ {
+  "id": "guava",
+  "botanical": "Psidium guajava",
+  "english": "Guava",
+  "hindi": "अमरूद",
+  "hinglish": [
+   "amrood",
+   "amrud",
+   "guava"
+  ],
+  "aliases": [
+   "amrood plant"
+  ],
+  "group": "edible"
+ },
+ {
+  "id": "pomegranate",
+  "botanical": "Punica granatum",
+  "english": "Pomegranate",
+  "hindi": "अनार",
+  "hinglish": [
+   "anar",
+   "anaar"
+  ],
+  "aliases": [
+   "pomegranite",
+   "anar plant"
+  ],
+  "group": "edible"
+ },
+ {
+  "id": "papaya",
+  "botanical": "Carica papaya",
+  "english": "Papaya",
+  "hindi": "पपीता",
+  "hinglish": [
+   "papita",
+   "papaya"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "banana",
+  "botanical": "Musa acuminata",
+  "english": "Banana (dwarf)",
+  "hindi": "केला",
+  "hinglish": [
+   "kela",
+   "banana"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "mango",
+  "botanical": "Mangifera indica",
+  "english": "Mango (grafted, in a pot)",
+  "hindi": "आम",
+  "hinglish": [
+   "aam",
+   "mango"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "fig",
+  "botanical": "Ficus carica",
+  "english": "Fig (Anjeer)",
+  "hindi": "अंजीर",
+  "hinglish": [
+   "anjeer",
+   "anjir",
+   "fig"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "strawberry",
+  "botanical": "Fragaria ananassa",
+  "english": "Strawberry",
+  "hindi": "स्ट्रॉबेरी",
+  "hinglish": [
+   "strawberry"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "dragon-fruit",
+  "botanical": "Selenicereus undatus",
+  "english": "Dragon fruit",
+  "hindi": "ड्रैगन फ्रूट",
+  "hinglish": [
+   "dragon fruit",
+   "pitaya",
+   "kamalam"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "mulberry",
+  "botanical": "Morus alba",
+  "english": "Mulberry (Shahtoot)",
+  "hindi": "शहतूत",
+  "hinglish": [
+   "shahtoot",
+   "mulberry"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "moringa",
+  "botanical": "Moringa oleifera",
+  "english": "Drumstick (Moringa)",
+  "hindi": "सहजन",
+  "hinglish": [
+   "sahjan",
+   "moringa",
+   "drumstick",
+   "munga"
+  ],
+  "aliases": [
+   "sahijan",
+   "sehjan",
+   "drum stick"
+  ],
+  "group": "edible"
+ },
+ {
+  "id": "neem",
+  "botanical": "Azadirachta indica",
+  "english": "Neem",
+  "hindi": "नीम",
+  "hinglish": [
+   "neem"
+  ],
+  "aliases": [
+   "nim",
+   "neem tree"
+  ],
+  "group": "edible"
+ },
+ {
+  "id": "paan",
+  "botanical": "Piper betle",
+  "english": "Paan (Betel leaf)",
+  "hindi": "पान",
+  "hinglish": [
+   "paan",
+   "betel leaf"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "giloy",
+  "botanical": "Tinospora cordifolia",
+  "english": "Giloy",
+  "hindi": "गिलोय",
+  "hinglish": [
+   "giloy",
+   "guduchi"
+  ],
+  "aliases": [
+   "gilloy"
+  ],
+  "group": "edible"
+ },
+ {
+  "id": "shami",
+  "botanical": "Prosopis cineraria",
+  "english": "Shami",
+  "hindi": "शमी",
+  "hinglish": [
+   "shami",
+   "khejri"
+  ],
+  "aliases": [],
+  "group": "edible"
+ },
+ {
+  "id": "verbena",
+  "botanical": "Verbena hybrida",
+  "english": "Verbena",
+  "hindi": "वर्बेना",
+  "hinglish": [
+   "verbena"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "salvia",
+  "botanical": "Salvia splendens",
+  "english": "Scarlet sage (Salvia)",
+  "hindi": "साल्विया",
+  "hinglish": [
+   "salvia",
+   "scarlet sage"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "calendula",
+  "botanical": "Calendula officinalis",
+  "english": "Calendula (Pot marigold)",
+  "hindi": "कैलेंडुला",
+  "hinglish": [
+   "calendula",
+   "pot marigold",
+   "galgota"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "nasturtium",
+  "botanical": "Tropaeolum majus",
+  "english": "Nasturtium",
+  "hindi": "नस्टर्शियम",
+  "hinglish": [
+   "nasturtium",
+   "nasturshium"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "snapdragon",
+  "botanical": "Antirrhinum majus",
+  "english": "Snapdragon (Dog flower)",
+  "hindi": "डॉग फ्लावर",
+  "hinglish": [
+   "snapdragon",
+   "dog flower"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "phlox",
+  "botanical": "Phlox drummondii",
+  "english": "Phlox",
+  "hindi": "फ्लॉक्स",
+  "hinglish": [
+   "phlox"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "sweet-alyssum",
+  "botanical": "Lobularia maritima",
+  "english": "Sweet alyssum",
+  "hindi": "एलिसम",
+  "hinglish": [
+   "alyssum",
+   "sweet alyssum"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "china-aster",
+  "botanical": "Callistephus chinensis",
+  "english": "China aster",
+  "hindi": "एस्टर",
+  "hinglish": [
+   "aster",
+   "china aster"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "hollyhock",
+  "botanical": "Alcea rosea",
+  "english": "Hollyhock",
+  "hindi": "गुलखैरा",
+  "hinglish": [
+   "gulkhaira",
+   "hollyhock"
+  ],
+  "aliases": [
+   "holly hock"
+  ],
+  "group": "balcony"
+ },
+ {
+  "id": "sweet-pea",
+  "botanical": "Lathyrus odoratus",
+  "english": "Sweet pea",
+  "hindi": "स्वीट पी",
+  "hinglish": [
+   "sweet pea",
+   "matar phool"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "torenia",
+  "botanical": "Torenia fournieri",
+  "english": "Torenia (Wishbone flower)",
+  "hindi": "टोरेनिया",
+  "hinglish": [
+   "torenia",
+   "wishbone flower"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "celosia",
+  "botanical": "Celosia argentea",
+  "english": "Celosia (Cockscomb)",
+  "hindi": "मुर्गकेश",
+  "hinglish": [
+   "murgkesh",
+   "kalgaa",
+   "cockscomb",
+   "celosia"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "gomphrena",
+  "botanical": "Gomphrena globosa",
+  "english": "Globe amaranth",
+  "hindi": "गुलमखमल",
+  "hinglish": [
+   "gul makhmal",
+   "gomphrena",
+   "button flower"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "impatiens",
+  "botanical": "Impatiens walleriana",
+  "english": "Impatiens (Busy Lizzie)",
+  "hindi": "इम्पेशियंस",
+  "hinglish": [
+   "impatiens",
+   "busy lizzie"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "wax-begonia",
+  "botanical": "Begonia cucullata",
+  "english": "Wax begonia",
+  "hindi": "बेगोनिया",
+  "hinglish": [
+   "begonia",
+   "wax begonia"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "ruellia",
+  "botanical": "Ruellia simplex",
+  "english": "Ruellia (Mexican petunia)",
+  "hindi": "रुएलिया",
+  "hinglish": [
+   "ruellia",
+   "mexican petunia"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "plumbago",
+  "botanical": "Plumbago auriculata",
+  "english": "Blue plumbago",
+  "hindi": "नीला चित्रक",
+  "hinglish": [
+   "plumbago",
+   "nila chitrak"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "duranta",
+  "botanical": "Duranta erecta",
+  "english": "Duranta (Golden dewdrop)",
+  "hindi": "डुरंटा",
+  "hinglish": [
+   "duranta",
+   "golden dewdrop",
+   "nilkanthi"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "bleeding-heart-vine",
+  "botanical": "Clerodendrum thomsoniae",
+  "english": "Bleeding heart vine",
+  "hindi": "क्लेरोडेंड्रम",
+  "hinglish": [
+   "clerodendrum",
+   "bleeding heart"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "morning-glory",
+  "botanical": "Ipomoea purpurea",
+  "english": "Morning glory",
+  "hindi": "मॉर्निंग ग्लोरी",
+  "hinglish": [
+   "morning glory",
+   "ipomoea"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "krishna-kamal",
+  "botanical": "Passiflora incarnata",
+  "english": "Krishna kamal (Passion flower)",
+  "hindi": "कृष्ण कमल",
+  "hinglish": [
+   "krishna kamal",
+   "passion flower",
+   "rakhi phool"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "juhi",
+  "botanical": "Jasminum auriculatum",
+  "english": "Juhi",
+  "hindi": "जूही",
+  "hinglish": [
+   "juhi",
+   "jui"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "kamini",
+  "botanical": "Murraya paniculata",
+  "english": "Kamini (Orange jasmine)",
+  "hindi": "कामिनी",
+  "hinglish": [
+   "kamini",
+   "madhukamini",
+   "orange jasmine"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "bignonia",
+  "botanical": "Pyrostegia venusta",
+  "english": "Bignonia (Flame vine)",
+  "hindi": "बिग्नोनिया",
+  "hinglish": [
+   "bignonia",
+   "flame vine",
+   "orange trumpet"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "thunbergia",
+  "botanical": "Thunbergia alata",
+  "english": "Black-eyed Susan vine",
+  "hindi": "थनबर्जिया",
+  "hinglish": [
+   "thunbergia",
+   "black eyed susan"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "mussaenda",
+  "botanical": "Mussaenda erythrophylla",
+  "english": "Mussaenda",
+  "hindi": "मुसेंडा",
+  "hinglish": [
+   "mussaenda"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "hamelia",
+  "botanical": "Hamelia patens",
+  "english": "Hamelia (Firebush)",
+  "hindi": "हमेलिया",
+  "hinglish": [
+   "hamelia",
+   "firebush"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "cuphea",
+  "botanical": "Cuphea hyssopifolia",
+  "english": "Cuphea (False heather)",
+  "hindi": "क्यूफिया",
+  "hinglish": [
+   "cuphea",
+   "false heather"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "asiatic-lily",
+  "botanical": "Lilium asiatic hybrids",
+  "english": "Asiatic lily",
+  "hindi": "लिली",
+  "hinglish": [
+   "lily",
+   "asiatic lily"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "gladiolus",
+  "botanical": "Gladiolus hortulanus",
+  "english": "Gladiolus",
+  "hindi": "ग्लैडियोलस",
+  "hinglish": [
+   "gladiolus",
+   "gladiola"
+  ],
+  "aliases": [
+   "gladiolas"
+  ],
+  "group": "balcony"
+ },
+ {
+  "id": "canna",
+  "botanical": "Canna indica",
+  "english": "Canna lily",
+  "hindi": "सर्वजया",
+  "hinglish": [
+   "canna",
+   "sarvajaya"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "spider-lily",
+  "botanical": "Hymenocallis littoralis",
+  "english": "Spider lily",
+  "hindi": "स्पाइडर लिली",
+  "hinglish": [
+   "spider lily"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "lotus",
+  "botanical": "Nelumbo nucifera",
+  "english": "Lotus (bowl lotus)",
+  "hindi": "कमल",
+  "hinglish": [
+   "kamal",
+   "lotus",
+   "bowl lotus"
+  ],
+  "aliases": [
+   "kamal phool"
+  ],
+  "group": "balcony"
+ },
+ {
+  "id": "petrea",
+  "botanical": "Petrea volubilis",
+  "english": "Petrea (Purple wreath)",
+  "hindi": "नीलमणि",
+  "hinglish": [
+   "petrea",
+   "purple wreath",
+   "sandpaper vine"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "carnation",
+  "botanical": "Dianthus caryophyllus",
+  "english": "Carnation",
+  "hindi": "कार्नेशन",
+  "hinglish": [
+   "carnation"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "larkspur",
+  "botanical": "Consolida ajacis",
+  "english": "Larkspur",
+  "hindi": "लार्कस्पर",
+  "hinglish": [
+   "larkspur"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "gaillardia",
+  "botanical": "Gaillardia pulchella",
+  "english": "Gaillardia (Blanket flower)",
+  "hindi": "गैलार्डिया",
+  "hinglish": [
+   "gaillardia",
+   "blanket flower"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "morpankhi",
+  "botanical": "Platycladus orientalis",
+  "english": "Morpankhi (Thuja)",
+  "hindi": "मोरपंखी",
+  "hinglish": [
+   "morpankhi",
+   "mor pankhi",
+   "thuja"
+  ],
+  "aliases": [
+   "morpanki"
+  ],
+  "group": "balcony"
+ },
+ {
+  "id": "mandevilla",
+  "botanical": "Mandevilla sanderi",
+  "english": "Mandevilla (Dipladenia)",
+  "hindi": "मैंडेविला",
+  "hinglish": [
+   "mandevilla",
+   "dipladenia"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "cineraria",
+  "botanical": "Pericallis hybrida",
+  "english": "Cineraria",
+  "hindi": "सिनेरेरिया",
+  "hinglish": [
+   "cineraria"
+  ],
+  "aliases": [],
+  "group": "balcony"
+ },
+ {
+  "id": "parlour-palm",
+  "botanical": "Chamaedorea elegans",
+  "english": "Parlour palm",
+  "hindi": "पार्लर पाम",
+  "hinglish": [
+   "parlour palm",
+   "parlor palm",
+   "chamaedorea"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "birds-nest-fern",
+  "botanical": "Asplenium nidus",
+  "english": "Bird's nest fern",
+  "hindi": "बर्ड्स नेस्ट फर्न",
+  "hinglish": [
+   "birds nest fern",
+   "asplenium"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "maidenhair-fern",
+  "botanical": "Adiantum raddianum",
+  "english": "Maidenhair fern (Hansraj)",
+  "hindi": "हंसराज",
+  "hinglish": [
+   "hansraj",
+   "maidenhair",
+   "adiantum"
+  ],
+  "aliases": [
+   "hans raj"
+  ],
+  "group": "indoor"
+ },
+ {
+  "id": "philodendron-selloum",
+  "botanical": "Thaumatophyllum bipinnatifidum",
+  "english": "Split-leaf philodendron (Selloum)",
+  "hindi": "सेलोम",
+  "hinglish": [
+   "selloum",
+   "philodendron selloum"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "pilea",
+  "botanical": "Pilea peperomioides",
+  "english": "Chinese money plant (Pilea)",
+  "hindi": "पाइलिया",
+  "hinglish": [
+   "pilea",
+   "chinese money plant",
+   "coin plant"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "string-of-pearls",
+  "botanical": "Curio rowleyanus",
+  "english": "String of pearls",
+  "hindi": "स्ट्रिंग ऑफ पर्ल्स",
+  "hinglish": [
+   "string of pearls",
+   "pearl plant"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "burros-tail",
+  "botanical": "Sedum morganianum",
+  "english": "Burro's tail",
+  "hindi": "सेडम",
+  "hinglish": [
+   "sedum",
+   "burros tail",
+   "donkey tail"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "panda-plant",
+  "botanical": "Kalanchoe tomentosa",
+  "english": "Panda plant",
+  "hindi": "पांडा प्लांट",
+  "hinglish": [
+   "panda plant",
+   "kalanchoe tomentosa"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "golden-barrel-cactus",
+  "botanical": "Kroenleinia grusonii",
+  "english": "Golden barrel cactus",
+  "hindi": "गोल्डन बैरल कैक्टस",
+  "hinglish": [
+   "barrel cactus",
+   "golden barrel"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "moon-cactus",
+  "botanical": "Gymnocalycium mihanovichii",
+  "english": "Moon cactus (grafted)",
+  "hindi": "मून कैक्टस",
+  "hinglish": [
+   "moon cactus",
+   "grafted cactus"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "fairy-castle-cactus",
+  "botanical": "Acanthocereus tetragonus",
+  "english": "Fairy castle cactus",
+  "hindi": "फेयरी कैसल कैक्टस",
+  "hinglish": [
+   "fairy castle",
+   "castle cactus"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "foxtail-agave",
+  "botanical": "Agave attenuata",
+  "english": "Foxtail agave",
+  "hindi": "रामबांस",
+  "hinglish": [
+   "agave",
+   "rambans"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "african-milk-tree",
+  "botanical": "Euphorbia trigona",
+  "english": "African milk tree",
+  "hindi": "अफ्रीकन मिल्क ट्री",
+  "hinglish": [
+   "euphorbia trigona",
+   "milk tree"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "mini-jade",
+  "botanical": "Portulacaria afra",
+  "english": "Mini jade (Elephant bush)",
+  "hindi": "मिनी जेड",
+  "hinglish": [
+   "mini jade",
+   "elephant bush",
+   "portulacaria"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "air-plant",
+  "botanical": "Tillandsia ionantha",
+  "english": "Air plant (Tillandsia)",
+  "hindi": "एयर प्लांट",
+  "hinglish": [
+   "air plant",
+   "tillandsia"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "fittonia",
+  "botanical": "Fittonia albivenis",
+  "english": "Fittonia (Nerve plant)",
+  "hindi": "फिटोनिया",
+  "hinglish": [
+   "fittonia",
+   "nerve plant"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "polka-dot-plant",
+  "botanical": "Hypoestes phyllostachya",
+  "english": "Polka dot plant",
+  "hindi": "पोल्का डॉट प्लांट",
+  "hinglish": [
+   "polka dot",
+   "hypoestes"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "rattlesnake-plant",
+  "botanical": "Goeppertia lancifolia",
+  "english": "Rattlesnake plant (Calathea)",
+  "hindi": "रैटलस्नेक प्लांट",
+  "hinglish": [
+   "rattlesnake calathea",
+   "calathea lancifolia"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "rex-begonia",
+  "botanical": "Begonia rex",
+  "english": "Rex begonia (Painted leaf)",
+  "hindi": "रेक्स बेगोनिया",
+  "hinglish": [
+   "rex begonia",
+   "painted leaf begonia"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "purple-heart",
+  "botanical": "Tradescantia pallida",
+  "english": "Purple heart",
+  "hindi": "पर्पल हार्ट",
+  "hinglish": [
+   "purple heart",
+   "purple queen",
+   "setcreasea"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "ginseng-ficus",
+  "botanical": "Ficus microcarpa",
+  "english": "Ginseng ficus (bonsai ficus)",
+  "hindi": "फाइकस माइक्रोकार्पा",
+  "hinglish": [
+   "ginseng ficus",
+   "bonsai ficus",
+   "microcarpa"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "dragon-tree",
+  "botanical": "Dracaena marginata",
+  "english": "Dragon tree (Dracaena marginata)",
+  "hindi": "ड्रेसीना मार्जिनेटा",
+  "hinglish": [
+   "marginata",
+   "dragon tree"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "ti-plant",
+  "botanical": "Cordyline fruticosa",
+  "english": "Ti plant (Cordyline)",
+  "hindi": "कॉर्डिलाइन",
+  "hinglish": [
+   "cordyline",
+   "ti plant"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "alocasia",
+  "botanical": "Alocasia amazonica",
+  "english": "Alocasia (Elephant ear)",
+  "hindi": "अलोकेसिया",
+  "hinglish": [
+   "alocasia",
+   "elephant ear",
+   "african mask"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "caladium",
+  "botanical": "Caladium bicolor",
+  "english": "Caladium",
+  "hindi": "कैलेडियम",
+  "hinglish": [
+   "caladium",
+   "angel wings"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "satin-pothos",
+  "botanical": "Scindapsus pictus",
+  "english": "Satin pothos (Silver pothos)",
+  "hindi": "सिल्वर पोथोस",
+  "hinglish": [
+   "silver pothos",
+   "satin pothos",
+   "scindapsus"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "hoya",
+  "botanical": "Hoya carnosa",
+  "english": "Hoya (Wax plant)",
+  "hindi": "होया",
+  "hinglish": [
+   "hoya",
+   "wax plant"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "lipstick-plant",
+  "botanical": "Aeschynanthus radicans",
+  "english": "Lipstick plant",
+  "hindi": "लिपस्टिक प्लांट",
+  "hinglish": [
+   "lipstick plant",
+   "aeschynanthus"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "guzmania",
+  "botanical": "Guzmania lingulata",
+  "english": "Guzmania (Bromeliad)",
+  "hindi": "गुज़मानिया",
+  "hinglish": [
+   "guzmania",
+   "bromeliad"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "moth-orchid",
+  "botanical": "Phalaenopsis amabilis",
+  "english": "Moth orchid (Phalaenopsis)",
+  "hindi": "फेलेनोप्सिस",
+  "hinglish": [
+   "phalaenopsis",
+   "moth orchid"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "brahma-kamal",
+  "botanical": "Epiphyllum oxypetalum",
+  "english": "Brahma kamal (Queen of the night)",
+  "hindi": "ब्रह्म कमल",
+  "hinglish": [
+   "brahma kamal",
+   "brahmakamal",
+   "queen of the night"
+  ],
+  "aliases": [
+   "bramha kamal",
+   "brahm kamal"
+  ],
+  "group": "indoor"
+ },
+ {
+  "id": "yucca",
+  "botanical": "Yucca gigantea",
+  "english": "Yucca",
+  "hindi": "युक्का",
+  "hinglish": [
+   "yucca"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "watermelon-peperomia",
+  "botanical": "Peperomia argyreia",
+  "english": "Watermelon peperomia",
+  "hindi": "वॉटरमेलन पेपेरोमिया",
+  "hinglish": [
+   "watermelon peperomia"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "fishtail-palm",
+  "botanical": "Caryota mitis",
+  "english": "Fishtail palm",
+  "hindi": "फिशटेल पाम",
+  "hinglish": [
+   "fishtail palm",
+   "caryota"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "ming-aralia",
+  "botanical": "Polyscias fruticosa",
+  "english": "Aralia (Ming aralia)",
+  "hindi": "अरेलिया",
+  "hinglish": [
+   "aralia",
+   "ming aralia"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "cast-iron-plant",
+  "botanical": "Aspidistra elatior",
+  "english": "Cast iron plant",
+  "hindi": "कास्ट आयरन प्लांट",
+  "hinglish": [
+   "aspidistra",
+   "cast iron plant"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "mini-monstera",
+  "botanical": "Rhaphidophora tetrasperma",
+  "english": "Mini monstera",
+  "hindi": "मिनी मॉन्स्टेरा",
+  "hinglish": [
+   "mini monstera",
+   "rhaphidophora"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "creeping-fig",
+  "botanical": "Ficus pumila",
+  "english": "Creeping fig",
+  "hindi": "क्रीपिंग फिग",
+  "hinglish": [
+   "creeping fig",
+   "ficus pumila"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "african-violet",
+  "botanical": "Streptocarpus ionanthus",
+  "english": "African violet",
+  "hindi": "अफ्रीकन वायलेट",
+  "hinglish": [
+   "african violet",
+   "saintpaulia"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ },
+ {
+  "id": "string-of-hearts",
+  "botanical": "Ceropegia woodii",
+  "english": "String of hearts",
+  "hindi": "स्ट्रिंग ऑफ हार्ट्स",
+  "hinglish": [
+   "string of hearts",
+   "rosary vine"
+  ],
+  "aliases": [],
+  "group": "indoor"
+ }
+]

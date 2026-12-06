@@ -1,0 +1,75 @@
+/*
+  Mal-E tokens: mock D (docs/mocks/d-mix.html), decided 7 Dec 2026.
+  Big surfaces loud and playful, working parts clean, accents bright. One light set only:
+  there is no dark theme and no dark surface. The deepest fill is the header green.
+  This is the only file in src/ui and src/app that may hold a colour literal.
+*/
+:root {
+  color-scheme: light;
+
+  /* Colour: mock D's :root, unchanged */
+  --page: #E6F6EA;      /* page background, a green that reads as colour */
+  --surface: #FFFFFF;   /* cards, tab bar, sheets, drawer, toasts, dialogs */
+  --header: #168049;    /* header band; white text on it is 5:1 */
+  --shape-1: #27B368;
+  --shape-2: #FFC83D;
+  --shape-3: #F06595;
+  --ink: #17402C;       /* text, 10:1 on the page */
+  --soft: #4F6E5D;      /* secondary text, 5:1 on the page, 5.6:1 on white */
+  --line: #D7EADD;      /* card borders */
+  --leaf: #DDF1E4;      /* thumb tiles */
+  --leaf2: #BFE5CC;     /* outlined buttons */
+  --green: #2F8F5B;     /* the active tab's icon; 4:1 on white, so never small text */
+  --coral: #FF6B5E;     /* the main action */
+  --on-coral: #3A0C06;  /* its label, 6:1 (white would be 2.8:1) */
+  --sun: #FFC83D;
+  --on-sun: #4A3600;    /* 7.5:1 */
+  --pink: #F06595;
+  --on-pink: #3D0A1E;   /* 5.5:1 */
+
+  /* Colour: derived, still light */
+  --on-header: #FFFFFF;
+  --header-glass: rgba(255, 255, 255, 0.2);   /* the menu button on the header band */
+  --tab-on: var(--header);                     /* active tab label: 5:1 on white */
+  --danger: #B3261E;                           /* error text, 6.5:1 on white, 5.8:1 on the page */
+  --scrim: rgba(23, 64, 44, 0.28);             /* the one overlay: a light green-grey wash */
+  --focus: #168049;
+
+  /* Type */
+  --font: -apple-system, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 15px;
+  --fs-base: 16px;      /* inputs never go below this, so iOS does not zoom */
+  --fs-lg: 17px;
+  --fs-xl: 22px;
+  --fs-2xl: 28px;
+  --fs-hero: 40px;
+  --lh: 1.4;
+
+  /* Space */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* Radius */
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 36px;
+  --r-pill: 999px;
+
+  /* Shadow: soft and green-tinted, never a dark block */
+  --shadow-1: 0 2px 8px rgba(23, 64, 44, 0.08);
+  --shadow-2: 0 10px 32px rgba(23, 64, 44, 0.16);
+
+  /* Layout */
+  --tap: 44px;
+  --col: 430px;         /* the app column on wide screens */
+  --tabbar-h: 64px;     /* without the home bar inset */
+  --demo-gap: 0px;      /* room for the Demo data label, set by the shell in demo mode */
+}

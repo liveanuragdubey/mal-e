@@ -1,0 +1,118 @@
+[
+ {
+  "id": "tulsi",
+  "botanical": "Ocimum tenuiflorum",
+  "english": "Tulsi (Holy basil)",
+  "hindi": "तुलसी",
+  "hinglish": [
+   "tulsi",
+   "tulasi",
+   "holy basil"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "sacred",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it at least four hours of direct sun, ideally the morning sun.",
+   "why": "Tulsi grows leggy and pale without real sun on its leaves every day.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Push a finger 2 cm into the soil; water only when it comes out dry.",
+   "why": "Shallow roots dry out fast in a small pot during the hot months.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 5,
+    "autumn": 3,
+    "winter": 5
+   },
+   "overSigns": "Black stem near the soil and leaves that drop while still green.",
+   "underSigns": "Drooping tips in the afternoon and crisp brown leaf edges."
+  },
+  "soil": {
+   "text": "Mix in a handful of sand so water runs straight through.",
+   "why": "Tulsi hates sitting in wet soil and rots at the base if it does.",
+   "mix": "2 garden soil : 1 sand : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Scratch the surface after every few waterings so it does not cake.",
+   "why": "Caked soil sends water running off the side instead of into the roots."
+  },
+  "fertiliser": {
+   "text": "Add a handful of neem khali and compost every six weeks.",
+   "why": "Light feeding keeps leaves coming without making the plant soft and weak.",
+   "everyWeeks": 6,
+   "months": [
+    2,
+    3,
+    4,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Pinch off the flower spikes (manjari) as soon as they appear.",
+   "why": "Letting it seed makes the plant woody and it stops putting out leaves.",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "repotting": {
+   "text": "Shift it to a bigger gamla after the monsoon if roots fill the pot.",
+   "why": "More soil holds more water and helps it through the next summer heat.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Sow dried manjari seeds on the surface in March and keep them damp.",
+   "why": "Tulsi seed needs light and warmth to sprout, so do not bury it deep.",
+   "methods": [
+    "seed",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed; a pinched tulsi stays bushy on its own.",
+   "why": "Regular pinching keeps the stems short and strong enough to stand alone."
+  },
+  "pests": {
+   "text": "Hose off aphids and whitefly, then spray soap water on both sides of the leaves.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity in the amounts used at home.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "note": "Flowers within a few months of sowing; pinch them to keep the leaves coming."
+  }
+ }
+]

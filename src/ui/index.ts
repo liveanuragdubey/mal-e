@@ -1,0 +1,34 @@
+// The shared UI kit. Screens import from 'src/ui' only; colours live in tokens.css alone.
+import './tokens.css';
+import './ui.css';
+
+export {
+  Screen,
+  TopBar,
+  HeaderBand,
+  MenuButton,
+  MenuContext,
+  Button,
+  IconButton,
+  Card,
+  Chip,
+  Badge,
+  Segmented,
+  Sheet,
+  ConfirmDialog,
+  Form,
+  Field,
+  TextInput,
+  TextArea,
+  Select,
+  EmptyState,
+  Avatar,
+  PlantThumb,
+  PhotoPicker,
+  PHOTO_ACCEPT,
+  DemoLabel,
+  Spinner,
+} from './components';
+export { Toast, ToastProvider, useToast } from './toast';
+export { formatDay, relDay, dayDiff, formatRs, photoErrorText } from './format';
+export { IconToday, IconGarden, IconSearch, IconCamera, IconImage, IconMenu, IconBack, IconClose, IconLeaf } from './icons';

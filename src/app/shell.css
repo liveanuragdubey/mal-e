@@ -1,0 +1,63 @@
+/* The shell: app column, tab bar, drawer. Colours come from tokens.css only. */
+
+.app {
+  position: relative;
+  min-height: 100dvh;
+  background: var(--page);
+}
+.app[data-demo] { --demo-gap: 22px; }
+
+/* Wide screens (laptop visitors from the portfolio): a centred phone-width column on the page green. */
+@media (min-width: 521px) {
+  .app {
+    max-width: var(--col);
+    margin: 0 auto;
+    box-shadow: 0 0 0 1px var(--line), var(--shadow-2);
+  }
+}
+
+.app-loading { min-height: 100dvh; display: grid; place-items: center; background: var(--page); }
+
+.app-main { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
+
+.app-tabbar {
+  position: fixed; bottom: 0; z-index: 20;
+  display: flex; justify-content: space-around; align-items: flex-start;
+  min-height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  padding: 6px calc(var(--sp-2) + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(var(--sp-2) + env(safe-area-inset-left));
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+.app-tab {
+  flex: 1; min-width: 0; min-height: 52px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  font-size: var(--fs-xs); font-weight: 600; color: var(--soft); text-decoration: none;
+  border-radius: var(--r-sm);
+}
+.app-tab span { white-space: nowrap; }
+.app-tab--on { color: var(--tab-on); font-weight: 750; }
+.app-tab--on svg { color: var(--green); }
+
+.app-drawer {
+  position: fixed; top: 0; bottom: 0; left: 0; z-index: 41;
+  width: min(300px, 82vw);
+  display: flex; flex-direction: column;
+  background: var(--surface); color: var(--ink); box-shadow: var(--shadow-2);
+  border-radius: 0 var(--r-lg) var(--r-lg) 0;
+  padding: calc(env(safe-area-inset-top) + var(--demo-gap) + var(--sp-3)) var(--sp-3) calc(env(safe-area-inset-bottom) + var(--sp-4)) calc(env(safe-area-inset-left) + var(--sp-3));
+  animation: app-slide 0.2s ease-out;
+}
+@media (min-width: 521px) {
+  .app-drawer { left: calc(50% - var(--col) / 2); }
+}
+.app-drawer__head { display: flex; align-items: center; justify-content: space-between; padding: 0 0 var(--sp-3) var(--sp-2); }
+.app-drawer__title { font-size: var(--fs-xl); font-weight: 800; }
+.app-drawer__list { display: flex; flex-direction: column; gap: 2px; }
+.app-drawer__item {
+  display: flex; align-items: center; min-height: 52px; padding: 0 var(--sp-3);
+  border-radius: var(--r-md); color: var(--ink); font-size: var(--fs-lg); font-weight: 650; text-decoration: none;
+}
+.app-drawer__item:active, .app-drawer__item:hover { background: var(--leaf); }
+
+@keyframes app-slide { from { transform: translateX(-24px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .app-drawer { animation: none; } }
