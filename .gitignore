@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.next/
+.vercel/
+coverage/
+.DS_Store
+*.log
+.env
+.env.*
+.vibe/snapshots/
+.vibe/private-terms.txt
