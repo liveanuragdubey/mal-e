@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mal-E mock B: Bloom</title>
+<style>
+  :root { --bg:#F2FBF4; --white:#FFFFFF; --ink:#0F2E1E; --green:#1E9E5A; --mint:#C9F0D6; --magenta:#D6246E; --marigold:#FFB300;
+          --hibiscus:#E8372C; --sky:#3B82F6; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; width:390px; height:844px; overflow:hidden; background:var(--bg); color:var(--ink);
+              font-family:"Avenir Next","Nunito","Segoe UI",system-ui,sans-serif; }
+  .hero { height:292px; background:var(--green); border-radius:0 0 36px 36px; padding:58px 22px 0; color:#fff; position:relative; overflow:hidden; }
+  .hero .petal { position:absolute; border-radius:50%; }
+  .bar { display:flex; justify-content:space-between; align-items:center; position:relative; }
+  .menu { width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.18); display:grid; place-items:center; }
+  .pill { font-size:13px; font-weight:700; background:#fff; color:var(--green); padding:8px 14px; border-radius:999px; }
+  .hero h1 { position:relative; font-size:44px; line-height:1; margin:26px 0 8px; font-weight:800; letter-spacing:-1px; }
+  .hero p { position:relative; margin:0; font-size:16px; font-weight:600; opacity:.95; max-width:215px; line-height:1.4; }
+  .tiles { margin:-36px 16px 0; display:grid; grid-template-columns:1fr 1fr; gap:12px; position:relative; }
+  .tile { border-radius:28px; padding:16px; min-height:168px; color:#fff; display:flex; flex-direction:column; }
+  .tile.wide { grid-column:1 / 3; min-height:0; flex-direction:row; align-items:center; gap:14px; background:var(--white); color:var(--ink); }
+  .t-mag { background:var(--magenta); } .t-mar { background:var(--marigold); color:#3A2800; }
+  .kind { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.8px; opacity:.9; }
+  .plant { font-size:24px; font-weight:800; line-height:1.05; margin:6px 0 2px; }
+  .hi { font-size:14px; font-weight:600; opacity:.9; }
+  .do { margin-top:auto; height:46px; border-radius:999px; border:0; font-size:15px; font-weight:800; background:#fff; color:var(--ink); }
+  .dot { width:54px; height:54px; border-radius:50%; background:var(--hibiscus); flex:none; display:grid; place-items:center; }
+  .wide b { display:block; font-size:16px; } .wide span { font-size:14px; line-height:1.35; display:block; margin-top:2px; }
+  .next { margin:14px 22px 0; font-size:14px; font-weight:700; color:#3E6B52; }
+  .nav { position:absolute; left:16px; right:16px; bottom:30px; height:68px; border-radius:999px; background:var(--ink);
+         display:flex; align-items:center; justify-content:space-around; padding:0 8px; }
+  .tab { min-width:72px; height:48px; border-radius:999px; display:grid; place-items:center; color:#B7D9C4; font-size:12px; font-weight:700; padding:0 10px; }
+  .tab.on { background:var(--marigold); color:#2A1D00; }
+  .demo { position:absolute; top:14px; left:0; right:0; text-align:center; font-size:11px; color:#fff; opacity:.85; z-index:2; }
+</style>
+</head>
+<body>
+  <div class="demo">Demo data · mock B "Bloom"</div>
+  <div class="hero">
+    <div class="petal" style="width:180px;height:180px;right:-50px;top:-30px;background:#27B368"></div>
+    <div class="petal" style="width:84px;height:84px;right:44px;top:132px;background:#FFB300"></div>
+    <div class="petal" style="width:40px;height:40px;right:26px;top:190px;background:#D6246E"></div>
+    <div class="bar">
+      <div class="menu"><svg width="20" height="14" viewBox="0 0 20 14"><path d="M1 1h18M1 7h18M1 13h12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div class="pill">Pune · Winter</div>
+    </div>
+    <h1>2 to do</h1>
+    <p>Hi Asha. Seven plants are happy. Two want a minute of you.</p>
+  </div>
+
+  <div class="tiles">
+    <div class="tile t-mag">
+      <div class="kind">Check soil</div>
+      <div class="plant">Tulsi</div>
+      <div class="hi">तुलसी · East balcony</div>
+      <button class="do">Dry, watered</button>
+    </div>
+    <div class="tile t-mar">
+      <div class="kind">Feed</div>
+      <div class="plant">Money plant</div>
+      <div class="hi">मनी प्लांट · Living room</div>
+      <button class="do">Done</button>
+    </div>
+    <div class="tile wide">
+      <div class="dot"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="5" fill="#fff"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <div><b>Hibiscus is short of sun</b><span>Wants 5 or more hours, gets about 1 at the kitchen window. Try the east balcony.</span></div>
+    </div>
+  </div>
+  <div class="next">Next up: Snake plant, water on Thursday</div>
+
+  <div class="nav">
+    <div class="tab on">Today</div>
+    <div class="tab">My garden</div>
+    <div class="tab">Plants</div>
+    <div class="tab">Photo help</div>
+  </div>
+</body>
+</html>
