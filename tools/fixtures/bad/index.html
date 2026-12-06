@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bad fixture</title>
+<link rel="icon" href="data:,">
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; padding: 16px; }
+  button { min-height: 48px; min-width: 48px; font-size: 16px; }
+  #tiny { width: 30px; height: 30px; min-height: 0; min-width: 0; padding: 0; }
+  .pair { position: relative; height: 60px; }
+  #save { position: absolute; left: 0; top: 0; width: 120px; }
+  #cancel { position: absolute; left: 80px; top: 10px; width: 120px; }
+  .wide { width: 600px; height: 20px; background: #ddd; }
+</style>
+</head>
+<body>
+  <h1>Planted faults</h1>
+  <p>Three faults: a 30 px button, two buttons on top of each other, a strip wider than the phone.</p>
+  <button id="tiny">+</button>
+  <div class="pair"><button id="save">Save</button><button id="cancel">Cancel</button></div>
+  <div class="wide">wide strip</div>
+</body>
+</html>

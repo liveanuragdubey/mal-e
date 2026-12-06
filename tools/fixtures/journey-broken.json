@@ -1,0 +1,11 @@
+{
+  "name": "broken-expectation",
+  "dir": "app",
+  "steps": [
+    { "goto": "/" },
+    { "fill": "#item", "text": "Milk" },
+    { "tap": "#add" },
+    { "expect": "Bread", "in": "#list", "timeout": 2000 },
+    { "shot": "never-reached" }
+  ]
+}

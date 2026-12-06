@@ -1,0 +1,37 @@
+{
+  "name": "mal-e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/postbuild.mjs",
+    "test": "vitest run --project unit",
+    "typecheck": "tsc --noEmit",
+    "check:catalog": "node catalog-tools/check.mjs",
+    "test:rules": "JAVA_HOME=$HOME/.local/share/cradle/jre/jdk-21.0.13.1+2-jre/Contents/Home PATH=$HOME/.local/share/cradle/jre/jdk-21.0.13.1+2-jre/Contents/Home/bin:$PATH npx -y firebase-tools@15.37.0 emulators:exec --only firestore --project demo-mal-e \"vitest run --project rules\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "firebase": "^13.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "suncalc": "^2.1.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "*",
+    "@types/react": "*",
+    "@types/react-dom": "*",
+    "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "*",
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

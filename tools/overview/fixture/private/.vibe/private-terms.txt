@@ -1,0 +1,2 @@
+# Fixture term list for the overview refusal test. Made-up words that appear only on the page.
+Toor dal

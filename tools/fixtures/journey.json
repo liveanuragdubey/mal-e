@@ -1,0 +1,23 @@
+{
+  "name": "add-an-item",
+  "dir": "app",
+  "device": "iphone",
+  "clock": "2026-11-30T09:00:00+05:30",
+  "blockExternal": true,
+  "steps": [
+    { "goto": "/" },
+    { "expect": "Today is Mon 30 Nov" },
+    { "fill": "#item", "text": "Milk" },
+    { "tap": "role=button[name=\"Add\"]" },
+    { "expect": "Milk", "in": "#list" },
+    { "shot": "item-added", "check": true },
+    { "tap": "text=About" },
+    { "expectUrl": "/about" },
+    { "reload": true },
+    { "expect": "About this list" },
+    { "clock": "+1d" },
+    { "expect": "Today is Tue 1 Dec" },
+    { "noConsoleErrors": true },
+    { "shot": "about-next-day" }
+  ]
+}

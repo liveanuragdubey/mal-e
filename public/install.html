@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Install Mal-E</title>
+<!--
+  vibe-app install page. One file, no requests to other sites. Put it at /install.html and send
+  people this link. The name, accent and start fields below are filled in.
+  It picks one path from the browser it is opened in:
+    installed app            -> straight into the app
+    iPhone in-app browser    -> open in Safari (WhatsApp, Instagram, Facebook, LinkedIn, Gmail, Telegram ...)
+    iPhone Safari            -> open in Safari first (for in-app views that look like Safari), then
+                                Share and Add to Home Screen. A view built on SFSafariViewController
+                                (Telegram's In-App Safari, some mail apps) sends Safari's own user
+                                agent, so the page cannot tell the two apart and shows both paths.
+    iPhone Chrome / Firefox  -> the same steps in that browser's Share menu
+    Android Chrome           -> Install button (beforeinstallprompt), with the menu steps as fallback
+    other Android browsers   -> open in Chrome (Samsung Internet, Firefox, in-app browsers ...)
+    computer                 -> QR code to scan with the phone
+  Preview any path from a computer with ?view=ios-inapp, ios-safari, ios-other, android-chrome,
+  android-other, android-inapp, desktop or installed.
+-->
+<style>
+  :root {
+    --bg: #F7F6F3; --card: #FFFFFF; --ink: #17181B; --muted: #5E626B; --line: #E3E1DC;
+    --accent: #168049; --on-accent: #FFFFFF; --soft: rgba(0,0,0,.04); --ok: #1E7F4F;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121316; --card: #1C1D21; --ink: #F2F1EE; --muted: #A2A6AE; --line: #2D2F35; --soft: rgba(255,255,255,.05); --ok: #5CCB8F; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  main { max-width: 440px; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: 14px; margin: 4px 0 18px; }
+  .appicon { width: 60px; height: 60px; border-radius: 14px; background: var(--accent); flex: none; overflow: hidden; display: grid; place-items: center; color: var(--on-accent); font-weight: 700; font-size: 28px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  .appicon img { width: 100%; height: 100%; display: block; }
+  h1 { font-size: 24px; line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 2px 0 0; font-size: 15px; }
+  h2 { font-size: 19px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 16px; margin-bottom: 14px; }
+  ol.steps { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: s; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 4px 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); }
+  ol.steps li:first-child { border-top: 0; }
+  ol.steps li::before { content: counter(s); width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 15px; display: grid; place-items: center; margin-top: 1px; }
+  .drawing { grid-column: 2; margin-top: 6px; }
+  .drawing svg { display: block; max-width: 100%; height: auto; }
+  .btn { appearance: none; border: 0; border-radius: 12px; min-height: 50px; width: 100%; padding: 12px 16px; font-family: inherit; font-size: 17px; font-weight: 600; line-height: 1.2; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+  .btn.primary { background: var(--accent); color: var(--on-accent); }
+  .btn.ghost { background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
+  .btn + .btn { margin-top: 10px; }
+  .link { display: block; width: 100%; margin: 10px 0 0; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--soft); color: var(--ink); font: 15px/1.3 ui-monospace, "SF Mono", Menlo, monospace; word-break: break-all; }
+  .note { color: var(--muted); font-size: 15px; }
+  .ok { color: var(--ok); font-weight: 600; }
+  .kbd { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 7px; background: var(--soft); border: 1px solid var(--line); font-weight: 600; white-space: nowrap; }
+  .kbd svg { width: 16px; height: 16px; }
+  .qr { background: #fff; border-radius: 14px; padding: 10px; width: 232px; height: 232px; margin: 12px auto 4px; }
+  .qr svg { width: 100%; height: 100%; display: block; }
+  .view { display: none; }
+  .view.on { display: block; }
+  footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 18px; }
+  footer a { color: inherit; }
+  @media (max-width: 370px) { body { font-size: 16px; } h1 { font-size: 22px; } .appicon { width: 52px; height: 52px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="appicon" id="appicon"><img src="/apple-touch-icon.png" alt="" onerror="this.remove()"></div>
+    <div>
+      <h1 id="appname">Mal-E</h1>
+      <p class="sub">Put it on your Home Screen and it opens like an app.</p>
+    </div>
+  </header>
+
+  <!-- Already installed -->
+  <section class="view" data-view="installed">
+    <div class="card"><h2 class="ok">Already on this phone</h2><p>Opening the app now.</p>
+      <a class="btn primary js-open" href="/">Open Mal-E</a></div>
+  </section>
+
+  <!-- iPhone inside an in-app browser -->
+  <section class="view" data-view="ios-inapp">
+    <div class="card">
+      <h2>First, open this page in Safari</h2>
+      <p>You opened the link inside <b class="js-inapp">another app</b>. Its browser can't put apps on the Home Screen. Safari can.</p>
+      <ol class="steps">
+        <li><div>Tap <span class="kbd">•••</span> or <span class="kbd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg> Safari</span> at the top or bottom of the screen.</div></li>
+        <li><div>Choose <b>Open in Safari</b> (some apps say <b>Open in browser</b> or <b>Open in external browser</b>).</div></li>
+        <li><div>No such option? Copy the link, open Safari and paste it in the address bar.</div></li>
+      </ol>
+      <div style="margin-top:12px">
+        <a class="btn primary js-safari" href="#">Try opening in Safari</a>
+        <button class="btn ghost js-copy" type="button">Copy link</button>
+        <input class="link js-url" readonly aria-label="Link to this page">
+      </div>
+    </div>
+    <p class="note">Once it is open in Safari, this page shows the last few taps.</p>
+  </section>
+
+  <!-- iPhone Safari, or an in-app view that looks exactly like it: both paths, the way out first -->
+  <section class="view" data-view="ios-safari">
+    <div class="card">
+      <h2>Opened from another app?</h2>
+      <p>Then open this page in Safari first. Tap the <span class="kbd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg> compass</span> at the bottom right, or use the button. Already in Safari? Skip to the steps below.</p>
+      <a class="btn primary js-safari" href="#">Open in Safari</a>
+      <button class="btn ghost js-copy" type="button">Copy link</button>
+      <input class="link js-url" readonly aria-label="Link to this page">
+    </div>
+    <div class="card">
+      <h2>In Safari: add it to your Home Screen</h2>
+      <ol class="steps">
+        <li><div>Tap <span class="kbd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg> Share</span>. It sits in the bar at the bottom, or inside the <span class="kbd">•••</span> menu.</div>
+          <div class="drawing" aria-hidden="true">
+            <svg viewBox="0 0 280 64" width="280" height="64"><rect x="1" y="1" width="278" height="62" rx="14" fill="var(--soft)" stroke="var(--line)"/>
+              <g stroke="var(--muted)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M30 32l8-8M30 32l8 8"/><path d="M78 24l8 8-8 8"/><path d="M226 26h16v16h-16zM230 22h16v16"/></g>
+              <circle cx="140" cy="32" r="22" fill="var(--accent)" opacity=".18"/>
+              <g stroke="var(--accent)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M140 20v15M135 25l5-5 5 5"/><path d="M133 30h-3v14h20V30h-3"/></g>
+              <circle cx="190" cy="32" r="2.2" fill="var(--muted)"/><circle cx="182" cy="32" r="2.2" fill="var(--muted)"/><circle cx="198" cy="32" r="2.2" fill="var(--muted)"/></svg>
+          </div></li>
+        <li><div>Scroll down and tap <span class="kbd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg> Add to Home Screen</span>.</div>
+          <div class="drawing" aria-hidden="true">
+            <svg viewBox="0 0 280 92" width="280" height="92"><rect x="1" y="1" width="278" height="90" rx="14" fill="var(--soft)" stroke="var(--line)"/>
+              <text x="18" y="30" font-size="15" fill="var(--muted)" font-family="inherit">Add to Favourites</text>
+              <line x1="14" y1="46" x2="266" y2="46" stroke="var(--line)"/>
+              <rect x="6" y="50" width="268" height="36" rx="9" fill="var(--accent)" opacity=".14"/>
+              <text x="18" y="74" font-size="15" font-weight="600" fill="var(--ink)" font-family="inherit">Add to Home Screen</text>
+              <g stroke="var(--accent)" stroke-width="2.2" fill="none" stroke-linecap="round"><rect x="240" y="58" width="20" height="20" rx="5"/><path d="M250 63v10M245 68h10"/></g></svg>
+          </div></li>
+        <li><div>Leave <b>Open as Web App</b> switched on and tap <b>Add</b>. The icon lands on your Home Screen; open it from there.</div></li>
+      </ol>
+    </div>
+    <p class="note">Can't find it? If the Share sheet has no Add to Home Screen at all, you are not in Safari yet: use <b>Open in Safari</b> above. In Safari, Apple moves the button now and then; tap <b>Edit Actions</b> at the bottom of the sheet to add it back.</p>
+  </section>
+
+  <!-- iPhone, other browser (Chrome, Firefox, Edge) -->
+  <section class="view" data-view="ios-other">
+    <div class="card">
+      <h2>Add it to your Home Screen</h2>
+      <ol class="steps">
+        <li><div>Tap <span class="kbd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg> Share</span>. In <b class="js-browser">this browser</b> it is in the address bar or the <span class="kbd">•••</span> menu.</div></li>
+        <li><div>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</div></li>
+      </ol>
+    </div>
+    <div class="card">
+      <p>Not in the menu? Safari always has it. Copy the link and open it in Safari.</p>
+      <button class="btn ghost js-copy" type="button">Copy link</button>
+      <input class="link js-url" readonly aria-label="Link to this page">
+    </div>
+  </section>
+
+  <!-- Android Chrome -->
+  <section class="view" data-view="android-chrome">
+    <div class="card">
+      <h2>Install the app</h2>
+      <p class="js-ready" hidden>One tap and it goes on your Home Screen and in your app drawer.</p>
+      <button class="btn primary js-install" type="button" hidden>Install Mal-E</button>
+      <p class="ok js-installed" hidden>Installed. Open it from your Home Screen.</p>
+      <div class="js-manual">
+        <ol class="steps">
+          <li><div>Tap <span class="kbd">⋮</span> at the top right of Chrome.</div></li>
+          <li><div>Tap <b>Install app</b> (on some phones it says <b>Add to Home screen</b>), then <b>Install</b>.</div></li>
+        </ol>
+      </div>
+    </div>
+    <p class="note">The app updates itself. Close it and open it again to get the newest version.</p>
+  </section>
+
+  <!-- Android, browser that cannot install well -->
+  <section class="view" data-view="android-other">
+    <div class="card">
+      <h2>Open this page in Chrome</h2>
+      <p><b class="js-browser">This browser</b> makes a plain shortcut. Chrome installs the app properly, with its own icon, offline use and updates.</p>
+      <a class="btn primary js-chrome" href="#">Open in Chrome</a>
+      <button class="btn ghost js-copy" type="button">Copy link</button>
+      <input class="link js-url" readonly aria-label="Link to this page">
+    </div>
+    <p class="note">No Chrome on this phone? Install it from the Play Store, or use this browser's menu: <b>Add page to</b> then <b>Home screen</b>.</p>
+  </section>
+
+  <!-- Android, in-app browser -->
+  <section class="view" data-view="android-inapp">
+    <div class="card">
+      <h2>Open this page in Chrome</h2>
+      <p>You opened the link inside <b class="js-inapp">another app</b>. Its browser cannot install apps.</p>
+      <ol class="steps">
+        <li><div>Tap <span class="kbd">⋮</span> at the top right.</div></li>
+        <li><div>Choose <b>Open in Chrome</b> (or <b>Open in browser</b>).</div></li>
+      </ol>
+      <div style="margin-top:12px">
+        <a class="btn primary js-chrome" href="#">Open in Chrome</a>
+        <button class="btn ghost js-copy" type="button">Copy link</button>
+        <input class="link js-url" readonly aria-label="Link to this page">
+      </div>
+    </div>
+  </section>
+
+  <!-- Computer -->
+  <section class="view" data-view="desktop">
+    <div class="card" style="text-align:center">
+      <h2>Open this on your phone</h2>
+      <p>Point the phone's camera at the code and tap the link that appears.</p>
+      <div class="qr js-qr" role="img" aria-label="QR code with the link to this page"></div>
+      <input class="link js-url" readonly aria-label="Link to this page">
+      <button class="btn ghost js-copy" type="button" style="margin-top:10px">Copy link</button>
+    </div>
+    <p class="note">The app is made for phones. It works here too: <a class="js-open" href="/">open it in this browser</a>.</p>
+  </section>
+
+  <footer><a class="js-open" href="/">Skip this and open the app</a></footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var APP = { name: document.getElementById('appname').textContent, start: '/' };
+  if (/^\{\{/.test(APP.start)) APP.start = '/';
+
+  // ---- which path? (pure: takes the user agent and a few facts, returns a view name) ----
+  function detect(ua, f) {
+    var inapp = null;
+    var apps = [['WhatsApp', /WhatsApp/i], ['Instagram', /Instagram/i], ['Facebook', /FBAN|FBAV|FB_IAB|FBIOS|FB4A/i],
+      ['Messenger', /Messenger|MESSENGER/], ['LinkedIn', /LinkedInApp|LinkedIn/i], ['Gmail', /\bGmail\b|GSA\//i],
+      ['Telegram', /Telegram/i], ['Snapchat', /Snapchat/i], ['X', /Twitter|TwitterAndroid/i], ['LINE', /\bLine\//],
+      ['Threads', /Barcelona/]];
+    for (var i = 0; i < apps.length; i++) if (apps[i][1].test(ua)) { inapp = apps[i][0]; break; }
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && f.touch > 1);
+    var android = /Android/i.test(ua);
+    if (f.standalone) return { view: 'installed' };
+    if (ios) {
+      var other = /CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo|YaBrowser/.exec(ua);
+      // An in-app browser built on WKWebView drops the "Safari/" token from its user agent.
+      if (inapp || (!other && !/Safari\//.test(ua))) return { view: 'ios-inapp', app: inapp || 'another app' };
+      if (other) return { view: 'ios-other', browser: { CriOS: 'Chrome', FxiOS: 'Firefox', EdgiOS: 'Edge', OPiOS: 'Opera', DuckDuckGo: 'DuckDuckGo', YaBrowser: 'Yandex' }[other[0]] };
+      return { view: 'ios-safari' };
+    }
+    if (android) {
+      if (inapp || /; wv\)/.test(ua)) return { view: 'android-inapp', app: inapp || 'another app' };
+      var alt = /SamsungBrowser|Firefox|EdgA|OPR|Opera|YaBrowser|UCBrowser|MiuiBrowser|HeyTapBrowser|VivoBrowser|DuckDuckGo|Silk/.exec(ua);
+      if (alt || f.brave) return { view: 'android-other', browser: f.brave ? 'Brave' : ({ SamsungBrowser: 'Samsung Internet', Firefox: 'Firefox', EdgA: 'Edge', OPR: 'Opera', Opera: 'Opera', MiuiBrowser: 'Mi Browser' }[alt[0]] || alt[0]) };
+      if (/Chrome\/\d/.test(ua)) return { view: 'android-chrome' };
+      return { view: 'android-other', browser: 'This browser' };
+    }
+    return { view: 'desktop' };
+  }
+  window.vibeInstallDetect = detect;
+
+  var standalone = false;
+  try { standalone = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: minimal-ui)').matches || navigator.standalone === true; } catch (e) {}
+  var forced = (location.search.match(/[?&]view=([a-z-]+)/) || [])[1];
+  var res = forced ? { view: forced, app: 'WhatsApp', browser: 'Samsung Internet' } :
+    detect(navigator.userAgent || '', { touch: navigator.maxTouchPoints || 0, standalone: standalone, brave: !!navigator.brave });
+  document.documentElement.setAttribute('data-view', res.view);
+
+  var pageUrl = location.href.replace(/[?#].*$/, '');
+  var appUrl = new URL(APP.start, location.href).href;
+  function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  all('.view').forEach(function (v) { v.classList.toggle('on', v.getAttribute('data-view') === res.view); });
+  all('.js-inapp').forEach(function (e) { e.textContent = res.app || 'another app'; });
+  all('.js-browser').forEach(function (e) { if (res.browser) e.textContent = res.browser; });
+  all('.js-url').forEach(function (e) { e.value = pageUrl; });
+  all('.js-open').forEach(function (e) { e.href = appUrl; });
+  all('.js-safari').forEach(function (e) { e.href = 'x-safari-' + pageUrl; });
+  all('.js-chrome').forEach(function (e) {
+    var u = new URL(pageUrl);
+    e.href = 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=' + u.protocol.replace(':', '') + ';package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(pageUrl) + ';end';
+  });
+
+  if (res.view === 'installed' && !forced) setTimeout(function () { location.replace(appUrl); }, 400);
+
+  // ---- copy link (Clipboard API, with a fallback for in-app browsers that block it) ----
+  all('.js-copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var label = b.textContent;
+      function done(ok) { b.textContent = ok ? 'Copied' : 'Press and hold the link below to copy'; setTimeout(function () { b.textContent = label; }, 2500); }
+      function legacy() {
+        var input = b.parentNode.querySelector('.js-url') || document.querySelector('.view.on .js-url');
+        try { input.focus(); input.setSelectionRange(0, 9999); done(document.execCommand('copy')); } catch (e) { done(false); }
+      }
+      try { navigator.clipboard.writeText(pageUrl).then(function () { done(true); }, legacy); } catch (e) { legacy(); }
+    });
+  });
+
+  // ---- Android Chrome install prompt ----
+  var deferred = null;
+  function q(sel) { return document.querySelector('[data-view="android-chrome"] ' + sel); }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    q('.js-install').hidden = false; q('.js-ready').hidden = false; q('.js-manual').hidden = true;
+  });
+  q('.js-install').addEventListener('click', function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function (c) {
+      deferred = null;
+      if (c && c.outcome === 'accepted') { q('.js-install').hidden = true; q('.js-ready').hidden = true; q('.js-installed').hidden = false; }
+    });
+  });
+  window.addEventListener('appinstalled', function () {
+    q('.js-install').hidden = true; q('.js-ready').hidden = true; q('.js-manual').hidden = true; q('.js-installed').hidden = false;
+  });
+
+  // ---- QR code (byte mode, error correction M, versions 1-15; after Nayuki's reference design) ----
+  function qrMatrix(text) {
+    var ECC = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24];
+    var BLK = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10];
+    var data = Array.prototype.slice.call(new TextEncoder().encode(text));
+    function rawModules(v) { var r = (16 * v + 128) * v + 64; if (v >= 2) { var n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; }
+    function dataCodewords(v) { return Math.floor(rawModules(v) / 8) - ECC[v] * BLK[v]; }
+    var ver = 1;
+    for (; ver <= 15; ver++) if (4 + (ver <= 9 ? 8 : 16) + data.length * 8 <= dataCodewords(ver) * 8) break;
+    if (ver > 15) throw new Error('link too long for the QR code');
+    var bits = [];
+    function put(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+    put(4, 4); put(data.length, ver <= 9 ? 8 : 16); data.forEach(function (b) { put(b, 8); });
+    var cap = dataCodewords(ver) * 8;
+    put(0, Math.min(4, cap - bits.length)); put(0, (8 - bits.length % 8) % 8);
+    for (var pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+    var words = []; for (var i = 0; i < bits.length; i += 8) { var w = 0; for (var j = 0; j < 8; j++) w = (w << 1) | bits[i + j]; words.push(w); }
+    function mul(x, y) { var z = 0; for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; }
+    function divisor(d) { var r = []; for (var i = 0; i < d - 1; i++) r.push(0); r.push(1); var root = 1; for (i = 0; i < d; i++) { for (var j = 0; j < r.length; j++) { r[j] = mul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; } root = mul(root, 2); } return r; }
+    function remainder(dat, dv) { var r = dv.map(function () { return 0; }); dat.forEach(function (b) { var f = b ^ r.shift(); r.push(0); dv.forEach(function (c, i) { r[i] ^= mul(c, f); }); }); return r; }
+    var nb = BLK[ver], el = ECC[ver], raw = Math.floor(rawModules(ver) / 8), nShort = nb - raw % nb, shortLen = Math.floor(raw / nb);
+    var dv = divisor(el), blocks = [];
+    for (var b = 0, k = 0; b < nb; b++) { var dat = words.slice(k, k + shortLen - el + (b < nShort ? 0 : 1)); k += dat.length; var ec = remainder(dat, dv); if (b < nShort) dat.push(0); blocks.push(dat.concat(ec)); }
+    var all = []; for (i = 0; i < blocks[0].length; i++) for (j = 0; j < blocks.length; j++) if (i !== shortLen - el || j >= nShort) all.push(blocks[j][i]);
+    var size = ver * 4 + 17, m = [], fn = [];
+    for (i = 0; i < size; i++) { m.push(new Array(size).fill(false)); fn.push(new Array(size).fill(false)); }
+    function set(x, y, d) { m[y][x] = d; fn[y][x] = true; }
+    for (i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    function finder(x, y) { for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) { var d = Math.max(Math.abs(dx), Math.abs(dy)), xx = x + dx, yy = y + dy; if (xx >= 0 && xx < size && yy >= 0 && yy < size) set(xx, yy, d !== 2 && d !== 4); } }
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    var pos = [];
+    if (ver > 1) { var na = Math.floor(ver / 7) + 2, step = Math.ceil((ver * 4 + 4) / (na * 2 - 2)) * 2; pos = [6]; for (var p = size - 7; pos.length < na; p -= step) pos.splice(1, 0, p); }
+    for (i = 0; i < pos.length; i++) for (j = 0; j < pos.length; j++) {
+      if ((i === 0 && j === 0) || (i === 0 && j === pos.length - 1) || (i === pos.length - 1 && j === 0)) continue;
+      for (var ay = -2; ay <= 2; ay++) for (var ax = -2; ax <= 2; ax++) set(pos[i] + ax, pos[j] + ay, Math.max(Math.abs(ax), Math.abs(ay)) !== 1);
+    }
+    function format(mask) {
+      var d = (0 << 3) | mask, r = d; // ECC level M has format bits 00
+      for (var i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      var v = ((d << 10) | r) ^ 0x5412;
+      function g(i) { return ((v >>> i) & 1) !== 0; }
+      for (i = 0; i <= 5; i++) set(8, i, g(i));
+      set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8));
+      for (i = 9; i < 15; i++) set(14 - i, 8, g(i));
+      for (i = 0; i < 8; i++) set(size - 1 - i, 8, g(i));
+      for (i = 8; i < 15; i++) set(8, size - 15 + i, g(i));
+      set(8, size - 8, true);
+    }
+    format(0);
+    if (ver >= 7) {
+      var r = ver; for (i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+      var vb = (ver << 12) | r;
+      for (i = 0; i < 18; i++) { var bit = ((vb >>> i) & 1) !== 0, a = size - 11 + i % 3, c = Math.floor(i / 3); set(a, c, bit); set(c, a, bit); }
+    }
+    var n = 0;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) for (j = 0; j < 2; j++) {
+        var x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+        if (!fn[y][x] && n < all.length * 8) { m[y][x] = ((all[n >>> 3] >>> (7 - (n & 7))) & 1) !== 0; n++; }
+      }
+    }
+    var MASKS = [function (x, y) { return (x + y) % 2 === 0; }, function (x, y) { return y % 2 === 0; }, function (x) { return x % 3 === 0; },
+      function (x, y) { return (x + y) % 3 === 0; }, function (x, y) { return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; },
+      function (x, y) { return x * y % 2 + x * y % 3 === 0; }, function (x, y) { return (x * y % 2 + x * y % 3) % 2 === 0; },
+      function (x, y) { return ((x + y) % 2 + x * y % 3) % 2 === 0; }];
+    function applyMask(k) { for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) if (!fn[y][x] && MASKS[k](x, y)) m[y][x] = !m[y][x]; }
+    function penalty() {
+      var s = 0, dark = 0, x, y, run;
+      for (y = 0; y < size; y++) { run = 1; for (x = 1; x < size; x++) { if (m[y][x] === m[y][x - 1]) { run++; if (run === 5) s += 3; else if (run > 5) s++; } else run = 1; } }
+      for (x = 0; x < size; x++) { run = 1; for (y = 1; y < size; y++) { if (m[y][x] === m[y - 1][x]) { run++; if (run === 5) s += 3; else if (run > 5) s++; } else run = 1; } }
+      for (y = 0; y < size - 1; y++) for (x = 0; x < size - 1; x++) { var c = m[y][x]; if (c === m[y][x + 1] && c === m[y + 1][x] && c === m[y + 1][x + 1]) s += 3; }
+      for (y = 0; y < size; y++) for (x = 0; x < size; x++) if (m[y][x]) dark++;
+      return s + Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+    }
+    var best = 0, bestScore = Infinity;
+    for (k = 0; k < 8; k++) { applyMask(k); format(k); var sc = penalty(); if (sc < bestScore) { bestScore = sc; best = k; } applyMask(k); }
+    applyMask(best); format(best);
+    return m;
+  }
+  function qrSvg(text) {
+    var m = qrMatrix(text), n = m.length, q = 4, d = '';
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (m[y][x]) d += 'M' + (x + q) + ',' + (y + q) + 'h1v1h-1z';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (n + 2 * q) + ' ' + (n + 2 * q) + '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+  }
+  window.vibeQrMatrix = qrMatrix;
+  if (res.view === 'desktop') {
+    try { document.querySelector('.js-qr').innerHTML = qrSvg(pageUrl); } catch (e) { document.querySelector('.js-qr').textContent = 'Link too long for a QR code; copy it below.'; }
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Crawlers may fetch the pages so that they see the noindex tag and header.
+# Blocking them here would hide that instruction, and a blocked link can still be listed.
+User-agent: *
+Allow: /

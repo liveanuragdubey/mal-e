@@ -1,0 +1,2 @@
+# Fixture term list: a word that appears in the example storyboard.
+Mango pickle
