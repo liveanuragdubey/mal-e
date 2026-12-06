@@ -1,0 +1,1102 @@
+[
+ {
+  "id": "weeping-fig",
+  "botanical": "Ficus benjamina",
+  "english": "Weeping fig (Ficus)",
+  "hindi": "फाइकस",
+  "hinglish": [
+   "ficus",
+   "benjamina"
+  ],
+  "aliases": [
+   "ficus benjamin"
+  ],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 2,
+  "where": [
+   "indoor",
+   "balcony"
+  ],
+  "light": {
+   "text": "Put it within a metre of a bright window, or on a balcony with morning sun, and then leave it there. It sheds leaves for weeks every time it is moved.",
+   "why": "Ficus benjamina adjusts its leaves to one light level, and any change makes it drop them.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 to 3 cm is dry to your finger, then let the excess drain. In May on a balcony that is every third day; indoors in winter about every 10 days.",
+   "why": "Both a dry pot and a wet pot make this fig throw leaves, so steady checking pays off.",
+   "everyDays": {
+    "summer": 3,
+    "monsoon": 6,
+    "autumn": 6,
+    "winter": 10
+   },
+   "overSigns": "Green leaves fall suddenly and the soil smells sour.",
+   "underSigns": "Ficus leaves turn yellow and drop, and the fallen ones crunch underfoot."
+  },
+  "soil": {
+   "text": "Mix nursery soil with cocopeat until a wet handful crumbles when you open your fist.",
+   "why": "Crumbly soil lets water through, while a sticky ball of clay holds it at the roots.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Run a fork round the top 2 cm every month, and keep the pot raised on two bricks or pot feet so the hole can drain freely.",
+   "why": "A pot sitting flat on the floor can trap water under the hole."
+  },
+  "fertiliser": {
+   "text": "From March to September give a tablespoon of vermicompost or a liquid feed at half the dose every 4 weeks. Pale yellow-green new leaves on a plant whose old leaves stay dark mean it wants feeding; leaf drop is more often a move or a draught than hunger.",
+   "why": "Regular feeding keeps new leaves coming to replace the ones it sheds.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Trim branch tips in late February or March to shape it; it takes hard pruning well and can be kept as a ball or a small tree. Wipe the milky sap away.",
+   "why": "Each cut tip branches into two, which builds a dense head of leaves.",
+   "months": [
+    2,
+    3,
+    6
+   ]
+  },
+  "repotting": {
+   "text": "Repot every two years in spring, or replace the top 5 cm of soil if the pot is too big to move.",
+   "why": "It does well slightly pot-bound and hates the disturbance of frequent moves.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Take 10 to 15 cm semi-hard cuttings (stems that are firm but still green) in the monsoon and root them in damp cocopeat; it takes 4 to 6 weeks. Air layering works on thicker branches.",
+   "why": "Monsoon humidity keeps cuttings from drying before roots form.",
+   "methods": [
+    "cutting",
+    "layering"
+   ]
+  },
+  "support": {
+   "text": "Young plants with thin stems need a stake until the trunk firms up; tie it loosely in two places.",
+   "why": "A thin trunk bends towards the light without a stake for the first year or two."
+  },
+  "pests": {
+   "text": "Scale insects show as brown bumps and sticky leaves; scrape them off and wipe with neem oil. Thrips curl young leaves; wash the plant and repeat neem oil weekly for a month.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Listed as toxic to cats and dogs; the milky sap can cause vomiting and skin rash. Wear gloves when pruning and keep children from chewing the leaves.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Grown for its leaves. Expect some leaf drop for a month after you buy it; it settles once it stays in one spot."
+  },
+  "zoneNotes": {
+   "north-plains": "Expect leaf drop in December when the light falls; it recovers in March if not overwatered."
+  }
+ },
+ {
+  "id": "schefflera",
+  "botanical": "Heptapleurum arboricola",
+  "english": "Schefflera (Umbrella plant)",
+  "hindi": "शेफलेरा",
+  "hinglish": [
+   "schefflera",
+   "umbrella plant"
+  ],
+  "aliases": [],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 1,
+  "where": [
+   "indoor",
+   "balcony"
+  ],
+  "light": {
+   "text": "A metre from a bright window or on a balcony with morning sun suits it; variegated types need the brighter spot. In a dim room it stretches and gaps open between the leaf clusters.",
+   "why": "Strong light keeps the leaflets close together and the plant bushy.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "part-sun",
+    "low"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger. In May about every 4 days; in winter every 10 to 12 days.",
+   "why": "Schefflera handles a short dry spell well and drops leaves when kept wet.",
+   "everyDays": {
+    "summer": 4,
+    "monsoon": 7,
+    "autumn": 7,
+    "winter": 12
+   },
+   "overSigns": "Leaves turn yellow and drop, with dark spots on the leaflets.",
+   "underSigns": "Leaflets droop and wrinkle, and lower leaves dry and fall."
+  },
+  "soil": {
+   "text": "Use 2 parts garden soil, 1 cocopeat and 1 vermicompost. Look at the surface a few days after watering: deep cracks or a muddy top both mean too much clay, so fork in another part of cocopeat.",
+   "why": "Cracked or muddy soil sends water past the roots or holds it too long.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Push a stick down in a few spots every month to open air channels, and check the hole after the monsoon.",
+   "why": "Air channels let water reach the deeper roots and then drain away."
+  },
+  "fertiliser": {
+   "text": "Every 6 weeks from March to September, scatter a tablespoon of vermicompost on the soil and water it in. That is enough while the leaves stay dark and glossy; feed every 4 weeks only if the new leaflets come pale.",
+   "why": "It grows at a steady pace and needs only modest feeding to stay green.",
+   "everyWeeks": 6,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut long stems back by a third in spring, just above a leaf joint. It sprouts readily from old wood.",
+   "why": "Pruning keeps it compact and stops it reaching the ceiling.",
+   "months": [
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "repotting": {
+   "text": "Repot every two years in spring into a pot 5 cm wider.",
+   "why": "A snug pot keeps it from staying wet while giving its roots some room.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Root 15 cm tip cuttings in water or damp cocopeat during the monsoon; roots appear in 3 to 5 weeks. Air layering works on thick stems.",
+   "why": "Stem cuttings root easily in warm, humid weather.",
+   "methods": [
+    "cutting",
+    "layering"
+   ]
+  },
+  "support": {
+   "text": "A tall single-stem plant may need a stake; bushy ones stand on their own.",
+   "why": "Thin stems can bend under the weight of leaves without help."
+  },
+  "pests": {
+   "text": "Spider mites and scale are common in dry rooms; wash leaves and wipe with neem oil. Mealybugs wipe off with soap water.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Listed as toxic to cats and dogs; chewing causes mouth irritation and vomiting. Keep children from chewing leaves.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Grown for its glossy hand-shaped leaves. A pot schefflera stays leafy and almost never blooms indoors."
+  }
+ },
+ {
+  "id": "peacock-plant",
+  "botanical": "Goeppertia makoyana",
+  "english": "Calathea (Peacock plant)",
+  "hindi": "कैलाथिया",
+  "hinglish": [
+   "calathea",
+   "peacock plant"
+  ],
+  "aliases": [],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 3,
+  "where": [
+   "indoor"
+  ],
+  "light": {
+   "text": "Keep it 1 to 2 metres from a north or east window with no direct sun at all; a bathroom with a frosted window is close to perfect. Hold your hand over a leaf at midday: a soft, blurred shadow is right, and a sharp-edged one means the sun is too strong.",
+   "why": "Calathea leaves are thin and patterned, and even an hour of direct sun burns the pattern brown.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "low"
+   ]
+  },
+  "water": {
+   "text": "Keep the soil just moist: touch the top every second day, and water when it feels dry. Use stored, RO or rain water, not straight from the tap.",
+   "why": "Calathea leaves brown at the edges from both dryness and the salts in hard tap water.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 6
+   },
+   "overSigns": "Stems go soft and collapse at the base, and leaves yellow.",
+   "underSigns": "Leaves curl into tubes and the edges turn crisp brown."
+  },
+  "soil": {
+   "text": "Use 2 parts cocopeat, 1 garden soil and 1 vermicompost, so the soil stays damp like a wrung-out cloth for 2 or 3 days after watering. If a mug of water takes more than a minute to drain, or the soil smells sour, the mix has packed down and needs loosening or repotting.",
+   "why": "Fine roots need constant moisture with air around them.",
+   "mix": "2 cocopeat : 1 garden soil : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Loosen the surface gently and flush the pot with plain water every two months to wash out salts.",
+   "why": "Salts from hard water build up in the soil and burn the leaf edges."
+  },
+  "fertiliser": {
+   "text": "Every 4 weeks from March to September, water with seaweed liquid at a quarter of the bottle's dose, on soil that is already damp. Crisp brown edges after feeding mean salts are burning the roots, so flush the pot with rain or filtered water.",
+   "why": "Calatheas are sensitive and strong feeds burn their roots.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut brown or yellow leaves off at the base. Trim brown tips with clean scissors following the leaf shape.",
+   "why": "Old leaves take energy that new leaves need.",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Repot every year in spring into a pot one size bigger; it is also the time to divide.",
+   "why": "Fresh soil keeps the roots healthy and the leaves bright.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Divide in spring: separate clumps with at least three leaves and their own roots and pot them separately. Keep moist and shaded for two weeks.",
+   "why": "Calatheas grow in clumps that divide easily, while cuttings do not root.",
+   "methods": [
+    "division"
+   ]
+  },
+  "support": {
+   "text": "No support needed; the leaf stalks hold themselves up. If they flop sideways, feel the soil, because a dry calathea droops first.",
+   "why": "The leaves stand upright from the clump without help."
+  },
+  "pests": {
+   "text": "Spider mites love dry rooms; look under leaves for fine webbing, wash them and raise humidity with a pebble tray. Curling leaves usually mean dry air or dry soil.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; calatheas appear on the common non-toxic lists for cats, dogs and people.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Grown for its patterned leaves. It folds them up at night, which is normal and not a sign of trouble."
+  },
+  "zoneNotes": {
+   "north-plains": "In May and December the air is very dry; keep it away from AC and heater drafts and group it with other plants."
+  }
+ },
+ {
+  "id": "prayer-plant",
+  "botanical": "Maranta leuconeura",
+  "english": "Prayer plant",
+  "hindi": "मरांटा",
+  "hinglish": [
+   "maranta",
+   "prayer plant"
+  ],
+  "aliases": [],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 2,
+  "where": [
+   "indoor"
+  ],
+  "light": {
+   "text": "Medium light 1 to 2 metres from an east or north window suits it; never direct sun. In very low light the leaves fade and the gaps between them lengthen.",
+   "why": "Its patterned leaves fade in deep shade and scorch in sun.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "low"
+   ]
+  },
+  "water": {
+   "text": "Water when the surface just turns dry to your finger, keeping the soil lightly moist. Stored or RO water keeps the leaf edges clean.",
+   "why": "Maranta roots are shallow and fine, so they dry fast and dislike hard water.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 6
+   },
+   "overSigns": "Stems rot at the base and leaves yellow and wilt.",
+   "underSigns": "Maranta leaves stay folded up by day and their edges crisp."
+  },
+  "soil": {
+   "text": "Use 2 parts cocopeat to 1 of garden soil and 1 of vermicompost in a shallow pot, no deeper than it is wide, since the roots stay near the surface. A day after watering the pot should still feel heavy when you lift it, and the top 1 cm should feel just dry to your finger.",
+   "why": "A shallow pot avoids a deep layer of wet soil under the roots.",
+   "mix": "2 cocopeat : 1 garden soil : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Loosen the surface gently and keep the drainage hole open; flush with plain water every two months.",
+   "why": "Flushing washes out the salts that brown the leaf edges."
+  },
+  "fertiliser": {
+   "text": "From March to September, add a capful of seaweed liquid to a mug of water every 4 weeks and pour it on damp soil. Leaves fading to a washed-out green in good light ask for this feed; brown tips after it mean skip the next one.",
+   "why": "A light hand with feed keeps the roots from burning.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Snip any stem that has grown long and bare back to just above a node (the bump where a leaf joins); new shoots come from there.",
+   "why": "Pinching helps it branch and fill out the pot.",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Each March, move it to a pot a little wider than deep; a 15 cm wide, 10 cm deep pot suits a young plant.",
+   "why": "A wide pot gives room for the spreading roots and new shoots.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Cut a stem just below a node and root it in water; roots come in 2 to 3 weeks. Clumps can also be divided at repotting.",
+   "why": "Prayer plant stems root easily in water, giving new plants quickly.",
+   "methods": [
+    "cutting",
+    "division"
+   ]
+  },
+  "support": {
+   "text": "No support needed; it spreads and trails slightly over the pot edge.",
+   "why": "Its low spreading habit does not need stakes."
+  },
+  "pests": {
+   "text": "Spider mites and mealybugs in dry air; wash leaves and raise humidity. Brown tips are usually water or air problems.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; maranta appears on the common non-toxic lists for cats, dogs and people.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 12,
+   "bloomMonths": [
+    6,
+    7,
+    8
+   ],
+   "note": "Tiny white flowers sometimes appear in summer; it is grown for its leaves, which fold up at night like praying hands."
+  }
+ },
+ {
+  "id": "peperomia",
+  "botanical": "Peperomia obtusifolia",
+  "english": "Peperomia (Baby rubber plant)",
+  "hindi": "पेपेरोमिया",
+  "hinglish": [
+   "peperomia"
+  ],
+  "aliases": [],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 1,
+  "where": [
+   "indoor"
+  ],
+  "light": {
+   "text": "Keep it in medium to bright light near a window, out of direct sun; a study table a metre from an east window is ideal. Stems leaning hard towards the glass, or marbled leaves turning plain green, mean it needs a brighter spot.",
+   "why": "Its thick leaves handle lower light, but bright light keeps it compact.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "low"
+   ]
+  },
+  "water": {
+   "text": "Water when the top half of the soil is dry: push a finger in to the second knuckle and feel no damp. About every 5 days in summer and every 2 weeks in winter.",
+   "why": "The thick fleshy leaves store water, so the roots rot if the soil stays moist.",
+   "everyDays": {
+    "summer": 5,
+    "monsoon": 8,
+    "autumn": 8,
+    "winter": 14
+   },
+   "overSigns": "Leaves turn soft and yellow and the stems blacken near the soil.",
+   "underSigns": "The thick rubbery leaves wrinkle and bend down, which is rare for this plant."
+  },
+  "soil": {
+   "text": "Mix equal parts garden soil, cocopeat and coarse sand, in a small pot only 2 to 3 cm wider than the root ball. Rub a damp pinch between your fingers: it should feel gritty and fall apart, and a smooth, sticky feel means it needs more sand.",
+   "why": "A small pot with gritty soil dries out properly between waterings.",
+   "mix": "1 garden soil : 1 cocopeat : 1 coarse sand"
+  },
+  "aeration": {
+   "text": "Keep the drainage hole open and the top soil loose; avoid saucers holding water.",
+   "why": "Water sitting at the bottom rots its shallow roots quickly."
+  },
+  "fertiliser": {
+   "text": "Every 8 weeks from March to August, give a liquid feed at a quarter of the bottle's dose. It grows so slowly that a plant with firm, glossy leaves can go a whole year without feed and come to no harm.",
+   "why": "Slow growth means it needs very little food.",
+   "everyWeeks": 8,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "pruning": {
+   "text": "Pinch off the top pair of leaves on any stem that grows longer than 15 cm, in spring or early monsoon.",
+   "why": "A pinched stem branches out, so the plant stays round and full instead of sprawling.",
+   "months": [
+    3,
+    4,
+    6
+   ]
+  },
+  "repotting": {
+   "text": "Check in March every second year: if roots circle the bottom, move it to a pot just 2 to 3 cm wider.",
+   "why": "It likes a snug pot and dislikes extra soil that stays wet.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Take a 5 to 8 cm stem cutting with a few leaves, let it dry for a day, then set it in damp cocopeat or water; roots in 3 to 4 weeks. A single leaf with its stalk also roots.",
+   "why": "Leaf and stem cuttings both root easily, making it simple to share.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed. If the stems sprawl and lean over the rim, move it closer to the window.",
+   "why": "It grows as a small compact bush that holds itself up."
+  },
+  "pests": {
+   "text": "Mealybugs may hide under leaves; wipe with soap water. Most problems come from overwatering.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; this peperomia appears on the common non-toxic lists for cats, dogs and people.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 12,
+   "bloomMonths": [
+    5,
+    6,
+    7
+   ],
+   "note": "Thin green flower spikes appear in summer; the leaves are the attraction."
+  }
+ },
+ {
+  "id": "english-ivy",
+  "botanical": "Hedera helix",
+  "english": "English ivy",
+  "hindi": "आइवी",
+  "hinglish": [
+   "ivy",
+   "english ivy"
+  ],
+  "aliases": [],
+  "group": "foliage",
+  "kind": "climber",
+  "easy": 2,
+  "where": [
+   "indoor",
+   "balcony"
+  ],
+  "light": {
+   "text": "Give it bright light with up to 2 hours of morning sun, such as an east sill or a shaded balcony rail. White-edged kinds need the brighter end, or the new leaves come plain green.",
+   "why": "Ivy keeps its leaves close together and patterned only when it gets enough light.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm feels dry to your finger. On a May balcony that can be every second day; indoors in winter, once a week.",
+   "why": "Ivy is a cool-climate plant, and in Indian heat a dry pot browns it within a day.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 5,
+    "autumn": 4,
+    "winter": 7
+   },
+   "overSigns": "Leaves yellow from the base of each vine and the stems turn black where they meet the soil.",
+   "underSigns": "Leaf edges turn crisp and brown and the vine tips hang limp."
+  },
+  "soil": {
+   "text": "Mix nursery soil half and half with cocopeat and compost so a mug of water soaks in at once instead of sitting on top.",
+   "why": "Water that pools on top before soaking in is a sign of clay that will drown ivy roots in monsoon.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Scratch the top soil loose with a fork every month; in a hanging pot, check that water actually comes out of the hole when you water.",
+   "why": "Many hanging pots are sold with a plugged or missing hole, which rots ivy roots silently."
+  },
+  "fertiliser": {
+   "text": "Give a liquid feed at half the bottle's dose every 4 weeks in the cool growing months, February to April and September to November. Skip May to August, when it barely grows; small, pale new leaves in October are the sign it is hungry.",
+   "why": "Ivy grows most in mild weather and feed given in the heat only burns the roots.",
+   "everyWeeks": 4,
+   "months": [
+    2,
+    3,
+    4,
+    9,
+    10,
+    11
+   ]
+  },
+  "pruning": {
+   "text": "Cut bare, stringy vines back by half above a leaf in March or September. Pinch the tips of new shoots to make the pot thicker.",
+   "why": "Each cut sends out two or three side shoots, which fills a thin pot.",
+   "months": [
+    3,
+    4,
+    9,
+    10
+   ]
+  },
+  "repotting": {
+   "text": "Every 18 months, in February or September, move it to a pot 3 to 5 cm wider. Avoid repotting in the summer heat.",
+   "why": "Roots disturbed in May heat struggle to recover before the vine wilts.",
+   "everyMonths": 18
+  },
+  "propagation": {
+   "text": "Snip a 10 cm vine with three or four leaves, pull off the bottom leaf and put that node in water or damp soil; roots come in 2 to 3 weeks. A vine pinned to the soil with a hairpin also roots where it touches.",
+   "why": "Ivy grows little roots along its stems to cling, so cuttings take very easily.",
+   "methods": [
+    "cutting",
+    "layering"
+   ]
+  },
+  "support": {
+   "text": "Train it on a hoop, a small trellis or a moss stick, wrapping the vines and tying them loosely; on a balcony it will also climb a rough wall.",
+   "why": "Its clinging rootlets hold onto rough surfaces but need guiding at first."
+  },
+  "pests": {
+   "text": "Spider mites love ivy in dry heat: look for fine webs and dusty, speckled leaves, then rinse it in the shower and spray neem oil weekly for three weeks. Aphids on soft tips wash off with soap water.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic to cats, dogs and people if eaten: leaves and berries cause vomiting and stomach pain, and the sap can give a skin rash. Keep trailing vines away from pets and children.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Grown for its leaves. Pot ivy stays in its young climbing form and does not flower."
+  },
+  "zoneNotes": {
+   "north-plains": "Take it off a sunny balcony from May to June; the loo browns it in a day.",
+   "hills": "It is happiest here and can grow outdoors in shade all year."
+  }
+ },
+ {
+  "id": "wandering-dude",
+  "botanical": "Tradescantia zebrina",
+  "english": "Wandering dude (Tradescantia)",
+  "hindi": "ट्रेडस्कैंशिया",
+  "hinglish": [
+   "tradescantia",
+   "wandering jew",
+   "zebrina"
+  ],
+  "aliases": [],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "indoor"
+  ],
+  "light": {
+   "text": "Bright light with 1 to 2 hours of morning sun keeps the silver stripes and purple undersides vivid. In a dim room the stems grow long gaps and the leaves go plain green.",
+   "why": "The colour in its leaves is a response to light, so it fades as soon as light drops.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger; in a hanging basket in May that is often every other day. The leaves droop when it is thirsty and lift within an hour of a drink.",
+   "why": "Its soft juicy stems wilt quickly when dry but turn to mush in soil that stays wet.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 5,
+    "autumn": 4,
+    "winter": 7
+   },
+   "overSigns": "Stems turn black and slimy at the soil line and break off at a touch.",
+   "underSigns": "Leaves shrivel and fold, and the stems lie limp over the rim."
+  },
+  "soil": {
+   "text": "It is not fussy: any soil that lets a mug of water drain through within a minute will do.",
+   "why": "Free drainage is the one thing this easy plant really asks for.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Keep the hole open and stir the top 1 to 2 cm lightly every month; the roots are shallow, so do not dig deep.",
+   "why": "Shallow roots sit near the surface, where a crust traps water around them."
+  },
+  "fertiliser": {
+   "text": "Sprinkle half a teaspoon of vermicompost on the soil every 6 weeks from March to September, then water. Long, floppy stems with dull stripes mean you are feeding too much, so skip a round.",
+   "why": "Heavy feeding makes long soft stems and duller stripes.",
+   "everyWeeks": 6,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Pinch off the last 3 cm of each stem every few weeks in the growing season, and cut any bare vine back to 5 cm from the soil.",
+   "why": "Every pinch makes two shoots, which keeps the pot full rather than stringy.",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Each spring, take tip cuttings and replant them in fresh soil in the same pot, rather than moving an old leggy plant up a size.",
+   "why": "Old plants go bare at the centre, and young cuttings give a fuller pot.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Push 8 cm stem tips 2 cm deep into damp soil around the edge of the pot, five or six together; they root within a week in summer.",
+   "why": "It roots so readily that a broken piece dropped on soil often grows.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed; let it spill from a hanging pot or a shelf edge.",
+   "why": "Its trailing habit is part of the look and the stems are too soft to climb."
+  },
+  "pests": {
+   "text": "Aphids and spider mites sometimes gather on tips in dry heat; hold the stems under a tap and spray soap water twice a week until clear.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "The sap can cause an itchy skin rash in people and pets. Wash your hands after cutting it and keep it away from pets that chew plants.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 6,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    9,
+    10
+   ],
+   "note": "Tiny pink three-petal flowers appear in good light; the striped leaves are the reason to grow it."
+  }
+ },
+ {
+  "id": "rhoeo",
+  "botanical": "Tradescantia spathacea",
+  "english": "Rhoeo (Boat lily)",
+  "hindi": "रियो",
+  "hinglish": [
+   "rhoeo",
+   "boat lily",
+   "moses in the cradle"
+  ],
+  "aliases": [],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace",
+   "indoor"
+  ],
+  "light": {
+   "text": "Give it 2 to 4 hours of direct sun for deep purple undersides; it also grows a metre from a bright window, only greener. It copes with a hot west balcony if the pot does not dry out.",
+   "why": "Rhoeo makes more purple pigment in strong light, which also protects its leaves from sun.",
+   "need": "part-sun",
+   "ok": [
+    "full-sun",
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger, about every third day in May and every 10 days in winter. Keep rain from collecting in the leaf rosettes.",
+   "why": "Water trapped where the leaves meet rots the centre of each rosette.",
+   "everyDays": {
+    "summer": 3,
+    "monsoon": 6,
+    "autumn": 5,
+    "winter": 10
+   },
+   "overSigns": "The centre of a rosette goes brown and soft and pulls out easily.",
+   "underSigns": "Leaves curl lengthwise and the tips go brown."
+  },
+  "soil": {
+   "text": "Mix 1 part river sand and 1 part vermicompost into 2 parts nursery soil, in a shallow, wide pot. In summer the surface should look dry again a day or two after watering; if it stays dark and wet for days, add more sand.",
+   "why": "Sandy soil drains quickly and protects the rosettes from rot.",
+   "mix": "2 garden soil : 1 coarse sand : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Clear the hole after the first monsoon rains and loosen the surface between the clumps every two months.",
+   "why": "Packed soil between crowded rosettes holds water and invites rot."
+  },
+  "fertiliser": {
+   "text": "Every 8 weeks from March to August, scatter a handful of compost or a teaspoon of neem khali around the clumps. Leaves that come up pale and short in summer are the only sign it ever needs more.",
+   "why": "It is a tough plant that grows well on very little food.",
+   "everyWeeks": 8,
+   "months": [
+    3,
+    4,
+    6,
+    7,
+    8
+   ]
+  },
+  "pruning": {
+   "text": "Pull off dry lower leaves and cut tall, leaning stems back to 5 cm; side shoots will follow.",
+   "why": "Old stems get top-heavy, and cutting them back renews the clump.",
+   "months": [
+    3,
+    4,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "When rosettes are packed edge to edge, usually every 18 months, split the clump and replant in fresh soil in March.",
+   "why": "Crowded rosettes compete for water and the inner ones rot.",
+   "everyMonths": 18
+  },
+  "propagation": {
+   "text": "Pull off a side rosette with a bit of root and plant it 2 cm deep; it settles in 2 weeks. A rosette without roots also roots in damp sand.",
+   "why": "Every rosette is a complete plant, which is why it spreads so freely.",
+   "methods": [
+    "offsets",
+    "division",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed; it stays a low clump about 30 cm tall.",
+   "why": "Its short stout stems hold the rosettes upright on their own."
+  },
+  "pests": {
+   "text": "Mealybugs hide deep in the leaf bases; flush them with a strong jet of soap water and wipe the leaves.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "The sap can irritate skin and the mouth, so wash hands after handling. Keep it away from pets and children who chew leaves; growers disagree on how harmful it is.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 6,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "note": "Small white flowers hide in boat-shaped purple bracts at the leaf bases from spring to monsoon."
+  }
+ },
+ {
+  "id": "coleus",
+  "botanical": "Coleus scutellarioides",
+  "english": "Coleus",
+  "hindi": "कोलियस",
+  "hinglish": [
+   "coleus"
+  ],
+  "aliases": [],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace",
+   "indoor"
+  ],
+  "light": {
+   "text": "Morning sun for 2 to 3 hours and shade after noon gives the brightest colours. Full afternoon sun in May scorches the leaves, and deep shade turns them muddy.",
+   "why": "Coleus colours burn in harsh sun and fade in shade, so soft morning light is the middle path.",
+   "need": "part-sun",
+   "ok": [
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Check the soil daily in summer and water when the top 1 to 2 cm is dry; on a May balcony that is every day. It flops dramatically when thirsty.",
+   "why": "Its soft stems and big leaves lose water fast in heat and wilt within hours.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 6
+   },
+   "overSigns": "Lower leaves drop and the stems rot black at the base.",
+   "underSigns": "The whole plant flops and leaf edges go brown and crisp."
+  },
+  "soil": {
+   "text": "Use 2 parts garden soil, 1 cocopeat and 1 vermicompost in a pot at least 20 cm wide. A mug of water should soak in within a few seconds and drip out within a minute; water pooling on top means packed clay, so fork in more cocopeat.",
+   "why": "A larger pot holds enough water to last through a hot afternoon.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Loosen the top soil every couple of weeks, especially after heavy rain.",
+   "why": "Rain packs the soil and the soft roots need air to stay firm."
+  },
+  "fertiliser": {
+   "text": "Every 4 weeks from March to September, give a liquid feed at half the bottle's dose or a tablespoon of vermicompost. Tall growth with big gaps between leaves means feed less and pinch the tips; faded colour in good light means it is hungry.",
+   "why": "Moderate feeding keeps the leaves colourful without soft, stretched growth.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Pinch off growing tips every 2 to 3 weeks and remove flower spikes as soon as they appear.",
+   "why": "Once it flowers, it stops making new leaves and turns woody.",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Coleus is best grown fresh from cuttings each year; repot young plants once from a small pot to a 20 cm one.",
+   "why": "Young plants are brighter and bushier than old woody ones.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Take 8 to 10 cm tip cuttings, remove lower leaves and root them in water; roots appear within a week. Seeds sown in March sprout in 2 weeks.",
+   "why": "Cuttings keep the exact colour pattern, while seeds give mixed colours.",
+   "methods": [
+    "cutting",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No stake needed when you pinch it often; an unpinched plant over 60 cm may need a thin stick in monsoon wind.",
+   "why": "A pinched coleus stays bushy and strong without stakes."
+  },
+  "pests": {
+   "text": "Mealybugs and aphids love the soft stems; wipe with soap water and spray neem oil weekly. Snails can chew leaves in the monsoon; pick them off at night.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Listed as toxic to cats and dogs; chewing causes vomiting and drooling. Sap can irritate skin, so keep children from chewing leaves.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 4,
+   "bloomMonths": [
+    8,
+    9,
+    10
+   ],
+   "note": "Blue flower spikes come in late monsoon; pinch them off to keep the leaves coming."
+  },
+  "zoneNotes": {
+   "north-plains": "Treat it as a summer and monsoon plant; it dies back in December cold unless kept indoors near a window."
+  }
+ },
+ {
+  "id": "asparagus-fern",
+  "botanical": "Asparagus densiflorus",
+  "english": "Asparagus fern",
+  "hindi": "एस्पैरेगस फर्न",
+  "hinglish": [
+   "asparagus fern",
+   "foxtail fern"
+  ],
+  "aliases": [],
+  "group": "foliage",
+  "kind": "fern",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace",
+   "indoor"
+  ],
+  "light": {
+   "text": "Give it bright light with a little morning sun; a balcony with 2 to 3 hours of sun suits it. Too much afternoon sun yellows the fronds.",
+   "why": "It grows best in bright, filtered light, while harsh sun scorches its fine leaves.",
+   "need": "part-sun",
+   "ok": [
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 to 3 cm is dry to your finger. The thick tuber roots store water, so it forgives a missed watering.",
+   "why": "Its fleshy roots protect it from short dry spells but rot in soggy soil.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 5,
+    "autumn": 4,
+    "winter": 8
+   },
+   "overSigns": "Fronds turn yellow and the roots get soft and mushy.",
+   "underSigns": "Fine leaves drop and fronds turn brown and crisp."
+  },
+  "soil": {
+   "text": "Use 2 parts garden soil, 1 cocopeat and 1 vermicompost, and leave 3 cm free at the top of the pot. When the white tuber roots push the soil up to the rim, or a mug of water runs off the surface without soaking in, it is time for a bigger pot.",
+   "why": "Drainage keeps the fleshy roots firm and healthy.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Every few months look under the pot: if white tuber roots plug the hole, ease them aside with a stick so water can leave.",
+   "why": "The fleshy roots fill pots quickly and can block drainage."
+  },
+  "fertiliser": {
+   "text": "Every 4 weeks from March to September, scatter a tablespoon of vermicompost or a teaspoon of neem khali on the soil. Fronds turning pale yellow-green from the base in summer say it wants more food.",
+   "why": "Steady feeding keeps the fronds full and green.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut yellow or bare fronds at soil level. Wear gloves, as some stems have small thorns.",
+   "why": "Removing old fronds makes room for fresh new growth.",
+   "months": [
+    3,
+    4,
+    6
+   ]
+  },
+  "repotting": {
+   "text": "Repot every spring once the soil level has risen to the rim; trim a third of the tubers off if you want to keep the same pot.",
+   "why": "Crowded roots dry out fast and can crack plastic pots.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "In March, cut the root mass into two or three pieces with a sharp knife, each with fronds and tubers, and pot them separately. Ripe red berries hold seeds that sprout in 4 to 6 weeks in damp cocopeat.",
+   "why": "Division is the quickest way to get a full plant.",
+   "methods": [
+    "division",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Nothing to tie; put it on a stand or a high shelf so the long fronds can arch and spill over the rim.",
+   "why": "Its fronds are best seen hanging over a pot edge."
+  },
+  "pests": {
+   "text": "Few pests trouble it. In dry May heat spider mites can turn fronds dusty yellow; hose them down under the tap every few days. Yellow needles dropping indoors usually mean too little light.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Listed as toxic to cats and dogs; berries cause vomiting and sap can irritate skin. Keep berries away from children.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 12,
+   "firstFruitMonths": 14,
+   "bloomMonths": [
+    4,
+    5,
+    6
+   ],
+   "note": "Tiny white flowers in spring are followed by red berries. Grown for its fronds."
+  }
+ }
+]

@@ -1,0 +1,1141 @@
+[
+ {
+  "id": "petunia",
+  "botanical": "Petunia atkinsiana",
+  "english": "Petunia",
+  "hindi": "पिटूनिया",
+  "hinglish": [
+   "petunia"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "seasonal",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 5 to 6 hours of direct winter sun. A petunia on a shaded balcony grows long, sticky stems with a flower only at the end.",
+   "why": "Petunia is a cool-season sun lover and flowers in proportion to its light.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger, at the soil, not over the flowers. In February that is every 2 days; in December every 3 to 4.",
+   "why": "Wet petals rot into a brown mush and spread mould to the buds.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 2,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Leaves yellow and the stems go soft at the base.",
+   "underSigns": "The whole plant flops and the flowers shrivel by noon."
+  },
+  "soil": {
+   "text": "Mix equal parts garden soil, cocopeat and vermicompost; for a hanging basket, make it 2 parts cocopeat. Lift a freshly watered pot and lift it again a day later in sun: it should feel clearly lighter, and if it still feels heavy after two days the mix holds too much water.",
+   "why": "Fine petunia roots need air, and a heavy mix stays wet too long in winter.",
+   "mix": "1 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Gently loosen the top 1 cm with a fork every week, without touching the stems. Water should sink in within seconds.",
+   "why": "Shallow fine roots suffer first when the surface crusts over in a small pot."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks from November to March with diluted seaweed liquid or a spoon of vermicompost. Yellowing new leaves can mean the plant is hungry.",
+   "why": "Petunias flower nonstop for months and use up the food in a small pot quickly.",
+   "everyWeeks": 2,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "pruning": {
+   "text": "Snip off every faded flower with its little green seed case, and cut leggy stems back by half in January.",
+   "why": "Removing seed cases makes the plant spend its energy on new flowers instead.",
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: move nursery plugs into a 20 cm pot or basket as soon as you buy them, and that pot carries them to the end of the season in April.",
+   "why": "One move into a roomy pot is enough for a plant that lasts one season.",
+   "everyMonths": 6
+  },
+  "propagation": {
+   "text": "Buy seedlings in October and November, or sow the dust-fine seed on the surface of moist cocopeat in September without covering it. Soft 8 cm tip cuttings also root in water in winter.",
+   "why": "Petunia seed needs light to sprout and fails when buried under soil.",
+   "methods": [
+    "seed",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed; trailing types hang over the pot edge on their own.",
+   "why": "Petunias are low, spreading plants that do not grow tall enough to need stakes."
+  },
+  "pests": {
+   "text": "Aphids gather on buds and whitefly under the leaves in March. Spray soap water and then neem oil, both on the undersides.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; petunias are on the common non-toxic lists for cats and dogs.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "note": "A winter seasonal: it flowers from December and fades when the April heat arrives."
+  }
+ },
+ {
+  "id": "sadabahar",
+  "botanical": "Catharanthus roseus",
+  "english": "Sadabahar (Periwinkle)",
+  "hindi": "सदाबहार",
+  "hinglish": [
+   "sadabahar",
+   "vinca",
+   "periwinkle",
+   "nayantara"
+  ],
+  "aliases": [
+   "sadabhar",
+   "sada bahar"
+  ],
+  "group": "flowering",
+  "kind": "seasonal",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 5 hours of direct sun or more; it flowers right through the Indian summer in full sun. Count the hours sun falls on the pot: with fewer than 4, the stems lean toward the light and the flowers thin out.",
+   "why": "Sadabahar loves heat and flowers most where other plants struggle in sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water only when the top 3 cm is dry. Every 2 days in May, every week in winter, and let the monsoon rain do most of the work.",
+   "why": "Overwatering, not drought, is what kills most sadabahar plants in pots.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 5,
+    "autumn": 4,
+    "winter": 8
+   },
+   "overSigns": "The plant wilts even in wet soil and the stem base blackens.",
+   "underSigns": "Leaves fold and droop at noon but recover by evening."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 coarse sand and 1 compost. Pour a mug of water on the potted soil: it should disappear within 20 seconds, and if a puddle stays, mix in more sand before the rains arrive.",
+   "why": "Sadabahar roots rot quickly in sticky clay that holds water for days.",
+   "mix": "2 garden soil : 1 coarse sand : 1 compost"
+  },
+  "aeration": {
+   "text": "Raise the pot on bricks in the monsoon and keep the hole open. Loosen the top soil every two weeks.",
+   "why": "Monsoon root rot is the main reason sadabahar dies suddenly in July."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to October with a little vermicompost.",
+   "why": "Sadabahar needs only light feeding; heavy feeding gives leaves and soft stems.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Pinch tips when the plant is 15 cm tall and cut it back by half in February if it is old and leggy.",
+   "why": "Pinched plants branch and carry many more flowers on the extra tips.",
+   "months": [
+    2,
+    3,
+    6
+   ]
+  },
+  "repotting": {
+   "text": "Move it once from the nursery bag to a 20 cm pot; replace an old plant every 2 years rather than repotting.",
+   "why": "Young sadabahar flowers better than an old woody plant in tired soil.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Self-sown seedlings come up around the pot; lift them with soil in monsoon. You can also sow seeds in March or root 10 cm cuttings.",
+   "why": "Seedlings of sadabahar transplant easily while they are under 5 cm tall.",
+   "methods": [
+    "seed",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed; it grows into a neat bush of about 40 cm.",
+   "why": "Its stiff, short stems hold the plant upright without any stake or tie."
+  },
+  "pests": {
+   "text": "Mostly pest-free; root rot in the rains is the real risk. Pull out a plant that blackens at the base and do not reuse its soil for sadabahar.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic: all parts are poisonous to people and pets if eaten. Keep it away from children and animals that chew plants.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "note": "Flowers within two months of sowing and keeps going until the cold of December."
+  }
+ },
+ {
+  "id": "portulaca",
+  "botanical": "Portulaca grandiflora",
+  "english": "Portulaca (Nau baje)",
+  "hindi": "नौ बजे",
+  "hinglish": [
+   "nau baje",
+   "9 o clock",
+   "moss rose",
+   "portulaca"
+  ],
+  "aliases": [
+   "nau baje ka phool",
+   "nine o clock"
+  ],
+  "group": "flowering",
+  "kind": "seasonal",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Full sun, 6 hours or more. Nau baje flowers open around nine in the morning in sun and stay shut on cloudy days.",
+   "why": "The flowers open only in bright sun, so shade means a pot of closed buds.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the soil is dry 2 cm down; every 2 days in May, less in monsoon. The thick leaves store water.",
+   "why": "Succulent leaves hold a reserve, so a missed watering does little harm.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 6,
+    "autumn": 4,
+    "winter": 10
+   },
+   "overSigns": "Stems turn mushy and translucent and fall over.",
+   "underSigns": "Leaves shrivel and look wrinkled and the stems go thin."
+  },
+  "soil": {
+   "text": "Mix equal parts garden soil and coarse sand, and add no compost or manure. Rub the mix between your fingers: it should feel like rough beach sand, and water poured on it should vanish almost at once.",
+   "why": "Portulaca grows on dry ground and rots in rich, wet potting soil.",
+   "mix": "1 garden soil : 1 coarse sand"
+  },
+  "aeration": {
+   "text": "Use a wide shallow pot with a big hole and never let water stand in the tray. Stir the top soil lightly once a month.",
+   "why": "A shallow pot dries fast, which matches this plant's shallow roots."
+  },
+  "fertiliser": {
+   "text": "Feed once a month in summer with a pinch of vermicompost, or not at all.",
+   "why": "Rich feeding gives soft green growth with fewer flowers on this plant.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Trim long straggly stems in July and use the bits as cuttings.",
+   "why": "Trimmed plants refill from the centre and keep flowering until October.",
+   "months": [
+    7,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: the plant lasts one warm season, so restart the pot from cuttings every March.",
+   "why": "Fresh cuttings in new soil flower better than a two-year-old plant.",
+   "everyMonths": 8
+  },
+  "propagation": {
+   "text": "Lay 8 cm stem pieces on moist sandy soil and press them in; they root in a week. Seed scattered in March also sprouts.",
+   "why": "Portulaca stems root wherever they touch soil, so cuttings almost never fail.",
+   "methods": [
+    "cutting",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed; it spreads flat and spills over the pot edge.",
+   "why": "This creeping plant grows along the soil rather than upward."
+  },
+  "pests": {
+   "text": "Mealybug may hide at the stem joints. Dab them with soap water on a cotton bud and keep the pot drier.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Toxic to cats and dogs: moss rose and its cousin purslane are on the common lists of plants poisonous to pets. Keep children from chewing it too, as a caution.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 1,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Cuttings flower within about 4 weeks; it slows in the cold and comes back in March."
+  }
+ },
+ {
+  "id": "ixora",
+  "botanical": "Ixora coccinea",
+  "english": "Ixora",
+  "hindi": "रुक्मिणी",
+  "hinglish": [
+   "ixora",
+   "rugmini",
+   "jungle flame"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "flowering-shrub",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Four to 6 hours of sun, ideally morning sun with shade from the harsh afternoon. In deep shade it gives few flower balls.",
+   "why": "Ixora flowers well with sun but scorches in the hottest afternoon light.",
+   "need": "part-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry. Use stored rainwater or RO reject water if your tap water is very hard.",
+   "why": "Hard water makes the soil alkaline, which turns ixora leaves yellow.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 3,
+    "winter": 6
+   },
+   "overSigns": "Lower leaves turn yellow and drop with wet soil.",
+   "underSigns": "Leaves curl and the flower clusters dry from the edges."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 leaf mould (fallen leaves left to rot for a year) and 1 cocopeat, with a handful of used tea leaves; keep out lime and wood ash. Your eyes are the test: new leaves that open pale yellow with green veins mean the soil has gone alkaline from hard tap water, so scratch more leaf mould into the top.",
+   "why": "In alkaline soil it cannot take up iron and the new leaves go pale.",
+   "mix": "2 garden soil : 1 leaf mould : 1 cocopeat"
+  },
+  "aeration": {
+   "text": "Loosen the top soil every two weeks and add a thin layer of leaf mould on top. A white crust means water salts: flush with plenty of water.",
+   "why": "Salt and lime build-up is the main cause of yellow ixora leaves."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from March to October with vermicompost; add a spoon of Epsom salt in a litre of water once a month if new leaves are pale with green veins.",
+   "why": "Magnesium and iron keep the leaves green so the plant can flower.",
+   "everyWeeks": 3,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Trim lightly after each flush of flowers, cutting just below the faded cluster. Shape it in February.",
+   "why": "Every cut tip branches and carries a new flower ball a few weeks later.",
+   "months": [
+    2,
+    6,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Repot every 2 years in March into a pot 5 cm wider with fresh, slightly acidic mix.",
+   "why": "Fresh soil resets the acidity that hard water has slowly pushed up.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Take 10 cm semi-hard cuttings in monsoon and root them in moist cocopeat under a plastic cover. Rooting takes 6 to 8 weeks.",
+   "why": "Ixora is slow to root, so a cover keeps the air humid while it works.",
+   "methods": [
+    "cutting",
+    "layering"
+   ]
+  },
+  "support": {
+   "text": "No support needed; it is a compact, woody bush.",
+   "why": "Its stiff branches carry the flower clusters without any stake or tie."
+  },
+  "pests": {
+   "text": "Aphids and scale (small brown bumps on stems) appear sometimes. Scrape scale off with a fingernail and spray neem oil.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: not on the common toxic lists, but little is known, so keep pets and children from chewing it.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Dwarf nursery ixora flowers in its first summer; pale new leaves are a soil problem, not a dying plant."
+  },
+  "zoneNotes": {
+   "north-plains": "It dislikes the January cold; move it to the warmest, sheltered corner and water sparingly."
+  }
+ },
+ {
+  "id": "adenium",
+  "botanical": "Adenium obesum",
+  "english": "Adenium (Desert rose)",
+  "hindi": "एडेनियम",
+  "hinglish": [
+   "adenium",
+   "desert rose"
+  ],
+  "aliases": [
+   "adinium"
+  ],
+  "group": "flowering",
+  "kind": "succulent",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Six hours or more of direct sun. On a shaded balcony it grows thin and stops flowering.",
+   "why": "Adenium is a desert plant that flowers only with long hours of strong sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water only when the soil is fully dry 5 cm down; push a finger in or lift the pot to feel the weight. In winter water once in 3 to 4 weeks.",
+   "why": "Its swollen trunk stores water, and wet soil rots it from the base.",
+   "everyDays": {
+    "summer": 3,
+    "monsoon": 7,
+    "autumn": 6,
+    "winter": 21
+   },
+   "overSigns": "The trunk feels soft and squishy and leaves yellow fast.",
+   "underSigns": "The trunk wrinkles slightly and leaves droop."
+  },
+  "soil": {
+   "text": "Mix 1 part cocopeat, 1 coarse sand and 1 part brick pieces the size of a pea, with no garden clay at all. Water the filled pot: it should run out of the hole within seconds, and a finger pushed 2 cm into the mix two days later should come out dry.",
+   "why": "Fast-draining grit lets the swollen root dry out quickly after each watering.",
+   "mix": "1 cocopeat : 1 coarse sand : 1 pea-sized brick pieces"
+  },
+  "aeration": {
+   "text": "Use a pot with a large hole and never a tray of standing water. Check the trunk base weekly for soft spots.",
+   "why": "Water sitting around the trunk base is the most common way adeniums die."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to September with a spoon of bone meal or a phosphorus-rich liquid. Stop from November.",
+   "why": "Phosphorus pushes flower buds, while the winter rest needs no food.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut branches back by half in March to make it bushy; seal the cut with a dab of cinnamon powder. Do not prune in winter.",
+   "why": "Each cut gives two or three branches, and every branch tip flowers.",
+   "months": [
+    3,
+    4
+   ]
+  },
+  "repotting": {
+   "text": "Repot in March or April every 2 years into a wide, shallow pot. You can lift the trunk slightly to show more of the swollen base.",
+   "why": "A shallow wide pot drains well and shows off the swollen trunk.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Seed-grown plants make the fattest trunks; sow fresh seed in March on gritty mix. Fancy double colours are grafted: a cut tip of the coloured variety is joined onto a seedling and wrapped with tape until it heals in about 3 weeks.",
+   "why": "Grafting copies a named colour exactly, which seed never does.",
+   "methods": [
+    "seed",
+    "grafting",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed; the thick trunk holds the plant upright.",
+   "why": "Adenium grows short and sturdy and has no climbing or leaning habit."
+  },
+  "pests": {
+   "text": "Mealybug and aphids gather on new tips, and caterpillars may eat leaves. Wipe with soap water and spray neem oil weekly.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic: the milky sap is poisonous if eaten and irritates skin and eyes. Wear gloves when pruning and wash your hands.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 12,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "note": "Grafted plants flower within months; seedlings take one to two years but grow the fat trunk."
+  },
+  "zoneNotes": {
+   "north-plains": "It drops leaves and rests from December to February; keep it dry and in sun until March."
+  }
+ },
+ {
+  "id": "champa",
+  "botanical": "Plumeria rubra",
+  "english": "Champa (Frangipani)",
+  "hindi": "चंपा",
+  "hinglish": [
+   "champa",
+   "frangipani",
+   "plumeria"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "tree",
+  "easy": 2,
+  "where": [
+   "terrace"
+  ],
+  "light": {
+   "text": "Six hours of direct sun. On a terrace in a big drum it flowers well; on a shaded balcony it stays leafy.",
+   "why": "Champa builds flower clusters at the branch tips only in long, strong sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the soil is dry 5 cm down: every 3 days in summer, rarely in winter when it is leafless.",
+   "why": "A bare winter champa uses almost no water and rots if kept wet.",
+   "everyDays": {
+    "summer": 3,
+    "monsoon": 7,
+    "autumn": 6,
+    "winter": 20
+   },
+   "overSigns": "Stem tips go soft and black and leaves yellow.",
+   "underSigns": "Leaves droop and curl and buds fall before opening."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 coarse sand and 1 compost, and crush every clay lump from the nursery bag. Pour a mug of water on top after planting: it should soak in within a minute, and if it stands longer, open the mix with more sand.",
+   "why": "Champa roots are thick and fleshy and rot in heavy clay soil.",
+   "mix": "2 garden soil : 1 coarse sand : 1 compost"
+  },
+  "aeration": {
+   "text": "Use a drum with several holes and loosen the top soil each month from March to October. In monsoon, check that water drains within a minute.",
+   "why": "Fast drainage keeps the fleshy roots firm through the monsoon."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to September with bone meal or a phosphorus feed.",
+   "why": "A phosphorus-rich feed pushes flower clusters instead of more leaves.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Prune in February while it is bare, cutting just above a branch fork. Only prune when you want more branches; an unpruned champa is fine.",
+   "why": "Each cut branch splits in two, and each branch tip carries flowers.",
+   "months": [
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "Move to a larger drum every 3 years in March, and keep it at least 45 cm wide when grown.",
+   "why": "A small tree needs room for its roots to keep flowering every summer.",
+   "everyMonths": 36
+  },
+  "propagation": {
+   "text": "Cut a 30 cm branch tip in March, let the cut end dry for a week, then plant it in dry sand and water lightly after 10 days.",
+   "why": "Drying the cut first stops the thick stem from rotting before roots form.",
+   "methods": [
+    "cutting",
+    "grafting"
+   ]
+  },
+  "support": {
+   "text": "Tie a newly planted cutting to a stake for 3 months. Gently tug it; when it resists, roots have formed.",
+   "why": "A fresh cutting has no roots to anchor it and topples in wind."
+  },
+  "pests": {
+   "text": "Rust (orange powder you can rub off on your finger, under the leaves) shows up after the monsoon. Pick off the worst leaves and clear fallen ones from the pot; leaves drop soon anyway.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: the milky sap irritates skin and can upset the stomach if eaten.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 12,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "note": "A cutting of flowering size may bloom the first summer; leaf drop in winter is normal."
+  }
+ },
+ {
+  "id": "kaner",
+  "botanical": "Nerium oleander",
+  "english": "Kaner (Oleander)",
+  "hindi": "कनेर",
+  "hinglish": [
+   "kaner",
+   "oleander"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "flowering-shrub",
+  "easy": 1,
+  "where": [
+   "terrace"
+  ],
+  "light": {
+   "text": "Full sun for 6 hours or more; it flowers all summer even in the loo. With less than 4 hours it grows lanky, and flower clusters appear only at the very tips.",
+   "why": "Kaner is one of the few shrubs that thrives in harsh, hot sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Push a finger 3 cm into the soil and water only when it comes out dry: about every 2 days in a Delhi May, every 10 days in January. Long leaves that roll inward lengthwise are its way of asking.",
+   "why": "Kaner is drought-hardy and dislikes soil that stays wet for days.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 5,
+    "autumn": 4,
+    "winter": 10
+   },
+   "overSigns": "Leaves yellow from the bottom and the soil stays wet.",
+   "underSigns": "Leaves droop and roll lengthwise."
+  },
+  "soil": {
+   "text": "Plain garden soil works: 2 parts soil, 1 sand and 1 compost. Break the nursery clay until no lump is bigger than a pea; a mug of water poured on the filled drum should then soak in within a minute.",
+   "why": "Kaner grows on roadsides in poor soil and needs no special mix.",
+   "mix": "2 garden soil : 1 sand : 1 compost"
+  },
+  "aeration": {
+   "text": "Keep the drainage hole clear and loosen the top 3 cm with a fork once a month. If water sits on the surface for more than a minute, the soil has packed.",
+   "why": "Compacted wet soil is the only condition that troubles this tough shrub."
+  },
+  "fertiliser": {
+   "text": "Feed every 6 weeks from March to August with a handful of compost scratched into the top soil. Skip feeding in winter.",
+   "why": "Light feeding is enough for a shrub adapted to poor, dry ground.",
+   "everyWeeks": 6,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "pruning": {
+   "text": "Cut back by a third in February and remove old stems from the base. Wear gloves and do not burn the clippings.",
+   "why": "Pruning keeps it compact, and smoke from burning kaner is harmful to breathe.",
+   "months": [
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "Repot every 2 to 3 years in February, or root-prune and keep it in the same drum.",
+   "why": "A pot-bound kaner flowers less and drops more leaves in summer.",
+   "everyMonths": 30
+  },
+  "propagation": {
+   "text": "Put 20 cm cuttings in a jar of water or wet sand in July; white roots show in 3 to 4 weeks. Pot them in a 20 cm gamla once roots are 3 cm long. Wear gloves when cutting.",
+   "why": "Kaner cuttings root easily and flower within a year.",
+   "methods": [
+    "cutting",
+    "layering"
+   ]
+  },
+  "support": {
+   "text": "No support needed; it sends up many stems from the base and forms a dense bush 1.5 to 2 metres tall.",
+   "why": "Its many upright stems support each other without help."
+  },
+  "pests": {
+   "text": "Bright yellow aphids crowd the new shoots in spring. Hose them off with a strong jet every few days and spray soap water; ladybirds usually finish the job.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic: every part is highly poisonous to people and pets, even in small amounts. Do not grow it where children or pets can reach it.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 6,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Flowers through the whole summer; a cutting blooms within its first year."
+  }
+ },
+ {
+  "id": "tecoma",
+  "botanical": "Tecoma stans",
+  "english": "Tecoma (Yellow bells)",
+  "hindi": "टिकोमा",
+  "hinglish": [
+   "tecoma",
+   "yellow bells"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "flowering-shrub",
+  "easy": 1,
+  "where": [
+   "terrace"
+  ],
+  "light": {
+   "text": "Six hours of direct sun for the yellow trumpet flowers; a south or west terrace is ideal. In shade it grows tall and leafy with a few blooms at the very top.",
+   "why": "Tecoma flowers only on branches that receive full, strong sunlight.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Push a finger 3 cm into the soil and water when it is dry: every 2 days in May and June, about once a week in winter. Water until it runs out of the hole.",
+   "why": "Steady but not soggy moisture keeps the flowers coming through summer.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 4,
+    "autumn": 4,
+    "winter": 8
+   },
+   "overSigns": "Yellow leaves drop in bunches.",
+   "underSigns": "Leaflets fold and flower clusters drop early."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 compost and 1 sand, in a drum at least 35 cm wide. The day after the first watering, push a finger 3 cm in: damp is right, but sticky mud on your finger means the soil holds too much water and needs more sand.",
+   "why": "Tecoma is not fussy but rots in soil that holds water.",
+   "mix": "2 garden soil : 1 compost : 1 sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 3 cm of soil every month and check the holes after each storm. Puddles that linger mean the soil needs air.",
+   "why": "Air in the soil keeps the fast-growing roots healthy in a drum."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to October with a handful of compost or neem khali (the cake left after pressing neem seed for oil).",
+   "why": "A steady feed supports its fast growth and long flowering season.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Cut every branch back by half in February. Through summer, snip off the long green seed pods as they form.",
+   "why": "Removing pods stops the plant spending energy on seed instead of flowers.",
+   "months": [
+    2,
+    3,
+    7,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "Move it to a drum 10 cm wider every 2 years in February; when roots poke out of the hole, it is time.",
+   "why": "Tecoma grows fast and quickly fills a small pot with roots.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Sow the papery seeds from dry brown pods in March, 0.5 cm deep, and they sprout in about 10 days. Cuttings of 15 cm also root in monsoon in moist sand.",
+   "why": "Seeds and cuttings both work well for this vigorous shrub.",
+   "methods": [
+    "seed",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "Tie a young plant to a bamboo stake for its first year. Mature shrubs stand on their own after a few prunings.",
+   "why": "A young tecoma grows fast and leans before its stem hardens."
+  },
+  "pests": {
+   "text": "Caterpillars sometimes chew the leaves in monsoon; look under leaves for them and the black droppings below. Pick them off and spray neem oil.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: not on the common toxic lists, but little is known about its effects if eaten.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 6,
+   "firstFruitMonths": 8,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "note": "Flowers within a year from seed and blooms most of the year."
+  }
+ },
+ {
+  "id": "gandharaj",
+  "botanical": "Gardenia jasminoides",
+  "english": "Gandharaj (Gardenia)",
+  "hindi": "गंधराज",
+  "hinglish": [
+   "gandharaj",
+   "gardenia"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "flowering-shrub",
+  "easy": 3,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it morning sun for 4 hours and shade from the afternoon. Too much shade means no buds; too much heat means brown leaves.",
+   "why": "Gandharaj needs light to flower but burns in the harsh afternoon sun.",
+   "need": "part-sun",
+   "ok": [
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger, never letting it go bone dry. Use rainwater or RO reject water if you can, since hard tap water yellows it.",
+   "why": "Gandharaj drops buds when its soil swings between dry and wet.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 5
+   },
+   "overSigns": "Leaves yellow and buds fall before opening.",
+   "underSigns": "Leaf edges brown and buds dry up on the plant."
+  },
+  "soil": {
+   "text": "Mix 1 part garden soil, 1 leaf mould (rotted fallen leaves) and 1 cocopeat, and never add lime or wood ash. Watch each new pair of leaves: if they come in yellow while the veins stay green, hard tap water has made the soil alkaline, and a handful of used tea leaves or leaf mould scratched into the top helps.",
+   "why": "Gardenia cannot take up iron in alkaline soil and its leaves go pale yellow.",
+   "mix": "1 garden soil : 1 leaf mould : 1 cocopeat"
+  },
+  "aeration": {
+   "text": "Loosen the top soil gently every two weeks and flush with water once a month to remove salts.",
+   "why": "Flushing removes the lime from hard tap water that yellows gardenia leaves."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from March to September with vermicompost; give an acid-loving plant feed if leaves are pale.",
+   "why": "Regular feeding with acid in the mix keeps leaves green and buds forming.",
+   "everyWeeks": 3,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Trim lightly right after flowering in July, cutting just above a leaf pair. Do not prune after August.",
+   "why": "Late pruning removes the shoots that carry next year's flower buds.",
+   "months": [
+    7,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "Repot every 2 years in March into fresh acidic mix, keeping the same soil depth on the stem.",
+   "why": "Fresh soil resets the acidity that hard water slowly raises.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Root 10 cm cuttings in moist cocopeat under a plastic cover in monsoon. It takes about 6 weeks.",
+   "why": "Gardenia roots slowly and needs humid air while the roots form.",
+   "methods": [
+    "cutting",
+    "layering"
+   ]
+  },
+  "support": {
+   "text": "No support needed; it grows into a compact shrub under a metre tall in a pot.",
+   "why": "Gardenia grows as a dense rounded bush with stiff branches."
+  },
+  "pests": {
+   "text": "Mealybug and aphids gather on buds. Wipe them with soap water and spray neem oil weekly.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Toxic to cats and dogs, causing mild stomach upset. Keep out of reach of children too.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 4,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "note": "A nursery plant may drop buds when it comes home; keep it steady and it will set new ones."
+  }
+ },
+ {
+  "id": "chandni",
+  "botanical": "Tabernaemontana divaricata",
+  "english": "Chandni (Crepe jasmine)",
+  "hindi": "चांदनी",
+  "hinglish": [
+   "chandni",
+   "tagar",
+   "crepe jasmine"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "flowering-shrub",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Four to 6 hours of sun gives the most flowers; on an east balcony with only morning sun it still flowers, a little less. If the gaps between leaf pairs grow long and the stems lean outward, move it to more sun.",
+   "why": "Chandni is forgiving and flowers well even with only a few sunny hours.",
+   "need": "part-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Feel the top 2 cm and water when it is dry: every 1 to 2 days in summer, every 5 to 6 in winter.",
+   "why": "Even moisture keeps the white flowers coming nearly all year round.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 3,
+    "winter": 6
+   },
+   "overSigns": "Leaves turn yellow and drop with wet soil.",
+   "underSigns": "Glossy leaves droop and lose their shine."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 compost and 1 cocopeat, breaking nursery clay into crumbs first. Squeeze a moist fistful: if it crumbles when you open your hand and poke it, the mix is right; if it keeps your fingerprints like plasticine, add more cocopeat.",
+   "why": "Chandni is an easy shrub that grows in most well-drained soils.",
+   "mix": "2 garden soil : 1 compost : 1 cocopeat"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm of soil with a fork every month and keep the drainage hole clear of stones and roots.",
+   "why": "Loose soil helps the roots breathe during the wet monsoon months."
+  },
+  "fertiliser": {
+   "text": "Feed a handful of vermicompost every 4 weeks from March to October, worked into the top soil.",
+   "why": "Light, regular feeding keeps the leaves glossy and the flowers coming.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Trim it in February: shorten long branches by a third and remove branches that cross through the middle.",
+   "why": "Pruning keeps the bush compact and encourages more flowering tips.",
+   "months": [
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "Shift it to a pot 5 cm wider every 2 years in February, when roots circle the bottom of the old one.",
+   "why": "A pot-bound chandni stops growing and flowers less each year.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Root 15 cm cuttings in July in moist soil kept in shade; new leaves after about 4 weeks tell you roots have formed.",
+   "why": "Chandni cuttings root easily and quickly in warm, humid weather.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed; it grows to about 1.5 metres as a rounded shrub.",
+   "why": "Its sturdy stems hold the plant upright on their own."
+  },
+  "pests": {
+   "text": "Look under the leaves for mealybug (white fluff) and whitefly (tiny white insects that fly up when you shake it). Spray soap water, then neem oil weekly for three weeks.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: the milky sap can irritate skin and upset the stomach.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Flowers most of the year in warm months; a cutting blooms in its first season."
+  }
+ }
+]

@@ -1,0 +1,1192 @@
+[
+ {
+  "id": "hibiscus",
+  "botanical": "Hibiscus rosa-sinensis",
+  "english": "Hibiscus",
+  "hindi": "गुड़हल",
+  "hinglish": [
+   "gudhal",
+   "gurhal",
+   "jaswand",
+   "japa",
+   "china rose"
+  ],
+  "aliases": [
+   "hibiskus",
+   "gudhal phool",
+   "joba",
+   "jaba"
+  ],
+  "group": "flowering",
+  "kind": "flowering-shrub",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 5 to 6 hours of direct sun; an east, south or west balcony works. A gudhal in shade grows leaves and drops its buds before they open.",
+   "why": "Each flower lasts one day, so the plant needs steady sun to keep making new buds.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Push a finger 2 cm into the soil and water when it comes out dry, until water runs from the hole. In a Delhi May that is every day, in winter about once a week.",
+   "why": "A thirsty hibiscus answers by dropping its buds, and those buds took weeks to form.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 3,
+    "winter": 6
+   },
+   "overSigns": "Lower leaves turn yellow all over and fall, and the soil smells sour.",
+   "underSigns": "Leaves hang limp by noon and half-formed buds fall to the ground."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 cocopeat and 1 vermicompost, and break nursery clay into crumbs before it goes in. Pour a mug of water on the filled pot: it should sink in within a minute, and if it pools longer, work in another handful of cocopeat.",
+   "why": "Hibiscus roots need air as much as water, and heavy clay stays wet and airless.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Check the drainage hole is open and loosen the top 2 cm of soil with a fork every two weeks. If water pools on top for more than a minute, the soil has packed down.",
+   "why": "Packed soil starves roots of air, and a hibiscus shows that with yellow leaves."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks from March to October: a handful of vermicompost once, a cup of diluted seaweed liquid or banana-peel water the next. Skip heavy urea-type feeds that push only leaves.",
+   "why": "Hibiscus flowers on new growth, and steady light feeding keeps that new growth coming.",
+   "everyWeeks": 2,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Cut every stem back by a third in February, just above a node (the bump where a leaf grows). Snip off weak inner twigs at the same time.",
+   "why": "New shoots from those cuts carry the buds, so a February cut means April flowers.",
+   "months": [
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "Move it to a gamla 5 cm wider every 2 years in February or March, when roots circle the bottom. Water well the day before and keep it in half shade for a week after.",
+   "why": "Fresh soil and room for roots restore flowering on a plant that has slowed down.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Take 15 cm cuttings of firm green stem in June or July, strip the lower leaves and push them 5 cm into wet sand or cocopeat. Keep them in shade; roots come in about 4 weeks.",
+   "why": "Monsoon humidity keeps cuttings from drying out while they grow their first roots.",
+   "methods": [
+    "cutting",
+    "grafting"
+   ]
+  },
+  "support": {
+   "text": "No support needed for a pruned plant. A tall plant on a windy terrace can be tied loosely to a bamboo stick with soft string.",
+   "why": "A loose tie stops the stem rubbing and snapping in strong pre-monsoon winds."
+  },
+  "pests": {
+   "text": "Mealybug (white cotton in the joints) and aphids are the usual trouble. Wipe them off with a cotton bud dipped in soap water, then spray neem oil once a week for three weeks.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "no-known",
+   "text": "Widely grown and its flowers are used in teas, but pet reports are mixed, so keep pets from chewing it.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "A nursery plant flowers within weeks; a fresh cutting takes about 6 months to its first bloom."
+  },
+  "zoneNotes": {
+   "north-plains": "In December and January it may drop leaves in cold fog; cut watering and wait for March."
+  }
+ },
+ {
+  "id": "rose",
+  "botanical": "Rosa chinensis",
+  "english": "Rose",
+  "hindi": "गुलाब",
+  "hinglish": [
+   "gulab",
+   "gulaab",
+   "desi gulab"
+  ],
+  "aliases": [
+   "gulab phool"
+  ],
+  "group": "flowering",
+  "kind": "flowering-shrub",
+  "easy": 3,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Six hours of direct sun is the minimum; a south or west terrace suits it best. With less than that a rose grows long thin stems and few flowers.",
+   "why": "Roses make flowers from stored sugar, and only full sun makes enough of it.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water deeply when the top 3 cm is dry to your finger, at the base, never over the leaves. In April and May that is every day; in December, every 5 days or so.",
+   "why": "Wet leaves in warm air invite black spot, while dry roots stop buds forming.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 5
+   },
+   "overSigns": "Yellow leaves with green veins and a soggy smell from the pot.",
+   "underSigns": "New shoots droop, buds stay small and leaf edges go crisp."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 well-rotted cow dung and 1 vermicompost, plus a fistful of bone meal per pot. Smell the dung first: rotted dung smells of earth, and dung that smells of the cowshed is fresh and burns roots. Squeeze a damp handful of the mix: it should hold together and break when poked; a sticky ball that smears needs a part of sand.",
+   "why": "A rose feeds hard for years in the same pot, so the soil must hold nutrients.",
+   "mix": "2 garden soil : 1 well-rotted cow dung : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Loosen the top soil with a fork every 10 days, keeping 5 cm away from the main stem. Make sure the drainage hole is not blocked by a stone.",
+   "why": "Rose roots rot quickly in waterlogged soil, especially during monsoon weeks."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks from October to April: alternate a handful of vermicompost, a spoon of bone meal and diluted seaweed liquid. Stop in the May heat and in the monsoon.",
+   "why": "The flowering season in the plains is winter, so that is when food turns into buds.",
+   "everyWeeks": 2,
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "pruning": {
+   "text": "Do the hard prune in the second week of October: cut each stem back to 3 or 4 outward-facing buds and remove dead or thin wood. Through the season, cut every faded flower down to the first five-leaf set.",
+   "why": "Pruning in October times the new growth to bloom in the cool months of December to March.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "Repot in October, just before pruning, into a 30 cm gamla once the roots fill the old one. Shake off old soil gently and replace a third of it.",
+   "why": "Moving it before the growth flush lets new roots settle before buds open.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Cut 20 cm pencil-thick stems after the October prune, dip the base in honey and plant 8 cm deep in sand. Desi gulab roots easily; hybrid roses from nurseries are grafted (a bud of the fancy rose joined onto a hardy root) and rarely root well from cuttings.",
+   "why": "Knowing whether your rose is grafted explains why some cuttings never take.",
+   "methods": [
+    "cutting",
+    "grafting"
+   ]
+  },
+  "support": {
+   "text": "Bush roses need no support. Climbing roses need a trellis and soft ties every 30 cm, with canes trained sideways.",
+   "why": "Sideways canes make many flowering shoots, while upright canes flower only at the tip."
+  },
+  "pests": {
+   "text": "Black spot, aphids on buds and dieback (stems blackening down from a cut) are common. Pick off spotted leaves, spray neem oil weekly and seal big pruning cuts with a dab of paste; if dieback spreads, growers use a copper fungicide.",
+   "chemical": true
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity, but the thorns cut, so keep small children's hands away when pruning.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": "A grafted nursery rose flowers in its first winter; from a cutting, give it a full year."
+  },
+  "zoneNotes": {
+   "north-plains": "Summer at 45°C slows it to a near stop; move the pot where it gets afternoon shade from May to June."
+  }
+ },
+ {
+  "id": "mogra",
+  "botanical": "Jasminum sambac",
+  "english": "Mogra (Arabian jasmine)",
+  "hindi": "मोगरा",
+  "hinglish": [
+   "mogra",
+   "bela",
+   "mallige",
+   "motia"
+  ],
+  "aliases": [
+   "mogara",
+   "mograa"
+  ],
+  "group": "flowering",
+  "kind": "flowering-shrub",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Mogra wants 6 hours of direct sun in summer for a pot full of buds. In shade it stays green and sends out few flowers.",
+   "why": "Bud numbers rise with sun hours, so the sunniest corner gives the most flowers.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm feels dry; from April to June that is daily, often morning and evening on a west balcony. In winter water every 6 to 8 days.",
+   "why": "Buds form in the hottest months, and drought then means a summer with no scent.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 3,
+    "winter": 7
+   },
+   "overSigns": "Leaves yellow from the bottom and new tips blacken.",
+   "underSigns": "Buds fall closed and leaves curl inward at midday."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 cocopeat and 1 rotted cow dung, and crumble every lump of nursery clay between your fingers. A good mogra mix looks like coarse cake crumbs; if a mug of water still stands on top after a minute, add more cocopeat.",
+   "why": "Mogra roots spread fine and shallow and suffocate in sticky clay soil.",
+   "mix": "2 garden soil : 1 cocopeat : 1 cow dung manure"
+  },
+  "aeration": {
+   "text": "Fork the top 2 cm of soil every two weeks and remove fallen leaves from the surface. A white crust on top means hard tap water salts have built up: flush the pot with three jugs of water.",
+   "why": "Salt build-up from hard water burns fine roots and browns the leaf tips."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from March to September with a handful of vermicompost or neem khali mixed into the top soil. A spoon of bone meal in March helps buds.",
+   "why": "Feeding in spring prepares the plant to flower through the long summer.",
+   "everyWeeks": 3,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut it back hard in late February: shorten every branch by half and remove dry twigs. Pinch the tips once more in April.",
+   "why": "Mogra flowers at the tips of new shoots, so more cuts mean more tips.",
+   "months": [
+    2,
+    4
+   ]
+  },
+  "repotting": {
+   "text": "Shift it to a gamla 5 cm wider every 2 years in February after pruning. Do not use a pot so big that soil stays wet for days.",
+   "why": "Too much wet soil around a small root ball is the usual cause of root rot.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Layering is the easy way: bend a low branch into a small pot of soil in July, pin it down with a bent wire and cut it free after 6 weeks. Cuttings of 15 cm also root in monsoon in moist sand.",
+   "why": "A layered branch keeps feeding from the mother plant until its own roots grow.",
+   "methods": [
+    "layering",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed for the bush form. Long arching shoots can be tied to a short bamboo stick or cut back.",
+   "why": "A compact, tied bush catches more sun on every branch and flowers more."
+  },
+  "pests": {
+   "text": "Watch for bud worm (small holes in buds) and mealybug. Pick off holed buds and drop them in soap water, and spray neem oil every 10 days from April.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; true jasmines are on the common non-toxic lists for cats and dogs.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "note": "A nursery mogra flowers the first summer; it slows in winter and that is normal."
+  }
+ },
+ {
+  "id": "chameli",
+  "botanical": "Jasminum grandiflorum",
+  "english": "Chameli (Jasmine)",
+  "hindi": "चमेली",
+  "hinglish": [
+   "chameli",
+   "jasmine",
+   "jai"
+  ],
+  "aliases": [
+   "chamely",
+   "jasmin"
+  ],
+  "group": "flowering",
+  "kind": "climber",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 4 to 6 hours of direct sun; morning sun with a little afternoon shade is ideal. More shade means leaves and almost no flowers.",
+   "why": "Chameli flowers on side shoots that only form when sun reaches the whole vine.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Feel the soil 3 cm down and water when dry. In summer that is every 1 to 2 days; in winter every week or so, as growth slows.",
+   "why": "Steady moisture keeps the vine growing, but a soggy pot rots its roots fast.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 4,
+    "autumn": 4,
+    "winter": 7
+   },
+   "overSigns": "Older leaves go pale yellow and drop in clusters.",
+   "underSigns": "Thin new shoots wilt and leaflets fold together in the afternoon."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 coarse sand and 1 vermicompost. Rub a pinch of the sand between your fingers first: river sand feels gritty, while fine silt feels smooth and packs down like clay. After potting, a mug of water should vanish in under 30 seconds.",
+   "why": "Free drainage suits this hill jasmine, which hates standing water around its roots.",
+   "mix": "2 garden soil : 1 coarse sand : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Poke a few holes 5 cm deep around the pot edge with a stick each month and keep the drain hole clear. Water that stays on top means the soil has packed.",
+   "why": "Air pockets in the soil keep a climber's large root system healthy."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from February to October with vermicompost or a cup of diluted seaweed liquid. Add a spoon of bone meal before flowering in March.",
+   "why": "A vine this size uses a lot of food to grow and bud each season.",
+   "everyWeeks": 3,
+   "months": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Thin out tangled stems and cut the rest back by a third right after the main flowering ends, around October. Remove dead wood in February.",
+   "why": "Cutting right after bloom gives new shoots a full season to ripen and bud.",
+   "months": [
+    2,
+    10,
+    11
+   ]
+  },
+  "repotting": {
+   "text": "Move to a 30 cm pot or larger every 2 years in February, before the spring growth starts.",
+   "why": "A cramped climber stops making the long new shoots that carry its flowers.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Take 15 cm semi-hard cuttings in July, with two nodes (the bumps where leaves grow), and root them in moist cocopeat. Layering a long stem into a side pot also works well.",
+   "why": "Semi-hard stems hold enough food to survive until the new roots form.",
+   "methods": [
+    "cutting",
+    "layering"
+   ]
+  },
+  "support": {
+   "text": "Give it a trellis, a railing or strings to climb, at least 1.5 metres tall. Tie new shoots loosely in place every few weeks; chameli scrambles rather than twining tightly.",
+   "why": "Without ties the stems sprawl, tangle and shade each other out of flowering."
+  },
+  "pests": {
+   "text": "Leaf-rolling caterpillars and mealybug appear in summer. Pull open rolled leaves and remove the caterpillar, and spray neem oil every 10 days if mealybug returns.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; true jasmines are on the common non-toxic lists.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 6,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "A young chameli may spend its first year climbing; heavy flowering usually starts in the second."
+  }
+ },
+ {
+  "id": "raat-ki-rani",
+  "botanical": "Cestrum nocturnum",
+  "english": "Raat ki rani (Night jasmine)",
+  "hindi": "रात की रानी",
+  "hinglish": [
+   "raat ki rani",
+   "rat ki rani",
+   "night queen"
+  ],
+  "aliases": [
+   "raatrani",
+   "raat rani"
+  ],
+  "group": "flowering",
+  "kind": "flowering-shrub",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "It flowers best with 4 to 6 hours of direct sun but grows in half shade. In deep shade the branches stretch with long gaps between leaves and flowers come rarely. Keep it away from a bedroom window if strong scent bothers anyone.",
+   "why": "Sun-fed plants make several flushes of night-scented flowers a year.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 to 3 cm is dry to your finger. In May that is daily; in January about every 6 days.",
+   "why": "This fast grower wilts dramatically when dry, and repeated wilting cuts the next flush.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 3,
+    "winter": 6
+   },
+   "overSigns": "Leaves turn yellow and drop while the soil still feels wet.",
+   "underSigns": "Whole branches droop by afternoon and leaves look papery."
+  },
+  "soil": {
+   "text": "It is not fussy: 2 parts garden soil, 1 cocopeat and 1 compost does the job. The one thing to check is drainage: water the new pot and look under it after ten minutes; if it is still dripping slowly and the top is muddy, the clay is too heavy, so mix in more cocopeat.",
+   "why": "Raat ki rani tolerates most soils as long as water drains out of the pot.",
+   "mix": "2 garden soil : 1 cocopeat : 1 compost"
+  },
+  "aeration": {
+   "text": "Scratch the top soil every two weeks and check that water drains within a minute. Lift the pot onto two bricks in the monsoon so the hole is never blocked.",
+   "why": "A raised pot drains freely even during weeks of daily monsoon rain."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to October with vermicompost or neem khali. Too much rich food gives a jungle of leaves and fewer flowers.",
+   "why": "A lightly fed plant puts more of its energy into flowering than into leaves.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Cut it back by half after each flush, the main cut in February and a lighter one in September. It grows 1 metre in a season if left alone.",
+   "why": "New shoots after a cut carry the next round of night flowers.",
+   "months": [
+    2,
+    6,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Repot every 2 years in February into a gamla 5 cm wider, or root-prune it and return it to the same pot.",
+   "why": "Pruning the roots lets you keep a fast grower in one pot for years.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Push 15 cm cuttings into moist soil in June or July; most root in 3 weeks. Self-sown seedlings from berries also appear.",
+   "why": "It roots so easily that cuttings are the quickest way to a flowering plant.",
+   "methods": [
+    "cutting",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Tie the main stem to a stake for the first year, as young plants grow leggy and lean. Older, pruned plants stand on their own.",
+   "why": "A staked young plant grows a straight trunk that later holds its own weight."
+  },
+  "pests": {
+   "text": "Whitefly and mealybug are common. Spray soap water on the undersides of leaves, then neem oil weekly for a month.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic: leaves and berries are poisonous to people and pets. Keep the berries out of reach and remove them if children play near it.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 4,
+   "firstFruitMonths": 6,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Flowers come in flushes every few weeks in summer; between flushes it rests."
+  }
+ },
+ {
+  "id": "parijat",
+  "botanical": "Nyctanthes arbor-tristis",
+  "english": "Parijat (Harsingar)",
+  "hindi": "पारिजात",
+  "hinglish": [
+   "parijat",
+   "harsingar",
+   "shiuli",
+   "night flowering jasmine"
+  ],
+  "aliases": [
+   "parijaat",
+   "harshringar"
+  ],
+  "group": "flowering",
+  "kind": "flowering-shrub",
+  "easy": 2,
+  "where": [
+   "terrace"
+  ],
+  "light": {
+   "text": "Plant it where it gets 6 hours of direct sun. It is a small tree, so a terrace or large drum suits it better than a small balcony. Branches that lean hard to one side are reaching for light, and that side will carry most of the flowers.",
+   "why": "Parijat sets buds for autumn only after a summer of full sun on its leaves.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm feels dry: every 2 days in summer, once a week in winter when the plant is half bare.",
+   "why": "Its deep roots dislike constant wetness, but a dry summer weakens the autumn bloom.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 4,
+    "autumn": 4,
+    "winter": 8
+   },
+   "overSigns": "Leaves yellow in patches and the soil smells stale.",
+   "underSigns": "Rough leaves droop and turn brown at the edges."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 coarse sand and 1 compost, with a layer of broken brick over the drainage hole. Water the filled drum once: water should start running out of the bottom within a minute, and if it takes longer the soil needs more sand.",
+   "why": "This hardy tree grows wild in dry forests and hates waterlogged roots.",
+   "mix": "2 garden soil : 1 coarse sand : 1 compost"
+  },
+  "aeration": {
+   "text": "Keep the drainage hole open and loosen the top soil once a month. If the pot stays heavy two days after watering, the soil is compacted.",
+   "why": "Compacted soil in a big drum stays wet for days and rots the root base."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to August with vermicompost or neem khali, then stop.",
+   "why": "Stopping in late summer lets the branches ripen and set autumn buds.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "pruning": {
+   "text": "Shape it in February, removing crossing and dead branches and shortening long ones by a third. Do not prune after June.",
+   "why": "A late cut removes the shoots that would have flowered from August onward.",
+   "months": [
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "Move to a bigger drum every 2 to 3 years in February. Its final home should be at least 45 cm wide.",
+   "why": "A small tree needs a deep, wide root run to stay healthy for years.",
+   "everyMonths": 30
+  },
+  "propagation": {
+   "text": "Sow the flat seeds from fallen fruit in June, 1 cm deep. Cuttings of 20 cm also root in monsoon, and layering a low branch works.",
+   "why": "Monsoon sowing gives seedlings warm, moist months to establish before winter.",
+   "methods": [
+    "seed",
+    "cutting",
+    "layering"
+   ]
+  },
+  "support": {
+   "text": "Stake a young tree to a strong bamboo for its first two years. Older trees stand without support.",
+   "why": "A staked sapling grows a straight trunk that holds up in wind."
+  },
+  "pests": {
+   "text": "Caterpillars sometimes strip leaves in monsoon. Pick them off by hand and spray neem oil on the leaves.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: widely used in home remedies, but its leaves are bitter and large amounts are not advised for children or pets.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 18,
+   "firstFruitMonths": 20,
+   "bloomMonths": [
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "note": "The orange-stemmed flowers open at night and fall by dawn; a young plant may take two years to start."
+  }
+ },
+ {
+  "id": "madhumalti",
+  "botanical": "Combretum indicum",
+  "english": "Madhumalti (Rangoon creeper)",
+  "hindi": "मधुमालती",
+  "hinglish": [
+   "madhumalti",
+   "rangoon creeper"
+  ],
+  "aliases": [
+   "madhu malti",
+   "madhumalati"
+  ],
+  "group": "flowering",
+  "kind": "climber",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Five or more hours of direct sun gives the big hanging bunches. In half shade it grows but flowers less.",
+   "why": "A sun-fed vine makes flower clusters at every branch tip through summer.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Check 3 cm down and water when it is dry: every day in May and June, every week in winter.",
+   "why": "A climber this large loses a lot of water through its leaves on hot days.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 3,
+    "winter": 7
+   },
+   "overSigns": "Many yellow leaves fall at once even in summer.",
+   "underSigns": "Young shoots hang down and the flower clusters wilt early."
+  },
+  "soil": {
+   "text": "Use 2 parts garden soil, 1 compost and 1 cocopeat in a pot at least 35 cm deep. Squeeze a damp fistful: it should hold its shape and fall apart when tapped, and if it stays a hard lump, add another part of cocopeat.",
+   "why": "A deep root run lets this vigorous climber grow to a full balcony screen.",
+   "mix": "2 garden soil : 1 compost : 1 cocopeat"
+  },
+  "aeration": {
+   "text": "Loosen the top soil once a month and add a fresh layer of compost. If water runs off the side, poke holes with a stick.",
+   "why": "Water that runs off never reaches the deep roots of a big climber."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from March to September with vermicompost or neem khali.",
+   "why": "Each summer it grows metres of new stem, and those stems need food to flower.",
+   "everyWeeks": 3,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut it back hard in February, removing a third of the old wood. Trim wild shoots in summer to keep it in place.",
+   "why": "Flowers appear on new shoots, so a February cut sets up a full summer of bunches.",
+   "months": [
+    2,
+    6,
+    7
+   ]
+  },
+  "repotting": {
+   "text": "Repot or top-dress every 2 years in February; once it is in a large drum, replace the top 5 cm of soil instead.",
+   "why": "Fresh top soil feeds a climber that is too big to move without damage.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Take 20 cm cuttings in monsoon, or layer a long stem into a pot on the ground. Suckers from the base can be dug up with roots.",
+   "why": "Suckers and layers already have roots, so they rarely fail.",
+   "methods": [
+    "cutting",
+    "layering"
+   ]
+  },
+  "support": {
+   "text": "It needs a strong trellis, grill or railing at least 2 metres tall. Wind young stems around the support and tie them loosely.",
+   "why": "A mature madhumalti is heavy, and a weak frame will bend under it."
+  },
+  "pests": {
+   "text": "Aphids and mealybug cluster on new shoots. Hose them off and spray neem oil weekly until they are gone.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: the seeds can upset the stomach if eaten.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 6,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Flowers open white and turn pink then red over three days; a new plant takes about a year to cover a grill."
+  }
+ },
+ {
+  "id": "bougainvillea",
+  "botanical": "Bougainvillea glabra",
+  "english": "Bougainvillea",
+  "hindi": "बोगनवेलिया",
+  "hinglish": [
+   "bougainvillea",
+   "boganvel",
+   "baganvilas",
+   "kagaz ke phool"
+  ],
+  "aliases": [
+   "bouganvillea",
+   "bougainvilla",
+   "bogainvillea",
+   "boganvilla"
+  ],
+  "group": "flowering",
+  "kind": "climber",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it the sunniest spot you have, 6 hours or more. In less sun you get green leaves and no colour.",
+   "why": "The coloured bracts are made only when the plant gets strong sun and some stress.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Let the top 5 cm dry out before watering. In summer that is every 2 to 3 days, in winter every 10 days.",
+   "why": "Slight dryness between waterings is what pushes bougainvillea into colour.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 5,
+    "autumn": 4,
+    "winter": 10
+   },
+   "overSigns": "Lots of green leaves, no bracts and yellow lower leaves.",
+   "underSigns": "Leaves drop suddenly and the bracts dry on the stem."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 coarse sand and 1 compost, and leave out cow dung and extra manure. The mix should feel gritty when rubbed between thumb and finger, and a mug of water should drain through it within 30 seconds.",
+   "why": "Rich soil makes leaves and long stems instead of the colour you want.",
+   "mix": "2 garden soil : 1 coarse sand : 1 compost"
+  },
+  "aeration": {
+   "text": "Keep the drainage hole wide and clear and loosen the top soil once a month. A pot that stays wet for a day after watering needs more grit.",
+   "why": "Bougainvillea roots rot in wet soil faster than almost any other balcony plant."
+  },
+  "fertiliser": {
+   "text": "Feed lightly every 4 weeks from February to October with a spoon of bone meal or banana-peel water. Avoid high-nitrogen feeds like urea or fresh dung.",
+   "why": "Phosphorus and potash push the bracts, while nitrogen only pushes leaves.",
+   "everyWeeks": 4,
+   "months": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Cut back hard after each flush of colour, shortening stems by half; the main cut is in February. Wear gloves for the thorns.",
+   "why": "Every new shoot after a cut ends in a cluster of bracts.",
+   "months": [
+    2,
+    6,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Repot only when roots come out of the hole, every 2 to 3 years, in February. Do not break the root ball.",
+   "why": "Its roots are brittle, and broken roots set flowering back by months.",
+   "everyMonths": 30
+  },
+  "propagation": {
+   "text": "Take 20 cm hardwood cuttings in February or July and plant them in sand. Fancy colours at nurseries are often grafted or air-layered.",
+   "why": "Hardwood cuttings root best when the weather is warm and moist.",
+   "methods": [
+    "cutting",
+    "layering",
+    "grafting"
+   ]
+  },
+  "support": {
+   "text": "Grow it as a bush with pruning, or give it a strong frame and tie the canes as they grow. Its thorns hook on but do not climb by themselves.",
+   "why": "Without ties the long canes flop and break in the first storm."
+  },
+  "pests": {
+   "text": "Usually trouble-free; caterpillars and aphids sometimes eat young leaves. Pick off caterpillars and spray neem oil on shoots.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: the sap can irritate skin and the thorns scratch, so wear gloves.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 4,
+   "bloomMonths": [
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "note": "A nursery plant in colour often turns green at home; give it more sun, less water and wait one season."
+  },
+  "zoneNotes": {
+   "coastal-humid": "In constant humidity water less often and use extra grit; it colours best in drier months."
+  }
+ },
+ {
+  "id": "marigold",
+  "botanical": "Tagetes erecta",
+  "english": "Marigold",
+  "hindi": "गेंदा",
+  "hinglish": [
+   "genda",
+   "gainda",
+   "marigold"
+  ],
+  "aliases": [
+   "marigol",
+   "marygold",
+   "genda phool",
+   "gende ka phool"
+  ],
+  "group": "flowering",
+  "kind": "seasonal",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 6 hours of direct sun; in shade the stems stretch and the heads stay small.",
+   "why": "Genda makes big orange heads only in strong light on a sunny balcony.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger, at the base. In October that is every 2 days; in December every 4 to 5.",
+   "why": "Wet leaves and stems invite rot, while dry roots shrink the flower heads.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 5
+   },
+   "overSigns": "Stem turns black at the soil and the plant collapses.",
+   "underSigns": "Lower leaves go brown and crisp and flowers fade early."
+  },
+  "soil": {
+   "text": "Plain garden soil does the job: 2 parts soil to 1 compost, with the hard nursery lumps broken to crumbs. Push a finger into the filled pot: if it goes 3 cm down without a hard push, the soil is loose enough for genda roots.",
+   "why": "Marigold is a hardy annual that flowers well even in poor, lean soil.",
+   "mix": "2 garden soil : 1 compost"
+  },
+  "aeration": {
+   "text": "Scratch the soil surface every week with a fork and keep the drain hole free. Water standing on top means the soil needs loosening.",
+   "why": "Loose top soil stops the stem base staying wet and rotting."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks with a handful of vermicompost once buds appear. Too much feeding gives tall leafy plants.",
+   "why": "A light feed at bud time keeps the flower heads big all season.",
+   "everyWeeks": 3,
+   "months": [
+    9,
+    10,
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "pruning": {
+   "text": "Pinch the growing tip when the plant is 15 cm tall, and remove faded flowers every few days.",
+   "why": "Pinching makes side branches, and deadheading keeps new buds coming for months.",
+   "months": [
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: move seedlings from the tray to their final 20 cm pot when they have four true leaves, and pull the plant out when it finishes after the March heat.",
+   "why": "Marigold lives one season, so it needs only a single move to its final pot.",
+   "everyMonths": 6
+  },
+  "propagation": {
+   "text": "Sow seeds from dried flower heads 0.5 cm deep in August to October for winter flowers, or January for spring. They sprout in 5 to 7 days.",
+   "why": "Saved seed from your own flowers gives a free crop each season.",
+   "methods": [
+    "seed",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "Tall African types can flop; push a thin stick in beside the stem and tie loosely once flowers open. Short French types need no support.",
+   "why": "Heavy flower heads bend the stem after rain or watering from above."
+  },
+  "pests": {
+   "text": "Red spider mites (fine webbing and speckled leaves) come in dry weather. Spray the undersides with water every morning and use neem oil weekly.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: the sap can irritate skin, and chewing the plant can upset pets' stomachs.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "note": "About 60 days from seed to first flower; a winter sowing lasts until the March heat."
+  }
+ },
+ {
+  "id": "chrysanthemum",
+  "botanical": "Chrysanthemum morifolium",
+  "english": "Chrysanthemum",
+  "hindi": "गुलदाउदी",
+  "hinglish": [
+   "guldaudi",
+   "sevanti",
+   "shevanti",
+   "mums"
+  ],
+  "aliases": [
+   "chrysanthimum",
+   "krisanthemum",
+   "guldawdi"
+  ],
+  "group": "flowering",
+  "kind": "seasonal",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Keep it in 5 hours of direct sun from August onward. It flowers when the nights grow long, so avoid a street light or a bright window that lights it at night.",
+   "why": "Guldaudi times its buds by night length, and stray light at night delays flowering.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry. In September every 2 days; in December every 3 to 4.",
+   "why": "Buds wither if the pot dries out completely while they are forming.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Lower leaves turn yellow and black and the base gets soft.",
+   "underSigns": "Leaves and buds droop and lower leaves dry brown."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 vermicompost and 1 cocopeat, and fill the pot to 2 cm below the rim so there is room for water. Squeeze a damp fistful: it should hold together, then break apart when you poke it; a hard, shiny ball means too much clay, so add more cocopeat.",
+   "why": "Big chrysanthemum blooms need steady food and a root zone that drains well.",
+   "mix": "2 garden soil : 1 vermicompost : 1 cocopeat"
+  },
+  "aeration": {
+   "text": "Loosen the top soil weekly in the growing months and keep the hole clear. Do not let the pot stand in a tray of water.",
+   "why": "Roots that sit in water rot just as the plant needs them for flowering."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks from August until buds show colour, with vermicompost and diluted seaweed liquid. Stop once flowers open.",
+   "why": "Feeding during bud growth decides how big and how many the flowers will be.",
+   "everyWeeks": 2,
+   "months": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  "pruning": {
+   "text": "Pinch the tips every 3 weeks from June to the end of August, then stop. For large blooms keep one bud per stem and remove side buds.",
+   "why": "Pinching builds a bushy plant, and stopping in late August leaves time for buds.",
+   "months": [
+    6,
+    7,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "After flowering, cut it down to 10 cm and in February split the clump into rooted pieces, each in its own 20 cm pot.",
+   "why": "A divided plant gives fresh, vigorous shoots for the next winter.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Root 8 cm tip cuttings in cocopeat from March to June, or divide the old clump in February. Rooted suckers grow faster than cuttings.",
+   "why": "New plants from cuttings flower better than the tired old clump.",
+   "methods": [
+    "cutting",
+    "division"
+   ]
+  },
+  "support": {
+   "text": "Large-flowered types need a thin stake and soft ties on each main stem by September. Small button types stand on their own.",
+   "why": "Big flower heads snap stems in wind or rain without a stake."
+  },
+  "pests": {
+   "text": "Aphids on buds and leaf miners (pale tunnels in leaves) are common. Pinch off mined leaves and spray neem oil weekly.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Toxic to cats and dogs, causing vomiting and skin irritation. Keep out of reach of children too.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 5,
+   "bloomMonths": [
+    10,
+    11,
+    12
+   ],
+   "note": "Bought in flower it lasts 4 to 6 weeks; kept and cut back, it flowers again next November."
+  }
+ }
+]

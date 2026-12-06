@@ -1,0 +1,1127 @@
+[
+ {
+  "id": "dianthus",
+  "botanical": "Dianthus chinensis",
+  "english": "Dianthus (Pinks)",
+  "hindi": "डायन्थस",
+  "hinglish": [
+   "dianthus",
+   "pinks"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "seasonal",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 5 hours of direct winter sun. In a shaded spot the stems stretch and the frilly flowers come in ones and twos.",
+   "why": "Dianthus builds its flower clusters only when the cool-season sun reaches it daily.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger, at the soil and not over the crown. That is every 2 to 3 days from November to February.",
+   "why": "Water trapped in the dense centre of the plant rots it from the middle.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "The centre of the clump turns brown and mushy.",
+   "underSigns": "Grey-green leaves go limp and the flower stems bend."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 sand and 1 compost, with a spoonful of crushed eggshell per pot. Pour a mug of water on it: it should be gone in under 20 seconds, and if the top stays wet for hours the crowns can rot.",
+   "why": "Dianthus is one of the few plants that likes the slightly alkaline soil hard water gives.",
+   "mix": "2 garden soil : 1 sand : 1 compost"
+  },
+  "aeration": {
+   "text": "Keep the soil surface loose and free of fallen petals, and check the drainage hole is open. Do not pile compost against the stems.",
+   "why": "Wet mulch against the stems is the usual start of crown rot in dianthus."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from November to February with diluted seaweed liquid or a spoon of vermicompost.",
+   "why": "A light, regular feed carries the plant through three months of flowering.",
+   "everyWeeks": 3,
+   "months": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "pruning": {
+   "text": "Shear off finished flower clusters down to the leaves with scissors every two weeks.",
+   "why": "Removing spent clusters brings a fresh flush within three to four weeks.",
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: plant seedlings once into a 15 to 20 cm pot or a long window box, 15 cm apart, and pull them out when the heat comes.",
+   "why": "A seasonal clump needs just one move into its flowering pot.",
+   "everyMonths": 6
+  },
+  "propagation": {
+   "text": "Sow seed in a tray in September to October, barely covered, and move seedlings at four leaves. Side shoots of 5 cm also root in moist sand in winter.",
+   "why": "Seed sown as the heat breaks gives sturdy plants by the cool months.",
+   "methods": [
+    "seed",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed; it stays under 30 cm.",
+   "why": "Its short, wiry stems carry the small flowers without bending."
+  },
+  "pests": {
+   "text": "Aphids on buds and crown rot in wet pots. Rub off aphids or spray soap water, and let the pot dry more between waterings.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Toxic to cats and dogs, causing mild stomach upset and skin irritation. Keep out of reach of children too.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": "A winter seasonal that flowers about three months after sowing; some plants survive summer in shade and return."
+  }
+ },
+ {
+  "id": "gerbera",
+  "botanical": "Gerbera jamesonii",
+  "english": "Gerbera",
+  "hindi": "जरबेरा",
+  "hinglish": [
+   "gerbera"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "seasonal",
+  "easy": 3,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 4 to 5 hours of morning sun, with shade after noon from March onward. Too little sun shows as long, floppy leaves and no new buds; too much shows as leaves that droop flat by midday.",
+   "why": "Gerbera needs sun to flower but its broad leaves wilt in the hottest hours.",
+   "need": "part-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water at the pot edge, never into the centre, when the top 2 cm is dry to your finger. In March that is every 2 days.",
+   "why": "Water sitting in the crown, where the leaves meet, rots a gerbera within days.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 3,
+    "winter": 5
+   },
+   "overSigns": "The crown goes soft and brown and new leaves wilt.",
+   "underSigns": "Leaves lie flat and flower stems droop over the pot edge."
+  },
+  "soil": {
+   "text": "Mix equal parts garden soil, cocopeat and vermicompost, and set the plant so its crown (the point where the leaves meet the roots) sits 1 cm above the soil. Look again after the first watering: if soil has washed over the crown, scrape it back with a finger.",
+   "why": "A buried crown stays wet and is the most common reason gerberas die at home.",
+   "mix": "1 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Use a pot with a large hole, keep the soil loose and never leave water standing in the tray. Lift the leaves to check that the crown is dry.",
+   "why": "Free drainage and a dry crown are what keep a gerbera alive past its first month."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks from October to March with diluted seaweed liquid or a liquid feed high in potash.",
+   "why": "Potash supports the long flower stems and their large heads.",
+   "everyWeeks": 2,
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "pruning": {
+   "text": "Pull off old flower stems at the base with a twist, and remove yellow outer leaves.",
+   "why": "Clearing old stems and leaves lets air reach the crown and new buds form.",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "repotting": {
+   "text": "Move a nursery plant once into a 20 cm pot after flowering, keeping the crown at the same height.",
+   "why": "A crowded nursery bag dries out fast and starves the plant of food.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Divide a big clump in February: lift it, split it so each piece has roots and a crown, and pot them separately. Seed is slow and colours vary.",
+   "why": "Division gives the same colour as the parent, which seed does not.",
+   "methods": [
+    "division",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed; the flower stems stand on their own.",
+   "why": "Gerbera stems are stiff and short enough to hold their heads up."
+  },
+  "pests": {
+   "text": "Whitefly, aphids and leaf miners (white trails inside leaves) are common. Pick off mined leaves and spray neem oil under the leaves weekly.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; gerberas are on the common non-toxic lists for cats and dogs.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": "A nursery gerbera in bloom often stops at home; with a dry crown and morning sun, new buds come in 4 to 6 weeks."
+  }
+ },
+ {
+  "id": "rain-lily",
+  "botanical": "Zephyranthes rosea",
+  "english": "Rain lily",
+  "hindi": "रेन लिली",
+  "hinglish": [
+   "rain lily",
+   "zephyranthes"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "bulb",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 4 to 6 hours of sun; it also flowers with only morning sun. If the leaves flop over and the pot skips its flush after the first rains, it needs a brighter spot.",
+   "why": "The bulbs store food from sunny months to flower after the first rains.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry: every 2 to 3 days in summer. In winter, when leaves thin, water once in 2 weeks.",
+   "why": "Rain lilies flower after a dry spell followed by a heavy watering.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 4,
+    "autumn": 5,
+    "winter": 14
+   },
+   "overSigns": "Bulbs feel soft when you press the soil, and leaves yellow.",
+   "underSigns": "Grass-like leaves flop and their tips go brown."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 sand and 1 compost in a wide, shallow pot. Squeeze a damp handful: it should crumble apart at a touch, and a sticky ball that holds means the small bulbs will sit wet and soften.",
+   "why": "Sandy soil lets the small bulbs dry between waterings and stay firm.",
+   "mix": "2 garden soil : 1 sand : 1 compost"
+  },
+  "aeration": {
+   "text": "Keep the drainage hole clear and loosen only the top 1 cm, as the bulbs sit close to the surface.",
+   "why": "Digging deep breaks the bulbs, while a crust stops rain soaking in."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to September with a little vermicompost or bone meal.",
+   "why": "Feeding during growth builds bulbs strong enough for next year's flowers.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut off faded flowers and dry leaves only; leave green leaves alone.",
+   "why": "Green leaves feed the bulb for next season's flowers.",
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "repotting": {
+   "text": "Lift and split the clump every 2 years in March when the pot is packed with bulbs.",
+   "why": "Crowded bulbs compete for food and flower less each year.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Separate the small bulbs from the clump in March and plant them 3 cm deep, five to a 20 cm pot.",
+   "why": "Each bulb becomes a new clump in about a year.",
+   "methods": [
+    "bulb",
+    "offsets",
+    "division"
+   ]
+  },
+  "support": {
+   "text": "No support needed; the flower stems are short.",
+   "why": "Rain lilies are small plants whose flowers sit just above the leaves."
+  },
+  "pests": {
+   "text": "Mostly pest-free; snails may chew leaves in the monsoon. Pick them off in the evening.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic: the bulbs are poisonous if eaten, as with most lilies of this family. Keep away from children and pets that dig.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "note": "Flowers come in waves two or three days after rain or a deep watering following a dry spell."
+  }
+ },
+ {
+  "id": "amaryllis",
+  "botanical": "Hippeastrum puniceum",
+  "english": "Amaryllis lily",
+  "hindi": "एमेरिलिस लिली",
+  "hinglish": [
+   "amaryllis",
+   "lily"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "bulb",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 4 to 6 hours of sun; morning sun with afternoon shade is ideal from April. Leaves that grow long, pale and leaning mean the bulb is not getting enough light to flower next year.",
+   "why": "Strong light grows the broad leaves that feed the bulb for next year.",
+   "need": "part-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry. Cut watering to once in 3 weeks from November to January, when the bulb rests.",
+   "why": "A resting bulb kept wet rots, and a dry rest triggers spring flowering.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 4,
+    "autumn": 5,
+    "winter": 21
+   },
+   "overSigns": "The bulb neck goes soft and smells.",
+   "underSigns": "Strap-like leaves flop and their tips dry brown."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 coarse sand and 1 compost, and plant the bulb with its top third above the soil. Press the bulb neck with a finger a week later: it should feel firm and dry, and a soft, damp neck means the mix is too wet.",
+   "why": "A half-buried bulb neck stays dry and does not rot.",
+   "mix": "2 garden soil : 1 coarse sand : 1 compost"
+  },
+  "aeration": {
+   "text": "Use a pot only 5 cm wider than the bulb and keep the hole open. Loosen the top soil monthly, away from the bulb.",
+   "why": "A small pot dries out quickly, which suits a bulb that hates wet feet."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from March to September with bone meal or a potash-rich feed.",
+   "why": "Feeding after flowering refills the bulb for the next season's stalk.",
+   "everyWeeks": 3,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut the flower stalk 5 cm above the bulb once flowers fade; leave the leaves until they yellow.",
+   "why": "The leaves refill the bulb, so cutting them early means no flowers next year.",
+   "months": [
+    4,
+    5,
+    10,
+    11
+   ]
+  },
+  "repotting": {
+   "text": "Repot every 2 to 3 years in October, just before growth.",
+   "why": "Amaryllis flowers best when its roots are slightly crowded.",
+   "everyMonths": 30
+  },
+  "propagation": {
+   "text": "Remove the small side bulbs at repotting and pot them singly; they flower in 2 to 3 years. Seed takes 3 years or more.",
+   "why": "Offsets copy the parent exactly and flower sooner than seed.",
+   "methods": [
+    "offsets",
+    "bulb",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Put a thin stake beside the flower stalk once it is 30 cm tall.",
+   "why": "The tall stalk with four big flowers can tip the pot."
+  },
+  "pests": {
+   "text": "Mealybug hides between the bulb scales and snails chew leaves. Clean bulbs with soap water and pick off snails.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic: the bulb is poisonous to people and pets. Keep it out of reach of children and dogs.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    3,
+    4,
+    5
+   ],
+   "note": "A large bulb flowers in spring; leaves follow, so a pot of leaves in summer is normal."
+  }
+ },
+ {
+  "id": "water-lily",
+  "botanical": "Nymphaea nouchali",
+  "english": "Water lily",
+  "hindi": "कुमुदिनी",
+  "hinglish": [
+   "kumudini",
+   "water lily",
+   "kumud",
+   "nilofar"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "bulb",
+  "easy": 3,
+  "where": [
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 6 hours of direct sun on the water surface; a tub on an open terrace suits it best. With less, the pads crowd the water but buds never rise above it.",
+   "why": "Water lilies open their flowers only when strong sun falls straight on the pads.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "The plant lives under water, so the job is to keep the tub full: check the level each morning and top it up with stored or rain water. The everyDays numbers here are how often a 45 cm tub needs topping up.",
+   "why": "When the level drops, pads are left on dry clay and the plant weakens within days.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 5
+   },
+   "overSigns": "Water turns green and smells, and pads rot into slime.",
+   "underSigns": "Pad edges curl up and dry where they touch air."
+  },
+  "soil": {
+   "text": "Plant the tuber in a pot of heavy garden clay with no cocopeat or compost, and cap it with 2 cm of gravel so the clay stays put. The right clay holds a firm ball when squeezed wet; a light mix floats up and clouds the tub within a day.",
+   "why": "Light mixes float away and rich manure turns the tub water green.",
+   "mix": "1 garden clay"
+  },
+  "aeration": {
+   "text": "Use a pot with no holes, sunk so 10 to 20 cm of water stands above its rim. Lift out rotting pads with your hand each week.",
+   "why": "Rotting leaves foul the water and use up the oxygen the roots need."
+  },
+  "fertiliser": {
+   "text": "Push a cloth pouch with a spoon of bone meal deep into the clay every 4 weeks from March to September.",
+   "why": "Food buried in the clay feeds the roots without turning the water green.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut off yellow pads and finished flowers at the base of their stalk, reaching down into the water.",
+   "why": "Clearing old pads keeps the water clean and makes room for new ones.",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "repotting": {
+   "text": "Lift the pot every 2 years in March, when pads crowd and stand up out of the water, and replant one healthy piece in fresh clay.",
+   "why": "A crowded rhizome makes small leaves standing above the water and few flowers.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Divide the tuber or rhizome (the thick underground stem) in March, keeping a growing point with a small leaf on each piece. Plant each piece in its own pot of clay. Seed works but is slow.",
+   "why": "Each piece with a growing point becomes a new flowering plant in one season.",
+   "methods": [
+    "division",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed; the pads float on long stalks.",
+   "why": "Water lilies float on the surface and need no stakes or ties."
+  },
+  "pests": {
+   "text": "Aphids on pads, snails, and mosquito larvae in still water. Hose aphids into the water, pick out snails, and add two or three small guppy fish to eat the larvae.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: a tub of water is a drowning risk for small children, and pets may chew the pads.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "A potted tuber flowers within a few months of warm weather; it rests and loses pads from December to February."
+  }
+ },
+ {
+  "id": "crown-of-thorns",
+  "botanical": "Euphorbia milii",
+  "english": "Crown of thorns",
+  "hindi": "यूफोर्बिया मिली",
+  "hinglish": [
+   "euphorbia",
+   "crown of thorns"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "succulent",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace",
+   "indoor"
+  ],
+  "light": {
+   "text": "Give it 4 to 6 hours of direct sun; indoors, only a south or west window with sun on the glass works. When it drops leaves and the red bracts stop coming, it is asking for more sun.",
+   "why": "Sun is what keeps the small red bracts coming almost all year.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water only when the soil is dry 3 cm down to your finger: roughly every 4 days in May and every 2 weeks in January. Falling leaves can mean too much or too little, so always feel the soil first.",
+   "why": "Its thick stems store water and rot if the soil stays damp.",
+   "everyDays": {
+    "summer": 3,
+    "monsoon": 6,
+    "autumn": 5,
+    "winter": 14
+   },
+   "overSigns": "Leaves yellow and fall, and the stem base turns soft and dark.",
+   "underSigns": "Leaves drop and stems look thin and wrinkled."
+  },
+  "soil": {
+   "text": "Mix 1 part garden soil, 1 coarse sand and 1 part brick pieces, because nursery clay alone holds far too much water. Water the pot, then push a finger 2 cm in after three summer days: it should come out dry and clean.",
+   "why": "Gritty soil dries fast, which suits this succulent's roots.",
+   "mix": "1 garden soil : 1 coarse sand : 1 brick pieces"
+  },
+  "aeration": {
+   "text": "Keep the drainage hole open and empty any saucer within half an hour of watering. Poke the soil with a chopstick each month; it should come out almost clean.",
+   "why": "Standing water around the pot is how most crown of thorns plants die."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to September with a spoon of vermicompost scratched into the top soil.",
+   "why": "Light feeding is enough for a slow-growing succulent.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Trim long stems in March, wearing gloves and eye care; dip the cut end in cold water to stop the white sap.",
+   "why": "Pruning keeps it compact and each cut makes new flowering tips.",
+   "months": [
+    3,
+    4
+   ]
+  },
+  "repotting": {
+   "text": "Repot every 2 to 3 years in March into a pot 3 cm wider, holding the plant in folded newspaper against the thorns.",
+   "why": "It grows slowly and dislikes being moved too often.",
+   "everyMonths": 30
+  },
+  "propagation": {
+   "text": "Take 10 cm tip cuttings in March to June, rinse the sap off, let them dry in shade for 3 days, then plant in dry sand and water after a week.",
+   "why": "Drying stops the cut end from rotting before roots grow.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed; the stems are stiff, woody and thorny.",
+   "why": "Its woody stems hold the plant upright without any help."
+  },
+  "pests": {
+   "text": "Mealybug hides in the stem joints between thorns. Dab them with a cotton bud dipped in soap water.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic: the milky sap irritates skin and eyes and is poisonous if eaten, and the thorns are sharp. Keep out of reach of children and pets.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "note": "In good sun it flowers on and off all year; in a dim room it stops, and more light brings it back."
+  }
+ },
+ {
+  "id": "poinsettia",
+  "botanical": "Euphorbia pulcherrima",
+  "english": "Poinsettia",
+  "hindi": "पॉइन्सेटिया",
+  "hinglish": [
+   "poinsettia",
+   "lal patta"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "flowering-shrub",
+  "easy": 3,
+  "where": [
+   "balcony",
+   "indoor"
+  ],
+  "light": {
+   "text": "Give it bright light with 4 hours of morning sun. From October it also needs 14 hours of real darkness each night: no tubelight, street light or TV glow. If the top leaves are still green in mid-December, light is reaching it at night.",
+   "why": "The top leaves turn red only after weeks of long, completely dark nights.",
+   "need": "part-sun",
+   "ok": [
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger, then let it drain fully. A light pot is a dry pot; lift it to learn the difference.",
+   "why": "Poinsettias drop leaves if their soil swings between soaking wet and bone dry.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 5
+   },
+   "overSigns": "Lower leaves yellow and drop suddenly while the soil is wet.",
+   "underSigns": "Leaves wilt and the red bracts fall off."
+  },
+  "soil": {
+   "text": "Mix 1 part garden soil, 1 cocopeat and 1 compost when you repot, because the nursery pot of pure cocopeat dries out in a day. Lift the pot just after watering and again two days later: a clear drop in weight tells you it drains and dries at the right pace.",
+   "why": "Poinsettia roots rot quickly in heavy, wet soil.",
+   "mix": "1 garden soil : 1 cocopeat : 1 compost"
+  },
+  "aeration": {
+   "text": "Take off the shiny foil or plastic sleeve from a nursery pot the day you bring it home, so water can drain out of the hole.",
+   "why": "Foil wrappers trap water at the bottom and rot the roots within weeks."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from April to September with vermicompost or seaweed liquid; stop once the bracts colour.",
+   "why": "Feeding during the growing months builds a strong plant for its winter show.",
+   "everyWeeks": 3,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "When the red fades in March, cut each stem back to 15 cm. Pinch the new tips every month until the end of August.",
+   "why": "Pruning and pinching make a bushy plant with many coloured tips.",
+   "months": [
+    3,
+    6,
+    7,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "Repot in April, after the cut-back, into a pot 5 cm wider.",
+   "why": "Repotting after the winter display gives room for summer growth.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Take 10 cm tip cuttings in June or July, let the sap stop, and root them in moist cocopeat under a plastic bag in shade.",
+   "why": "Cuttings taken in summer root in time to colour by winter.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed for a pruned pot plant; tall unpruned plants can be tied to a thin stick.",
+   "why": "Pruned poinsettias stay compact and stand on their own."
+  },
+  "pests": {
+   "text": "Whitefly gathers under the leaves; shake the plant and they fly up. Spray soap water under the leaves every 5 days for three weeks.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Toxic to cats and dogs, though usually mild; the milky sap irritates skin and mouth. Keep out of reach of children.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 10,
+   "bloomMonths": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "note": "The red is coloured leaves, not flowers; getting it back next year depends on dark nights from October."
+  }
+ },
+ {
+  "id": "allamanda",
+  "botanical": "Allamanda cathartica",
+  "english": "Allamanda",
+  "hindi": "अलामांडा",
+  "hinglish": [
+   "allamanda",
+   "golden trumpet"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "climber",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 6 hours of direct sun; a south or west facing grill suits it. In a shady spot it climbs long and bare, with only a few flowers at the tips.",
+   "why": "Allamanda makes many golden trumpet flowers only in strong sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger: daily in May and June, every 6 to 7 days in winter.",
+   "why": "It likes steady moisture in summer but rots in waterlogged soil.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 3,
+    "winter": 7
+   },
+   "overSigns": "Leaves turn yellow and drop in numbers.",
+   "underSigns": "Leaves droop at midday and buds fall unopened."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 compost and 1 cocopeat in a pot at least 30 cm deep. A mug of water poured on top should soak in within a minute; if it pools, loosen the top with a fork now and add cocopeat at the next repot.",
+   "why": "A rich soil supports this vigorous climber's long flowering season.",
+   "mix": "2 garden soil : 1 compost : 1 cocopeat"
+  },
+  "aeration": {
+   "text": "Loosen the top 3 cm monthly with a fork and clear the hole after the monsoon storms.",
+   "why": "Loose soil keeps the climber's roots healthy through the monsoon."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from March to October with vermicompost or neem khali, plus banana-peel water once a month.",
+   "why": "Regular feeding supports the long flowering season of allamanda.",
+   "everyWeeks": 3,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Cut every stem back by half in February, just above a node (the bump where leaves grow). Trim wild shoots in summer.",
+   "why": "Allamanda flowers on new growth, so a February cut boosts flowers.",
+   "months": [
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "Shift it to a pot 5 cm wider every 2 years in February.",
+   "why": "A cramped allamanda flowers less and drops leaves.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Take 15 cm cuttings in July and root them in moist sand in shade; or layer a long stem into a pot beside it.",
+   "why": "The humid air of the monsoon helps allamanda cuttings root within a month.",
+   "methods": [
+    "cutting",
+    "layering"
+   ]
+  },
+  "support": {
+   "text": "Tie the long stems to a trellis or grill with soft string every 30 cm; it does not twine by itself.",
+   "why": "Allamanda leans and scrambles but does not twine, so it needs ties to climb."
+  },
+  "pests": {
+   "text": "Mealybug and aphids gather on new shoots. Spray soap water, then neem oil weekly for a month.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic: all parts are poisonous if eaten and the milky sap irritates skin. Wear gloves when pruning.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 4,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Flowers through summer and monsoon; in a north winter it may drop leaves and rest."
+  }
+ },
+ {
+  "id": "rajnigandha",
+  "botanical": "Agave amica",
+  "english": "Rajnigandha (Tuberose)",
+  "hindi": "रजनीगंधा",
+  "hinglish": [
+   "rajnigandha",
+   "tuberose",
+   "nishigandha"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "bulb",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 6 hours of direct sun; on an east balcony with less it grows leaves but few spikes.",
+   "why": "Rajnigandha bulbs flower only after their leaves have fed on full sun for months.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger: every 2 days in May, and only every 2 weeks from December to February while the bulbs rest.",
+   "why": "Bulbs kept wet in their cold rest rot before spring.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 4,
+    "autumn": 4,
+    "winter": 14
+   },
+   "overSigns": "Bulbs feel soft when you press near them and leaves yellow from the base.",
+   "underSigns": "Long grassy leaves droop and flower spikes stay short."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 compost and 1 sand in a pot 25 cm deep. Squeeze a damp handful: it should feel crumbly and gritty, and if it smears like clay, add another part of sand, or the bulbs rot in the rains.",
+   "why": "Bulbs need rich soil to make tall spikes, but rot if water stands.",
+   "mix": "2 garden soil : 1 compost : 1 sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm every two weeks, away from the bulbs, and keep the hole open.",
+   "why": "Loose soil drains fast, which keeps the bulbs firm through the monsoon."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from March to September with vermicompost and a spoon of bone meal when spikes appear.",
+   "why": "Steady food during growth gives tall spikes with many buds.",
+   "everyWeeks": 3,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut each spike at the base once its last flowers fade; let the leaves stay until they yellow.",
+   "why": "The leaves rebuild the bulb for the next flowering.",
+   "months": [
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "repotting": {
+   "text": "Lift, split and replant bulbs every 2 years in February or March.",
+   "why": "Crowded bulbs make many leaves and fewer, shorter spikes.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Plant firm bulbs of 2 cm or more, 5 cm deep and 10 cm apart, in February to March. Separate the small side bulbs at lifting; they flower in a year or two.",
+   "why": "Only full-sized bulbs flower in their first season.",
+   "methods": [
+    "bulb",
+    "offsets",
+    "division"
+   ]
+  },
+  "support": {
+   "text": "Spikes may lean in wind; put a thin stick beside them and tie loosely.",
+   "why": "A tall flower spike bends or snaps without a light support."
+  },
+  "pests": {
+   "text": "Aphids on buds and thrips can mark flowers. Spray soap water and pick off marked buds.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: little is known about it, and bulbs of many plants upset the stomach if eaten.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 4,
+   "bloomMonths": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Flowers about 3 to 4 months after planting; the scent is strongest at night."
+  }
+ },
+ {
+  "id": "dendrobium-orchid",
+  "botanical": "Dendrobium nobile",
+  "english": "Dendrobium orchid",
+  "hindi": "ऑर्किड",
+  "hinglish": [
+   "orchid",
+   "dendrobium"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "flowering-shrub",
+  "easy": 3,
+  "where": [
+   "balcony",
+   "indoor"
+  ],
+  "light": {
+   "text": "Give it bright light with 2 to 3 hours of morning sun, and shade from noon on; an east balcony behind a net works well. Look at the leaves: light olive green means the light is right, dark green means too little, and yellow with brown patches means too much.",
+   "why": "Dendrobiums need strong light to flower but burn in the afternoon sun.",
+   "need": "bright-indirect",
+   "ok": [
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Water when the bark mix is dry 2 cm down: poke a finger in or lift the pot. In May that is every 2 days; in winter, once a week.",
+   "why": "Orchid roots need to dry between waterings or they rot inside the pot.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 3,
+    "autumn": 4,
+    "winter": 7
+   },
+   "overSigns": "Roots turn brown and mushy and leaves yellow.",
+   "underSigns": "Canes shrivel and silver-grey roots look papery."
+  },
+  "soil": {
+   "text": "Pot it in 2 parts bark pieces, 1 charcoal and 1 coconut husk chips, never soil. You should see daylight between the chunks; once the bark breaks down into dark crumbs that stay wet for days, it is time for fresh bark.",
+   "why": "Orchid roots cling to bark in nature and suffocate in garden soil.",
+   "mix": "2 bark pieces : 1 charcoal : 1 coconut husk chips"
+  },
+  "aeration": {
+   "text": "Use a pot with large holes or slits on the sides. Change the bark when it breaks down and stays wet.",
+   "why": "Air reaching the roots is as important as water for an orchid."
+  },
+  "fertiliser": {
+   "text": "Feed weakly every 2 weeks from March to September with diluted orchid feed or seaweed liquid.",
+   "why": "Light, frequent feeding matches how orchids absorb food from rain.",
+   "everyWeeks": 2,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Do not cut old canes even after leaves fall; cut only fully dried canes.",
+   "why": "Old canes often make new flowers and baby plants called keikis.",
+   "months": [
+    4,
+    5
+   ]
+  },
+  "repotting": {
+   "text": "Repot every 2 years in March, after flowering, when new growth starts.",
+   "why": "Old bark breaks down into mush that rots the orchid's roots.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Separate keikis (small plants with their own roots on the canes) once their roots are 5 cm long, and pot them in bark.",
+   "why": "A keiki with its own roots grows into a flowering plant in a few years.",
+   "methods": [
+    "offsets",
+    "division"
+   ]
+  },
+  "support": {
+   "text": "Tie the canes to a thin stick when the flower spike grows.",
+   "why": "Long canes heavy with flowers bend and may snap without support."
+  },
+  "pests": {
+   "text": "Mealybug and scale hide at the base of leaves. Wipe with a cotton bud dipped in soap water.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: not on the common toxic lists, but little is known about dendrobiums if eaten.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 6,
+   "bloomMonths": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "A nursery plant may skip a year at home; a cool, drier winter rest helps it set buds."
+  }
+ }
+]

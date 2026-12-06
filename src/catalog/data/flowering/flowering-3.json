@@ -1,0 +1,1113 @@
+[
+ {
+  "id": "aparajita",
+  "botanical": "Clitoria ternatea",
+  "english": "Aparajita (Butterfly pea)",
+  "hindi": "अपराजिता",
+  "hinglish": [
+   "aparajita",
+   "shankhpushpi",
+   "butterfly pea"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "climber",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 4 to 6 hours of direct sun; a railing on an east or south balcony is perfect. In shade the vine grows but the blue flowers are few.",
+   "why": "The vine flowers from the leaf joints, and each joint needs sun to make a bud.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger: every day or two in May, every 5 to 6 days in winter. Let the monsoon rain do the work on an open railing.",
+   "why": "Aparajita is a legume with deep roots and handles a short dry spell well.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 6
+   },
+   "overSigns": "Lower leaves yellow all at once and the stem base goes dark.",
+   "underSigns": "Leaflets fold up at midday and new tendrils hang limp."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 cocopeat and 1 compost, and skip cow dung and extra feed. Push a pencil into the filled pot: it should slide 10 cm down with little effort, which tells you the roots can spread.",
+   "why": "Its roots fix their own nitrogen from the air with the help of soil bacteria.",
+   "mix": "2 garden soil : 1 cocopeat : 1 compost"
+  },
+  "aeration": {
+   "text": "Use a pot at least 25 cm deep with a clear hole, and scratch the top 2 cm every two weeks. A hard crust on top tells you to loosen it.",
+   "why": "Root nodules, the small pink beads on its roots, need air in the soil to work."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to October with a handful of vermicompost; skip urea or other nitrogen feeds.",
+   "why": "Extra nitrogen makes a thick curtain of leaves and pushes flowering back.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Pinch the tip when the vine reaches the top of its support, and cut old, bare stems back to 30 cm in February.",
+   "why": "Pinching sends out side shoots, and each new shoot carries a fresh line of flowers.",
+   "months": [
+    2,
+    3,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "Rather than repotting, sow fresh seed every year or two; an old vine gets woody and bare at the bottom.",
+   "why": "A young vine flowers more freely than a tired two-year-old one in old soil.",
+   "everyMonths": 18
+  },
+  "propagation": {
+   "text": "Soak the seeds overnight and sow them 1 cm deep in March to July, two per pot. They sprout in a week and the vine climbs within a month. Save seed from dry brown pods.",
+   "why": "Soaking softens the hard seed coat so it sprouts quickly and evenly.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Give it strings, a net or a thin grill to twine around, 1.5 to 2 metres tall. Guide the first tendrils by hand; after that it climbs itself.",
+   "why": "The thin stem twines around anything narrow but cannot grip a flat wall."
+  },
+  "pests": {
+   "text": "Aphids gather on tips and pods, and caterpillars roll leaves. Spray soap water on the aphids and pick off rolled leaves.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: the flowers are used in tea, but the seeds are a strong laxative if eaten.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 2,
+   "firstFruitMonths": 3,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "note": "Flowers about 6 to 8 weeks after sowing; pick flowers daily and more follow."
+  }
+ },
+ {
+  "id": "lantana",
+  "botanical": "Lantana camara",
+  "english": "Lantana",
+  "hindi": "लैंटाना",
+  "hinglish": [
+   "lantana",
+   "raimuniya"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "flowering-shrub",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Six hours of direct sun or more; it laughs at the loo. In shade it stops flowering and gets powdery leaves.",
+   "why": "Lantana is a heat-loving shrub that flowers hardest in the hottest, sunniest spot.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the soil is dry 3 cm down. In May that is every 2 days; in winter, once in 10 days.",
+   "why": "A slightly dry lantana flowers more, while a soggy one rots and drops leaves.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 5,
+    "autumn": 4,
+    "winter": 10
+   },
+   "overSigns": "Leaves yellow and fall and stems blacken at the base.",
+   "underSigns": "Leaves droop and the flower heads shrink and fade."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil with 1 part coarse sand, and leave out compost. Pour a mug of water on the potted mix: it should sink in within 30 seconds, and a top that stays wet and shiny means it needs more sand.",
+   "why": "Rich soil gives rank leafy growth and fewer flower heads on lantana.",
+   "mix": "2 garden soil : 1 coarse sand"
+  },
+  "aeration": {
+   "text": "Make sure the pot drains in seconds and loosen the top soil once a month. Moss on the surface means it is staying too wet.",
+   "why": "Moss shows the surface stays wet long enough to suffocate the shallow roots."
+  },
+  "fertiliser": {
+   "text": "Feed once every 6 weeks in summer with a little compost, or not at all.",
+   "why": "Lantana is naturally a weed of dry land and flowers best when lightly fed.",
+   "everyWeeks": 6,
+   "months": [
+    3,
+    4,
+    6,
+    8
+   ]
+  },
+  "pruning": {
+   "text": "Cut it back hard to 20 cm in February, and shear the tips after each flush in summer. Snip off the green berry clusters.",
+   "why": "Removing berries stops seed and keeps the plant flowering instead.",
+   "months": [
+    2,
+    3,
+    6,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "Repot every 2 years in February into a pot 5 cm wider, or root-prune it.",
+   "why": "Root-pruning keeps an old lantana compact in the same pot for years.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Root 10 cm cuttings in moist sand in March or July; they root in about 3 weeks. Seedlings from berries are often a different colour.",
+   "why": "Cuttings keep the exact colour of the plant you liked, unlike seed.",
+   "methods": [
+    "cutting",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed; trailing types can spill from a hanging pot.",
+   "why": "Its wiry stems support themselves or trail, depending on the variety."
+  },
+  "pests": {
+   "text": "Whitefly and lace bugs suck the leaves in summer. Spray the undersides with soap water and neem oil every week.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic: the green berries and leaves are poisonous to people, pets and livestock. Remove berries and keep away from children.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 2,
+   "firstFruitMonths": 3,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "note": "Flowers almost all year in the plains; it is invasive in the wild, so never throw cuttings or berries outdoors."
+  }
+ },
+ {
+  "id": "pentas",
+  "botanical": "Pentas lanceolata",
+  "english": "Pentas",
+  "hindi": "पेंटास",
+  "hinglish": [
+   "pentas",
+   "star cluster"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "flowering-shrub",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 4 to 6 hours of sun; morning sun with afternoon shade keeps it fresh in May. Too little sun shows as stems leaning out with flower heads the size of a coin; too much shows as crisp brown leaf edges.",
+   "why": "Pentas flowers freely with sun but the leaves scorch in the summer afternoon.",
+   "need": "part-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger: daily in May, every 5 days in winter.",
+   "why": "Steady moisture keeps the star-shaped flower clusters coming week after week.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 3,
+    "winter": 5
+   },
+   "overSigns": "Lower leaves yellow and the stems go soft.",
+   "underSigns": "Leaves wilt and the flower clusters turn brown."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 cocopeat and 1 vermicompost. Press the filled pot with your palm: a good mix gives a little and springs back, and a damp fistful that squeezes into a hard ball needs another part of cocopeat.",
+   "why": "Pentas has fine roots that need both moisture and air in the soil.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm every two weeks and check the hole after each heavy watering.",
+   "why": "Fine roots rot quickly when the drainage hole gets blocked by soil."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from March to October with vermicompost or diluted seaweed liquid.",
+   "why": "Regular feeding keeps the clusters coming on a plant that flowers nonstop.",
+   "everyWeeks": 3,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Cut off each faded cluster down to the next pair of leaves. Cut the whole plant back by half in February.",
+   "why": "Deadheading makes two new flower shoots grow where one cluster was.",
+   "months": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Move to a fresh 20 cm pot every year in February, or replace with a new cutting.",
+   "why": "Pentas gets woody and flowers less after a year or two in the same soil.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Root 8 cm tip cuttings in water or moist cocopeat from March to September; roots form in 2 weeks.",
+   "why": "Soft pentas tips root fast, which makes a fresh plant cheap and easy.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed; it grows to 40 to 60 cm as a neat bush.",
+   "why": "Pentas stays compact when its tips are cut back after flowering."
+  },
+  "pests": {
+   "text": "Red spider mites in dry heat (speckled leaves and fine webs). Spray water under the leaves each morning and neem oil weekly.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: not on the common toxic lists, but little is known if eaten.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "note": "Flowers within weeks of buying and keeps going all summer; butterflies visit it often."
+  }
+ },
+ {
+  "id": "geranium",
+  "botanical": "Pelargonium hortorum",
+  "english": "Geranium",
+  "hindi": "जेरेनियम",
+  "hinglish": [
+   "geranium"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "seasonal",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 5 hours of direct sun from October to March. From April, move it where the afternoon sun cannot reach, or it stops flowering and sulks through summer.",
+   "why": "Geranium flowers best in cool, sunny weather and struggles in heavy heat.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Push a finger 3 cm in and water only when it comes out dry; in December that is every 5 to 6 days. A pot that still feels heavy when you lift it does not need water.",
+   "why": "The fleshy stems store water, and wet soil rots them from the base.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 5,
+    "autumn": 3,
+    "winter": 6
+   },
+   "overSigns": "Stems go black and soft at the base and leaves yellow.",
+   "underSigns": "Leaves turn red at the edges and flower heads droop."
+  },
+  "soil": {
+   "text": "Mix 1 part garden soil, 1 coarse sand and 1 compost, breaking every clay lump. Water the filled pot and look at the top after 15 seconds: no water should be standing, and the surface should look dry after a day of sun.",
+   "why": "Geraniums rot in heavy, wet nursery clay that stays damp for days.",
+   "mix": "1 garden soil : 1 coarse sand : 1 compost"
+  },
+  "aeration": {
+   "text": "Use a terracotta (clay) pot if you can, and loosen the top soil weekly with a fork. Water that stands on top means the mix needs more sand.",
+   "why": "A terracotta pot breathes and dries out faster than a plastic one."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from October to March with diluted seaweed liquid or a spoon of vermicompost. Too much feeding gives big leaves and few flower heads.",
+   "why": "Feeding in the cool months supports the season's flower heads.",
+   "everyWeeks": 3,
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "pruning": {
+   "text": "Snap off each faded flower head at the base of its long stalk. Pinch leggy stems back to a node (the bump where a leaf grows) in November.",
+   "why": "Pinching makes it bushy, and removing old heads brings new ones.",
+   "months": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "repotting": {
+   "text": "Repot in October into fresh mix in a 20 cm pot; a plant that survived summer comes back strongly after this.",
+   "why": "Fresh mix at the start of the cool season gives it a strong start.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Take 10 cm cuttings in October, let the cut end dry for a day, then plant in moist sand. They root in 3 weeks.",
+   "why": "Drying the cut seals it and stops the fleshy stem from rotting.",
+   "methods": [
+    "cutting",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed; it grows as a compact, upright plant about 40 cm tall.",
+   "why": "Geranium stems are thick and stiff enough to stand without staking."
+  },
+  "pests": {
+   "text": "Whitefly in spring (tiny white insects that fly up when you brush the leaves) and stem rot in wet soil. Spray soap water under the leaves and let the pot dry out between waterings.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Toxic to cats and dogs, causing vomiting and skin irritation. Keep out of reach of children too.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": "A winter seasonal in the plains; many plants struggle in summer, and that is normal."
+  }
+ },
+ {
+  "id": "dahlia",
+  "botanical": "Dahlia pinnata",
+  "english": "Dahlia",
+  "hindi": "डहेलिया",
+  "hinglish": [
+   "dahlia",
+   "dalia"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "bulb",
+  "easy": 3,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Six hours of direct winter sun, the sunniest corner you have. In shade the stems stretch and lean and the flowers stay small.",
+   "why": "Dahlias need full sun to build the big flowers people grow them for.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "After planting the tuber, water once and then wait until shoots appear. After that, water when the top 3 cm is dry to your finger: every 2 to 3 days in November, every 4 to 5 in January.",
+   "why": "A newly planted tuber rots in wet soil before its roots can drink.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 5
+   },
+   "overSigns": "The stem base blackens and the plant collapses.",
+   "underSigns": "Leaves droop in the afternoon and buds stay small and hard."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 vermicompost and 1 sand in a pot at least 30 cm wide, with a fistful of bone meal for the big flower types. Squeeze a damp fistful: it should crumble when poked, and if it stays a solid ball, add sand before the tuber goes in, or it may rot.",
+   "why": "Big dahlia flowers need plenty of food and roots that never sit wet.",
+   "mix": "2 garden soil : 1 vermicompost : 1 sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm weekly, staying 5 cm from the stem, and keep the drainage hole clear. If the pot is still wet two days after watering, it is draining too slowly.",
+   "why": "Air in the soil protects the tuber from rotting while it grows."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks from November to February with a handful of vermicompost, and a spoon of bone meal when buds appear.",
+   "why": "Steady feeding during growth decides the size of the winter flowers.",
+   "everyWeeks": 2,
+   "months": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "pruning": {
+   "text": "Pinch out the growing tip once the plant has 3 pairs of leaves. For show-size flowers, keep the centre bud on each stem and snap off the two side buds.",
+   "why": "Pinching gives more stems, and removing side buds gives bigger single flowers.",
+   "months": [
+    11,
+    12,
+    1
+   ]
+  },
+  "repotting": {
+   "text": "Plant tubers in October. When the plant yellows in April, cut the stem, lift the tubers, dry them in shade for a week and store them in dry cocopeat until next October.",
+   "why": "Tubers left in a wet or hot pot through summer usually rot.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Plant tubers that have an eye (a small bud on the neck where the old stem was), 5 cm deep, in October. Split big clumps with a knife so each piece keeps a bit of neck and an eye. New shoots of 8 cm also root as cuttings in moist sand.",
+   "why": "A tuber without an eye will never sprout, however good it looks.",
+   "methods": [
+    "division",
+    "cutting",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Push a 1 metre stake in when you plant the tuber, and tie the stem to it every 20 cm as it grows. Dwarf bedding dahlias need no stake.",
+   "why": "Putting the stake in early avoids stabbing the tuber later."
+  },
+  "pests": {
+   "text": "Aphids, thrips (silver streaks on petals) and powdery mildew are common. Spray soap water and then neem oil weekly, and water the soil, not the leaves.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Toxic to cats and dogs, causing mild stomach upset and skin irritation. Keep out of reach of children too.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "note": "Flowers about 3 months after planting the tuber; dying back in the April heat is its rest, not its death."
+  }
+ },
+ {
+  "id": "zinnia",
+  "botanical": "Zinnia elegans",
+  "english": "Zinnia",
+  "hindi": "ज़िनिया",
+  "hinglish": [
+   "zinnia"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "seasonal",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Full sun for 6 hours or more; it is one of the best summer flowers for a hot south or west balcony. With less, the stems grow long, flowers come smaller and fewer, and white powder appears on the leaves.",
+   "why": "Zinnias love heat and flower hardest in the long, bright days of summer.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water at the soil, not over the leaves, when the top 2 cm is dry to your finger. In May that is every day, sometimes twice on a west balcony.",
+   "why": "Wet leaves invite powdery mildew, so keep the water off the foliage.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 5
+   },
+   "overSigns": "Lower leaves yellow and the stem goes soft at the soil line.",
+   "underSigns": "Leaves hang limp by noon and the flowers fade within days."
+  },
+  "soil": {
+   "text": "Plain garden soil with a little compost is enough: 2 parts soil to 1 compost. Crumble the nursery clay until it looks like coarse breadcrumbs, then pour on a mug of water: it should soak in before you can count to 30.",
+   "why": "Zinnias are easy annuals and grow well in plain, well-drained garden soil.",
+   "mix": "2 garden soil : 1 compost"
+  },
+  "aeration": {
+   "text": "Scratch the top soil with a fork every week and make sure the hole drains freely. A crust that sheds water needs breaking.",
+   "why": "Loose soil lets water soak down to the roots rather than run off."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks with a handful of vermicompost once the first buds appear, not before.",
+   "why": "A light feed at bud time keeps the flowers coming through summer.",
+   "everyWeeks": 3,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Pinch the tip when the plant is 15 cm tall, just above a leaf pair. After that, cut flowers for a vase often and snip off any that fade.",
+   "why": "Cutting and pinching make the plant branch and carry more flowers.",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: sow straight into the final 20 cm pot, three seeds per pot, keep the strongest, and pull it out when it fades in October.",
+   "why": "Zinnia roots dislike disturbance, so direct sowing gives stronger plants.",
+   "everyMonths": 6
+  },
+  "propagation": {
+   "text": "Sow seed 0.5 cm deep any time from February to July and keep the pot damp; it sprouts in 4 to 5 days. Save seed from a dried flower head for next year.",
+   "why": "Zinnia sprouts and grows fast in warm soil without any special care.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Tall cutting types need a thin stick and one soft tie at 40 cm; dwarf types stand alone.",
+   "why": "Tall stems with heavy flowers lean over after wind or watering."
+  },
+  "pests": {
+   "text": "Powdery mildew (white dust on leaves you can wipe off with a finger) arrives with monsoon humidity. Pick off dusted leaves and spray neem oil, or a cup of milk in four cups of water, once a week.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; zinnias are on the common non-toxic lists for cats and dogs.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Flowers 6 to 8 weeks after sowing and keeps going until the October cool."
+  }
+ },
+ {
+  "id": "balsam",
+  "botanical": "Impatiens balsamina",
+  "english": "Balsam (Gul mehndi)",
+  "hindi": "गुल मेहंदी",
+  "hinglish": [
+   "gul mehndi",
+   "balsam"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "seasonal",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Four to 6 hours of sun; in May and June a spot with afternoon shade keeps it upright. Short of sun, the stems grow pale and floppy and the flowers hide under the leaves.",
+   "why": "Gul mehndi flowers with sun but its soft stems wilt in harsh afternoon light.",
+   "need": "part-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger: daily from April to June. You can see the thirst: the translucent stems go limp within hours.",
+   "why": "Its juicy stems are mostly water and droop fast in dry soil.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Stems turn brown and soft at the base and the plant falls over.",
+   "underSigns": "The whole plant wilts and the leaves hang down along the stem."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 compost and 1 cocopeat so it holds water without going soggy. Test it the morning after watering: a finger pushed 2 cm in should come out cool and slightly damp, with no mud stuck to it.",
+   "why": "Balsam grows fast and needs both food and moisture from the soil.",
+   "mix": "2 garden soil : 1 compost : 1 cocopeat"
+  },
+  "aeration": {
+   "text": "Loosen only the top 1 cm every week, away from the stem, and keep the drainage hole clear in the monsoon.",
+   "why": "Loose soil stops the base of the soft stem staying wet and rotting."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks with a handful of vermicompost once buds form along the stem.",
+   "why": "A light feed keeps flowers coming on this fast-growing annual.",
+   "everyWeeks": 3,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Pinch the tip once when the plant is 15 cm tall; no other pruning is needed.",
+   "why": "A single pinch gives more side stems lined with flowers.",
+   "months": [
+    5,
+    6,
+    7
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: sow in the final 20 cm pot, or move seedlings once when they have four leaves, with a ball of soil.",
+   "why": "Balsam lives a single season and needs only one move.",
+   "everyMonths": 5
+  },
+  "propagation": {
+   "text": "Sow seed 0.5 cm deep from March to July; it sprouts in about a week. Ripe pods burst when touched and fling the seeds, which children love, so collect them into a paper bag.",
+   "why": "Seeds sprout easily in warm, moist soil within a week.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed; the thick stem holds the plant up to about 60 cm.",
+   "why": "Balsam's fleshy upright stem supports itself in a pot."
+  },
+  "pests": {
+   "text": "Red spider mites in dry heat show as pale speckles on leaves. Spray plain water under the leaves every morning and neem oil once a week.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: not on the common toxic lists, but little is known about its effects if eaten.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 2,
+   "firstFruitMonths": 3,
+   "bloomMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Flowers about 2 months after sowing and lasts through the monsoon, then sets seed and dies."
+  }
+ },
+ {
+  "id": "cosmos",
+  "botanical": "Cosmos bipinnatus",
+  "english": "Cosmos",
+  "hindi": "कॉसमॉस",
+  "hinglish": [
+   "cosmos"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "seasonal",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Six hours or more of direct sun; with less it grows thin and flops.",
+   "why": "Cosmos grows weak and flowers poorly without strong, direct sunlight.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water only when the top 3 cm is dry to your finger; every 2 days in March, every 5 to 6 in December. It shrugs off a missed day.",
+   "why": "Cosmos prefers dry over wet and flowers more when slightly stressed.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 6
+   },
+   "overSigns": "Lower leaves yellow and the stem base turns soft.",
+   "underSigns": "The feathery leaves droop and flowers close early in the day."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil with 1 part sand, and add no manure or compost. Your test comes later: if the plant shoots past a metre with few buds, the soil was too rich, so give the next sowing more sand.",
+   "why": "Rich soil gives tall green plants with few flowers on cosmos.",
+   "mix": "2 garden soil : 1 sand"
+  },
+  "aeration": {
+   "text": "Loosen the top soil every two weeks; if water takes more than a minute to sink, add sand next time.",
+   "why": "Free-draining soil suits cosmos roots far better than wet clay."
+  },
+  "fertiliser": {
+   "text": "Feed at most a pinch of compost once a month; poor soil is fine.",
+   "why": "Too much food makes cosmos leafy and floppy instead of flowering.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Pinch the tip at 30 cm, and snip off faded flowers every few days.",
+   "why": "Deadheading stops seed and keeps the plant making new flowers.",
+   "months": [
+    3,
+    4,
+    9,
+    10,
+    11
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: sow straight into the final pot, where a single cosmos fills 25 cm by itself.",
+   "why": "Cosmos is a quick annual that lives one season and needs no repotting.",
+   "everyMonths": 5
+  },
+  "propagation": {
+   "text": "Sow seed 1 cm deep in September to October for winter flowers, or February to March for spring. It sprouts in 5 to 7 days.",
+   "why": "Cosmos sprouts fast and flowers within two months of sowing.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Tie tall types to a thin stake once they pass 60 cm; dwarf types stand alone.",
+   "why": "Tall thin stems fall over in wind or rain without a stake."
+  },
+  "pests": {
+   "text": "Aphids sometimes cluster on buds. Rub them off with your fingers or spray soap water.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: not on the common toxic lists, but little is known if eaten.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "note": "Flowers about 8 weeks after sowing; drops seed and often comes up again by itself."
+  }
+ },
+ {
+  "id": "sunflower",
+  "botanical": "Helianthus annuus",
+  "english": "Sunflower",
+  "hindi": "सूरजमुखी",
+  "hinglish": [
+   "surajmukhi",
+   "sunflower"
+  ],
+  "aliases": [
+   "surajmukhi phool",
+   "suraj mukhi"
+  ],
+  "group": "flowering",
+  "kind": "seasonal",
+  "easy": 1,
+  "where": [
+   "terrace"
+  ],
+  "light": {
+   "text": "Full sun for 8 hours if possible; an open terrace suits it better than a balcony. A sunflower short of light leans hard toward the open sky and makes a head no bigger than your palm.",
+   "why": "Sunflowers need sun on their leaves all day to build big heads.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water deeply when the top 3 cm is dry: every day once the plant is knee high in March, every 4 days in December.",
+   "why": "Deep watering grows the deep roots that hold a tall sunflower up.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Lower leaves yellow and the stem rots at the soil.",
+   "underSigns": "The big leaves hang down at noon and the head nods early."
+  },
+  "soil": {
+   "text": "Fill a pot at least 30 cm deep with 2 parts garden soil and 1 compost. Push a stick to the bottom of the filled pot before sowing: if it hits a hard layer of clay halfway, loosen it, because the taproot needs the full depth.",
+   "why": "A deep pot lets the long taproot anchor the tall plant.",
+   "mix": "2 garden soil : 1 compost"
+  },
+  "aeration": {
+   "text": "Loosen the top soil weekly, and press a finger in near the stem to check that water has soaked down.",
+   "why": "Loose soil lets water reach the deep taproot instead of running off."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks with a handful of vermicompost once the plant is 30 cm tall.",
+   "why": "Sunflowers grow very fast and need steady food to build big heads.",
+   "everyWeeks": 2,
+   "months": [
+    2,
+    3,
+    4,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "No pruning needed beyond removing dry lower leaves; branching types give more but smaller flowers.",
+   "why": "A single-stem sunflower puts all its strength into one large head.",
+   "months": [
+    3,
+    4
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: sow straight into the final pot, because it dislikes being moved and lives only one season.",
+   "why": "Sunflower taproots break when moved and the plant stays stunted.",
+   "everyMonths": 4
+  },
+  "propagation": {
+   "text": "Sow seed 2 cm deep in February for summer heads or September for winter ones. It sprouts in about a week.",
+   "why": "Sunflowers sprout fast in warm soil and race up within weeks.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Tie tall types to a strong stake at 60 cm and again every 30 cm.",
+   "why": "Heavy heads on tall stems topple in wind without a stake."
+  },
+  "pests": {
+   "text": "Caterpillars eat leaves and birds raid ripening seed. Pick off caterpillars by hand and cover ripening heads with a net bag.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; sunflowers are on the common non-toxic lists.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 3,
+   "firstFruitMonths": 4,
+   "bloomMonths": [
+    4,
+    5,
+    11,
+    12
+   ],
+   "note": "Flowers 70 to 90 days after sowing; tall types make one head and then the plant is done."
+  }
+ },
+ {
+  "id": "pansy",
+  "botanical": "Viola wittrockiana",
+  "english": "Pansy",
+  "hindi": "पैंज़ी",
+  "hinglish": [
+   "pansy"
+  ],
+  "aliases": [],
+  "group": "flowering",
+  "kind": "seasonal",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Put it at the front of the balcony, along the railing, where it gets 5 hours of winter sun, morning sun for choice. If the stems stretch toward the light and the flowers come small and few, it needs a brighter spot, and the December fog only cuts the light further.",
+   "why": "Pansies flower best in cool sunny weather and fade in heat.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger: every 2 to 3 days in winter. Never let the small pot dry out fully.",
+   "why": "Even moisture keeps pansies flowering through the short winter season.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 2,
+    "autumn": 2,
+    "winter": 3
+   },
+   "overSigns": "Leaves yellow and the crown gets soft.",
+   "underSigns": "Leaves droop and the flowers flop over."
+  },
+  "soil": {
+   "text": "Mix equal parts garden soil, cocopeat and vermicompost. Touch the top each morning: it should feel like a wrung-out sponge, cool and damp, and if the mix dries to a crust by evening, add more cocopeat at the next planting.",
+   "why": "Pansies need moist, rich soil to flower for the whole winter.",
+   "mix": "1 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Loosen only the top 1 cm weekly with a fork, gently, around the plant. If water pools on top, the surface has crusted.",
+   "why": "Loose soil keeps the fine pansy roots healthy and breathing."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks from November to February with seaweed liquid diluted in water to the colour of weak tea.",
+   "why": "Pansies flower nonstop and need regular food to keep going.",
+   "everyWeeks": 2,
+   "months": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "pruning": {
+   "text": "Pinch off faded flowers and their seed pods every few days.",
+   "why": "Deadheading stops seed and keeps pansies flowering longer.",
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: move nursery seedlings once into a 15 cm pot or a window box, where they stay until the heat ends them in March.",
+   "why": "Pansies are seasonal and need only one move.",
+   "everyMonths": 5
+  },
+  "propagation": {
+   "text": "Buy seedlings in October or November, or sow seed in late September in a shaded tray, barely covered. Move seedlings when they have four leaves.",
+   "why": "Pansy seed needs cool weather to sprout well.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed; pansies stay under 20 cm.",
+   "why": "Pansies are low plants that do not need stakes."
+  },
+  "pests": {
+   "text": "Aphids on buds and slugs at night. Spray soap water on aphids; pick slugs off by torchlight.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; pansies are on the common non-toxic lists.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "note": "Flowers from December and fades in the March heat; treat it as a winter guest."
+  }
+ }
+]

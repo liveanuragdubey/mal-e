@@ -1,0 +1,1131 @@
+[
+ {
+  "id": "money-plant",
+  "botanical": "Epipremnum aureum",
+  "english": "Money plant (Pothos)",
+  "hindi": "मनी प्लांट",
+  "hinglish": [
+   "money plant",
+   "mani plant",
+   "pothos"
+  ],
+  "aliases": [
+   "mony plant",
+   "moneyplant",
+   "devils ivy",
+   "golden pothos"
+  ],
+  "group": "foliage",
+  "kind": "climber",
+  "easy": 1,
+  "where": [
+   "indoor",
+   "balcony"
+  ],
+  "light": {
+   "text": "Keep it within 2 metres of a window, or on a balcony out of the afternoon sun. It lives in a dim corridor too, but the new leaves come small and lose their yellow streaks.",
+   "why": "Pothos grows on forest trees in dappled shade, so soft light gives the biggest, most marbled leaves.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "part-sun",
+    "low"
+   ]
+  },
+  "water": {
+   "text": "Push a finger 2 cm into the soil and water only when it comes out dry, until water runs from the hole. In a Delhi May that is about every third day; in January once in 8 to 10 days.",
+   "why": "Most money plants that die indoors drown, because the roots rot in soil that never dries.",
+   "everyDays": {
+    "summer": 3,
+    "monsoon": 6,
+    "autumn": 5,
+    "winter": 9
+   },
+   "overSigns": "Yellow leaves near the base, a soft brown stem at soil level and a sour smell from the pot.",
+   "underSigns": "Leaves hang limp and curl inward, and the soil has pulled away from the pot wall."
+  },
+  "soil": {
+   "text": "Loosen heavy nursery clay with cocopeat so the pot drains within a minute of watering. A handful of brick bits at the bottom does no harm, but the drainage hole matters far more.",
+   "why": "Clay that stays wet for days starves the roots of air and starts rot.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Make sure the pot has a hole and never let it stand in a saucer of water for more than an hour. Every month or two, run a fork 2 cm deep around the top soil without touching the stem.",
+   "why": "A crust on top makes water run off the edges while the centre of the root ball stays dry."
+  },
+  "fertiliser": {
+   "text": "From March to September, scatter a tablespoon of vermicompost on a 20 cm pot every 4 weeks, or water with seaweed liquid at half the bottle's dose; skip winter. Small, plain-green new leaves say it is hungry; a white crust on the soil says you overdid it, so flush the pot with plain water.",
+   "why": "A pothos in a pot uses up its food in one season, and pale small leaves follow.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut long bare vines just above a node (the bump on the stem where a leaf grows) in spring or early monsoon. Two or three new shoots grow from below each cut.",
+   "why": "Pruning turns one long bare string into a bushy plant with leaves near the pot.",
+   "months": [
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "repotting": {
+   "text": "Move it to a pot 5 cm wider when roots coil out of the hole, usually every 18 months, in March or July. Water the day before so the root ball slides out whole.",
+   "why": "A root-bound money plant dries out within a day and drops its older leaves.",
+   "everyMonths": 18
+  },
+  "propagation": {
+   "text": "Cut a 15 cm piece with at least two nodes and put the lower node in a glass of water or wet cocopeat. Roots show in 2 to 3 weeks; pot it once they are 5 cm long. A vine also roots where a node touches soil in the same pot.",
+   "why": "Each node carries a ready root bud, which is why almost every cutting takes.",
+   "methods": [
+    "cutting",
+    "layering"
+   ]
+  },
+  "support": {
+   "text": "Give it a moss stick or coir pole if you want it to climb, and tie the vine every 20 cm with soft string. Left to trail from a shelf it needs nothing.",
+   "why": "A climbing pothos grows bigger leaves because its aerial roots grip something solid."
+  },
+  "pests": {
+   "text": "Mealybugs show as white cotton in the leaf joints; wipe them off with cotton dipped in soap water and spray neem oil once a week for three weeks. Brown mushy patches after monsoon mean rot: cut back to firm green stem and let the soil dry.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic to cats, dogs and people if chewed: the sap has needle-like crystals that burn the mouth and cause drooling and vomiting. Keep trailing vines out of reach of pets and small children.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Grown for its leaves. A pot-grown money plant almost never flowers, and that is normal."
+  },
+  "zoneNotes": {
+   "hills": "Keep it indoors from November to February; one frosty night on a balcony kills it to the ground."
+  }
+ },
+ {
+  "id": "snake-plant",
+  "botanical": "Dracaena trifasciata",
+  "english": "Snake plant",
+  "hindi": "स्नेक प्लांट",
+  "hinglish": [
+   "snake plant",
+   "sansevieria",
+   "saas ki zubaan"
+  ],
+  "aliases": [
+   "snek plant",
+   "sansiveria",
+   "sanseveria",
+   "mother in law tongue"
+  ],
+  "group": "foliage",
+  "kind": "succulent",
+  "easy": 1,
+  "where": [
+   "indoor",
+   "balcony"
+  ],
+  "light": {
+   "text": "It survives a dim bedroom corner 3 metres from a window, but grows only in good light, such as a metre from an east window or on a shaded balcony. No new leaf all summer means the spot is too dark, and pale, yellowing patches mean the May west sun is too much.",
+   "why": "In low light it simply stops growing, so it stays alive while using very little water.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "part-sun",
+    "low"
+   ]
+  },
+  "water": {
+   "text": "Water only when the soil is dry all the way down: push a wooden skewer to the bottom and it should come out clean. That is about once a week in May and once in 3 to 4 weeks in winter.",
+   "why": "Its thick leaves store water for weeks, and wet soil rots the roots long before thirst shows.",
+   "everyDays": {
+    "summer": 7,
+    "monsoon": 14,
+    "autumn": 12,
+    "winter": 25
+   },
+   "overSigns": "Leaves go soft and mushy at the base, turn yellow and flop over, and the base smells rotten.",
+   "underSigns": "Leaves wrinkle along their length and curl inward like a rolled newspaper."
+  },
+  "soil": {
+   "text": "Mix one part each of garden soil, coarse sand and cocopeat; poured on, a mug of water should run out of the hole in under 20 seconds. Plain nursery clay holds water for days, and a terracotta gamla helps because its wall breathes.",
+   "why": "Snake plant roots need air around them and rot within weeks in soggy soil.",
+   "mix": "1 garden soil : 1 coarse sand : 1 cocopeat"
+  },
+  "aeration": {
+   "text": "Check the drainage hole is open, and if the soil turns hard and shiny on top, loosen it 2 cm deep with a fork. Empty the saucer after every watering.",
+   "why": "Hard compacted soil traps water at the bottom of the pot where you cannot see it."
+  },
+  "fertiliser": {
+   "text": "Every 8 weeks from March to August, skipping the May heat, sprinkle one teaspoon of vermicompost on the soil and water it in. Soft leaves that bend over after feeding mean too much, so stop for the rest of the year.",
+   "why": "It grows slowly, so extra food only burns the roots and softens the leaves.",
+   "everyWeeks": 8,
+   "months": [
+    3,
+    4,
+    6,
+    7,
+    8
+   ]
+  },
+  "pruning": {
+   "text": "Cut a damaged or bent leaf at soil level with a clean knife. Do not trim leaf tips, because a cut leaf stops growing from that end.",
+   "why": "Each leaf grows from its base, so a trimmed tip stays brown and flat for good.",
+   "months": [
+    3,
+    4,
+    7
+   ]
+  },
+  "repotting": {
+   "text": "Repot every 2 to 3 years, when the roots crack a plastic pot or push the plant up. Choose a pot only 3 to 5 cm wider, and wait a week before the first watering.",
+   "why": "A tight pot dries quickly and keeps it safer from overwatering than a big one.",
+   "everyMonths": 30
+  },
+  "propagation": {
+   "text": "Easiest is division: in March, tip it out and cut a clump with its own roots and two or three leaves, then pot it alone. A leaf can also be cut into 8 cm pieces, dried for 3 days and pushed 2 cm into damp sand, but it takes 2 to 3 months and the yellow edge is lost.",
+   "why": "Division keeps the leaf pattern and gives a full-size plant the same day.",
+   "methods": [
+    "division",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed. If a tall leaf leans, it usually wants more light or the pot is too wet, so fix that instead of tying it.",
+   "why": "Leaning leaves are a sign of weak light or soft roots rather than missing stakes."
+  },
+  "pests": {
+   "text": "Mealybugs hide deep in the leaf base; flush them out with soap water and wipe with neem oil. Brown soft spots after monsoon rain mean rot, so move it out of the rain and let it dry out fully.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Listed as toxic to cats and dogs; chewing a leaf causes vomiting and drooling. In children a bite usually only upsets the stomach, but keep it out of reach.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 36,
+   "bloomMonths": [
+    3,
+    4
+   ],
+   "note": "Grown for its leaves. An old, pot-bound plant sometimes sends up a sweet-smelling flower stalk in spring; most never do indoors."
+  },
+  "zoneNotes": {
+   "coastal-humid": "In Mumbai or Chennai monsoon, water once a month at most and keep the pot under a roof.",
+   "hills": "Bring it indoors below 10 degrees; cold wet soil rots it."
+  }
+ },
+ {
+  "id": "zz-plant",
+  "botanical": "Zamioculcas zamiifolia",
+  "english": "ZZ plant",
+  "hindi": "ज़ेड ज़ेड प्लांट",
+  "hinglish": [
+   "zz",
+   "zamia",
+   "zanzibar gem"
+  ],
+  "aliases": [
+   "zee zee plant",
+   "zz plant"
+  ],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 1,
+  "where": [
+   "indoor"
+  ],
+  "light": {
+   "text": "A metre or two from any window suits it, and it even copes with an office tube light. Keep it out of direct midday sun, which bleaches the leaves yellow.",
+   "why": "ZZ plants are built for shade, so they are one of the few that grow slowly in a dim room.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "low"
+   ]
+  },
+  "water": {
+   "text": "Water when the pot feels light when you lift it and the soil is dry to the bottom; in summer that is about every 10 days, in winter every 3 to 4 weeks. Pour until it runs out the hole, then leave it.",
+   "why": "The fat potato-like roots under the soil hold weeks of water, so they rot if watered often.",
+   "everyDays": {
+    "summer": 10,
+    "monsoon": 18,
+    "autumn": 14,
+    "winter": 25
+   },
+   "overSigns": "Leaflets turn yellow from the bottom stems up, stems go soft at soil level and fall.",
+   "underSigns": "Leaflets wrinkle and the stems lose their gloss; it is rarely this."
+  },
+  "soil": {
+   "text": "Mix equal parts garden soil, cocopeat and coarse sand, in a pot with a hole; never use a sealed decorative pot. Squeeze a damp handful: it should fall apart as you open your fist, and if it holds its shape, add more sand.",
+   "why": "The thick rhizomes sit just under the surface and need dry, airy soil around them.",
+   "mix": "1 garden soil : 1 cocopeat : 1 coarse sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm with a fork every two months and keep the hole clear. If the soil smells sour, tip the plant out and let the root ball dry for a day.",
+   "why": "A sour smell means the soil has gone airless and the rhizomes are starting to rot."
+  },
+  "fertiliser": {
+   "text": "Every 8 weeks from March to August give a teaspoon of vermicompost, or seaweed liquid at a quarter of the bottle's dose. A ZZ with dark, glossy leaves needs nothing more; feed only one whose new stems come up pale and thin.",
+   "why": "It grows one or two new stems a year, so it needs very little food.",
+   "everyWeeks": 8,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "pruning": {
+   "text": "Cut a yellow or broken stem off at soil level in spring. Do not cut healthy stems to shape it.",
+   "why": "Every stem rises straight from the rhizome, so cutting it never makes the plant bushier.",
+   "months": [
+    3,
+    4
+   ]
+  },
+  "repotting": {
+   "text": "Repot every two years or when the rhizomes bulge against the pot wall, in March or April. Go only 5 cm wider.",
+   "why": "Too large a pot holds wet soil around the rhizomes for weeks.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Divide it when repotting: pull apart a rhizome with two or three stems and pot it alone. A single leaflet pushed 1 cm into damp sand also makes a tiny rhizome, but takes 4 to 6 months.",
+   "why": "Division gives a plant that looks finished in weeks, while leaf cuttings need patience.",
+   "methods": [
+    "division",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed. Stems that flop outward usually mean too little light or too much water.",
+   "why": "Firm upright stems come from good light and dry rhizomes, not from ties."
+  },
+  "pests": {
+   "text": "Few pests bother it; mealybugs are the usual one, wiped off with cotton and soap water. Most problems are rot from overwatering.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic if chewed by cats, dogs or people: the sap irritates the mouth and stomach. Wash your hands after cutting it and keep it away from pets that chew plants.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Grown for its glossy leaves. It grows slowly: one or two new stems a year is a healthy plant."
+  }
+ },
+ {
+  "id": "areca-palm",
+  "botanical": "Dypsis lutescens",
+  "english": "Areca palm",
+  "hindi": "एरेका पाम",
+  "hinglish": [
+   "areca",
+   "arica palm",
+   "butterfly palm"
+  ],
+  "aliases": [
+   "areca plam",
+   "arika palm",
+   "erica palm"
+  ],
+  "group": "foliage",
+  "kind": "palm",
+  "easy": 2,
+  "where": [
+   "indoor",
+   "balcony"
+  ],
+  "light": {
+   "text": "Put it within a metre of a bright east or north window, or on a balcony with morning sun only. In a dark corner it lives a few months and then browns from the middle.",
+   "why": "Areca needs strong light to make new fronds; in dim rooms it slowly uses up its reserves.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Keep the soil lightly moist: water when the top 2 cm is dry to your finger. In May on a balcony that can be every other day; in winter about once a week.",
+   "why": "Palms in small pots dry fast, but standing water at the base browns the roots and fronds.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 5,
+    "autumn": 4,
+    "winter": 7
+   },
+   "overSigns": "Fronds yellow all over and the stems turn brown and soft at the base.",
+   "underSigns": "Frond tips turn brown and crisp and the lower fronds go yellow then dry."
+  },
+  "soil": {
+   "text": "Use 2 parts garden soil, 1 cocopeat and 1 vermicompost, so the mix stays damp a day after watering yet a mug of water drains through in about a minute. If water sits on top for longer, the nursery clay is too heavy: fork in another part of cocopeat.",
+   "why": "Palm roots want steady moisture with air, which a loose cocopeat mix gives.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Loosen the top soil with a fork every month, working around the stems. Make sure the hole drains; a palm sitting in a full saucer browns from the bottom.",
+   "why": "Nursery pots of areca are packed with many seedlings, so the soil compacts quickly."
+  },
+  "fertiliser": {
+   "text": "Every 4 weeks from March to September, water the pot well, then scatter 2 tablespoons of vermicompost or a palm feed at the dose on the pack. Yellow bands between the green veins of older fronds mean it is hungry; brown, crisp tips soon after a feed mean too much.",
+   "why": "Yellowing between the green veins of older fronds often means the palm is hungry.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut a frond off only when it is fully brown, close to the stem. Trim brown tips at an angle with scissors, leaving a thin line of brown.",
+   "why": "A half-green frond still feeds the plant, so removing it early weakens the palm.",
+   "months": [
+    4,
+    5,
+    7,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "Repot every two years in March or April into a pot 5 cm wider. Do not split the clump; palm roots dislike being torn.",
+   "why": "Areca recovers slowly from root damage, so move it gently and only when roots crowd the pot.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Most people buy a new pot; seed takes 2 to 3 months to sprout and years to fill out. A large clump can be split in March into two halves with a sharp knife, but expect sulking for a few months.",
+   "why": "Areca is sold as many seedlings in one pot, which is why it looks full.",
+   "methods": [
+    "seed",
+    "division"
+   ]
+  },
+  "support": {
+   "text": "No support needed. If the clump leans, turn the pot a quarter turn every week.",
+   "why": "Turning the pot keeps it growing evenly towards the window light."
+  },
+  "pests": {
+   "text": "Spider mites show as fine webbing and speckled pale fronds in dry heat; wash the fronds under a shower and keep the air moist. Mealybugs hide where fronds meet the stem; wipe with soap water and neem oil.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; it appears on the common non-toxic lists for cats, dogs and people.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Grown for its fronds. A pot areca stays 1 to 2 metres tall indoors and seldom flowers."
+  },
+  "zoneNotes": {
+   "north-plains": "Bring a balcony areca indoors in the May loo and in December fog nights below 8 degrees.",
+   "coastal-humid": "It grows fastest here; morning sun on a balcony suits it year round."
+  }
+ },
+ {
+  "id": "rubber-plant",
+  "botanical": "Ficus elastica",
+  "english": "Rubber plant",
+  "hindi": "रबर प्लांट",
+  "hinglish": [
+   "rubber plant",
+   "rubber tree"
+  ],
+  "aliases": [
+   "rubber",
+   "ficus elastica"
+  ],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 1,
+  "where": [
+   "indoor",
+   "balcony"
+  ],
+  "light": {
+   "text": "Give it the brightest spot you have indoors, a metre from an east or south window; a little morning sun is good. Far from light it drops lower leaves and grows a long bare stem.",
+   "why": "A rubber plant in good light keeps leaves all the way down and grows thick upright.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger, then soak until water drains out. In May that is every 4 days or so; in winter every 10 to 14 days.",
+   "why": "Its thick roots like a drink and then a dry spell, which wet soil never gives.",
+   "everyDays": {
+    "summer": 4,
+    "monsoon": 7,
+    "autumn": 7,
+    "winter": 12
+   },
+   "overSigns": "Lower leaves turn yellow and drop, and new leaves come small and droopy.",
+   "underSigns": "Leaves droop and feel leathery-soft; edges may curl."
+  },
+  "soil": {
+   "text": "Use 2 parts garden soil to 1 of cocopeat and 1 of vermicompost, with a handful of sand or perlite if the nursery soil is sticky clay. The test is a mug of water draining through in under a minute, in a heavy pot, because a tall rubber plant tips over a light one.",
+   "why": "Good drainage stops the leaf drop that most indoor rubber plants suffer from.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Loosen the top 3 cm every month and check the drainage hole after the monsoon. Never let it stand in water.",
+   "why": "Rubber plant roots rot in airless soil, and the first sign is falling leaves."
+  },
+  "fertiliser": {
+   "text": "Every 4 weeks from March to September, give a tablespoon of vermicompost or a balanced liquid feed at half the bottle's dose. New leaves smaller and paler than the old ones ask for more; wipe the dust off the leaves with a damp cloth on the same day.",
+   "why": "Big leaves need regular food, and clean leaves catch more light in a dim room.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut the top 15 cm off in spring just above a leaf to make it branch. White milky sap will drip; dab the cut with a tissue and it stops in minutes.",
+   "why": "Without a cut it grows as one tall stem, while a cut top sends out two or three branches.",
+   "months": [
+    3,
+    4,
+    6
+   ]
+  },
+  "repotting": {
+   "text": "Repot every 18 months to two years in spring, into a pot 5 cm wider. When it is too big to move, replace the top 5 cm of soil with fresh compost instead.",
+   "why": "Fresh soil on top feeds a large plant that can no longer be repotted.",
+   "everyMonths": 18
+  },
+  "propagation": {
+   "text": "Take a 15 cm tip cutting in April or July, let the sap stop, remove the lower leaves and set it in damp cocopeat in a bright spot; roots take 4 to 6 weeks. Air layering works on a bare old stem: cut a ring of bark, wrap it in wet moss and plastic, and cut below once roots show.",
+   "why": "Air layering lets you turn a leggy plant into a new short one with roots.",
+   "methods": [
+    "cutting",
+    "layering"
+   ]
+  },
+  "support": {
+   "text": "A young plant over a metre tall may need a bamboo stake tied loosely in two places. Older plants stand on their own.",
+   "why": "A loose tie stops the stem bending towards the window without cutting into it."
+  },
+  "pests": {
+   "text": "Scale insects look like small brown bumps on stems and under leaves; scrape them off and wipe with neem oil weekly for a month. Mealybugs are treated the same way.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Listed as toxic to cats and dogs if chewed. The milky sap can irritate skin and eyes, so wear gloves when you cut it and keep children from chewing leaves.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Grown for its leaves. Indoors it never flowers; a healthy plant adds 4 to 6 new leaves a season."
+  }
+ },
+ {
+  "id": "peace-lily",
+  "botanical": "Spathiphyllum wallisii",
+  "english": "Peace lily",
+  "hindi": "पीस लिली",
+  "hinglish": [
+   "peace lily",
+   "spathiphyllum"
+  ],
+  "aliases": [
+   "peace lilly",
+   "pis lily"
+  ],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 2,
+  "where": [
+   "indoor"
+  ],
+  "light": {
+   "text": "Keep it 1 to 2 metres from a window with no direct sun on the leaves; a bright bathroom with a window is good. It lives in dim rooms but will not flower there.",
+   "why": "Peace lily flowers only with enough light, though the leaves stay green in shade.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "low"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry; it also tells you by drooping, and stands up again within hours of a drink. Do not wait for the droop every time.",
+   "why": "Repeated wilting browns the leaf edges, while soggy soil rots it from below.",
+   "everyDays": {
+    "summer": 3,
+    "monsoon": 5,
+    "autumn": 5,
+    "winter": 8
+   },
+   "overSigns": "Leaves turn yellow and the base goes brown and mushy; black tips on new leaves.",
+   "underSigns": "The whole plant flops dramatically and leaf edges go brown and crisp."
+  },
+  "soil": {
+   "text": "Make a soft mix of 2 parts cocopeat to 1 of garden soil and 1 of vermicompost; a damp handful should feel springy, like a wrung-out sponge, and never sticky. If your tap water is hard, water with stored rain water or RO-filtered water now and then.",
+   "why": "Hard tap water leaves salt in the soil, which browns the leaf tips of peace lilies.",
+   "mix": "2 cocopeat : 1 garden soil : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Loosen the top soil gently every month, and once in two months pour plain water through the pot twice to wash out salts. The pot must drain.",
+   "why": "Flushing removes the white salt crust that hard tap water builds up."
+  },
+  "fertiliser": {
+   "text": "Every 6 weeks from March to September, give a liquid feed at a quarter of the bottle's dose, or a teaspoon of vermicompost. Brown leaf tips with a white crust on the soil mean salt build-up from too much feed; lots of leaves and no flowers usually means it wants more light.",
+   "why": "Light, steady feeding keeps the leaves green without burning the fine roots.",
+   "everyWeeks": 6,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut spent flowers at the base of their stalk once they turn green or brown. Cut yellow leaves at soil level.",
+   "why": "Removing old stalks helps the plant put its energy into new leaves and blooms.",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "repotting": {
+   "text": "Repot every year in spring, or when the plant wilts a day after watering. It is the right time to divide it as well.",
+   "why": "A peace lily fills its pot with roots fast and then dries out every day.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Divide in March: tip it out, gently pull or cut the clump into pieces with three or four leaves and their own roots, and pot each one. Keep them shaded and moist for two weeks.",
+   "why": "Peace lily grows as a clump of crowns, so each crown with roots is a plant.",
+   "methods": [
+    "division"
+   ]
+  },
+  "support": {
+   "text": "No stake or tie needed. If the whole plant lies flat, it is asking for water, not support.",
+   "why": "The leaves stand on their own once the plant is watered well."
+  },
+  "pests": {
+   "text": "Mealybugs and spider mites appear in dry air; wipe the leaves with soap water and mist the room. Brown leaf tips are usually from hard water or dry air rather than insects.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic to cats, dogs and people if chewed: the sap burns the mouth and throat and causes drooling. Keep it on a shelf away from pets and toddlers.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 6,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    8,
+    9
+   ],
+   "note": "A nursery plant often comes in flower; the next blooms need a year of good indirect light."
+  }
+ },
+ {
+  "id": "spider-plant",
+  "botanical": "Chlorophytum comosum",
+  "english": "Spider plant",
+  "hindi": "स्पाइडर प्लांट",
+  "hinglish": [
+   "spider plant",
+   "chlorophytum"
+  ],
+  "aliases": [
+   "spidar plant"
+  ],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 1,
+  "where": [
+   "indoor",
+   "balcony"
+  ],
+  "light": {
+   "text": "Hang it near a bright window or under a balcony roof with some morning sun. In a dim room the white stripe fades and it stops making babies.",
+   "why": "Good light keeps the stripes bright and the plant producing its hanging baby plants.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "part-sun",
+    "low"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger; in a hanging basket in May that can mean every second day. The fat white roots store water, so a missed day does no harm.",
+   "why": "Its thick roots buffer short dry spells but rot when the pot stays soaked.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 5,
+    "autumn": 4,
+    "winter": 7
+   },
+   "overSigns": "Leaves go limp and yellow from the base, and roots turn brown and mushy.",
+   "underSigns": "Leaves turn pale and fold, and the tips brown quickly."
+  },
+  "soil": {
+   "text": "Use 2 parts garden soil, 1 cocopeat and 1 vermicompost; for a hanging pot add another part of cocopeat so it weighs less. Pour a mug of water in: it should start dripping from the hole within a minute, which also tells you the hole is open.",
+   "why": "A light mix keeps a hanging basket from getting too heavy and waterlogged.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Hanging pots often have no hole; drill one or plant into a pot with one. Loosen the surface every month.",
+   "why": "Water trapped in a hanging pot with no hole rots the roots unseen."
+  },
+  "fertiliser": {
+   "text": "Every 4 weeks from March to September, give a liquid feed at half the bottle's dose or a teaspoon of vermicompost. Pale leaves and no new runners by July mean it is hungry; brown tips on many leaves at once mean salt, so flush the pot with plain water.",
+   "why": "Steady food keeps it making the runners that carry baby plants.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Snip brown tips with scissors and cut old yellow leaves at the base. Cut runners off if you want the mother plant fuller.",
+   "why": "Each runner draws food from the mother plant, so fewer runners mean a denser plant.",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Repot every year when the fleshy roots push the soil up or crack the pot.",
+   "why": "The roots grow so thick that a crowded pot can hold almost no soil or water.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Pin a baby plant still on its runner into a small pot of soil; cut the runner after 2 weeks once it has rooted. Or cut a baby off and keep its base in water until roots are 2 cm long.",
+   "why": "The babies already carry root bumps, so they take almost every time.",
+   "methods": [
+    "offsets",
+    "division"
+   ]
+  },
+  "support": {
+   "text": "No support needed; it looks best hanging or on a shelf where the runners trail.",
+   "why": "The runners arch down naturally and need space below rather than ties."
+  },
+  "pests": {
+   "text": "Mostly trouble-free. Brown tips are a reaction to hard tap water and dry air, not a disease; use stored or RO water sometimes. Wipe off any mealybugs with soap water.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; it appears on the common non-toxic lists for cats, dogs and people. Cats like to chew the leaves, which can upset their stomach.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 6,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    8,
+    9
+   ],
+   "note": "Small white star flowers come on the runners within its first year, followed by the baby plants."
+  }
+ },
+ {
+  "id": "aloe-vera",
+  "botanical": "Aloe vera",
+  "english": "Aloe vera",
+  "hindi": "घृतकुमारी",
+  "hinglish": [
+   "aloe vera",
+   "gwarpatha",
+   "ghritkumari",
+   "ghikanwar"
+  ],
+  "aliases": [
+   "alovera",
+   "aloevera",
+   "elovera",
+   "aloe",
+   "gheekuar",
+   "ghee kanwar"
+  ],
+  "group": "foliage",
+  "kind": "succulent",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Put it where it gets 4 to 6 hours of direct sun, such as a south or west balcony. Indoors it needs the sunniest windowsill, or it stretches and goes floppy.",
+   "why": "Aloe grows fat firm leaves only in strong sun, and in shade it leans and rots.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Water deeply only when the soil is completely dry: push a finger to the second knuckle and feel nothing damp. In May that is about every 5 days; in winter every 3 weeks. Keep it out of steady monsoon rain.",
+   "why": "Aloe stores water in its leaves and its roots rot in soil that stays wet.",
+   "everyDays": {
+    "summer": 5,
+    "monsoon": 12,
+    "autumn": 10,
+    "winter": 20
+   },
+   "overSigns": "Leaves turn soft, see-through and brown from the base, and the plant wobbles in the pot.",
+   "underSigns": "Leaves thin, curl inward and turn brownish at the tips."
+  },
+  "soil": {
+   "text": "Mix 1 part garden soil, 1 part coarse river sand or brick chips and 1 part cocopeat, in a terracotta gamla if you have one. Test it dry: a mug of water should sink into the surface at once and run out below within about 15 seconds.",
+   "why": "Gritty soil dries out fast, which is what keeps succulent roots healthy.",
+   "mix": "1 garden soil : 1 coarse sand : 1 cocopeat"
+  },
+  "aeration": {
+   "text": "The pot must have a hole, and the soil should drain the moment you pour. Do not put a saucer under it in the monsoon.",
+   "why": "Rain water collecting in the saucer rots aloe roots within days."
+  },
+  "fertiliser": {
+   "text": "A teaspoon of vermicompost in March and again in July is enough for a 20 cm pot; nothing in winter. Fat, firm, grey-green leaves say it is fed; soft leaves that split or flop point to too much food or water.",
+   "why": "Rich feeding gives soft, watery leaves that rot and split more easily.",
+   "everyWeeks": 8,
+   "months": [
+    3,
+    4,
+    7,
+    8
+   ]
+  },
+  "pruning": {
+   "text": "Cut outer leaves at the base when you use the gel, or when they dry. Remove the flower stalk after flowering.",
+   "why": "Cutting from the outside keeps the young centre leaves growing.",
+   "months": [
+    3,
+    4,
+    9,
+    10
+   ]
+  },
+  "repotting": {
+   "text": "Repot when the pups crowd the pot, every 18 months to two years, in March. Let it sit dry for a week afterwards.",
+   "why": "The dry week lets torn roots heal before they touch wet soil.",
+   "everyMonths": 18
+  },
+  "propagation": {
+   "text": "Pull the pups (small plants growing around the base) off with some root when they are 10 cm tall, dry them for 2 days and pot them in dry sandy soil. Water after a week.",
+   "why": "Pups are complete plants, so they root in a pot within a few weeks.",
+   "methods": [
+    "offsets"
+   ]
+  },
+  "support": {
+   "text": "No support needed. If it leans, it wants more sun; a stone at the base holds a top-heavy plant upright.",
+   "why": "Leaning means it is stretching towards light, which no stake will fix."
+  },
+  "pests": {
+   "text": "Mealybugs in the leaf bases are the common pest; wipe them away with cotton and soap water. Brown spots after rain are fungal: remove the leaf and keep it dry.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Listed as toxic to cats and dogs: the yellow latex just under the skin causes vomiting. The latex is also a strong laxative for people, so drain it off before using the gel and keep children from eating leaves.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 30,
+   "bloomMonths": [
+    1,
+    2,
+    3
+   ],
+   "note": "An aloe about 3 years old in full sun sends up an orange flower spike in late winter. In shade it may never flower."
+  },
+  "zoneNotes": {
+   "north-plains": "Cover it or bring it in on December nights below 5 degrees; frost turns the leaves to mush.",
+   "coastal-humid": "Keep it under a roof all monsoon; rain on the rosette rots the centre."
+  }
+ },
+ {
+  "id": "jade-plant",
+  "botanical": "Crassula ovata",
+  "english": "Jade plant",
+  "hindi": "जेड प्लांट",
+  "hinglish": [
+   "jade",
+   "crassula",
+   "kuber plant"
+  ],
+  "aliases": [
+   "jed plant",
+   "kuber"
+  ],
+  "group": "foliage",
+  "kind": "succulent",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "indoor"
+  ],
+  "light": {
+   "text": "Give it 3 to 4 hours of direct morning sun, on an east balcony or a sunny sill; shade it from the May afternoon. Indoors away from a window it grows long gaps between leaves.",
+   "why": "Direct sun keeps a jade compact and puts a red rim on the leaf edges.",
+   "need": "part-sun",
+   "ok": [
+    "full-sun",
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Water when the soil is dry to the bottom and the leaves feel slightly less firm when you squeeze one gently. In May about every 6 days; in winter every 2 to 3 weeks.",
+   "why": "Fat leaves hold water for weeks, but wet roots rot within days.",
+   "everyDays": {
+    "summer": 6,
+    "monsoon": 12,
+    "autumn": 10,
+    "winter": 18
+   },
+   "overSigns": "Leaves drop while still green and plump, and the stem turns soft and black at the base.",
+   "underSigns": "Leaves wrinkle and go thin, and the plant looks dull."
+  },
+  "soil": {
+   "text": "Use equal parts garden soil, coarse sand and cocopeat in a heavy terracotta pot, since a big jade gets top-heavy. Two days after watering, push a finger in 3 cm: if the mix still feels cold and wet, it needs more sand.",
+   "why": "Fast drainage prevents the stem rot that kills most jades sold as Kuber plants.",
+   "mix": "1 garden soil : 1 coarse sand : 1 cocopeat"
+  },
+  "aeration": {
+   "text": "Keep the drainage hole open and loosen the top soil only lightly, as the roots are shallow. No saucer in the monsoon.",
+   "why": "Shallow roots sit near the surface where they are easily torn or kept wet."
+  },
+  "fertiliser": {
+   "text": "Every 8 weeks from March to August, give a cactus feed or any liquid feed at a quarter of the bottle's dose, or half a teaspoon of vermicompost. Firm leaves with short gaps on the stem mean it has enough; long, soft growth after a feed means cut back.",
+   "why": "Jade grows slowly and only needs a small amount of food to stay healthy.",
+   "everyWeeks": 8,
+   "months": [
+    3,
+    4,
+    6,
+    7,
+    8
+   ]
+  },
+  "pruning": {
+   "text": "Pinch or cut stem tips just above a pair of leaves in spring to make it branch and look like a small tree. Let cuts dry; no paste needed.",
+   "why": "Each cut tip sends out two new branches, so the plant thickens over time.",
+   "months": [
+    3,
+    4,
+    6
+   ]
+  },
+  "repotting": {
+   "text": "Repot every two to three years in spring, in a pot only a little wider. Let it stay dry for a week afterwards.",
+   "why": "A slightly tight pot keeps the plant steady and prevents soggy soil.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Cut a 10 cm stem or pull a whole leaf, let it dry for 3 to 5 days until the cut end callouses, then set it on dry sandy soil. Mist lightly; roots come in 2 to 4 weeks.",
+   "why": "The dry callus seals the wound so the cutting roots instead of rotting.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed. A large, heavy plant may need its pot weighted with a stone so it does not tip.",
+   "why": "Jade stems get thick and woody, but heavy tops can pull a light pot over."
+  },
+  "pests": {
+   "text": "Mealybugs hide in leaf joints; dab them with cotton dipped in soap water. Leaf drop in winter usually means cold wet soil, not pests.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Listed as toxic to cats and dogs; chewing leaves causes vomiting and lethargy. Keep it out of reach of small children, who may chew the fleshy leaves.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 48,
+   "bloomMonths": [
+    12,
+    1,
+    2
+   ],
+   "note": "Grown for its leaves. Old plants in strong sun may bloom with small white-pink stars in winter; many never flower in a pot."
+  },
+  "zoneNotes": {
+   "north-plains": "Move it under a roof on foggy December nights; cold wet soil rots the stems."
+  }
+ },
+ {
+  "id": "lucky-bamboo",
+  "botanical": "Dracaena sanderiana",
+  "english": "Lucky bamboo",
+  "hindi": "लकी बैम्बू",
+  "hinglish": [
+   "lucky bamboo",
+   "bamboo plant"
+  ],
+  "aliases": [
+   "lucky bambu",
+   "bambu"
+  ],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 1,
+  "where": [
+   "indoor"
+  ],
+  "light": {
+   "text": "Keep it in bright light out of direct sun, such as a table a metre from a window. Direct sun scorches the leaves yellow.",
+   "why": "It grows under forest canopy, so filtered light keeps its leaves deep green.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "low"
+   ]
+  },
+  "water": {
+   "text": "In water: keep the roots covered and change all the water every 5 to 7 days, rinsing the pebbles. In soil: water when the top 2 cm is dry to your finger. Use RO or stored water, not straight chlorinated tap water if you can.",
+   "why": "Stale water grows algae and smells, which rots the roots and yellows the stems.",
+   "everyDays": {
+    "summer": 5,
+    "monsoon": 7,
+    "autumn": 7,
+    "winter": 10
+   },
+   "overSigns": "The stem turns yellow or soft from the bottom up and the water smells bad.",
+   "underSigns": "Leaves curl and brown at the tips if the water level drops below the roots."
+  },
+  "soil": {
+   "text": "In a vase, keep 3 to 5 cm of water over the roots among pebbles and change it every week, or as soon as it looks cloudy or smells. In soil, use 2 parts cocopeat to 1 of garden soil and 1 of vermicompost, in a pot whose hole drains a mug of water within a minute.",
+   "why": "Soil-grown plants grow stronger, but water-grown ones stay small and tidy.",
+   "mix": "2 cocopeat : 1 garden soil : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "For water culture, clean the vase and pebbles every month. In a pot, keep the drainage hole open and the top soil loose.",
+   "why": "Algae and slime on the pebbles take away oxygen from the roots."
+  },
+  "fertiliser": {
+   "text": "In a vase, add one drop of liquid plant food per glass of water every 8 weeks; in soil, give a liquid feed at a quarter of the dose. Green slime on the pebbles or yellow leaves after feeding mean too much, so change the water and skip the next feed.",
+   "why": "Too much food in water culture burns the roots and feeds green algae.",
+   "everyWeeks": 8,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "pruning": {
+   "text": "Trim side shoots back to 2 cm from the main stem to keep the shape. Remove any yellow stem from the bundle at once.",
+   "why": "A yellow stem rots and spreads trouble to the healthy stems tied with it.",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "Move it to a bigger vase or pot when the roots fill the container, about every two years.",
+   "why": "Cramped roots in a small vase cannot get enough oxygen or water.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Cut a side shoot or the top of a stalk with at least one node, remove the lower leaves and stand it in clean water. Roots appear in 3 to 4 weeks.",
+   "why": "Every node on the stalk can root, which makes cuttings very easy.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed for straight stalks. Twisted or caged arrangements keep their ties; if a wire cuts in, loosen it.",
+   "why": "The shape is set by the grower, so the ties only need checking."
+  },
+  "pests": {
+   "text": "Rarely bothered by pests. Yellowing comes from old water, chlorinated tap water, or too much sun. Mealybugs, if they appear, wipe off with soap water.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Listed as toxic to cats and dogs; chewing causes vomiting and drooling. Keep it away from children who might chew leaves.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Grown for its stalks. Indoors it does not flower; it grows slowly, a few cm a year in water."
+  }
+ }
+]

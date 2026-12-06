@@ -1,0 +1,1062 @@
+[
+ {
+  "id": "syngonium",
+  "botanical": "Syngonium podophyllum",
+  "english": "Syngonium (Arrowhead plant)",
+  "hindi": "सिंगोनियम",
+  "hinglish": [
+   "syngonium",
+   "arrowhead"
+  ],
+  "aliases": [
+   "singonium",
+   "syngonium plant"
+  ],
+  "group": "foliage",
+  "kind": "climber",
+  "easy": 1,
+  "where": [
+   "indoor",
+   "balcony"
+  ],
+  "light": {
+   "text": "A metre or two from an east or north window is right; pink and white types need the brighter end. Direct afternoon sun bleaches and burns the leaves.",
+   "why": "Coloured syngoniums keep their pink only in good light and fade to green in shade.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "low"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm of soil feels dry to your finger. In a hot May room that is about every third day, in winter about once a week.",
+   "why": "It likes evenly moist soil but its fine roots die quickly in a waterlogged pot.",
+   "everyDays": {
+    "summer": 3,
+    "monsoon": 6,
+    "autumn": 5,
+    "winter": 9
+   },
+   "overSigns": "Several leaves yellow at once and the stems go soft near the soil.",
+   "underSigns": "Leaves droop and the edges turn brown and papery."
+  },
+  "soil": {
+   "text": "Use 2 parts cocopeat, 1 garden soil and 1 vermicompost, a mix that stays damp without packing down. Press the surface a day after watering: it should give a little under your finger, and if it feels hard like a cricket pitch, fork in more cocopeat.",
+   "why": "A loose mix lets the thin roots spread and breathe between waterings.",
+   "mix": "2 cocopeat : 1 garden soil : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Fork the top 2 cm loose every month and keep the drainage hole open. Empty the saucer within an hour.",
+   "why": "Hard-packed soil keeps water near the bottom where the roots begin to rot."
+  },
+  "fertiliser": {
+   "text": "Every 4 weeks from March to September, water with seaweed liquid at half the bottle's dose or scatter a teaspoon of vermicompost. New leaves smaller than the last ones, or pink kinds turning plain, mean it wants more food or more light.",
+   "why": "Regular light feeding keeps the leaves large and the colours bright.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Pinch off long climbing stems above a leaf to keep the arrow-shaped juvenile leaves and a bushy plant.",
+   "why": "Left to climb it changes to a different, split leaf shape and gets leggy.",
+   "months": [
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "repotting": {
+   "text": "Repot each spring into a pot 3 to 5 cm wider when roots show at the hole.",
+   "why": "It grows quickly and fills a small pot with roots within a year.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Cut a stem piece with a node and an aerial root, the little brown stub on the stem, and set it in water or damp cocopeat; roots come in 2 weeks. Big clumps divide easily at repotting.",
+   "why": "Aerial roots turn into soil roots as soon as they touch water.",
+   "methods": [
+    "cutting",
+    "division"
+   ]
+  },
+  "support": {
+   "text": "No support needed for a bushy pot. To let it climb, give it a moss stick and tie stems loosely.",
+   "why": "Climbing stems with a pole grow bigger leaves, while pinched ones stay compact."
+  },
+  "pests": {
+   "text": "Spider mites in dry winter air show as pale speckles; rinse the leaves and keep humidity up. Mealybugs wipe off with soap water and neem oil.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic if chewed by pets or people: the sap irritates the mouth, causes swelling and drooling. Keep it out of reach.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Grown for its leaves; it rarely flowers indoors. A healthy one puts out a new leaf every week or two in summer."
+  }
+ },
+ {
+  "id": "monstera",
+  "botanical": "Monstera deliciosa",
+  "english": "Monstera",
+  "hindi": "मॉन्स्टेरा",
+  "hinglish": [
+   "monstera",
+   "swiss cheese plant"
+  ],
+  "aliases": [
+   "monstra",
+   "monestra"
+  ],
+  "group": "foliage",
+  "kind": "climber",
+  "easy": 2,
+  "where": [
+   "indoor"
+  ],
+  "light": {
+   "text": "Place it 1 to 2 metres from a big bright window; an hour of soft morning sun is welcome. In a dim corner new leaves come small and without holes.",
+   "why": "Monstera makes its splits and holes only when there is enough light to support big leaves.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger, then soak until it drains. About every 4 days in May and every 10 to 12 days in winter.",
+   "why": "Its thick roots handle short dry spells, but soggy soil quickly rots them.",
+   "everyDays": {
+    "summer": 4,
+    "monsoon": 7,
+    "autumn": 7,
+    "winter": 12
+   },
+   "overSigns": "Yellow lower leaves, brown patches with a yellow edge, and soft stems at the base.",
+   "underSigns": "Leaves curl inward and droop, and the soil pulls away from the pot."
+  },
+  "soil": {
+   "text": "Use equal parts garden soil, cocopeat, coco chips or orchid bark, and vermicompost, in a pot with several holes. Water should pour straight through in a few seconds and every handful should show bits of chip; a dense, smooth mix needs more chips.",
+   "why": "Monstera roots grow on trees in nature and need air pockets in the soil.",
+   "mix": "1 garden soil : 1 cocopeat : 1 bark or coco chips : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Loosen the surface every month and poke a chopstick a few times down into the pot to open air channels.",
+   "why": "Air channels let water reach the centre of a big root ball and drain away again."
+  },
+  "fertiliser": {
+   "text": "Every 4 weeks from March to September, scatter 2 tablespoons of vermicompost on a 25 cm pot or give a balanced liquid feed at half the dose. Pale new leaves mean it is hungry; a white crust on the soil means flush it with plain water and skip one feed.",
+   "why": "Large leaves take a lot of food, and pale new growth shows hunger.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut off old yellow leaves at the stem, and trim a stem that grows too far just above a node. Long aerial roots can be tucked into the pot or trimmed.",
+   "why": "Pruning keeps a big plant in shape without harming its growth.",
+   "months": [
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "repotting": {
+   "text": "Repot every 18 months to two years in spring, 5 cm wider. Add the moss pole at the same time.",
+   "why": "Repotting gives more room for the large roots and fresh food for growth.",
+   "everyMonths": 18
+  },
+  "propagation": {
+   "text": "Cut a stem piece with a node, one leaf and an aerial root and set it in water or damp cocopeat; roots take 3 to 4 weeks. A cut without a node will never grow.",
+   "why": "New growth starts only from a node, so a leaf alone stays a leaf.",
+   "methods": [
+    "cutting",
+    "layering"
+   ]
+  },
+  "support": {
+   "text": "Give it a moss pole or coir stick when it starts leaning, and tie the stems loosely every 20 cm so the aerial roots can grip.",
+   "why": "Supported monsteras grow larger, more split leaves as they climb."
+  },
+  "pests": {
+   "text": "Thrips and spider mites cause silvery or speckled leaves; wash the leaves and spray neem oil weekly for a month. Scale shows as brown bumps on stems; scrape and wipe.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic to pets and people if chewed: the leaves and stems have crystals that burn the mouth. Keep away from children and animals.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Grown for its leaves. The first leaves with holes usually come after a year or more in good light."
+  },
+  "zoneNotes": {
+   "north-plains": "Keep it away from the AC or heater draft; dry air in May and December browns the edges."
+  }
+ },
+ {
+  "id": "philodendron-heartleaf",
+  "botanical": "Philodendron hederaceum",
+  "english": "Heartleaf philodendron",
+  "hindi": "फिलोडेंड्रॉन",
+  "hinglish": [
+   "philodendron",
+   "oxycardium"
+  ],
+  "aliases": [],
+  "group": "foliage",
+  "kind": "climber",
+  "easy": 1,
+  "where": [
+   "indoor"
+  ],
+  "light": {
+   "text": "It grows in medium light 2 metres from a window and faster within a metre of one; keep it out of direct sun. If new leaves come smaller and further apart than the old ones, move it closer to the light.",
+   "why": "Heartleaf philodendron tolerates shade better than most climbers, but grows slowly there.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "low"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger. In May that is about every third day; in winter roughly weekly.",
+   "why": "Steady moisture keeps the soft stems growing, but standing water rots them.",
+   "everyDays": {
+    "summer": 3,
+    "monsoon": 6,
+    "autumn": 5,
+    "winter": 9
+   },
+   "overSigns": "Leaves turn yellow one after another and the stems go mushy at the soil.",
+   "underSigns": "Heart-shaped leaves hang limp and curl, and their edges turn brown."
+  },
+  "soil": {
+   "text": "Mix 2 parts cocopeat with 1 of garden soil and 1 of vermicompost. Pour a mug of water on and count: it should start dripping from the hole within a minute, and if it pools on top, the soil has packed down or roots fill the pot, so fork it loose or repot.",
+   "why": "Fine roots need moisture with air, which cocopeat holds well.",
+   "mix": "2 cocopeat : 1 garden soil : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Keep the top loose with a fork every month or two and check the hole is not blocked by roots.",
+   "why": "Blocked holes keep water inside, especially in the monsoon."
+  },
+  "fertiliser": {
+   "text": "Every 4 weeks from March to September, give a liquid feed at half the bottle's dose on damp soil; stop when the nights turn cool in October. New leaves that open smaller and lighter green than the old ones are the sign it needs feeding.",
+   "why": "Light feeding keeps the leaves glossy and the vines growing evenly.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Pinch or cut long vines above a node to encourage new branches. Remove any yellow leaves.",
+   "why": "Regular pinching gives a fuller pot instead of a few long bare vines.",
+   "months": [
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "repotting": {
+   "text": "When roots poke out of the hole, usually every 18 months, move it in spring to a pot 3 to 5 cm wider.",
+   "why": "Fresh soil and space help it keep making leaves.",
+   "everyMonths": 18
+  },
+  "propagation": {
+   "text": "Take a 10 to 15 cm cutting with two nodes and root it in water or damp cocopeat; roots appear in 2 weeks.",
+   "why": "Nodes root easily, so cuttings are an almost sure way to multiply it.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "Let it trail from a shelf, or train it up a moss stick tied loosely every 20 cm.",
+   "why": "Trailing or climbing both suit it, depending on the look you want."
+  },
+  "pests": {
+   "text": "Mealybugs and aphids may appear on soft new growth; wipe with soap water and spray neem oil weekly.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic to cats, dogs and people if chewed: causes mouth irritation, drooling and vomiting. Keep it out of reach.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Grown for its heart-shaped leaves; it rarely flowers indoors, and a vine can add 30 cm in a good summer."
+  }
+ },
+ {
+  "id": "aglaonema",
+  "botanical": "Aglaonema commutatum",
+  "english": "Aglaonema (Chinese evergreen)",
+  "hindi": "एग्लोनिमा",
+  "hinglish": [
+   "aglaonema",
+   "chinese evergreen"
+  ],
+  "aliases": [],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 1,
+  "where": [
+   "indoor"
+  ],
+  "light": {
+   "text": "Green kinds live in a dim corner 3 metres from a window. The red and pink kinds sold at nurseries need bright light within a metre of a window but no direct sun. If new leaves open greener than the old ones, the spot is too dark.",
+   "why": "The more colour in the leaf, the more light it needs to keep that colour.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "low"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm feels dry to your finger. About every 4 days in May, every 10 to 12 days in winter.",
+   "why": "Its thick stems store some water, so it handles a missed watering better than soggy soil.",
+   "everyDays": {
+    "summer": 4,
+    "monsoon": 7,
+    "autumn": 7,
+    "winter": 12
+   },
+   "overSigns": "Lower leaves turn yellow and the stem base goes soft and brown.",
+   "underSigns": "Aglaonema leaves droop from their stalks, curl a little and brown at the edges."
+  },
+  "soil": {
+   "text": "Use 2 parts nursery soil to 1 of cocopeat and 1 of vermicompost. The test is a mug of water poured on: it should drain from the hole in under a minute, and if it takes longer, add another part of cocopeat.",
+   "why": "Drainage matters more than richness for this slow, steady grower.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Scratch the top 2 cm loose each month; white salt crust on the soil means it is time to flush the pot with plain water.",
+   "why": "Compact soil makes it sulk, with leaves turning dull and limp."
+  },
+  "fertiliser": {
+   "text": "Every 6 weeks from March to September, sprinkle a level tablespoon of vermicompost on the soil and water it in. Brown, crisp leaf edges after feeding mean too much, so flush the pot with plain water and skip the next two feeds.",
+   "why": "It is a slow grower, so light feeding is enough.",
+   "everyWeeks": 6,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Remove yellow leaves at the stem. Cut off the small flower stalks if you want the plant to put energy into leaves.",
+   "why": "Flowers take energy and the leaves are the main show.",
+   "months": [
+    3,
+    4,
+    6
+   ]
+  },
+  "repotting": {
+   "text": "Every second March, if roots show at the hole, move it to a pot only 3 to 5 cm wider.",
+   "why": "It likes a slightly snug pot and grows well with roots close together.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Divide clumps at repotting, keeping roots on each piece. Stem cuttings 10 cm long also root in water in 3 to 4 weeks.",
+   "why": "Both methods are easy because the plant grows from several stems.",
+   "methods": [
+    "division",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed; it stays a low bush about 40 cm tall. If stems splay out, the pot is too dark.",
+   "why": "Aglaonema grows as an upright bushy clump on its own."
+  },
+  "pests": {
+   "text": "Mealybugs and scale can hide in leaf joints; wipe them with soap water. Dry air and cold drafts cause brown edges.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic to cats, dogs and people if chewed: the sap irritates the mouth, lips and stomach. Keep away from pets and small children.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 12,
+   "bloomMonths": [
+    6,
+    7,
+    8
+   ],
+   "note": "Small pale flower spathes may appear in summer; the plant is grown for its leaves."
+  },
+  "zoneNotes": {
+   "north-plains": "Keep it away from cold windows in December; leaves get dark patches below 12 degrees."
+  }
+ },
+ {
+  "id": "dieffenbachia",
+  "botanical": "Dieffenbachia seguine",
+  "english": "Dieffenbachia (Dumb cane)",
+  "hindi": "डिफेनबेकिया",
+  "hinglish": [
+   "dieffenbachia",
+   "dumb cane"
+  ],
+  "aliases": [],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 2,
+  "where": [
+   "indoor"
+  ],
+  "light": {
+   "text": "A metre or two from a bright window, without direct sun on the leaves. In deep shade the stem stretches and the lower leaves drop.",
+   "why": "Good indirect light keeps the stem short and the leaves broad.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "low"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 to 3 cm is dry to your finger, then let it drain. About every 4 days in summer, every 10 days in winter.",
+   "why": "It likes even moisture, but its thick stems rot if the soil stays wet.",
+   "everyDays": {
+    "summer": 4,
+    "monsoon": 7,
+    "autumn": 7,
+    "winter": 12
+   },
+   "overSigns": "Stem turns soft at the base and leaves yellow and collapse.",
+   "underSigns": "The big leaves hang down from the cane and their edges turn crisp brown."
+  },
+  "soil": {
+   "text": "Use 2 parts garden soil, 1 cocopeat and 1 vermicompost, rich enough for its big leaves. Squeeze a wet fistful: if it stays in a hard, shiny ball, the clay is too heavy, so add another part of cocopeat and a handful of sand.",
+   "why": "A loose rich mix supports fast leaf growth without staying soggy.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Loosen the top soil every month, and lift the pot sometimes to check it is not too heavy.",
+   "why": "A heavy pot often means the soil is staying too wet inside."
+  },
+  "fertiliser": {
+   "text": "Every 4 weeks from March to September, water with a liquid feed at half the bottle's dose, always on soil that is already damp. Lower leaves yellowing one after another in summer can mean hunger; brown leaf edges after a feed mean it was too strong.",
+   "why": "It grows quickly in summer and needs regular food to keep big leaves.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut a tall bare stem back to 15 cm above the soil in spring; it sprouts again from below the cut. Wear gloves.",
+   "why": "Cutting back renews a leggy plant and gives material for new cuttings.",
+   "months": [
+    3,
+    4,
+    6
+   ]
+  },
+  "repotting": {
+   "text": "Repot each March into a pot one size bigger; it is the best time to cut back and take cuttings too.",
+   "why": "Fast growth fills the pot with roots within a year.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Cut the cane into 5 cm pieces each with a node, lay them half buried in damp cocopeat and keep warm; shoots come in 4 to 6 weeks. The top can be rooted in water.",
+   "why": "Each piece of stem can grow a new plant from its sleeping buds.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "A tall plant may need a stake tied loosely to keep it upright.",
+   "why": "Heavy leaves on a long stem can make it lean or snap."
+  },
+  "pests": {
+   "text": "Spider mites and mealybugs are common in dry rooms; wash leaves and wipe with soap water or neem oil.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Strongly toxic if chewed by people or pets: the sap can swell the mouth and throat and make speech difficult, which is why it is called dumb cane. Wear gloves when cutting and keep it away from children and pets.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Grown for its leaves; flowers are rare indoors. A healthy plant grows a new leaf every week or two in summer."
+  }
+ },
+ {
+  "id": "boston-fern",
+  "botanical": "Nephrolepis exaltata",
+  "english": "Boston fern",
+  "hindi": "बोस्टन फर्न",
+  "hinglish": [
+   "fern",
+   "boston fern"
+  ],
+  "aliases": [
+   "bostan fern"
+  ],
+  "group": "foliage",
+  "kind": "fern",
+  "easy": 3,
+  "where": [
+   "indoor",
+   "balcony"
+  ],
+  "light": {
+   "text": "Bright light with no direct sun: a north balcony or a bathroom with a window is ideal. Direct sun browns the fronds in a day.",
+   "why": "Ferns grow on shady forest floors and burn easily in strong sun.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "low"
+   ]
+  },
+  "water": {
+   "text": "Keep the soil moist like a squeezed sponge; check daily with your finger and water as soon as the surface feels dry. In May that is every day.",
+   "why": "Fern roots are fine and dry out quickly, and the fronds brown when they do.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Fronds turn yellow and the crown at the centre rots and smells.",
+   "underSigns": "Fronds turn crisp and brown, and leaflets fall when touched."
+  },
+  "soil": {
+   "text": "Use 2 parts cocopeat, 1 garden soil and 1 leaf mould or vermicompost, a mix that feels like a damp sponge. A mug of water should soak in at once and drip out within a minute or two; water sitting on top means heavy clay, which suffocates fern roots.",
+   "why": "A spongy mix keeps the fine roots moist without drowning them.",
+   "mix": "2 cocopeat : 1 garden soil : 1 leaf mould or vermicompost"
+  },
+  "aeration": {
+   "text": "Loosen the top lightly, keep the drainage hole open, and never let water pool in the centre crown.",
+   "why": "Water sitting in the crown starts rot from the centre outwards."
+  },
+  "fertiliser": {
+   "text": "Every 4 weeks from March to September, water with seaweed liquid at a quarter of the bottle's dose. Pale, yellow-green fronds mean it wants food; brown frond tips right after a feed mean the dose was too strong for its fine roots.",
+   "why": "Ferns are sensitive, so weak regular feeding works better than strong doses.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut brown fronds off at the base whenever they appear. A tired plant can be cut back to 5 cm in March and will regrow.",
+   "why": "Removing dead fronds lets light reach the centre and new growth come through.",
+   "months": [
+    3,
+    4,
+    7,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "Each March, if roots show at the hole or the fern dries out within a day, repot it or split it in two.",
+   "why": "A crowded fern dries out fast and browns from the middle.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Divide in March by cutting the root clump into two or three pieces, each with fronds, and pot them separately. Keep them shaded and moist.",
+   "why": "Division is quick and reliable, while growing from spores is slow and tricky.",
+   "methods": [
+    "division"
+   ]
+  },
+  "support": {
+   "text": "No support needed. Hang it at eye level or on a stand so the fronds can arch.",
+   "why": "Arching fronds look best with space to hang down freely."
+  },
+  "pests": {
+   "text": "Dry air causes more brown fronds than insects; mist in the morning or stand the pot on a tray of wet pebbles. Mealybugs and scale wipe off with soap water.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; Boston fern appears on the common non-toxic lists for cats, dogs and people.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Ferns never flower; they reproduce by spores. A good one fills out in a single monsoon."
+  },
+  "zoneNotes": {
+   "north-plains": "In May and June keep it indoors away from the loo; dry hot wind browns it in hours.",
+   "coastal-humid": "It thrives here on a shaded balcony all year."
+  }
+ },
+ {
+  "id": "croton",
+  "botanical": "Codiaeum variegatum",
+  "english": "Croton",
+  "hindi": "क्रोटन",
+  "hinglish": [
+   "croton"
+  ],
+  "aliases": [
+   "crotan",
+   "kroton"
+  ],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "indoor"
+  ],
+  "light": {
+   "text": "Give it 3 to 4 hours of direct sun, ideally morning sun on a balcony. Indoors it needs the brightest window or it turns green and drops leaves.",
+   "why": "Croton colours come from sunlight, so in shade the reds and yellows fade.",
+   "need": "part-sun",
+   "ok": [
+    "full-sun",
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger; on a sunny May balcony that is every second day. It hates drying out fully and hates soggy soil.",
+   "why": "Crotons drop leaves when they get too dry or too wet, so even moisture matters.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 5,
+    "autumn": 4,
+    "winter": 7
+   },
+   "overSigns": "Colourful leaves yellow and drop one after another while the soil smells sour.",
+   "underSigns": "Croton leaves droop and curl at the edges in the afternoon, then fall a day later."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil with 1 of cocopeat and 1 of vermicompost, and add a part of coarse sand if the nursery soil is sticky clay. Test the pot: a mug of water should drain from the hole in under a minute, and a damp handful should crumble when you open your fist.",
+   "why": "Rich soil feeds the colourful leaves, while drainage prevents leaf drop.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Fork the top 2 cm loose each month, and after a week of monsoon rain tip the pot slightly to let trapped water out of the hole.",
+   "why": "Compact wet soil after rain is a common reason for sudden leaf drop."
+  },
+  "fertiliser": {
+   "text": "Every 4 weeks from March to September, scatter a tablespoon of vermicompost on a 20 cm pot, or water with a balanced liquid feed at half the bottle's dose. New leaves coming small and dull green in good sun say it is hungry; leaf edges browning a week after a feed say the dose was too strong.",
+   "why": "Fast leaf growth needs steady food to keep its bright colours.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut back leggy stems in March just above a leaf. Wear gloves, as the milky sap irritates skin.",
+   "why": "Pruning keeps it bushy and full rather than tall and sparse.",
+   "months": [
+    3,
+    4
+   ]
+  },
+  "repotting": {
+   "text": "Repot every 18 months in March into a pot 5 cm wider, keeping the plant at the same depth as before.",
+   "why": "It grows into a large shrub that needs more room over time.",
+   "everyMonths": 18
+  },
+  "propagation": {
+   "text": "Take 10 to 15 cm tip cuttings in the monsoon, remove lower leaves and root in damp cocopeat in shade; roots take 4 to 6 weeks. Air layering works on thick stems.",
+   "why": "Monsoon warmth and humidity help croton cuttings root quickly.",
+   "methods": [
+    "cutting",
+    "layering"
+   ]
+  },
+  "support": {
+   "text": "No support needed for most plants; tall ones can be staked loosely.",
+   "why": "Crotons grow as sturdy shrubs that rarely need tying."
+  },
+  "pests": {
+   "text": "Spider mites in hot dry weather cause dull, speckled leaves; spray the leaves with water, especially underneath. Mealybugs and scale wipe off with soap water and neem oil.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic to pets and people if eaten: the milky sap irritates skin and the mouth, and the seeds are poisonous. Wear gloves when pruning and keep away from children.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 12,
+   "bloomMonths": [
+    3,
+    4,
+    5
+   ],
+   "note": "Small, insignificant flower spikes may appear; crotons are grown for leaves."
+  },
+  "zoneNotes": {
+   "north-plains": "Bring it indoors or under cover on December nights; cold below 10 degrees makes it drop every leaf."
+  }
+ },
+ {
+  "id": "song-of-india",
+  "botanical": "Dracaena reflexa",
+  "english": "Song of India",
+  "hindi": "सॉन्ग ऑफ इंडिया",
+  "hinglish": [
+   "song of india",
+   "pleomele"
+  ],
+  "aliases": [],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 2,
+  "where": [
+   "indoor",
+   "balcony"
+  ],
+  "light": {
+   "text": "Keep it in bright light near a window, or on a balcony with only morning sun. In shade the yellow stripes fade and the stems grow weak.",
+   "why": "The yellow edges need light to stay bright and the stems need it to stay strong.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger. About every 4 days in summer and every 10 to 12 days in winter.",
+   "why": "Dracaena roots rot in wet soil, but they also brown at the tips if dried out completely.",
+   "everyDays": {
+    "summer": 4,
+    "monsoon": 7,
+    "autumn": 7,
+    "winter": 12
+   },
+   "overSigns": "Lower leaves turn yellow and drop, and the stems get soft.",
+   "underSigns": "Leaf tips turn brown and crisp, and leaves droop."
+  },
+  "soil": {
+   "text": "Squeeze a fistful of the wet soil: if it stays as a hard ball, mix in cocopeat and a little sand until it crumbles.",
+   "why": "Good drainage keeps the roots healthy and prevents leaf drop.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Each month, poke a pencil into the soil in four places to open it, and look under the pot to see that the hole is not blocked by roots.",
+   "why": "Air in the soil keeps the roots from rotting in the monsoon."
+  },
+  "fertiliser": {
+   "text": "Every 6 weeks from March to September, add a tablespoon of vermicompost or a teaspoon of neem khali to the soil and water it in. Yellow stripes fading on new leaves while the plant sits in good light are the sign it needs a feed.",
+   "why": "It is a moderate grower and needs only regular light feeding.",
+   "everyWeeks": 6,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut leggy stems back to the height you want in spring; new shoots form below the cut.",
+   "why": "Cutting back keeps it bushy instead of tall and bare.",
+   "months": [
+    3,
+    4,
+    6
+   ]
+  },
+  "repotting": {
+   "text": "Move it to a pot one size up every second spring, when roots circle the bottom; firm the soil only lightly around the stems.",
+   "why": "A snug pot suits it and keeps the soil from staying too wet.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Take a 15 cm stem cutting in spring or monsoon and set it in water or damp cocopeat; roots appear in 3 to 4 weeks.",
+   "why": "Stem cuttings root reliably in warm, humid months.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "Older stems lean; a bamboo stake tied loosely keeps them upright.",
+   "why": "Its stems grow long and twist, so a stake helps hold its shape."
+  },
+  "pests": {
+   "text": "Mealybugs and scale hide in the leaf bases; wipe with soap water. Brown tips also come from hard tap water, so use stored water now and then.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Listed as toxic to cats and dogs; chewing causes vomiting and drooling. Keep away from small children who might chew leaves.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Grown for its leaves; it seldom flowers in a pot."
+  }
+ },
+ {
+  "id": "corn-plant",
+  "botanical": "Dracaena fragrans",
+  "english": "Corn plant (Dracaena)",
+  "hindi": "ड्रेसीना",
+  "hinglish": [
+   "dracaena",
+   "corn plant",
+   "massangeana"
+  ],
+  "aliases": [],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 1,
+  "where": [
+   "indoor"
+  ],
+  "light": {
+   "text": "It lives 2 to 3 metres from a window but grows best a metre from an east or north window. Dry, pale-brown patches on the leaves nearest the glass mean direct sun is reaching it.",
+   "why": "Corn plant tolerates shade but loses its stripes and grows slowly in it.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "low"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger. About every 5 days in summer, every 2 weeks in winter.",
+   "why": "Its thick cane holds water, so it does well with a dry spell between waterings.",
+   "everyDays": {
+    "summer": 5,
+    "monsoon": 8,
+    "autumn": 8,
+    "winter": 14
+   },
+   "overSigns": "Lower leaves yellow quickly and the cane gets soft at the base.",
+   "underSigns": "The strap leaves arch down further than usual and the tips turn brown and dry."
+  },
+  "soil": {
+   "text": "Use 2 parts garden soil, 1 cocopeat and 1 coarse sand, in a heavy pot that keeps the tall cane upright. The mix is right when a mug of water runs through in under a minute and the pot feels clearly lighter two days later.",
+   "why": "Fast drainage prevents cane rot, the main killer of this plant.",
+   "mix": "2 garden soil : 1 cocopeat : 1 coarse sand"
+  },
+  "aeration": {
+   "text": "Stir the top 2 cm with a fork once a month, and after the first heavy monsoon rain lift the pot to check water is not pooling under it.",
+   "why": "Air reaching the roots stops the soil from going sour and the cane from rotting."
+  },
+  "fertiliser": {
+   "text": "Every 8 weeks from March to August, give a liquid feed at a quarter of the bottle's dose. Brown leaf tips that show up after feeding mean salt build-up, so flush the pot with plain water and feed less often.",
+   "why": "It grows slowly indoors and needs little extra food.",
+   "everyWeeks": 8,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "pruning": {
+   "text": "Cut the cane to the height you want in spring; new shoots will come from below the cut.",
+   "why": "Cutting the cane keeps it from touching the ceiling and makes it fuller.",
+   "months": [
+    3,
+    4
+   ]
+  },
+  "repotting": {
+   "text": "Repot every two years in spring, or just top up the soil if it is too big.",
+   "why": "The plant prefers a snug pot and grows slowly.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Cut the cane into 10 cm pieces, keep track of which end is up, and set them upright in damp sand; shoots come in 4 to 8 weeks.",
+   "why": "The cane sprouts only from its upper end, so planting it the right way up matters.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "Nothing to tie; the thick cane stands by itself. A tall one needs a heavy pot so it does not tip.",
+   "why": "The cane is thick and woody enough to hold itself upright."
+  },
+  "pests": {
+   "text": "Mealybugs and scale in leaf joints; wipe with soap water. Brown tips often come from hard water or dry air.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Listed as toxic to cats and dogs; chewing causes vomiting and drooling. Keep it out of reach of small children.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Grown for its striped strap leaves; indoors it flowers very rarely, and then only on an old cane."
+  }
+ },
+ {
+  "id": "fiddle-leaf-fig",
+  "botanical": "Ficus lyrata",
+  "english": "Fiddle leaf fig",
+  "hindi": "फिडल लीफ फिग",
+  "hinglish": [
+   "fiddle leaf",
+   "ficus lyrata"
+  ],
+  "aliases": [],
+  "group": "foliage",
+  "kind": "foliage",
+  "easy": 3,
+  "where": [
+   "indoor"
+  ],
+  "light": {
+   "text": "Place it right next to the brightest window you have, with some morning sun. In a dim room it drops leaves within weeks.",
+   "why": "The large leaves need strong light, and too little light makes them drop.",
+   "need": "bright-indirect",
+   "ok": [
+    "bright-indirect",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 to 5 cm is dry to your finger, then soak until it drains. About every 4 days in summer, every 10 to 12 days in winter.",
+   "why": "It wants deep, infrequent watering, and both soggy and bone-dry soil cause leaf drop.",
+   "everyDays": {
+    "summer": 4,
+    "monsoon": 7,
+    "autumn": 7,
+    "winter": 12
+   },
+   "overSigns": "Brown patches in the middle of leaves and lower leaves falling.",
+   "underSigns": "Leaves droop and brown at the edges, then fall."
+  },
+  "soil": {
+   "text": "Use 2 parts garden soil, 1 cocopeat and 1 coarse sand in a pot with several holes. After watering, a chopstick pushed to the bottom should come out with damp crumbs; sticky mud on it means the mix is too heavy, and brown leaf spots follow.",
+   "why": "Drainage prevents the root rot that causes the brown leaf spots.",
+   "mix": "2 garden soil : 1 cocopeat : 1 coarse sand"
+  },
+  "aeration": {
+   "text": "Work a chopstick into the soil in a few places every month; if it comes out muddy from the bottom, wait longer before the next watering.",
+   "why": "Airy soil keeps the roots healthy and leaves on the tree."
+  },
+  "fertiliser": {
+   "text": "Every 4 weeks from March to September, give a balanced liquid feed at half the bottle's dose or 2 tablespoons of vermicompost on a 25 cm pot. New leaves smaller than the ones below, with nothing else wrong, are the sign it needs more food.",
+   "why": "Big leaves need regular food to stay large and green.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut the top just above a leaf in spring to make it branch. Wipe away the milky sap.",
+   "why": "Pruning stops it from growing as a single tall stem with no branches.",
+   "months": [
+    3,
+    4,
+    6
+   ]
+  },
+  "repotting": {
+   "text": "Repot every 18 months to two years in spring, one size bigger.",
+   "why": "A bigger pot gives room for roots, but too big a pot stays wet.",
+   "everyMonths": 18
+  },
+  "propagation": {
+   "text": "Take a 20 cm tip cutting with two leaves in spring and root it in water or damp cocopeat; roots appear in 4 to 6 weeks. Air layering works on older stems.",
+   "why": "Air layering gives a larger new plant with roots.",
+   "methods": [
+    "cutting",
+    "layering"
+   ]
+  },
+  "support": {
+   "text": "Young plants may need a stake; tie loosely and rotate the pot weekly.",
+   "why": "Rotating keeps the trunk straight and the leaves evenly spread."
+  },
+  "pests": {
+   "text": "Brown spots usually come from overwatering, not insects. Spider mites and scale wipe off with soap water and neem oil.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Listed as toxic to cats and dogs; the milky sap irritates skin and the mouth. Keep it away from pets and children who chew leaves.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Grown for its leaves; it never flowers or fruits indoors."
+  },
+  "zoneNotes": {
+   "north-plains": "Do not move it after it settles; even a new spot in the same room can make it drop leaves for a month."
+  }
+ }
+]
