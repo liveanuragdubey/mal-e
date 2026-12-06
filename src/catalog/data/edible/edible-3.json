@@ -1,0 +1,1162 @@
+[
+ {
+  "id": "spring-onion",
+  "botanical": "Allium fistulosum",
+  "english": "Spring onion",
+  "hindi": "हरा प्याज़",
+  "hinglish": [
+   "hara pyaz",
+   "spring onion"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "vegetable",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace",
+   "indoor"
+  ],
+  "light": {
+   "text": "Give it 4 hours of sun. It also grows on a bright kitchen windowsill, though the leaves come thinner there.",
+   "why": "Hara pyaz makes thick, dark green leaves only when it gets a few hours of direct sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger: every day or two in March, every 3 or 4 days in a cold January.",
+   "why": "Onion roots are short and shallow, but the bulb base rots if it sits in wet mud.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 4
+   },
+   "overSigns": "The white base goes slimy and leaf tips turn yellow and limp.",
+   "underSigns": "Leaves go floppy and the tips dry to a papery brown."
+  },
+  "soil": {
+   "text": "Use a loose mix in a pot only 15 cm deep; a long window trough is ideal.",
+   "why": "Spring onion roots stay in the top few centimetres, so depth is wasted on it.",
+   "mix": "2 garden soil : 1 cocopeat : 1 compost"
+  },
+  "aeration": {
+   "text": "Scratch the surface between the clumps every 2 weeks with a fork.",
+   "why": "A surface crust holds water against the white bases, and that is where rot starts."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks with vermicompost tea or a sprinkle of vermicompost along the rows.",
+   "why": "Leaves cut again and again need nitrogen in the soil to regrow quickly.",
+   "everyWeeks": 3,
+   "months": [
+    1,
+    2,
+    3,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "pruning": {
+   "text": "Cut leaves 3 cm above the white base with scissors; they regrow in 10 to 14 days. Pinch off any flower head (a round bud on a stiff hollow stalk).",
+   "why": "The base keeps growing new leaves for several cuttings if it is not pulled.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "No repotting. Lift and split the clumps every 4 months, replanting the strongest pieces.",
+   "why": "Crowded clumps make thin, weak leaves as they compete for the same soil.",
+   "everyMonths": 4
+  },
+  "propagation": {
+   "text": "Regrow from the kitchen: keep 3 cm of white base with roots from a market bunch and stand it in a glass of water or plant it 2 cm deep; new leaves show in 3 to 5 days. Seed: sow 0.5 cm deep in September to November; sprouts in 7 to 10 days.",
+   "why": "Market roots regrow so quickly that a single bunch can start a whole trough.",
+   "methods": [
+    "seed",
+    "division",
+    "bulb"
+   ]
+  },
+  "support": {
+   "text": "Spring onion stands upright without help; the hollow leaves bend only when too dry or in deep shade.",
+   "why": "Floppy leaves are a sign of thirst or poor light, which no stake can fix."
+  },
+  "pests": {
+   "text": "Thrips leave silvery streaks on leaves in dry weather; spray water hard on the leaves and follow with soap water every 5 days. Wash leaves well before eating.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "no-known",
+   "text": "Eaten in most kitchens. All onions and their leaves are toxic to cats and dogs, even cooked; keep the pot away from pets.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 4,
+   "firstFruitMonths": 6,
+   "bloomMonths": [
+    2,
+    3,
+    4
+   ],
+   "note": "First leaves ready 3 to 4 weeks after replanting a market base, or 8 weeks from seed."
+  },
+  "zoneNotes": {
+   "north-plains": "Grows best from October to March; in summer it needs afternoon shade and daily water."
+  }
+ },
+ {
+  "id": "garlic",
+  "botanical": "Allium sativum",
+  "english": "Garlic (and garlic greens)",
+  "hindi": "लहसुन",
+  "hinglish": [
+   "lahsun",
+   "lehsun",
+   "garlic"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "vegetable",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 5 to 6 hours of winter sun; a north-facing balcony gives small bulbs but good green garlic leaves.",
+   "why": "Garlic bulbs swell only when the leaves catch long hours of cool-season sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger, about every 4 days through November and December. Stop watering 2 to 3 weeks before harvest, once leaves start turning yellow.",
+   "why": "Wet soil at the end rots the bulbs, while dry soil lets the papery skins form.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 5,
+    "autumn": 4,
+    "winter": 5
+   },
+   "overSigns": "Leaf tips yellow early and cloves feel soft when you dig one.",
+   "underSigns": "Leaves curl and the bulbs stay small with few cloves."
+  },
+  "soil": {
+   "text": "Use a loose, sandy mix at least 20 cm deep. A 12 inch pot fits about 10 cloves.",
+   "why": "Bulbs swell easily in loose soil and get misshapen in hard clay.",
+   "mix": "2 garden soil : 1 sand : 1 compost"
+  },
+  "aeration": {
+   "text": "Break the crust gently every 3 weeks between the plants and mulch with dry leaves.",
+   "why": "Loose soil lets each bulb swell sideways without resistance."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks with vermicompost until January, then stop.",
+   "why": "Garlic needs food while it grows leaves, and late feeding gives soft bulbs that store poorly.",
+   "everyWeeks": 3,
+   "months": [
+    10,
+    11,
+    12,
+    1
+   ]
+  },
+  "pruning": {
+   "text": "For green garlic, snip leaves from a few plants only. Cut off the flower stalk (scape) if one forms in February.",
+   "why": "Removing the scape sends the plant's energy back into the bulb.",
+   "months": [
+    12,
+    1,
+    2
+   ]
+  },
+  "repotting": {
+   "text": "No repotting; plant cloves straight into the pot where they will grow.",
+   "why": "A bulb moved halfway through the season rarely grows to full size.",
+   "everyMonths": 6
+  },
+  "propagation": {
+   "text": "Bulb: separate a healthy, firm kitchen bulb into cloves, keep the papery skin on, and push each one 3 cm deep, pointed end up, 10 cm apart in October to November. Shoots appear in 1 to 2 weeks.",
+   "why": "Every clove is a ready-made plant that grows into a full bulb.",
+   "methods": [
+    "bulb"
+   ]
+  },
+  "support": {
+   "text": "Garlic stands without stakes; its stiff leaves stay upright even in a windy balcony.",
+   "why": "Garlic leaves are short and firm, with a bulb anchoring them below."
+  },
+  "pests": {
+   "text": "Thrips leave silvery streaks on garlic leaves in dry spells; hose them off and spray soap water weekly. Purple, sunken blotches in damp, foggy weeks are a leaf blight; cut those leaves off and let the pot dry a little more between waterings.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "no-known",
+   "text": "Eaten daily by people. Garlic is toxic to cats and dogs, even small amounts over time; keep pets away from the plant and bulbs.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 4,
+   "bloomMonths": [
+    3,
+    4
+   ],
+   "note": "Green garlic leaves from 6 weeks; bulbs ready in 4 to 5 months, in March to April."
+  },
+  "zoneNotes": {
+   "north-plains": "Plant in October to November; harvest when two thirds of the leaves have yellowed in April."
+  }
+ },
+ {
+  "id": "ginger",
+  "botanical": "Zingiber officinale",
+  "english": "Ginger",
+  "hindi": "अदरक",
+  "hinglish": [
+   "adrak",
+   "ginger"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "vegetable",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it bright shade or 2 to 3 hours of morning sun. Leaves with brown, scorched edges in May mean it is getting too much afternoon sun.",
+   "why": "Ginger grows wild under forest trees and burns in harsh direct sun.",
+   "need": "part-sun",
+   "ok": [
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "While it is growing, from May to October, water when the top 2 cm is dry to your finger. From November, when the leaves yellow and fall over, water only once in 10 to 14 days.",
+   "why": "A growing ginger plant is thirsty, but a resting rhizome rots in cold, wet soil.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 4,
+    "autumn": 4,
+    "winter": 12
+   },
+   "overSigns": "Pieces under the soil turn soft and smell sour, and shoots topple over at the base.",
+   "underSigns": "Leaves roll up lengthwise and their edges brown and crisp."
+  },
+  "soil": {
+   "text": "Use a rich, loose, well-drained mix in a wide pot: at least 14 inches across and 10 inches deep. A 20 litre grow bag gives about 1 kg of ginger from 150 g planted.",
+   "why": "Rhizomes (the underground stems you eat) spread sideways and swell only in loose soil.",
+   "mix": "1 garden soil : 1 cocopeat : 1 compost"
+  },
+  "aeration": {
+   "text": "Every 6 weeks in the growing season, add 2 cm of compost or dry leaves on top and loosen the surface lightly. If pink knobs show above the soil, cover them.",
+   "why": "Rhizomes grow upward as they swell, and exposed ones turn green and tough."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from May to October with a handful of vermicompost or 2 tablespoons of neem khali per pot. Stop when leaves begin to yellow.",
+   "why": "Ginger does most of its growing in the monsoon and needs food during those months.",
+   "everyWeeks": 4,
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "No pruning while it grows. Cut the dry stems at soil level in December once they have browned.",
+   "why": "Dead stems left on the pot hold damp and give rot a place to start.",
+   "months": [
+    12,
+    1
+   ]
+  },
+  "repotting": {
+   "text": "Lift the whole pot in January to February, keep what you need, and replant a few plump pieces in fresh mix in April.",
+   "why": "Old, crowded rhizomes give thin new shoots, while fresh soil and spacing bring a better crop.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Rhizome: choose a plump, firm market piece with visible buds (small pale knobs), soak it overnight, and plant it 5 cm deep, buds up, in April to May. Shoots take 3 to 4 weeks to appear.",
+   "why": "Market ginger is often treated to stop sprouting, so a plump piece with buds is the reliable choice.",
+   "methods": [
+    "division"
+   ]
+  },
+  "support": {
+   "text": "Ginger does not need a stake; the reed-like shoots stand on their own up to about 75 cm.",
+   "why": "The shoots are firm and grow from a wide base that keeps them upright."
+  },
+  "pests": {
+   "text": "Soft rot is the main problem and comes from waterlogged soil; lift and bin rotten pieces and let the pot drain freely. A shoot that wilts from the top may have a borer inside; cut it off at the base.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "no-known",
+   "text": "A kitchen staple for people. Pets that chew raw ginger in quantity can get an upset stomach.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Harvest 8 to 10 months after planting, when the leaves yellow and fall; young pink ginger can be dug at 5 months."
+  },
+  "zoneNotes": {
+   "north-plains": "Plant in April to May before the monsoon; the pot needs shade from the May loo.",
+   "coastal-humid": "Plant with the first rains; drainage matters more than water here."
+  }
+ },
+ {
+  "id": "turmeric",
+  "botanical": "Curcuma longa",
+  "english": "Turmeric",
+  "hindi": "हल्दी",
+  "hinglish": [
+   "haldi",
+   "turmeric"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "vegetable",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 3 to 4 hours of morning sun or bright, dappled shade. It tolerates more sun than ginger if the soil stays damp.",
+   "why": "Haldi grows big leaves in partial shade and burns at the edges in the May afternoon.",
+   "need": "part-sun",
+   "ok": [
+    "full-sun",
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "From May to October, water when the top 2 cm is dry to your finger, every 2 days in a hot week. When the leaves dry off in December, water only once a fortnight.",
+   "why": "The leaves need water to grow, but the dormant rhizome rots if kept wet in winter.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 4,
+    "autumn": 4,
+    "winter": 14
+   },
+   "overSigns": "Leaves yellow in the middle of the season and the base of the shoots goes soft.",
+   "underSigns": "Large leaves roll up like a tube in the afternoon."
+  },
+  "soil": {
+   "text": "Use a rich, loose mix in a pot at least 12 inches wide and deep; a 20 litre grow bag holds 3 or 4 pieces and gives roughly 1 to 1.5 kg of fresh haldi.",
+   "why": "The rhizomes spread under the soil and need a loose, wide bed to fill out.",
+   "mix": "1 garden soil : 1 cocopeat : 1 compost, plus a handful of neem khali"
+  },
+  "aeration": {
+   "text": "Add 3 cm of compost or dry leaves over the top every 6 weeks during the rains, and loosen the surface gently with your fingers.",
+   "why": "Topping up keeps the rising rhizomes covered, cool and fed."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from June to October with vermicompost or diluted cow dung slurry.",
+   "why": "The monsoon is the growing season, when the plant puts on most of its weight.",
+   "everyWeeks": 4,
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "No pruning; leave every leaf on. Cut dry stalks at the soil once they brown completely in winter.",
+   "why": "Every leaf feeds the rhizome, so cutting green leaves means smaller haldi.",
+   "months": [
+    12,
+    1
+   ]
+  },
+  "repotting": {
+   "text": "Lift everything in January to February, keep a few plump fingers in a dry, shaded basket, and replant them in fresh mix in April to May.",
+   "why": "A fresh start each year in new soil gives bigger, cleaner rhizomes.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Rhizome: plant a market or saved finger 5 cm long with 2 or 3 buds, 5 cm deep, in April to June. Shoots appear in 3 to 5 weeks; be patient.",
+   "why": "Turmeric sprouts slowly and only once the soil has warmed up properly.",
+   "methods": [
+    "division"
+   ]
+  },
+  "support": {
+   "text": "Haldi stands on its own; in a windy spot, set the pot against a wall so the big leaves do not tear.",
+   "why": "The leaves are large and soft but the stems are strong enough without a stake."
+  },
+  "pests": {
+   "text": "Leaf spot (brown patches with yellow rings) in heavy rain: cut those leaves and improve drainage. Rhizome rot from waterlogging: tip out and check the bottom of the pot drains.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "no-known",
+   "text": "Used daily in Indian cooking. Raw rhizomes eaten in quantity can upset a pet's stomach, and the juice stains skin yellow.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 4,
+   "bloomMonths": [
+    8,
+    9
+   ],
+   "note": "Harvest 8 to 9 months after planting, when the leaves dry; mature plants may send up a pale flower spike in August."
+  },
+  "zoneNotes": {
+   "north-plains": "Plant after mid-April so the soil is warm; shade the pot from the May loo."
+  }
+ },
+ {
+  "id": "lettuce",
+  "botanical": "Lactuca sativa",
+  "english": "Lettuce",
+  "hindi": "सलाद पत्ता",
+  "hinglish": [
+   "lettuce",
+   "salad patta"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "vegetable",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace",
+   "indoor"
+  ],
+  "light": {
+   "text": "Give it 4 hours of soft winter sun. From March, move it to bright shade.",
+   "why": "Lettuce grows tender in cool, gentle light and turns bitter and bolts in heat.",
+   "need": "part-sun",
+   "ok": [
+    "full-sun",
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Keep the soil damp to the touch: press a fingertip on it and water when the top 1 cm feels dry, about every 2 days in winter. Pour water on the soil in the morning and keep the leaves dry.",
+   "why": "Shallow lettuce roots dry quickly, and dry leaves stay crisp and free from rot.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 3
+   },
+   "overSigns": "Lower leaves go slimy and brown at the base.",
+   "underSigns": "Leaves wilt and taste bitter."
+  },
+  "soil": {
+   "text": "Use a light, rich mix in a wide pot or trough just 15 cm deep.",
+   "why": "Lettuce roots are shallow and want a loose, moisture-holding surface.",
+   "mix": "1 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Do not dig; just break any surface crust with your fingertips after a week.",
+   "why": "Shallow lettuce roots tear easily, and a crust keeps water from reaching them."
+  },
+  "fertiliser": {
+   "text": "Water with vermicompost tea or diluted seaweed liquid every 2 weeks.",
+   "why": "Fast leafy growth needs steady nitrogen to stay tender and green.",
+   "everyWeeks": 2,
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "pruning": {
+   "text": "Pick outer leaves of loose-leaf types once there are 6 to 8 leaves, leaving the centre to keep growing.",
+   "why": "The heart keeps making new leaves as long as it stays on the plant.",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "Transplant seedlings once at 3 to 4 weeks with a ball of soil; after that, no repotting.",
+   "why": "Lettuce lives one cool season and is resown each autumn.",
+   "everyMonths": 4
+  },
+  "propagation": {
+   "text": "Seed: scatter the tiny seed on damp soil, press lightly without covering, and keep the tray shaded and moist. Lettuce seed will not sprout above about 28 C, so sow in October to January in the north.",
+   "why": "Light and cool soil trigger lettuce seed to sprout, while heat keeps it dormant.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Lettuce never needs a stake; if it starts growing tall from the centre, it is bolting and should be harvested.",
+   "why": "A tall central stalk means flowering, after which leaves turn bitter."
+  },
+  "pests": {
+   "text": "Aphids under the leaves and snails at night: rinse off aphids, and pick snails by torchlight after watering. Wash leaves well before eating.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; it is eaten raw.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 3,
+   "firstFruitMonths": 4,
+   "bloomMonths": [
+    3,
+    4
+   ],
+   "note": "Loose-leaf lettuce is ready to pick 30 to 45 days after sowing; heads take about 60 to 70 days."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow October to January; it bolts by March.",
+   "hills": "Grows from March to September; frost damages it in winter."
+  }
+ },
+ {
+  "id": "lemon",
+  "botanical": "Citrus limon",
+  "english": "Lemon (Nimbu)",
+  "hindi": "नींबू",
+  "hinglish": [
+   "nimbu",
+   "nimboo",
+   "lemon"
+  ],
+  "aliases": [
+   "nimbu plant",
+   "neembu",
+   "lime"
+  ],
+  "group": "edible",
+  "kind": "fruit",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 6 hours of direct sun or more. A lemon on a north-facing balcony grows leaves and very little fruit.",
+   "why": "Citrus forms flower buds only after long hours of sun on its leaves.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger, then soak until water runs out below. In a 20 cm pot that is every 2 days in May and every 7 to 8 days in winter.",
+   "why": "Citrus roots need air between waterings, but a dry spell in flowering drops the flowers.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 5,
+    "autumn": 4,
+    "winter": 8
+   },
+   "overSigns": "Leaves turn yellow all over and drop, and the soil smells sour.",
+   "underSigns": "Leaves curl inward and the small green fruit falls off."
+  },
+  "soil": {
+   "text": "Use a well-drained mix in a pot of at least 18 inches (about 30 litres) for a fruiting tree. A clay gamla or a grow bag both work if the drainage is good.",
+   "why": "Citrus hates heavy, wet soil, and a bigger pot keeps it from drying out daily.",
+   "mix": "2 garden soil : 1 coarse sand : 1 compost, plus a handful of bone meal"
+  },
+  "aeration": {
+   "text": "Loosen the top 3 cm every month with a fork, keeping away from the stem. Flush the pot with plenty of water once a month to wash out salts from hard tap water.",
+   "why": "Salts from hard water and packed soil both cause yellow leaves with green veins."
+  },
+  "fertiliser": {
+   "text": "Feed every 6 weeks from February to October with vermicompost and a handful of neem khali. If new leaves come in yellow with green veins, add a teaspoon of Epsom salt in 1 litre of water once.",
+   "why": "Citrus is hungry for nitrogen and magnesium, and pale new leaves show it is short.",
+   "everyWeeks": 6,
+   "months": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Cut out shoots that come from below the graft joint (the knobbly bump low on the stem) as soon as you see them, and thin crossing branches after fruiting in February.",
+   "why": "Shoots below the graft come from the wild rootstock and steal food from the fruiting top.",
+   "months": [
+    2,
+    3,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Repot into a pot one size larger every 2 years in February to March, trimming circling roots lightly. Never bury the graft joint.",
+   "why": "A lemon left root-bound slowly stops fruiting, and a buried graft can rot.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Grafting is how nurseries make fruiting lemons: a twig from a good fruiting tree (the scion) is joined onto a hardy seedling root (the rootstock) and wrapped in plastic tape until it grows together. At home, air layering is easier: in July, remove a 2 cm ring of bark from a pencil-thick branch, wrap it in damp cocopeat and plastic, and cut it off once roots show in 6 to 8 weeks. Seed-grown lemons take 5 years or more and may not fruit true.",
+   "why": "A grafted or layered lemon fruits years sooner because the twig is already mature.",
+   "methods": [
+    "grafting",
+    "layering",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Stake a young tree for its first year with a 1 m bamboo, tied loosely in two places. Older trees need no support, but prop a heavy fruiting branch with a forked stick.",
+   "why": "A thin trunk with a heavy crown can snap or tip the pot in a monsoon gust."
+  },
+  "pests": {
+   "text": "Lemon butterfly caterpillars (look like bird droppings) eat new leaves: pick them off by hand. Leaf miner leaves silver trails in curled new leaves; spray neem oil every 7 days while new leaves are out. Scale and mealybugs: scrub with soap water. Wait 3 days after neem and wash fruit.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "The fruit and juice are food. Citrus leaves, peel and oils are on the ASPCA list as toxic to cats and dogs. The thorns can hurt small children.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 12,
+   "firstFruitMonths": 18,
+   "bloomMonths": [
+    2,
+    3,
+    4,
+    7,
+    8
+   ],
+   "note": "A grafted nursery plant flowers in its first or second year; a 30 litre pot can give 20 to 50 lemons a year once established. Seed-grown lemons take 5 years or more."
+  },
+  "zoneNotes": {
+   "north-plains": "Frost and cold winds damage it in January; keep it under a roof edge.",
+   "deccan": "Can flower two or three times a year with steady water."
+  }
+ },
+ {
+  "id": "guava",
+  "botanical": "Psidium guajava",
+  "english": "Guava",
+  "hindi": "अमरूद",
+  "hinglish": [
+   "amrood",
+   "amrud",
+   "guava"
+  ],
+  "aliases": [
+   "amrood plant"
+  ],
+  "group": "edible",
+  "kind": "fruit",
+  "easy": 1,
+  "where": [
+   "terrace",
+   "balcony"
+  ],
+  "light": {
+   "text": "Give it 6 hours or more of direct sun. It takes the heat of a west-facing terrace in its stride.",
+   "why": "Amrood fruits on new shoots, and only sun-ripened shoots carry flowers.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger: every 2 days in May, every 6 days in the monsoon, every 10 days in winter.",
+   "why": "Guava is tough, but fruit drops and splits when the soil goes from dust to swamp.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 6,
+    "autumn": 5,
+    "winter": 10
+   },
+   "overSigns": "Leaves yellow and drop out of season, and the bark at the soil looks dark.",
+   "underSigns": "Leaves droop and their edges go red-brown; young fruit drops."
+  },
+  "soil": {
+   "text": "Use a deep pot of at least 18 to 20 inches (35 to 45 litres) with ordinary garden soil and compost.",
+   "why": "Guava is not fussy about soil, but it needs room for a fair crop in a pot.",
+   "mix": "2 garden soil : 1 compost : 1 sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 3 cm every month and mulch with dry leaves in summer. If water takes more than a minute to sink in, the soil has packed.",
+   "why": "A cool, loose top layer helps the fine feeder roots near the surface."
+  },
+  "fertiliser": {
+   "text": "Feed every 6 weeks from February to September: 2 handfuls of vermicompost and 2 tablespoons of neem khali, scratched into the top soil and watered in.",
+   "why": "Fruit set and size depend on feeding during the growing months.",
+   "everyWeeks": 6,
+   "months": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut the tips of long branches by a third in May or after harvest. Guava flowers on new shoots, so pruning brings flowers.",
+   "why": "Each cut tip sends out new shoots that carry the next flowers and fruit.",
+   "months": [
+    5,
+    6,
+    9,
+    10
+   ]
+  },
+  "repotting": {
+   "text": "Repot into a bigger pot every 2 years in February or July.",
+   "why": "A tree in a small pot stops growing and gives fewer, smaller fruits.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Grafting or air layering: nurseries sell grafted or layered plants of varieties like Allahabad Safeda and Lalit. Air layering at home: in July, ring a pencil-thick branch, wrap in damp moss and plastic, and cut when roots show in 6 to 8 weeks.",
+   "why": "Layered and grafted plants fruit within a year, much sooner than seedlings.",
+   "methods": [
+    "grafting",
+    "layering",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Drive a 1.2 m bamboo stake into the pot at planting, keeping 5 cm from the stem, and tie the trunk loosely with cloth in two places. Remove the stake after the first year once the trunk is thumb-thick.",
+   "why": "Young guava stems are thin and bend over in wind and under the first fruit."
+  },
+  "pests": {
+   "text": "Fruit fly maggots inside ripe fruit are the common heartbreak: slip a paper bag over each fruit when it is lime-sized and pick fallen fruit daily. White cottony mealybugs on twigs: scrub with soap water. Whitefly under leaves: neem oil spray every 7 days. Wait 3 days after neem and wash fruit.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "no-known",
+   "text": "Fruit is eaten. Pets eating fallen fruit or seeds in quantity may get stomach upset.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 12,
+   "firstFruitMonths": 15,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    8,
+    9
+   ],
+   "note": "Grafted guava flowers in its first or second year; a pot gives 10 to 30 fruit a season."
+  },
+  "zoneNotes": {
+   "north-plains": "The winter crop (November to February) is sweeter than the rainy one."
+  }
+ },
+ {
+  "id": "pomegranate",
+  "botanical": "Punica granatum",
+  "english": "Pomegranate",
+  "hindi": "अनार",
+  "hinglish": [
+   "anar",
+   "anaar"
+  ],
+  "aliases": [
+   "pomegranite",
+   "anar plant"
+  ],
+  "group": "edible",
+  "kind": "fruit",
+  "easy": 1,
+  "where": [
+   "terrace",
+   "balcony"
+  ],
+  "light": {
+   "text": "Give it 6 to 8 hours of direct sun. Anar is a desert-edge plant and loves the hottest spot you have.",
+   "why": "Pomegranate flowers and colours its fruit only in strong, dry heat and sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 4 cm is dry to your finger: every 2 to 3 days in May, every 8 days in the monsoon, every 12 days in winter. Keep the watering even once fruit forms.",
+   "why": "A sudden heavy watering after a dry spell is the main reason anar fruit cracks open.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 8,
+    "autumn": 6,
+    "winter": 12
+   },
+   "overSigns": "Leaves yellow and drop, and the soil stays wet for days.",
+   "underSigns": "Leaves curl and flowers fall without setting fruit."
+  },
+  "soil": {
+   "text": "Use a gritty, well-drained mix in a pot of at least 16 to 18 inches (25 to 35 litres).",
+   "why": "Anar roots rot in heavy, wet clay but thrive in poor, fast-draining soil.",
+   "mix": "2 garden soil : 1 coarse sand : 1 compost"
+  },
+  "aeration": {
+   "text": "Loosen the top 3 cm each month and keep the drainage hole clear. If the pot stays heavy two days after watering, the mix needs more sand.",
+   "why": "Air-filled soil keeps the roots healthy and the plant flowering."
+  },
+  "fertiliser": {
+   "text": "Feed every 6 weeks from February to September with vermicompost and a handful of neem khali; add a spoon of bone meal in February.",
+   "why": "Moderate feeding gives flowers and fruit; heavy feeding gives only leaves.",
+   "everyWeeks": 6,
+   "months": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Keep 3 to 4 main stems and cut away suckers from the base. Trim the tips of long shoots in January to February to encourage short flowering spurs.",
+   "why": "Anar flowers on short spurs of older wood, so a few strong stems crop better than a thicket.",
+   "months": [
+    1,
+    2,
+    6
+   ]
+  },
+  "repotting": {
+   "text": "Repot every 2 years in February into a pot one size larger.",
+   "why": "Fresh soil and room keep a pot-grown anar productive for many years.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Cutting: in February, take 20 cm pieces of pencil-thick, one-year-old wood, push them 10 cm deep in sandy soil, and keep moist; roots form in 4 to 6 weeks. Air layering in July also works well. Seed-grown plants take 3 years or more and the fruit varies.",
+   "why": "Hardwood cuttings and layers copy the parent exactly and fruit within 2 years.",
+   "methods": [
+    "cutting",
+    "layering",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Tie the main stem to a 1 m stake for the first year. Prop heavy fruiting branches with a forked stick.",
+   "why": "Fruiting branches are thin and can break under several heavy fruit."
+  },
+  "pests": {
+   "text": "Anar butterfly larvae bore into fruit; bag each fruit when it is the size of a lemon. Aphids on new shoots: soap water. Wait a day and wash fruit after spraying.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "no-known",
+   "text": "The seeds and juice are food. The bark and roots contain alkaloids; keep pets from chewing them.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 12,
+   "firstFruitMonths": 18,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "note": "A nursery plant from a cutting or layer flowers in its second year; a balcony pot gives 5 to 15 fruit."
+  },
+  "zoneNotes": {
+   "north-plains": "The spring flush (March to April) gives fruit in August to September; the monsoon crop often cracks."
+  }
+ },
+ {
+  "id": "papaya",
+  "botanical": "Carica papaya",
+  "english": "Papaya",
+  "hindi": "पपीता",
+  "hinglish": [
+   "papita",
+   "papaya"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "fruit",
+  "easy": 2,
+  "where": [
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 8 hours of sun. A papaya in shade grows tall and thin and does not fruit.",
+   "why": "Papaya grows quickly and needs full, all-day sun to form flowers and fruit.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger, about every 2 days in May, and only every 8 to 10 days in winter. Never let water stand at the stem.",
+   "why": "Papaya roots and the stem base rot fast in waterlogged soil, often killing the plant.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 6,
+    "autumn": 4,
+    "winter": 10
+   },
+   "overSigns": "The stem at soil level goes soft and brown and the leaves wilt even when wet.",
+   "underSigns": "Leaves droop and the lower ones yellow and fall early."
+  },
+  "soil": {
+   "text": "Use a very well-drained mix in a large pot or drum of at least 50 to 60 litres.",
+   "why": "Papaya roots are thick and fleshy and must not sit in wet soil.",
+   "mix": "2 garden soil : 1 sand : 1 compost"
+  },
+  "aeration": {
+   "text": "Mound the soil slightly around the stem so water runs away from it, and loosen the top each month.",
+   "why": "Water running away from the stem prevents collar rot at the base."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 to 4 weeks with vermicompost and neem khali through the warm months.",
+   "why": "Papaya grows fast and fruits continuously, so it eats a lot.",
+   "everyWeeks": 4,
+   "months": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Never cut the top. Snap off lower leaves only once they have turned fully yellow, and remove any side shoots that sprout on the trunk.",
+   "why": "Papaya grows from a single top bud, and cutting it stops the tree for months.",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Plant it once into its final drum, when the seedling has 4 to 5 leaves, and do not move it again. A pot-grown papaya is usually replaced after 2 to 3 years.",
+   "why": "The thick, fleshy taproot breaks easily, and a moved papaya often dies.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Seed: wash seeds from a ripe papaya, rub off the jelly coat, dry them in shade for 2 days, and sow 3 or 4 seeds 1 cm deep per bag in February to March. Sprouts take 2 to 3 weeks. Grow 3 plants and keep the ones that flower as females or bisexuals; male plants carry long dangling flower stalks and no fruit.",
+   "why": "Papaya seedlings can be male, female or bisexual, and only the flowers show which.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Tie the trunk to a strong 1.5 m pole in two places once it is waist-high, using wide cloth strips that do not cut the soft bark.",
+   "why": "The top grows heavy with fruit and leaves, and the soft trunk can snap in a storm."
+  },
+  "pests": {
+   "text": "White cottony papaya mealybug on leaves and fruit: wash it off with a hose and scrub with soap water every 5 days. Leaves that turn mottled, curled and small are virus (ring spot or leaf curl) spread by aphids and whitefly; there is no cure, so remove the plant before it spreads. Wash fruit before cutting.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Ripe fruit is food. The milky sap from leaves, stems and green fruit irritates skin and eyes; wear gloves when cutting and keep children and pets from chewing it.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 6,
+   "firstFruitMonths": 10,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Flowers 5 to 6 months after sowing, and the first fruit ripens 4 to 5 months after that. A drum-grown plant gives perhaps 10 to 20 smaller fruit a year."
+  },
+  "zoneNotes": {
+   "north-plains": "Frost kills young papaya in January; sow in February so it is strong before the next winter.",
+   "coastal-humid": "Plant on a raised mound in the pot; monsoon waterlogging is the main killer here."
+  }
+ },
+ {
+  "id": "banana",
+  "botanical": "Musa acuminata",
+  "english": "Banana (dwarf)",
+  "hindi": "केला",
+  "hinglish": [
+   "kela",
+   "banana"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "fruit",
+  "easy": 2,
+  "where": [
+   "terrace",
+   "balcony"
+  ],
+  "light": {
+   "text": "Give it 6 hours of sun. Shelter it from strong wind, which shreds the big leaves into ribbons.",
+   "why": "Kela needs strong sun and warmth to grow a bunch, and torn leaves feed it less.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water deeply when the top 3 cm is dry to your finger: daily in May and June, every 4 days in the monsoon, and every 7 days in winter when it barely grows.",
+   "why": "Its huge leaves lose a lot of water in summer, but the corm rots in cold, wet soil.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 7
+   },
+   "overSigns": "Leaves yellow from the edges and the base of the stem feels soft.",
+   "underSigns": "Leaves fold down along the midrib and the edges go brown and dry."
+  },
+  "soil": {
+   "text": "Use a rich mix in a drum or pot of at least 60 to 80 litres for a dwarf variety like Dwarf Cavendish (sold as G9 or Basrai at nurseries).",
+   "why": "A banana needs a big root ball and plenty of food to produce one bunch.",
+   "mix": "1 garden soil : 1 compost : 1 cocopeat, plus 2 handfuls of neem khali"
+  },
+  "aeration": {
+   "text": "Keep a thick mulch of dry leaves or chopped old banana leaves on top and loosen the soil under it every month.",
+   "why": "Mulch holds moisture and slowly feeds the shallow, spreading roots."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from March to October with vermicompost or cow dung manure, plus a cup of wood ash monthly for potassium.",
+   "why": "Banana is one of the hungriest pot plants, and a hungry plant gives a small bunch.",
+   "everyWeeks": 3,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Cut off dry, brown leaves at the stem. Keep only one sucker (baby shoot) after the main plant is 6 months old and remove the rest at soil level.",
+   "why": "Too many suckers share the food and none of them fruits well.",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "After the bunch is harvested, cut the mother stem down to the soil; the kept sucker takes over. Refresh the top 10 cm of soil with compost each spring.",
+   "why": "Each stem fruits only once, so the next sucker becomes the next plant.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Sucker: in February to March or July, dig out a sword sucker (narrow leaves, 60 to 90 cm tall) with a piece of the corm and roots, and plant it in its own drum. Nurseries also sell tissue-culture plants that fruit evenly.",
+   "why": "Sword suckers draw on the mother's food and grow into strong fruiting plants.",
+   "methods": [
+    "division",
+    "offsets"
+   ]
+  },
+  "support": {
+   "text": "Prop the stem with a bamboo pole on the side away from the bunch once the bunch starts to form.",
+   "why": "A heavy bunch can bend or snap the soft pseudostem in wind."
+  },
+  "pests": {
+   "text": "Brown streaks and spots on leaves in humid weather are leaf spot; cut the worst leaves off and let air move around the plant. A plant whose new leaves come up short, stiff and bunched at the top has bunchy top virus, spread by aphids; there is no cure, so remove it with its suckers. Keep the base free of rotting leaves, where the banana weevil breeds. Wash fruit before eating.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; the fruit is widely eaten and banana is on the ASPCA non-toxic list.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 10,
+   "firstFruitMonths": 13,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "note": "A dwarf banana flowers about 9 to 12 months after planting; the bunch is ready 3 months later and in a drum is usually smaller than market bunches."
+  },
+  "zoneNotes": {
+   "north-plains": "Winter cold stops growth and browns leaves; it picks up in March.",
+   "coastal-humid": "Grows all year and fruits faster than in the north."
+  }
+ }
+]

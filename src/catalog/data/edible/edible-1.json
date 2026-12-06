@@ -1,0 +1,1213 @@
+[
+ {
+  "id": "tulsi",
+  "botanical": "Ocimum tenuiflorum",
+  "english": "Tulsi (Holy basil)",
+  "hindi": "तुलसी",
+  "hinglish": [
+   "tulsi",
+   "tulasi",
+   "holy basil"
+  ],
+  "aliases": [
+   "tulsee",
+   "tulshi",
+   "tulsi plant"
+  ],
+  "group": "edible",
+  "kind": "sacred",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give tulsi 4 to 6 hours of direct sun, the morning sun at least. If the stems stretch and the gaps between leaf pairs grow longer than 3 cm, move it to a sunnier spot.",
+   "why": "Tulsi makes its fragrant oils and thick leaves only when real sun reaches it every day.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Push a finger 2 cm into the soil and water when it comes out dry. In a Delhi May that is every day, often morning and evening in a small pot; in December once in four or five days.",
+   "why": "Tulsi has shallow roots that dry out quickly in heat but rot if the soil stays soggy.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 5
+   },
+   "overSigns": "Leaves turn yellow from the bottom, the stem near the soil goes black, and the plant wilts while the soil is wet.",
+   "underSigns": "Leaves droop by noon and the lower ones turn crisp and brown at the edges."
+  },
+  "soil": {
+   "text": "Nursery soil is often heavy clay, so lighten it with sand and compost before planting. Water poured on top should vanish within a few seconds.",
+   "why": "A quick-draining mix keeps the base of the stem dry, which is where tulsi usually rots first.",
+   "mix": "2 garden soil : 1 coarse sand : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Keep at least one drainage hole the width of a finger, and scratch the top 2 cm with a fork every two weeks. If water pools on the surface for a minute, the soil has packed down.",
+   "why": "Packed soil starves the fine roots of air and turns the monsoon into root rot."
+  },
+  "fertiliser": {
+   "text": "Mix two handfuls of vermicompost into the top soil every 4 to 6 weeks from February to October. Skip feeding in the cold months when growth slows.",
+   "why": "Light, steady feeding keeps new leaves coming without making soft, pest-prone shoots.",
+   "everyWeeks": 5,
+   "months": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Pinch off the manjari (the flower spikes) as soon as they form, and pinch the top pair of leaves on each stem once it has 4 or 5 pairs. Keep a few manjari on the plant in autumn if you want seed.",
+   "why": "A tulsi left to seed turns woody and slows its leaves, while pinching makes it branch.",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "repotting": {
+   "text": "Move it to a gamla 5 cm wider in February or after the monsoon, when roots show through the drainage hole. Water it the day before so the root ball slides out whole.",
+   "why": "A tight pot dries out within hours in summer, and that is when most balcony tulsi dies.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Seed: scatter dry manjari seeds on moist soil in March or July, press them in lightly without covering, and keep the soil damp; they sprout in 7 to 14 days. Cutting: take a 10 cm tip with no flowers, strip the lower leaves, and set it in water or damp soil until roots appear in 2 to 3 weeks.",
+   "why": "Tulsi seed needs light and warmth to sprout, so buried seed in cold soil simply fails.",
+   "methods": [
+    "seed",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed. In a windy terrace, tie an older, top-heavy plant loosely to a bamboo stick with soft string.",
+   "why": "A woody tulsi over two years old can snap at the base in a storm."
+  },
+  "pests": {
+   "text": "Aphids and whitefly gather under young leaves, and mealybugs look like cotton in the joints. Wash them off with a strong spray of water, then spray soap water (5 ml mild liquid soap in 1 litre) on both sides of the leaves every 5 days. Wait a day and rinse leaves before using them.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "no-known",
+   "text": "No known toxicity for people in the amounts used at home. Keep pets from chewing large amounts of leaves, since tulsi is not on the common pet lists either way.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "note": "Flowers within 3 months of sowing; a plant that is pinched well gives leaves for 2 to 3 years before it turns too woody."
+  },
+  "zoneNotes": {
+   "north-plains": "Winter fog and frost brown the leaves; move the pot under a roof edge in December and January and water less.",
+   "hills": "Grow it indoors by a sunny window from November to February, since frost kills it."
+  }
+ },
+ {
+  "id": "curry-leaf",
+  "botanical": "Murraya koenigii",
+  "english": "Curry leaf (Kadi patta)",
+  "hindi": "करी पत्ता",
+  "hinglish": [
+   "kadi patta",
+   "kari patta",
+   "meetha neem",
+   "curry patta"
+  ],
+  "aliases": [
+   "curry leaves",
+   "curry leef",
+   "kadi pata",
+   "kari pata",
+   "kadipatta"
+  ],
+  "group": "edible",
+  "kind": "herb",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 5 to 6 hours of sun. In shade the leaves grow small and sparse, and in the north a south-facing balcony helps it through winter.",
+   "why": "Curry leaf grows new leaves fast only when sun and warmth both reach it.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm of soil is dry to your finger, then water until it runs out below. In May that is every 2 days; in winter, when it may drop leaves, only every 10 days.",
+   "why": "Its roots sulk in cold wet soil, which is why many plants die in a north Indian winter.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 6,
+    "autumn": 4,
+    "winter": 10
+   },
+   "overSigns": "Leaves yellow all over and drop, and the soil smells sour.",
+   "underSigns": "Leaves curl inward and new shoots hang limp in the afternoon."
+  },
+  "soil": {
+   "text": "Use a free-draining mix with plenty of compost. Curry leaf dislikes very alkaline soil, so if your tap water leaves white crust on pots, a handful of compost each season helps.",
+   "why": "Hard water and alkaline soil lock up iron, which shows as yellow leaves with green veins.",
+   "mix": "2 garden soil : 1 cocopeat : 1 compost"
+  },
+  "aeration": {
+   "text": "Loosen the top 3 cm with a fork every month and check the drainage hole is not blocked by roots. A white crust on top means salts are building; flush the pot with plenty of water once a month.",
+   "why": "Air and flushing keep the roots healthy in pots fed with hard tap water."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to October: a handful of vermicompost or 1 tablespoon of neem khali per 10 litres of pot. Many growers swear by sour buttermilk diluted 1 part in 10 of water once a month; it does no harm.",
+   "why": "Regular feeding in the warm months gives the bursts of new leaf that you harvest.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Harvest by cutting whole stems above a node (the bump where a leaf joins the stem) instead of stripping single leaves. Cut the main stem back to 45 cm in March to make it bush out.",
+   "why": "Every cut stem sends out two or three new ones, so harvesting is also pruning.",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Start in a 10 to 12 inch pot and move to a 16 to 18 inch pot (about 25 litres) in March of the second or third year. Repot only in warm months.",
+   "why": "Roots disturbed in winter do not regrow and the plant can stall for months.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Seed: sow fresh, ripe black berries with the pulp washed off within a week of picking; old seed rarely sprouts. Suckers: small plants that come up from the roots can be dug out with a ball of soil in March or July. Cuttings root poorly, so most people buy a nursery plant.",
+   "why": "Curry leaf seed loses its life within days, so fresh seed is the whole trick.",
+   "methods": [
+    "seed",
+    "division"
+   ]
+  },
+  "support": {
+   "text": "A young plant under 60 cm needs no support. If it leans toward the light, turn the pot a quarter turn each week.",
+   "why": "Turning the pot keeps the stem growing straight up without a stake."
+  },
+  "pests": {
+   "text": "Scale insects (brown bumps on stems) and the lemon butterfly caterpillar are the usual trouble. Pick caterpillars off by hand, scrape scale off with a soft toothbrush dipped in soap water, then spray neem oil (5 ml with a few drops of soap in 1 litre) weekly. Wait 3 days after neem oil and wash leaves before cooking.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Leaves are a kitchen herb, but the seeds inside the berries are not eaten. Keep the berries away from small children and pets.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 24,
+   "firstFruitMonths": 26,
+   "bloomMonths": [
+    3,
+    4,
+    5
+   ],
+   "note": "A nursery plant gives a small harvest in its first year; a seed-grown one needs 2 years before you can cut regularly."
+  },
+  "zoneNotes": {
+   "north-plains": "It often drops most leaves in December and January. Water less and wait; new leaves come in March.",
+   "deccan": "Grows all year here; feed into November."
+  }
+ },
+ {
+  "id": "mint",
+  "botanical": "Mentha spicata",
+  "english": "Mint (Pudina)",
+  "hindi": "पुदीना",
+  "hinglish": [
+   "pudina",
+   "podina",
+   "mint"
+  ],
+  "aliases": [
+   "pudeena",
+   "pudinah"
+  ],
+  "group": "edible",
+  "kind": "herb",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace",
+   "indoor"
+  ],
+  "light": {
+   "text": "Give it 3 to 4 hours of morning sun. In May and June shift it out of the afternoon sun, which scorches the leaves.",
+   "why": "Mint grows fastest in gentle sun and burns in the hot afternoons of the plains.",
+   "need": "part-sun",
+   "ok": [
+    "full-sun",
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Mint likes its soil damp. Water whenever the top 1 cm feels dry, which is every day in summer and every 3 or 4 days in winter.",
+   "why": "Mint has thin roots near the surface that wilt within a day of drying out.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Stems go black and slimy at the soil, and leaves get brown spots in the monsoon.",
+   "underSigns": "The whole pot flops at noon and older leaves dry out brown."
+  },
+  "soil": {
+   "text": "Use a moisture-holding mix with plenty of cocopeat. A shallow, wide pot works better than a deep one.",
+   "why": "Cocopeat holds water for the shallow roots while still letting air reach them.",
+   "mix": "1 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Loosen the top gently with a fork every 2 weeks, between the runners. If water sits on top for more than a minute, add a handful of cocopeat to the surface.",
+   "why": "Mint runners crowd the surface and seal it, so water stops soaking in."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from February to October with a handful of vermicompost or diluted seaweed liquid. Mint grown for eating needs no chemical feed.",
+   "why": "Each harvest takes away leaves, and the plant needs food to grow them back.",
+   "everyWeeks": 3,
+   "months": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Harvest by cutting stems down to 5 cm above the soil, leaving a pair of leaves on each. Cut off flower spikes as soon as they show.",
+   "why": "Cutting low makes mint send up many new stems, and flowering makes leaves bitter.",
+   "months": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "repotting": {
+   "text": "Every year in February, tip the pot out, cut the root mat into four, and replant one piece in fresh soil. Give the rest away.",
+   "why": "Mint chokes its own pot within a year and the centre dies out.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Cutting: put a 10 cm stem from the market bunch in a glass of water; roots show in 5 to 7 days, then plant it. Division: split an old clump into pieces with roots and replant. Seeds are slow and rarely true to the flavour.",
+   "why": "Mint roots so easily from stems that cuttings are the quickest way to a full pot.",
+   "methods": [
+    "cutting",
+    "division"
+   ]
+  },
+  "support": {
+   "text": "No support needed. Let it spill over the pot edge, or grow it in a hanging basket.",
+   "why": "Mint creeps sideways by runners and never needs anything to climb."
+  },
+  "pests": {
+   "text": "Whitefly, aphids and red spider mite (fine webbing and speckled leaves) come in dry heat. Rinse the plant under a tap, mist leaves in dry weeks, and spray soap water every 5 days. Rinse leaves well and wait a day before eating.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "no-known",
+   "text": "Common in food. Garden mint is on the ASPCA list as toxic to cats and dogs in quantity, so keep pets from chewing it.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 4,
+   "bloomMonths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "note": "Ready to pick 4 to 6 weeks after planting a rooted cutting; it keeps coming for years if you split it each spring."
+  },
+  "zoneNotes": {
+   "north-plains": "May loo can kill it in a sunny spot; move it to bright shade until the monsoon.",
+   "coastal-humid": "Leaf spot in the monsoon is common; cut it back hard and keep the pot under a roof."
+  }
+ },
+ {
+  "id": "coriander",
+  "botanical": "Coriandrum sativum",
+  "english": "Coriander (Dhaniya)",
+  "hindi": "धनिया",
+  "hinglish": [
+   "dhaniya",
+   "dhania",
+   "cilantro"
+  ],
+  "aliases": [
+   "dhaniya patta",
+   "dhanya",
+   "corriander"
+  ],
+  "group": "edible",
+  "kind": "herb",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 4 to 5 hours of sun in winter. In March, when days heat up, move it out of the afternoon sun to delay flowering.",
+   "why": "Heat and long days make coriander rush to flower and stop making leaves.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Keep the soil evenly damp, watering when the top 1 cm is dry to your fingertip. While seeds sprout, sprinkle water gently every day so you do not wash them out.",
+   "why": "Coriander sprouts and grows unevenly if the top soil swings between wet and dry.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Seedlings fall over at the soil line and rot, or lower leaves yellow.",
+   "underSigns": "Leaves droop and the plant flowers early while still small."
+  },
+  "soil": {
+   "text": "Use a light mix; seedlings struggle to push through heavy clay. A shallow pot of 6 inches depth and a wide mouth is plenty.",
+   "why": "Light soil lets the long taproot go down straight and fast.",
+   "mix": "1 garden soil : 1 cocopeat : 1 compost"
+  },
+  "aeration": {
+   "text": "Do not dig around the plants; just break any crust on top with your fingers after watering. A crack in dry soil means the mix is too heavy.",
+   "why": "Coriander roots are delicate and tearing them makes the plant bolt."
+  },
+  "fertiliser": {
+   "text": "Mix compost into the soil before sowing and give diluted seaweed liquid or vermicompost tea once every 2 weeks after the first true leaves.",
+   "why": "A short-lived crop needs food on hand from the start to make leafy growth.",
+   "everyWeeks": 2,
+   "months": [
+    1,
+    2,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "pruning": {
+   "text": "Start cutting when plants are 15 cm tall, taking the outer leaves and leaving the centre. Once a stalk with fine feathery leaves appears, the plant is about to flower.",
+   "why": "Taking outer leaves lets the centre keep growing for several more cuttings.",
+   "months": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ]
+  },
+  "repotting": {
+   "text": "No repotting. Sow straight into the pot where it will grow, and sow a fresh pot every 3 weeks for a steady supply.",
+   "why": "Coriander resents being moved and usually bolts after transplanting.",
+   "everyMonths": 3
+  },
+  "propagation": {
+   "text": "Seed: rub the round dhaniya seeds gently between your palms or crush them with a rolling pin to split each into two halves. Soak overnight, sow 1 cm deep in October to February, and expect sprouts in 7 to 12 days.",
+   "why": "Each round dhaniya seed is a husk holding two seeds, and splitting it speeds sprouting.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed. Thin seedlings to 5 cm apart so they hold each other up.",
+   "why": "Crowded seedlings grow tall and floppy as they reach past each other for light."
+  },
+  "pests": {
+   "text": "Aphids gather on the flower stalks. Pinch out the worst-hit stems and spray soap water. Powdery white patches on leaves come in damp, still weather; pick those leaves and keep the pot in moving air. Wash leaves before eating.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity. It is a common kitchen herb, and cilantro is on the ASPCA non-toxic list.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 2,
+   "firstFruitMonths": 3,
+   "bloomMonths": [
+    2,
+    3,
+    4
+   ],
+   "note": "First cutting 30 to 40 days after sowing; most plants flower in 2 to 3 months, so keep sowing."
+  },
+  "zoneNotes": {
+   "north-plains": "The best season is October to February; summer sowings bolt within weeks.",
+   "deccan": "Sow in the cooler months and in light shade; it bolts fast in April."
+  }
+ },
+ {
+  "id": "lemongrass",
+  "botanical": "Cymbopogon citratus",
+  "english": "Lemongrass",
+  "hindi": "नींबू घास",
+  "hinglish": [
+   "lemongrass",
+   "nimbu ghas"
+  ],
+  "aliases": [
+   "lemon grass",
+   "lemongras"
+  ],
+  "group": "edible",
+  "kind": "herb",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 6 hours of direct sun. It is one of the few kitchen plants that enjoys a west-facing balcony in May.",
+   "why": "Lemongrass builds the lemon scent in its stems only in strong sun and heat.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger; every 2 days in summer, every 4 in the monsoon if it gets rain, and every 8 in winter when it rests.",
+   "why": "It drinks a lot while growing but its crown rots in cold, wet winter soil.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 4,
+    "autumn": 4,
+    "winter": 8
+   },
+   "overSigns": "The base of the clump goes mushy and brown, and the centre leaves pull out easily.",
+   "underSigns": "Leaf tips brown and the blades roll up lengthwise in the heat."
+  },
+  "soil": {
+   "text": "Any ordinary mix with compost works. Avoid pure garden clay, which sets hard and splits in the heat.",
+   "why": "Lemongrass is not fussy, but it needs loose soil to send out new shoots.",
+   "mix": "2 garden soil : 1 compost : 1 sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 3 cm around the clump each month. A clump that has filled the pot so the soil cannot be seen needs dividing.",
+   "why": "Dense clumps shed water off the sides instead of letting it soak in."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to September with vermicompost or 1 tablespoon of neem khali per pot. Stop in winter.",
+   "why": "Lemongrass is a grass and feeds hungrily in the warm, growing months.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Harvest by cutting outer stalks at the base. Cut the whole clump down to 15 cm in late February to clear brown leaves.",
+   "why": "A hard spring cut clears dead blades and brings fresh green shoots quickly.",
+   "months": [
+    2,
+    3,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Divide and repot every year in March. Use a pot of at least 12 inches; a 15 litre pot gives a fair supply for tea.",
+   "why": "Lemongrass doubles in size each season and starves itself in a small pot.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Division: pull a clump apart into pieces with roots and plant them separately. From the market: put fresh stalks with the base intact in a glass of water; roots appear in 2 to 3 weeks.",
+   "why": "Lemongrass rarely sets seed in India, so it is always grown from pieces.",
+   "methods": [
+    "division",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed. Wear gloves when handling; the leaf edges cut skin.",
+   "why": "The leaves are long and sharp-edged but the clump stands on its own."
+  },
+  "pests": {
+   "text": "Few pests trouble it. Mealybugs sometimes hide at the base; brush them off and drench with soap water. Rust (orange powder on leaves) in the monsoon: cut the affected leaves off and bin them.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "no-known",
+   "text": "Used in tea at home. The ASPCA lists lemongrass as toxic to cats and dogs, causing stomach upset, so keep pets from grazing on it.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "First stalks ready about 3 months after planting a rooted piece; it rarely flowers in pots."
+  },
+  "zoneNotes": {
+   "north-plains": "It turns brown in a cold winter and greens up in March; do not water much meanwhile.",
+   "hills": "Bring the pot indoors before the first frost."
+  }
+ },
+ {
+  "id": "ajwain-leaf",
+  "botanical": "Coleus amboinicus",
+  "english": "Ajwain leaf (Indian borage)",
+  "hindi": "अजवाइन पत्ता",
+  "hinglish": [
+   "ajwain patta",
+   "doddapatre",
+   "karpooravalli"
+  ],
+  "aliases": [
+   "ajwain",
+   "ajvain patta",
+   "ajwain ka patta"
+  ],
+  "group": "edible",
+  "kind": "herb",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace",
+   "indoor"
+  ],
+  "light": {
+   "text": "Give it 3 to 4 hours of sun, morning sun best. Indoors, keep it right at a sunny window.",
+   "why": "Thick, furry leaves form in moderate sun and burn brown in harsh afternoon sun.",
+   "need": "part-sun",
+   "ok": [
+    "full-sun",
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Push a finger 3 cm into the soil and water only when it comes out dry. In summer that is every 2 to 3 days; in winter every 10 days or so.",
+   "why": "Its fleshy stems store water like a succulent and rot when kept wet.",
+   "everyDays": {
+    "summer": 3,
+    "monsoon": 6,
+    "autumn": 5,
+    "winter": 10
+   },
+   "overSigns": "Stems go soft and black at the base and leaves fall off at a touch.",
+   "underSigns": "Thick leaves go thin and wrinkled and droop."
+  },
+  "soil": {
+   "text": "Use a gritty mix that drains in seconds. Avoid adding too much cocopeat, which holds water around the stems.",
+   "why": "Fleshy herbs rot in heavy wet mixes before the owner notices anything.",
+   "mix": "2 garden soil : 1 sand : 1 compost"
+  },
+  "aeration": {
+   "text": "Check the drainage hole is open and loosen the top 2 cm every month. If the soil stays dark and wet three days after watering, it needs more sand.",
+   "why": "Plenty of air in the soil is the main defence against stem rot."
+  },
+  "fertiliser": {
+   "text": "Feed lightly every 6 weeks from March to October with vermicompost.",
+   "why": "Too much food makes the stems soft and the flavour weak.",
+   "everyWeeks": 6,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Pinch the tips regularly and use those leaves. Cut leggy stems back by half in March.",
+   "why": "Without pinching it becomes a sprawl of bare stems with leaves only at the ends.",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Move it to a pot one size bigger each spring, or restart from cuttings when it gets woody after two years.",
+   "why": "Fresh plants from cuttings grow more leaf than tired woody ones.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Cutting: take a 10 cm stem tip, remove the lowest leaves, let the cut dry for an hour, and push it 3 cm into damp soil or a glass of water. It roots within 1 to 2 weeks.",
+   "why": "It roots so readily that one plant can stock a whole balcony.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed. Trailing stems can hang over the pot edge.",
+   "why": "Its stems sprawl outward and down, which suits a hanging basket well."
+  },
+  "pests": {
+   "text": "Mealybugs hide in the furry stem joints. Dab them with a cotton bud in soap water or rubbing alcohol, then spray neem oil weekly. Wait 3 days after neem oil and wash leaves before eating.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Leaves are eaten in small amounts as a home remedy. The ASPCA lists this plant (as coleus) as toxic to cats and dogs, and the sap can irritate sensitive skin.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 8,
+   "bloomMonths": [
+    11,
+    12,
+    1
+   ],
+   "note": "Leaves can be picked 6 weeks after a cutting roots; it rarely flowers in pots."
+  },
+  "zoneNotes": {
+   "north-plains": "Frost kills it outright; keep it indoors by a window from December to mid-February."
+  }
+ },
+ {
+  "id": "sweet-basil",
+  "botanical": "Ocimum basilicum",
+  "english": "Sweet basil",
+  "hindi": "बेसिल",
+  "hinglish": [
+   "basil",
+   "sabja",
+   "italian basil"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "herb",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 5 to 6 hours of sun. In May, filter the harsh afternoon sun with a net or move it to a morning-sun spot.",
+   "why": "Basil loves warmth and sun, but loo winds dry the soft leaves in hours.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger: daily in summer, every 4 days in winter. Pour it at the base in the morning and keep the leaves dry.",
+   "why": "Wet leaves overnight invite fungal spots on a plant this soft.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 2,
+    "winter": 5
+   },
+   "overSigns": "Lower leaves turn yellow and the stem darkens at the soil.",
+   "underSigns": "Leaves droop and tips crisp."
+  },
+  "soil": {
+   "text": "Use a rich, loose mix; basil wants food and drainage both.",
+   "why": "Rich loose soil gives the big tender leaves that sweet basil is grown for.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Loosen the top gently every 2 weeks. If water drains slowly, the soil has compacted.",
+   "why": "Basil roots need air in a pot that is watered daily in summer."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks with vermicompost tea or diluted seaweed liquid from March to October.",
+   "why": "Frequent harvests drain the soil and basil needs regular light feeding.",
+   "everyWeeks": 3,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "When the plant has 3 pairs of leaves, cut the top just above the second pair. Keep pinching tips and flowers every week.",
+   "why": "Each pinch splits a stem into two, giving a bushy plant with many leaves.",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "repotting": {
+   "text": "Transplant seedlings once into a 10 inch pot. Basil is grown as a seasonal plant and is resown each spring.",
+   "why": "It usually finishes after one season, so fresh sowing beats repotting.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Seed: sow on the surface in March or July and cover thinly; seeds sprout in 5 to 10 days. Cutting: 10 cm tips root in a glass of water in about a week.",
+   "why": "Basil seed sprouts fast in warm soil, and stem tips root quickly in water.",
+   "methods": [
+    "seed",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed if pinched. An unpinched plant over 45 cm may need a thin stake.",
+   "why": "Pinched basil stays low and bushy enough to hold itself up."
+  },
+  "pests": {
+   "text": "Aphids, whitefly and leaf-mining grubs (pale wavy lines in leaves). Pick off the mined leaves, rinse the plant, and spray soap water every 5 days. Wait a day and wash before eating.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity. Basil is on the ASPCA non-toxic list for cats and dogs.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Ready to pick 6 to 8 weeks after sowing; plants usually flower and fade by late autumn."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow in March and again in July; winter cold ends it."
+  }
+ },
+ {
+  "id": "methi",
+  "botanical": "Trigonella foenum-graecum",
+  "english": "Fenugreek (Methi)",
+  "hindi": "मेथी",
+  "hinglish": [
+   "methi",
+   "fenugreek"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "vegetable",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace",
+   "indoor"
+  ],
+  "light": {
+   "text": "Give it 4 hours of sun on a balcony. It also grows on a bright windowsill indoors if you cut it young as microgreens at 8 to 10 days.",
+   "why": "Methi grows short and dark green in sun, and pale and floppy in shade.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Sprinkle water to keep the top soil damp until the sprouts are up, then water when the top 1 cm is dry to your finger, every day or two in the warm weeks of October.",
+   "why": "Methi lives only a few weeks in the pot and has no time to recover from a dry spell.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 3
+   },
+   "overSigns": "Seedlings keel over at the soil line and the stems look pinched and wet.",
+   "underSigns": "Leaves pale to yellow and the plants flower when barely 10 cm tall."
+  },
+  "soil": {
+   "text": "Use a light, crumbly mix. A wide tray or plastic trough 15 cm deep gives more leaves than a deep narrow pot.",
+   "why": "Methi roots stay shallow, so a wide surface fits more plants and a bigger harvest.",
+   "mix": "1 garden soil : 1 cocopeat : 1 well-rotted compost"
+  },
+  "aeration": {
+   "text": "After the first week, break any crust on top with your fingertips. Do not dig among the seedlings.",
+   "why": "A dry crust sheds water and can trap seedlings that are still pushing up."
+  },
+  "fertiliser": {
+   "text": "Work two handfuls of compost into the mix before sowing; usually nothing more is needed. If the leaves look pale at two weeks, water once with vermicompost tea (a handful soaked overnight in 1 litre, strained).",
+   "why": "Methi is a legume, so its roots make part of their own nitrogen.",
+   "everyWeeks": null,
+   "months": [
+    9,
+    10,
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "pruning": {
+   "text": "Cut the plants at 15 cm, leaving 3 cm of stem, for one more smaller flush. Or pull them whole, roots and all, the way the sabziwala sells them.",
+   "why": "A stub with a bud left on it sprouts a second, smaller crop within two weeks.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "No repotting. After harvest, tip out the old roots, mix in a handful of fresh compost, and sow again.",
+   "why": "Methi is a quick crop grown fresh each round, never kept for long.",
+   "everyMonths": 2
+  },
+  "propagation": {
+   "text": "Seed: soak kitchen methi seed for 6 hours, scatter the seeds about 1 cm apart, and cover with half a centimetre of soil. Sprouts show in 2 to 4 days; sow a fresh tray every 2 weeks for a steady supply.",
+   "why": "Kitchen methi is cheap and sprouts reliably, so small frequent sowings beat one big one.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed; cut it before it gets tall enough to flop.",
+   "why": "Methi is harvested young, at a height where its stems still hold themselves up."
+  },
+  "pests": {
+   "text": "Aphids and a white powdery film on leaves show up in damp winter spells. Spray soap water for aphids, thin out crowded plants so air moves between them, and pinch off powdery leaves. Wash well before cooking.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "no-known",
+   "text": "Eaten in most Indian kitchens. A pet that eats a lot of it may get an upset stomach, so keep the tray out of reach.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 2,
+   "firstFruitMonths": 3,
+   "bloomMonths": [
+    2,
+    3
+   ],
+   "note": "Leaves are ready 3 to 4 weeks after sowing; plants left alone flower at around 6 weeks and set pods of new seed."
+  },
+  "zoneNotes": {
+   "north-plains": "October to February is the season; sowings after mid-March bolt in the heat.",
+   "coastal-humid": "Sow in the drier months, November to February; in the monsoon seedlings damp off."
+  }
+ },
+ {
+  "id": "palak",
+  "botanical": "Spinacia oleracea",
+  "english": "Spinach (Palak)",
+  "hindi": "पालक",
+  "hinglish": [
+   "palak",
+   "spinach"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "vegetable",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 4 to 5 hours of winter sun. From March, an afternoon of shade keeps it leafy a few weeks longer.",
+   "why": "Palak is a cool-season crop that runs to seed as soon as days get long and hot.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Keep the soil evenly moist: water when the top 2 cm is dry to your finger, which in a Delhi December is every 2 to 3 days. Water at the base so the leaves stay clean and dry.",
+   "why": "Uneven watering makes palak leaves tough and gives the plant a reason to bolt.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 3
+   },
+   "overSigns": "Lower leaves yellow and the crown at soil level turns soft.",
+   "underSigns": "Leaves go limp, then the edges dry and brown."
+  },
+  "soil": {
+   "text": "Use a rich mix with plenty of compost, in a pot or grow bag at least 20 cm deep; a 12 inch pot holds 6 to 8 plants.",
+   "why": "Broad dark leaves come from rich soil and a taproot that can go deep.",
+   "mix": "2 garden soil : 1 compost : 1 cocopeat"
+  },
+  "aeration": {
+   "text": "Run a fork lightly between the rows every 2 weeks, staying clear of the plants. Puddles that sit after watering mean the soil has sealed.",
+   "why": "Loose top soil lets each watering soak down to the taproot evenly."
+  },
+  "fertiliser": {
+   "text": "Every 2 weeks, water with vermicompost tea or scatter a handful of vermicompost per pot. Feed again after each cutting.",
+   "why": "Each cutting removes a lot of leaf, and the regrowth needs nitrogen from the soil.",
+   "everyWeeks": 2,
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "pruning": {
+   "text": "Cut the outer leaves 3 cm above the soil, leaving the small centre leaves to grow on. You get 3 or 4 cuttings, a week or 10 days apart.",
+   "why": "The growing point sits in the centre, so as long as it is left the plant keeps producing.",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "No repotting. Sow straight into the pot where it will grow, then clear it in March and refresh the soil with compost.",
+   "why": "Palak dislikes being moved and is a one-season crop anyway.",
+   "everyMonths": 4
+  },
+  "propagation": {
+   "text": "Seed: soak the seed overnight, sow 1 cm deep and 5 cm apart from October to January, and thin seedlings to 10 cm. Sprouts appear in 7 to 10 days.",
+   "why": "Soaking softens the hard seed coat so sprouting is quicker and more even in cool soil.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed.",
+   "why": "Palak grows as a low rosette that never gets tall enough to need staking."
+  },
+  "pests": {
+   "text": "Leaf miners leave pale wavy trails inside leaves; pick those leaves off and bin them. Aphids under the leaves: spray soap water, wait a day, and wash leaves well before cooking.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "no-known",
+   "text": "Eaten everywhere. It is high in oxalate, so a pet that chews a lot of raw leaves can get an upset stomach.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 3,
+   "firstFruitMonths": 4,
+   "bloomMonths": [
+    3,
+    4
+   ],
+   "note": "First cutting 30 to 35 days after sowing; once a tall central stalk appears in March the leaves turn bitter."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow from October to December for the best crop; it bolts by late March.",
+   "hills": "Sow in March to May and again in August; it grows through mild summers here."
+  }
+ },
+ {
+  "id": "chilli",
+  "botanical": "Capsicum annuum",
+  "english": "Chilli",
+  "hindi": "मिर्च",
+  "hinglish": [
+   "mirch",
+   "mirchi",
+   "hari mirch"
+  ],
+  "aliases": [
+   "chili",
+   "chilly",
+   "mirchi plant"
+  ],
+  "group": "edible",
+  "kind": "vegetable",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 6 hours or more of direct sun. On a shaded balcony it grows leaves and drops its flowers.",
+   "why": "Chilli needs strong sun to set fruit and to build heat in the pods.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger: daily in May and June in a 20 cm pot, every 4 days in the monsoon, every 5 in winter. Water deeply until it runs from the hole.",
+   "why": "A plant that wilts while flowering drops its buds, and those are your chillies.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 5
+   },
+   "overSigns": "Lower leaves yellow and fall, and the soil stays dark and wet for days.",
+   "underSigns": "Leaves hang down by noon and flowers drop without setting fruit."
+  },
+  "soil": {
+   "text": "Use a rich mix that drains fast. A 12 inch pot (about 12 litres) gives a fair crop for a family kitchen.",
+   "why": "Chilli carries a heavy load of fruit for months and needs a deep, fed root run.",
+   "mix": "2 garden soil : 1 compost : 1 cocopeat"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 to 3 cm every month and mulch with dry leaves in May. If water runs off the top and down the sides, the soil has shrunk from the pot wall; press it back.",
+   "why": "Air and an even soak keep the roots working through the hottest weeks."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from March to October: a handful of vermicompost plus 1 tablespoon of neem khali per pot. Once it flowers, a banana-peel soak or wood ash pinch adds potassium.",
+   "why": "Steady feeding keeps the plant flowering in flushes instead of stopping after one.",
+   "everyWeeks": 3,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Pinch the growing tip once when the plant is 20 cm tall. In September cut tired plants back by a third to get an autumn flush.",
+   "why": "One pinch makes the plant branch, and more branches carry more flowers.",
+   "months": [
+    3,
+    4,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Transplant seedlings with 4 to 6 leaves into their final pot. A healthy plant can be kept 2 years; refresh the top 5 cm of soil each February.",
+   "why": "Moving a fruiting plant sets it back for weeks, so plant it in its final pot early.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Seed: take seeds from a ripe red chilli, dry them for a few days, and sow 0.5 cm deep in February to March or June to July. Sprouts take 7 to 14 days in warm soil. Wear gloves and do not touch your eyes.",
+   "why": "Chilli seed needs warm soil to sprout, and it sulks when sown in cold weather.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Push a 60 cm bamboo stick in beside the stem when you transplant, and tie the main stem loosely with soft string as fruit forms.",
+   "why": "A loaded plant can split at a fork in a monsoon gust."
+  },
+  "pests": {
+   "text": "Leaves curling upward or downward is chilli leaf curl, usually from thrips, mites or whitefly. Pick off the worst leaves, spray neem oil (5 ml in 1 litre with a few drops of soap) every 5 days for 3 weeks, and pull up plants that stay crumpled. Wait 3 days after neem oil and wash chillies before eating.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "The pods burn the mouth and eyes, and the leaves are not eaten. Keep it away from children and pets, and wash hands after handling seeds.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 2,
+   "firstFruitMonths": 3,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "From a nursery seedling, the first chillies come in about 2 to 3 months; a plant can fruit on and off for 2 years."
+  },
+  "zoneNotes": {
+   "north-plains": "Fruit set stops in the May loo and in December; both are normal and it picks up again.",
+   "deccan": "Grows almost all year; keep it fed."
+  }
+ }
+]

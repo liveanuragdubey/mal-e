@@ -1,0 +1,1123 @@
+[
+ {
+  "id": "mango",
+  "botanical": "Mangifera indica",
+  "english": "Mango (grafted, in a pot)",
+  "hindi": "आम",
+  "hinglish": [
+   "aam",
+   "mango"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "fruit",
+  "easy": 2,
+  "where": [
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 8 hours of direct sun, the hottest and brightest spot on the terrace.",
+   "why": "Aam flowers only after a dry, sunny spell, and shade means leaves without fruit.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 4 cm is dry to your finger: every 2 days in May, every 8 days in the monsoon, every 12 days in winter. Hold back water in December and January, just enough to stop wilting.",
+   "why": "A dry, cool rest in winter is what pushes a mango to flower in February.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 8,
+    "autumn": 6,
+    "winter": 12
+   },
+   "overSigns": "Leaves droop, yellow and drop, and the bark at the base darkens.",
+   "underSigns": "New leaves hang limp and fruitlets drop in large numbers."
+  },
+  "soil": {
+   "text": "Use a deep, well-drained mix in a drum or pot of at least 80 to 100 litres. Dwarf or regular-bearing grafted varieties like Amrapali or Mallika suit pots best.",
+   "why": "Mango is a big tree by nature, and only a large pot and a dwarf variety keep it fruiting.",
+   "mix": "2 garden soil : 1 compost : 1 coarse sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 5 cm every 2 months and keep a dry leaf mulch over it, clear of the trunk.",
+   "why": "Loose, mulched soil lets the feeder roots breathe and stay cool in May."
+  },
+  "fertiliser": {
+   "text": "Feed every 8 weeks from March to September with 3 to 4 handfuls of vermicompost and neem khali. Do not feed from October to January.",
+   "why": "Feeding in winter pushes new leaves instead of the flower buds you want.",
+   "everyWeeks": 8,
+   "months": [
+    3,
+    5,
+    7,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Prune right after harvest, in July: cut long shoots back by a third and remove crossing or inward branches to keep the tree under 1.5 m.",
+   "why": "Mango flowers on mature tips that grew the previous year, so late pruning removes the crop.",
+   "months": [
+    6,
+    7
+   ]
+  },
+  "repotting": {
+   "text": "Repot into a larger drum every 3 years in July, or root-prune: slice 5 cm off the root ball's sides and refill with fresh mix.",
+   "why": "Root pruning refreshes a pot-bound mango without needing an ever-larger container.",
+   "everyMonths": 36
+  },
+  "propagation": {
+   "text": "Grafting: nurseries graft a twig of the chosen variety onto a sturdy seedling root, joined with a slanting cut, bound in plastic tape, and kept covered until new leaves burst. That is why a graft fruits in 3 years while a seedling takes 6 to 8 and may not taste like its parent. At home, buy a grafted plant with a clear graft joint and remove any shoots from below it.",
+   "why": "Grafting carries the fruiting age and taste of the parent tree onto a young plant.",
+   "methods": [
+    "grafting",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Tie the young tree to a strong stake for the first 2 years and remove it once the trunk is 3 cm thick.",
+   "why": "Pot-grown mango has a big leafy crown that can topple a light stem in a storm."
+  },
+  "pests": {
+   "text": "Mango hoppers on flowers (sticky leaves, black mould): spray water hard and neem oil before flowers open. Powdery mildew on flowers in damp February weather: remove affected panicles. Fruit fly in ripening fruit: bag each fruit when it is egg-sized. Wait 3 days after neem and wash fruit.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "The ripe fruit is food. The sap from the stem and fruit skin is related to poison ivy oil and causes rashes in sensitive people; wash it off at once.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 24,
+   "firstFruitMonths": 36,
+   "bloomMonths": [
+    2,
+    3
+   ],
+   "note": "A grafted pot mango may flower in its second or third spring; remove the first flowers so the tree builds roots. A balcony drum gives a handful to perhaps 20 mangoes in a good year."
+  },
+  "zoneNotes": {
+   "north-plains": "Fog and cold in January can damage flower buds; keep the tree under a roof edge.",
+   "coastal-humid": "Damp weather at flowering brings mildew; prune for air flow."
+  }
+ },
+ {
+  "id": "fig",
+  "botanical": "Ficus carica",
+  "english": "Fig (Anjeer)",
+  "hindi": "अंजीर",
+  "hinglish": [
+   "anjeer",
+   "anjir",
+   "fig"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "fruit",
+  "easy": 2,
+  "where": [
+   "terrace",
+   "balcony"
+  ],
+  "light": {
+   "text": "Give it 6 hours or more of direct sun; a south or west balcony suits it. Figs in part shade grow leaves but drop the fruit unripe.",
+   "why": "Anjeer fruit ripen sweet only on a tree that gets plenty of sun and heat.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger, about every 2 days in May and every 10 days in winter once it drops its leaves. Keep watering steady while fruit swells.",
+   "why": "A leafless fig drinks little, and its roots rot in cold, wet soil.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 5,
+    "autumn": 4,
+    "winter": 10
+   },
+   "overSigns": "Leaves yellow and fall in summer, and the soil smells sour.",
+   "underSigns": "Leaves droop and the green fruit falls while still small and hard."
+  },
+  "soil": {
+   "text": "Use a well-drained, slightly limy mix in a pot of at least 16 inches (about 25 litres); a 20 inch pot gives a better crop.",
+   "why": "Fig comes from dry, limy hillsides and does best in loose soil with some calcium.",
+   "mix": "2 garden soil : 1 sand : 1 compost, plus a handful of crushed eggshell"
+  },
+  "aeration": {
+   "text": "Loosen the top 3 cm every month and keep a mulch of dry leaves in May and June. Lift the mulch in the monsoon so the surface dries between rains.",
+   "why": "Fig roots sit shallow and suffer equally when the soil bakes or stays soggy."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from February to September with 2 handfuls of vermicompost. Add a spoon of potash-rich wood ash once fruit starts to form.",
+   "why": "Figs fruit on the new shoots of the same year, and new shoots need steady food.",
+   "everyWeeks": 4,
+   "months": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Prune in January while the tree is bare: cut each branch back to 3 or 4 buds and keep an open, vase shape about 1 to 1.2 m tall.",
+   "why": "Every cut makes two or three new shoots, and each new shoot carries figs.",
+   "months": [
+    1,
+    2
+   ]
+  },
+  "repotting": {
+   "text": "Repot every 2 years in February, while dormant, into a pot one size larger, teasing out circling roots.",
+   "why": "A fig that fills its pot with roots dries out in hours and drops its crop.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Cutting: in January, take 20 cm pieces of pencil-thick, leafless wood, push them 10 cm into damp sandy soil, and keep in shade; roots form in 4 to 6 weeks. Air layering in July works too: ring the bark, wrap in damp cocopeat and plastic, and cut free when roots show.",
+   "why": "Fig wood roots easily, so cuttings and layers copy the parent and fruit within 2 years.",
+   "methods": [
+    "cutting",
+    "layering"
+   ]
+  },
+  "support": {
+   "text": "Tie a young fig to a stake for its first year. After that the woody stems hold themselves, but a gusty terrace calls for a pot that is heavy or tied to a railing.",
+   "why": "The wide leaves catch wind like a sail and can tip a light pot over."
+  },
+  "pests": {
+   "text": "Fig rust shows as orange-brown spots under leaves in the monsoon; pick off and bin spotted leaves and let more air through the tree. A stem borer leaves holes with sawdust at the base of branches; poke a wire into the hole. Wash figs before eating.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "The ripe fruit is food. The ASPCA lists fig as toxic to cats and dogs, and the milky sap causes a sunburn-like rash on skin; wear gloves when pruning.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 12,
+   "firstFruitMonths": 12,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "note": "A rooted nursery fig often fruits in its first or second summer; a 25 litre pot can give 20 to 40 figs a year."
+  },
+  "zoneNotes": {
+   "north-plains": "It drops leaves in December and January; that is rest, so water lightly and wait.",
+   "west-arid": "Grows and fruits well in dry heat; give some afternoon shade in May."
+  }
+ },
+ {
+  "id": "strawberry",
+  "botanical": "Fragaria ananassa",
+  "english": "Strawberry",
+  "hindi": "स्ट्रॉबेरी",
+  "hinglish": [
+   "strawberry"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "fruit",
+  "easy": 3,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 5 to 6 hours of winter sun. In the north plains it is a winter crop, from October to March, and needs the sun of short days.",
+   "why": "Strawberries form flowers in cool weather and sweeten only with direct sun on the fruit.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger, about every 2 days in October and every 3 days in January. Water at the base, never over the crown (the centre where leaves join).",
+   "why": "Wet crowns and wet fruit rot fast, but dry soil gives small, seedy berries.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 3
+   },
+   "overSigns": "The crown goes brown and soft and berries get grey fuzz.",
+   "underSigns": "Leaves wilt by noon and berries stay small and hard."
+  },
+  "soil": {
+   "text": "Use a light, slightly acidic, rich mix in a pot 8 to 10 inches wide, one plant per pot, or 3 plants in a 45 cm trough.",
+   "why": "Strawberry roots are shallow and fine and struggle in heavy alkaline clay.",
+   "mix": "1 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Keep the crown just at soil level, never buried, and put dry straw or cocopeat chips under the fruiting stems.",
+   "why": "A raised crown stays dry, and a straw bed keeps berries off the wet soil."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks from the first flower with seaweed liquid or vermicompost tea, and mix a spoon of wood ash into the top once a month for potassium.",
+   "why": "Steady light feeding keeps flowers coming through the short strawberry season.",
+   "everyWeeks": 2,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "pruning": {
+   "text": "Pinch off runners (long thin stems with baby plants at the end) while it is fruiting, and snip old brown leaves at the base every week.",
+   "why": "Runners pull energy away from flowers, and old leaves hold the damp that rots berries.",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "Most growers replant every October with fresh plants; the heat of May and June usually kills them.",
+   "why": "Strawberries rarely survive the north Indian summer in a balcony pot.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Runners: in February, peg a baby plant on a runner into a small pot of soil; cut it from the mother once rooted, about 3 weeks later. Most people buy fresh runner plants in October.",
+   "why": "Runner plants are clones of the parent and fruit in the same season.",
+   "methods": [
+    "offsets",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Let the fruit stems hang over the pot edge; no stake or trellis is needed.",
+   "why": "Hanging fruit stays clean and dry, away from soil splashes."
+  },
+  "pests": {
+   "text": "Grey mould (fuzzy grey rot on berries): pick off infected fruit daily and keep foliage dry. Birds and squirrels: drape a net. Snails: hand-pick at night.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; strawberry is on the ASPCA non-toxic list.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 2,
+   "firstFruitMonths": 3,
+   "bloomMonths": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "note": "Runner plants set in October flower in December and give ripe berries from January to March; expect a cup or two per plant."
+  },
+  "zoneNotes": {
+   "north-plains": "Plant in October and grow as a winter crop; frost on clear January nights needs a cloth cover.",
+   "hills": "Grows as a perennial; flowers from March to June."
+  }
+ },
+ {
+  "id": "dragon-fruit",
+  "botanical": "Selenicereus undatus",
+  "english": "Dragon fruit",
+  "hindi": "ड्रैगन फ्रूट",
+  "hinglish": [
+   "dragon fruit",
+   "pitaya",
+   "kamalam"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "fruit",
+  "easy": 2,
+  "where": [
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 6 to 8 hours of sun. In May, a 30 percent shade net during the afternoon protects the stems from sunscald (yellow-white patches).",
+   "why": "Dragon fruit is a climbing cactus that needs strong sun to flower, but young stems scorch in extreme heat.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 5 cm is dry to your finger: every 3 days in summer, every 10 in the monsoon, every 14 in winter.",
+   "why": "It is a cactus that stores water in its stems and rots if overwatered.",
+   "everyDays": {
+    "summer": 3,
+    "monsoon": 10,
+    "autumn": 7,
+    "winter": 14
+   },
+   "overSigns": "Stems turn soft, yellow and mushy at the base.",
+   "underSigns": "Stems look thin and wrinkled, and the plant stops growing."
+  },
+  "soil": {
+   "text": "Use a gritty, well-drained mix in a drum of at least 60 litres, with a central post.",
+   "why": "Cactus roots need air and dry quickly in a sandy, gritty mix.",
+   "mix": "1 garden soil : 1 coarse sand : 1 compost : 1 brick pieces"
+  },
+  "aeration": {
+   "text": "Poke a stick down the side of the drum every month to check the soil is not packed, and clear the drainage holes before the monsoon. Raise the drum on two bricks so water never pools under it.",
+   "why": "Monsoon waterlogging is the most common way potted dragon fruit dies."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to October with 2 handfuls of vermicompost; once buds form, add a cup of banana-peel water each time.",
+   "why": "Moderate food grows stems and flowers without the soft growth that rots in rain.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Remove side shoots until the main stem reaches the top of the post, then cut its tip so it branches and hangs over the ring. Each February, cut thin, weak and damaged stems at a joint.",
+   "why": "Dragon fruit flowers on stems that hang down, and pinching the top creates them.",
+   "months": [
+    2,
+    3,
+    10
+   ]
+  },
+  "repotting": {
+   "text": "Repot rarely. Every 2 to 3 years in March, scrape off the top 10 cm of soil and replace it with fresh mix and compost.",
+   "why": "A settled plant on its post fruits better than one disturbed often.",
+   "everyMonths": 36
+  },
+  "propagation": {
+   "text": "Cutting: cut a 30 cm piece from a healthy stem, mark which end was the top, and let the cut end dry in shade for a week until it calluses. Plant it 5 cm deep, top end up, in dry sandy mix, and water lightly only after 10 days. Seed grows easily but takes 3 years or more to fruit.",
+   "why": "A dried, sealed cut resists rot, and the cutting fruits years before a seedling would.",
+   "methods": [
+    "cutting",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Set a strong concrete or wooden post 1.5 m tall in the drum at planting, with a ring or an old cycle tyre fixed at the top. Tie the stem to the post with soft cloth every 30 cm until its aerial roots grip.",
+   "why": "A mature plant is heavy and needs a frame its stems can drape over."
+  },
+  "pests": {
+   "text": "Soft, yellow, smelly patches on stems after rain are rot; cut them out with a clean knife into healthy green tissue and dust the cut with turmeric or wood ash. Ants and mealybugs on buds: wash with soap water. Wash fruit before eating.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "The fruit is food. The stems carry short, sharp spines; keep children and pets away from the plant and handle it with gloves.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 15,
+   "firstFruitMonths": 16,
+   "bloomMonths": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "A rooted cutting flowers in 12 to 18 months; the large white flowers open for one night, and fruit ripens about 30 to 40 days later. A drum plant may give 5 to 15 fruit a year once established."
+  },
+  "zoneNotes": {
+   "north-plains": "Frost and fog in January can scar stems; move it under a roof edge for the coldest weeks.",
+   "deccan": "One of the best regions for it; flowers from June to October."
+  }
+ },
+ {
+  "id": "mulberry",
+  "botanical": "Morus alba",
+  "english": "Mulberry (Shahtoot)",
+  "hindi": "शहतूत",
+  "hinglish": [
+   "shahtoot",
+   "mulberry"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "fruit",
+  "easy": 1,
+  "where": [
+   "terrace",
+   "balcony"
+  ],
+  "light": {
+   "text": "Give it 6 hours of sun or more. Shahtoot also fruits, more lightly, with 4 hours.",
+   "why": "Mulberry is a hardy tree that fruits well across north India wherever it gets real sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger: every 2 days in April and May, when the fruit ripens, and every 8 to 10 days in winter when it is bare.",
+   "why": "Steady water while fruiting gives juicy berries, while a bare winter tree needs little.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 5,
+    "autumn": 5,
+    "winter": 10
+   },
+   "overSigns": "Leaves yellow and drop out of season and new shoots go limp.",
+   "underSigns": "Leaves droop and berries shrivel before they turn dark."
+  },
+  "soil": {
+   "text": "Any ordinary garden soil with compost works, in a pot of at least 16 to 18 inches (about 30 litres).",
+   "why": "Mulberry is not fussy about soil, but a larger pot gives a bigger, steadier crop.",
+   "mix": "2 garden soil : 1 compost : 1 cocopeat"
+  },
+  "aeration": {
+   "text": "Loosen the top 3 cm every month and mulch it in summer. Water sitting on top for over a minute means it needs loosening.",
+   "why": "Its roots fill a pot quickly and the surface packs down hard."
+  },
+  "fertiliser": {
+   "text": "Feed every 6 weeks from February to September with vermicompost and a handful of neem khali.",
+   "why": "A fast-growing tree that fruits in spring needs food in its active season.",
+   "everyWeeks": 6,
+   "months": [
+    2,
+    3,
+    5,
+    7,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Prune hard right after the fruit finishes in May or June, cutting branches back by half to keep it under 1.5 m. A lighter tidy-up in January.",
+   "why": "Mulberry fruits on the new shoots of the season, so a hard cut after fruiting brings next year's crop.",
+   "months": [
+    1,
+    5,
+    6
+   ]
+  },
+  "repotting": {
+   "text": "Repot every 2 years in February or root-prune by slicing 5 cm off the sides of the root ball.",
+   "why": "Root-pruning lets the tree stay in the same pot while renewing its roots.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Cutting: in January or February, take 20 to 25 cm pieces of pencil-thick wood and push them two thirds deep into damp soil in shade. Most root within 4 weeks, and some fruit the following year. Seeds grow too, but slowly.",
+   "why": "Mulberry roots from hardwood cuttings more easily than almost any other fruit tree.",
+   "methods": [
+    "cutting",
+    "layering",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Tie a young plant to a stake for the first year. A pruned tree needs nothing after that.",
+   "why": "Young shoots grow fast and can bend over before the stem thickens."
+  },
+  "pests": {
+   "text": "Whitefly and mealybug on leaves: wash off and spray neem oil weekly; wait 3 days and rinse berries. Birds love the fruit; drape a net once it starts colouring.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Ripe berries are eaten. Unripe berries and the milky sap from leaves and stems can upset the stomach and irritate skin; keep children and pets from eating unripe fruit.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 12,
+   "firstFruitMonths": 14,
+   "bloomMonths": [
+    2,
+    3
+   ],
+   "note": "A rooted cutting may fruit in its second spring; berries ripen in March to May. A pot gives a few bowls a season."
+  },
+  "zoneNotes": {
+   "north-plains": "Fruits in March to April, before the May heat; it is one of the easiest fruit trees here."
+  }
+ },
+ {
+  "id": "moringa",
+  "botanical": "Moringa oleifera",
+  "english": "Drumstick (Moringa)",
+  "hindi": "सहजन",
+  "hinglish": [
+   "sahjan",
+   "moringa",
+   "drumstick",
+   "munga"
+  ],
+  "aliases": [
+   "sahijan",
+   "sehjan",
+   "drum stick"
+  ],
+  "group": "edible",
+  "kind": "tree",
+  "easy": 1,
+  "where": [
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 8 hours of full sun. It is happiest on an open terrace and grows tall and weak in shade.",
+   "why": "Sahjan is a dry-country tree that grows thick and leafy only in strong sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 4 cm is dry to your finger: every 2 to 3 days in May, every 10 days in the monsoon, every 14 in winter.",
+   "why": "Moringa roots are fleshy and rot quickly in waterlogged soil.",
+   "everyDays": {
+    "summer": 3,
+    "monsoon": 10,
+    "autumn": 6,
+    "winter": 14
+   },
+   "overSigns": "Leaflets yellow and rain down, and the stem near the soil turns soft and dark.",
+   "underSigns": "Small leaflets fall in large numbers and the tree looks sparse."
+  },
+  "soil": {
+   "text": "Use a sandy, fast-draining mix in a drum of at least 60 litres. In a pot it grows as a leaf crop; drumsticks are fewer than on a ground-planted tree.",
+   "why": "Moringa grows naturally in sandy, dry soils and dislikes heavy clay.",
+   "mix": "2 garden soil : 1 sand : 1 compost"
+  },
+  "aeration": {
+   "text": "Loosen the top soil every 2 months and keep drainage holes clear before the monsoon.",
+   "why": "Waterlogging in the rains is the main killer of potted moringa."
+  },
+  "fertiliser": {
+   "text": "Feed every 6 weeks from March to October with vermicompost.",
+   "why": "Moderate feeding keeps leaf growth strong after each harvest.",
+   "everyWeeks": 6,
+   "months": [
+    3,
+    4,
+    6,
+    8,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Cut the main stem at 1 to 1.2 m once it reaches that height in the first year, so it branches. Every October, after the monsoon, cut all branches back to about 1 m; it regrows fast.",
+   "why": "Left alone, moringa shoots up into a tall, thin tree with leaves only at the top.",
+   "months": [
+    3,
+    9,
+    10
+   ]
+  },
+  "repotting": {
+   "text": "Every February, scrape off the top 10 cm of soil and replace it with compost and fresh mix. Move it into a bigger drum every 2 to 3 years, or plant it in the ground if you can.",
+   "why": "A fast tree fills its container with thick roots and starves without fresh soil.",
+   "everyMonths": 30
+  },
+  "propagation": {
+   "text": "Seed: soak seeds overnight and sow 2 cm deep in March to June; sprouts appear in 7 to 12 days. Cutting: in June, plant a branch 1 m long and as thick as a wrist, 30 cm deep in sandy soil, and water lightly; it roots during the monsoon. PKM-1 is a common pot-friendly seed variety at nurseries.",
+   "why": "Thick branch cuttings make a tree that gives pods sooner than a seedling does.",
+   "methods": [
+    "seed",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "Tie a young tree to a strong bamboo pole with cloth strips in two places, and keep it cut low; a pruned moringa needs no support after the second year.",
+   "why": "Moringa wood is soft and brittle, and a tall unpruned stem snaps in monsoon winds."
+  },
+  "pests": {
+   "text": "Hairy caterpillars can strip a tree in days; pick them off wearing gloves, since the hairs sting, or knock them into soap water. Aphids on new shoots: spray soap water. Wait a day and wash leaves and pods before cooking.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Leaves, flowers and pods are cooked and eaten. The roots and bark are reported to be poisonous; keep children and pets from chewing them.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 12,
+   "firstFruitMonths": 14,
+   "bloomMonths": [
+    1,
+    2,
+    3
+   ],
+   "note": "Leaves can be picked about 3 months after sowing; flowers and pods come after the first year, in late winter and spring."
+  },
+  "zoneNotes": {
+   "north-plains": "Frost can kill young plants; keep them under cover in January. Established trees drop leaves and recover in spring."
+  }
+ },
+ {
+  "id": "neem",
+  "botanical": "Azadirachta indica",
+  "english": "Neem",
+  "hindi": "नीम",
+  "hinglish": [
+   "neem"
+  ],
+  "aliases": [
+   "nim",
+   "neem tree"
+  ],
+  "group": "edible",
+  "kind": "tree",
+  "easy": 1,
+  "where": [
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 6 to 8 hours of full sun. Neem is a big tree by nature, so in a pot treat it as a bonsai-like small tree kept for its leaves.",
+   "why": "Neem grows across the hottest parts of India and stays sparse and weak in shade.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 5 cm is dry to your finger: every 3 days in May and June, every 12 days in the monsoon, and every 15 days in winter.",
+   "why": "Neem handles drought well but its roots rot quickly in a pot that stays wet.",
+   "everyDays": {
+    "summer": 3,
+    "monsoon": 12,
+    "autumn": 7,
+    "winter": 15
+   },
+   "overSigns": "Leaflets turn yellow and drop in large numbers and the soil smells stale.",
+   "underSigns": "Leaflets curl and droop, and the tree drops more leaves than usual in March."
+  },
+  "soil": {
+   "text": "Use a sandy, well-drained mix in a pot of at least 20 inches (about 40 litres). Avoid deep clay; neem roots dislike staying wet.",
+   "why": "A gritty mix copies the dry, sandy soils where neem grows best.",
+   "mix": "2 garden soil : 1 sand : 1 compost"
+  },
+  "aeration": {
+   "text": "Loosen the top 3 cm every 2 months and keep the drainage holes clear. If the pot feels heavy two days after watering, the mix holds too much water.",
+   "why": "Air in the soil keeps the deep taproot from rotting in a container."
+  },
+  "fertiliser": {
+   "text": "Feed every 8 weeks from March to September with 2 handfuls of vermicompost.",
+   "why": "A pot-grown tree needs some food, but heavy feeding only makes soft, tall shoots.",
+   "everyWeeks": 8,
+   "months": [
+    3,
+    5,
+    7,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut back the top and long shoots in February to March and again in August to keep it under 1.5 m and bushy.",
+   "why": "Neem wants to be a 15 m tree, so regular cuts keep it pot-sized and leafy.",
+   "months": [
+    2,
+    3,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "Repot or root-prune every 2 to 3 years in February: slice 5 cm off the sides of the root ball and refill with fresh mix.",
+   "why": "A taproot that circles the pot bottom starves the tree and dries out fast.",
+   "everyMonths": 30
+  },
+  "propagation": {
+   "text": "Seed: sow fresh, ripe yellow neem fruit (nimboli) in June to July after removing the pulp; seed older than a few weeks rarely sprouts. Seedlings appear in 1 to 3 weeks. Many seedlings come up on their own under big neem trees and can be dug up with a ball of soil in the monsoon.",
+   "why": "Neem seed loses its ability to sprout quickly, so only fresh seed is worth sowing.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Tie a young sapling to a bamboo stake for its first year; after that a pruned neem holds itself.",
+   "why": "Thin young stems lean toward light and bend in strong wind."
+  },
+  "pests": {
+   "text": "Neem is rarely troubled by pests; scale insects on stems can be scrubbed off with a soft brush and soap water. Tea mosquito bug causes dry, blackened twig tips in the monsoon in some areas; cut and bin the dead tips.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "toxic",
+   "text": "Leaves are used in home remedies in small amounts. Neem oil and seeds have caused serious poisoning in small children; keep oil, seeds and fruit out of their reach. Keep pets from chewing the leaves and fruit.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 48,
+   "firstFruitMonths": 50,
+   "bloomMonths": [
+    3,
+    4
+   ],
+   "note": "Grown in a pot for its leaves; a seedling flowers only after several years, and a container tree may never fruit."
+  },
+  "zoneNotes": {
+   "north-plains": "Frost in January can scorch young trees; cover them on the coldest nights.",
+   "hills": "Neem does poorly in cold hill climates and needs a sheltered, sunny spot."
+  }
+ },
+ {
+  "id": "paan",
+  "botanical": "Piper betle",
+  "english": "Paan (Betel leaf)",
+  "hindi": "पान",
+  "hinglish": [
+   "paan",
+   "betel leaf"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "climber",
+  "easy": 3,
+  "where": [
+   "balcony",
+   "indoor"
+  ],
+  "light": {
+   "text": "Give it bright shade with only gentle morning sun; a north or east balcony suits it. Leaves that turn pale yellow with brown patches are getting too much direct sun.",
+   "why": "Paan grows in shaded, humid gardens (barejas) in the wild and scorches in strong sun.",
+   "need": "bright-indirect",
+   "ok": [
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Keep the soil lightly moist, watering when the top 2 cm is dry to your finger: every 2 days in summer, every 4 to 5 in winter. In dry months, mist the leaves or set the pot on a tray of wet pebbles.",
+   "why": "Paan wants humid air and steady moisture but its roots rot in soggy soil.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 5
+   },
+   "overSigns": "Leaves turn yellow and black spots appear near the stem base; the vine wilts while the soil is wet.",
+   "underSigns": "Leaves go limp and their edges crisp and brown."
+  },
+  "soil": {
+   "text": "Use a rich, loose, moisture-holding mix in a pot of at least 12 inches.",
+   "why": "A leafy climber needs organic matter to hold water without turning to mud.",
+   "mix": "1 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Scratch the top 2 cm gently every 2 weeks, avoiding the roots that run near the surface, and keep a thin mulch of dry leaves.",
+   "why": "Paan roots are shallow and delicate, and thrive under a loose, damp layer."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from March to October with vermicompost tea or a handful of vermicompost. Many growers add 1 tablespoon of neem khali a month.",
+   "why": "Leaves are the crop, so steady feeding gives larger, glossier leaves.",
+   "everyWeeks": 3,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Pinch the tip when the vine reaches the top of its support, and pick mature leaves from the lower half, with the stalk.",
+   "why": "Pinching sends out side branches, and picking from below keeps fresh leaves coming above.",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Repot every 2 years in March into a pot one size larger, keeping the moss stick in place.",
+   "why": "Fresh soil and space keep a long-lived vine leafy for years.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Cutting: take a 20 to 30 cm vine piece with 3 or 4 nodes (the joints where leaves grow), remove the lower leaves, and bury 2 nodes in damp mix in a shaded spot. Roots form in 3 to 4 weeks, quickest in the monsoon.",
+   "why": "Paan roots from its nodes readily when kept warm, shaded and humid.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "Give it a moss stick, a bamboo frame or a string to climb, at least 1 m tall, and tie the vine loosely at each node until its aerial roots grip.",
+   "why": "Paan is a climber that grows bigger leaves once it has something to hold on to."
+  },
+  "pests": {
+   "text": "Leaf rot (black, wet patches) in the monsoon: cut affected leaves and improve air flow. Mealybugs and scale: wipe with soap water. Wait a day and wash leaves before use.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "The fresh leaf is chewed in many homes. Keep pets from eating it, and keep children from chewing paan.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Grown for leaves; a rooted cutting gives its first pickable leaves in 3 to 4 months."
+  },
+  "zoneNotes": {
+   "north-plains": "Cold and dry air in December and January slow it; keep it indoors by a bright window or wrapped from frost.",
+   "coastal-humid": "Grows best here; protect from heavy rain."
+  }
+ },
+ {
+  "id": "giloy",
+  "botanical": "Tinospora cordifolia",
+  "english": "Giloy",
+  "hindi": "गिलोय",
+  "hinglish": [
+   "giloy",
+   "guduchi"
+  ],
+  "aliases": [
+   "gilloy"
+  ],
+  "group": "edible",
+  "kind": "climber",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 4 to 6 hours of sun. It also grows in part shade, climbing toward the light.",
+   "why": "Giloy is a forest climber that grows thicker stems and more leaves in brighter light.",
+   "need": "part-sun",
+   "ok": [
+    "full-sun",
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger: every 2 days in summer, every 7 in the monsoon, every 10 in winter.",
+   "why": "The thick stems store water, so the plant tolerates short dry spells.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 7,
+    "autumn": 5,
+    "winter": 10
+   },
+   "overSigns": "Leaves yellow and fall, and the base of the stem looks dark.",
+   "underSigns": "Heart-shaped leaves droop and the vine looks dull."
+  },
+  "soil": {
+   "text": "Use ordinary well-drained garden soil with compost in a 12 inch pot.",
+   "why": "Giloy is undemanding and grows in most soils that drain freely.",
+   "mix": "2 garden soil : 1 compost : 1 sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 3 cm every month and check the drainage hole is open.",
+   "why": "Loose, well-drained soil prevents stem rot at the base of the climber."
+  },
+  "fertiliser": {
+   "text": "Feed every 8 weeks from March to September with vermicompost.",
+   "why": "Light feeding keeps the vine growing without making it too soft.",
+   "everyWeeks": 8,
+   "months": [
+    3,
+    5,
+    7,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut back long stems to 1.5 m in March, and cut out any dead or dry stems.",
+   "why": "Giloy grows long and tangled, and a spring cut keeps it tidy.",
+   "months": [
+    3,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Move it to a pot one size bigger every 2 years in March, untwining the stems from the old support first.",
+   "why": "A long-lived climber slowly fills its pot with roots and then stops growing.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Cutting: take a 15 to 20 cm piece of pencil-thick stem with 2 or 3 nodes (the bumps where leaves grow), push half of it into moist soil, and keep it in shade. It roots in 2 to 3 weeks, fastest in July and August.",
+   "why": "Giloy stems root so readily that even a cut piece hanging in the air sends down roots.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "Give it a trellis, a balcony grill or strings at least 1.5 m tall, and guide the first shoots onto it with a loose tie. It is traditionally grown up a neem tree.",
+   "why": "Giloy twines around supports and hangs long rope-like aerial roots from them."
+  },
+  "pests": {
+   "text": "Mealybugs gather in stem joints; wash them off with soap water every 5 days. Leaf-eating caterpillars can be picked off by hand. Wash stems before any home use.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Used as a home herbal remedy. Doctors have reported liver trouble in some people taking giloy supplements, and the link is still debated; keep children and pets from chewing the stems.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 12,
+   "firstFruitMonths": 14,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "note": "A cutting settles in one monsoon; mature vines carry tiny yellow-green flowers in summer, and red berries only where male and female plants grow near each other."
+  },
+  "zoneNotes": {
+   "west-arid": "Grows well in dry heat; give it water every day in May."
+  }
+ },
+ {
+  "id": "shami",
+  "botanical": "Prosopis cineraria",
+  "english": "Shami",
+  "hindi": "शमी",
+  "hinglish": [
+   "shami",
+   "khejri"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "sacred",
+  "easy": 1,
+  "where": [
+   "terrace",
+   "balcony"
+  ],
+  "light": {
+   "text": "Give it 6 to 8 hours of full sun; the harsher the better. Shami is the khejri tree of the Thar desert.",
+   "why": "A desert tree that grows in shade turns thin and drops its tiny leaflets.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 5 cm is bone dry to your finger: every 3 to 4 days in May, every 15 days in the monsoon, and every 20 days in winter.",
+   "why": "Shami grows deep roots in sand and rots in a pot that stays wet.",
+   "everyDays": {
+    "summer": 4,
+    "monsoon": 15,
+    "autumn": 10,
+    "winter": 20
+   },
+   "overSigns": "Leaflets yellow and drop all at once, and the base of the stem darkens.",
+   "underSigns": "Leaflets fold up during the day and the plant stops putting out new growth."
+  },
+  "soil": {
+   "text": "Use a sandy, gritty mix in a pot of at least 14 inches. Add brick pieces at the bottom.",
+   "why": "Fast-draining sandy soil copies the desert sand where shami grows wild.",
+   "mix": "1 garden soil : 2 sand : 1 compost"
+  },
+  "aeration": {
+   "text": "Keep the drainage hole clear and loosen the top soil every 2 months. If water stands on top during the monsoon, move the pot under a roof edge.",
+   "why": "A sandy mix that stays open lets the roots dry out between waterings."
+  },
+  "fertiliser": {
+   "text": "Feed sparingly: one handful of vermicompost in March and one in August.",
+   "why": "Shami is used to poor desert soil and grows weak and floppy if overfed.",
+   "everyWeeks": 20,
+   "months": [
+    3,
+    8
+   ]
+  },
+  "pruning": {
+   "text": "Trim long, straggly branches in February to March to shape it, wearing thick gloves.",
+   "why": "Light shaping keeps a pot-grown shami compact and full of leaflets.",
+   "months": [
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "Repot every 2 to 3 years in March, into a slightly bigger pot; handle the root ball gently.",
+   "why": "Its long taproot dislikes disturbance, so repot only when roots fill the pot.",
+   "everyMonths": 30
+  },
+  "propagation": {
+   "text": "Seed: soak the seeds in warm water for 24 hours, or nick the seed coat with a nail cutter, then sow 1 cm deep in March to June. Sprouts in 1 to 2 weeks. Nursery plants are easier and are widely sold near Dussehra.",
+   "why": "The seed coat is hard, and soaking or nicking it lets water in so the seed can sprout.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Tie a young shami to a stake for its first year; a mature plant stands on its own.",
+   "why": "A young stem leans toward the sun in a balcony pot."
+  },
+  "pests": {
+   "text": "Shami is rarely troubled by pests. Mealybugs sometimes settle in the angles of thorny twigs; wash them off with a jet of water and soap water every 5 days. Termites can attack the roots in very dry pots; keep the soil from staying bone dry for weeks and mix a handful of neem khali into the top.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Offered in worship and its pods are eaten as sangri in Rajasthan. The thorns can hurt; keep children and pets away from the branches.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 36,
+   "firstFruitMonths": 40,
+   "bloomMonths": [
+    3,
+    4,
+    5
+   ],
+   "note": "A pot-grown shami may flower after 3 to 4 years; in pots it is mostly kept for its leaves and its place in worship."
+  },
+  "zoneNotes": {
+   "west-arid": "This is its home region; it needs very little water here.",
+   "coastal-humid": "Heavy rain rots it; keep the pot under a roof in the monsoon."
+  }
+ }
+]

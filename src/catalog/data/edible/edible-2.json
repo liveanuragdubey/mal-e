@@ -1,0 +1,1163 @@
+[
+ {
+  "id": "tomato",
+  "botanical": "Solanum lycopersicum",
+  "english": "Tomato",
+  "hindi": "टमाटर",
+  "hinglish": [
+   "tamatar",
+   "tomato"
+  ],
+  "aliases": [
+   "tamater",
+   "tomatoes"
+  ],
+  "group": "edible",
+  "kind": "vegetable",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 6 to 8 hours of direct sun. A plant with fewer than 5 hours grows tall and thin and sets very few fruit.",
+   "why": "Tomato flowers only turn into fruit when the plant has plenty of sun energy.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water deeply when the top 3 cm is dry to your finger, and water at the same time each day. In a 20 cm pot in March and April that is every day; in a cool January, every 3 days.",
+   "why": "Swinging between dry and soaked soil causes cracked fruit and black rotting bottoms.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 2,
+    "winter": 3
+   },
+   "overSigns": "Lower leaves yellow and drop, and the stem looks dark and wet near the soil.",
+   "underSigns": "The whole plant wilts at midday and fruits get a black, sunken patch at the bottom."
+  },
+  "soil": {
+   "text": "Use a rich, deep mix. A pot of 14 to 16 inches or a grow bag of about 20 litres per plant gives a fair crop; in a 10 inch pot expect a handful of fruit.",
+   "why": "Tomato roots run deep, and a bigger soil volume buffers the plant against drying out.",
+   "mix": "2 garden soil : 1 compost : 1 cocopeat, plus a handful of neem khali"
+  },
+  "aeration": {
+   "text": "Mulch the top with 3 cm of dry leaves or straw after the plant is 30 cm tall, and lift it every month to loosen the soil underneath.",
+   "why": "Mulch keeps the soil moisture even, which is what prevents most fruit problems."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks once the first flowers appear: a handful of vermicompost, and every other time a cup of banana-peel water (peels soaked 2 days) for potassium. Avoid piling on fresh cow dung, which gives leaves instead of fruit.",
+   "why": "A fruiting tomato uses food fast, and too much nitrogen makes leaves at the cost of fruit.",
+   "everyWeeks": 2,
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "pruning": {
+   "text": "For tall varieties, pinch out the side shoots (suckers: the shoots that grow in the angle between a leaf and the main stem) while they are under 5 cm. Remove yellow leaves at the bottom so no leaf touches the soil.",
+   "why": "Fewer stems mean bigger fruit and better air flow, which keeps leaf blight away.",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "Transplant the seedling once, at 4 weeks, burying the stem up to the first leaves. It finishes in one season; start fresh next year.",
+   "why": "A buried tomato stem grows roots all along it, giving a stronger plant.",
+   "everyMonths": 6
+  },
+  "propagation": {
+   "text": "Seed: sow 0.5 cm deep in a tray in September to October (north plains) and move seedlings to pots at 4 weeks. Cutting: a 15 cm side shoot rooted in water for a week gives a second plant that fruits sooner.",
+   "why": "Side shoots root easily, so pinched suckers can become free extra plants.",
+   "methods": [
+    "seed",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "Put in a 1.5 m bamboo stake or a tomato cage when you transplant, and tie the main stem every 20 cm with soft cloth strips in a loose figure of eight. Bush types still need a short stake once fruit forms.",
+   "why": "A stake set at planting avoids stabbing roots later, and a loose tie lets the stem thicken."
+  },
+  "pests": {
+   "text": "Fruit borer caterpillars make holes in green fruit; pick and destroy them every morning. Whitefly and leaf miner: yellow sticky cards and neem oil spray every 7 days. Early blight (brown rings on lower leaves): remove the leaves and keep foliage dry. Wait 3 days after a neem spray and wash fruit.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Ripe fruit is food. The leaves, stems and green fruit are on the ASPCA list as toxic to cats and dogs; keep children from eating leaves or unripe fruit.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 2,
+   "firstFruitMonths": 3,
+   "bloomMonths": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "note": "First flowers about 6 weeks after transplanting and first ripe fruit at 10 to 12 weeks; a pot plant usually crops for 2 to 3 months."
+  },
+  "zoneNotes": {
+   "north-plains": "Transplant in October; frost and fog in late December can blacken leaves, so cover with a cloth on the coldest nights. Fruit set stops above about 35 C in April.",
+   "deccan": "Two seasons are possible here: June sowing and October sowing."
+  }
+ },
+ {
+  "id": "brinjal",
+  "botanical": "Solanum melongena",
+  "english": "Brinjal",
+  "hindi": "बैंगन",
+  "hinglish": [
+   "baingan",
+   "brinjal",
+   "eggplant"
+  ],
+  "aliases": [
+   "baigan",
+   "bengan"
+  ],
+  "group": "edible",
+  "kind": "vegetable",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 6 hours of direct sun. It handles heat better than tomato and keeps fruiting into the early summer.",
+   "why": "Brinjal sets flowers and fruit freely only when the plant is warm and in full sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger: every day in May in a 20 cm pot, every 4 days in the monsoon if rain reaches it, and every 5 in winter.",
+   "why": "Brinjal fruit turns bitter and stops swelling when the plant runs dry.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 5
+   },
+   "overSigns": "Leaves yellow from the bottom and the soil smells stale.",
+   "underSigns": "Big leaves droop flat by noon and small flowers fall."
+  },
+  "soil": {
+   "text": "Use a deep, rich mix; a 15 to 18 inch pot (about 20 litres) for one plant gives 8 to 15 fruit in a season.",
+   "why": "A heavy-cropping plant with big leaves needs plenty of soil to feed from.",
+   "mix": "2 garden soil : 1 compost : 1 cocopeat, plus 2 handfuls of neem khali"
+  },
+  "aeration": {
+   "text": "Loosen the top 3 cm each month and keep a mulch of dry leaves in summer.",
+   "why": "Mulched loose soil stays cooler and evenly moist in the plains summer."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks with vermicompost or well-rotted cow dung manure, and add a cup of wood ash once a month during fruiting.",
+   "why": "A brinjal plant crops for months and slows down quickly if it goes hungry.",
+   "everyWeeks": 3,
+   "months": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Remove the shoots below the first fork so the plant has 3 or 4 main branches. After the first crop, cut it back by a third and feed it for a second flush.",
+   "why": "A few strong branches ripen fruit faster than a crowded bush.",
+   "months": [
+    3,
+    6,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Transplant seedlings at 4 to 6 weeks into their final pot. A ratooned plant (cut back and regrown) can last 2 seasons.",
+   "why": "Brinjal sets back badly if moved once it begins to flower.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Seed: sow 0.5 cm deep in February or June; sprouts in 7 to 10 days in warm soil. Transplant when seedlings have 4 to 5 true leaves.",
+   "why": "Brinjal seed needs warmth, so cold-season sowing often fails.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Put in a 1 m stake when transplanting and tie the main stem as fruits get heavy.",
+   "why": "Large fruit can bend and crack the branches without a stake."
+  },
+  "pests": {
+   "text": "Shoot and fruit borer is the big one: wilted shoot tips and holes in fruit. Snap off wilted tips 5 cm below the damage, pick holed fruit and bin it, and spray neem oil every week. Mealybugs: soap water. Wait 3 days after spraying and wash fruit.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "The cooked fruit is food. The leaves and raw green parts belong to the nightshade family and are not eaten; keep pets and children from chewing them.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 2,
+   "firstFruitMonths": 3,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11
+   ],
+   "note": "First fruit about 2 months after transplanting; regular picking every 4 to 5 days keeps it cropping."
+  },
+  "zoneNotes": {
+   "north-plains": "Transplant in February to March or in July; it slows in December fog."
+  }
+ },
+ {
+  "id": "okra",
+  "botanical": "Abelmoschus esculentus",
+  "english": "Okra (Bhindi)",
+  "hindi": "भिंडी",
+  "hinglish": [
+   "bhindi",
+   "okra",
+   "lady finger"
+  ],
+  "aliases": [
+   "bindi",
+   "ladies finger"
+  ],
+  "group": "edible",
+  "kind": "vegetable",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 6 to 8 hours of direct sun. Okra is a summer crop that loves the heat that finishes off other vegetables.",
+   "why": "Bhindi comes from hot climates and grows fastest above 25 C in full sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Push a finger 3 cm into the soil and water when it comes out dry: daily on a May balcony, every 3 to 5 days in the monsoon depending on rain, every 5 days in October.",
+   "why": "Pods grow tough and woody when the plant is thirsty.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 5
+   },
+   "overSigns": "Leaves turn yellow and drop and the stem base goes soft.",
+   "underSigns": "Leaves droop and pods stay short and stringy."
+  },
+  "soil": {
+   "text": "Use a deep pot of 12 inches or more; 2 or 3 plants in a 20 litre grow bag.",
+   "why": "Okra has a long taproot that goes deep for water in summer.",
+   "mix": "2 garden soil : 1 compost : 1 cocopeat"
+  },
+  "aeration": {
+   "text": "Loosen the top 3 cm once a month and mulch with dry leaves from April. If the soil pulls away from the pot wall in May, press it back and water slowly.",
+   "why": "Mulch keeps the soil from baking hard in the summer heat."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks with vermicompost or compost once plants are 15 cm tall.",
+   "why": "Okra pods form for weeks and the plant needs steady food to keep cropping.",
+   "everyWeeks": 3,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "No pruning needed. Pick every pod and remove the leaf just below a harvested pod later in the season to let in air.",
+   "why": "Old leaves shade the stem and hide pests late in the season.",
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "No repotting. Sow straight into the final pot, as okra resents transplanting.",
+   "why": "Okra roots are fragile and the plant sulks for weeks after moving.",
+   "everyMonths": 5
+  },
+  "propagation": {
+   "text": "Seed: soak seeds overnight and sow 2 cm deep, 2 seeds per spot, in March to July. Sprouts in 5 to 7 days.",
+   "why": "Okra seed coat is hard and soaking it overnight speeds sprouting.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "A tall plant over 1 m in a windy spot needs a bamboo stake.",
+   "why": "Tall okra stems can snap in strong monsoon wind."
+  },
+  "pests": {
+   "text": "Yellow vein mosaic shows as a bright yellow net of veins on leaves; it is a virus spread by whitefly, so pull out infected plants early. Spray neem oil every 7 days against whitefly and jassids (tiny green hoppers that curl leaf edges), and pick off pods with borer holes. Wait 3 days after neem and wash pods.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "no-known",
+   "text": "Pods are food. The stems and leaves are covered in fine hairs that itch skin; wear gloves.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 2,
+   "firstFruitMonths": 2,
+   "bloomMonths": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "note": "Flowers about 40 days after sowing; pick pods 4 to 6 days after the flower opens, when 7 to 10 cm long."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow from March to early July; it stops in October."
+  }
+ },
+ {
+  "id": "capsicum",
+  "botanical": "Capsicum annuum var. grossum",
+  "english": "Capsicum (Shimla mirch)",
+  "hindi": "शिमला मिर्च",
+  "hinglish": [
+   "shimla mirch",
+   "capsicum",
+   "bell pepper"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "vegetable",
+  "easy": 3,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 5 to 6 hours of sun, with some shade from the 2 pm sun once March warms up. Shimla mirch likes mild weather, warm days and cool nights.",
+   "why": "Too much heat makes capsicum drop flowers and sunburns the fruit with pale, papery patches.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 to 3 cm is dry to your finger. In a 20 cm pot that is daily in March and April and every 4 days in winter; water deeply each time.",
+   "why": "Capsicum fruit cracks and rots at the bottom if the soil swings between wet and bone dry.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 4
+   },
+   "overSigns": "Leaves yellow evenly and the soil stays muddy for days.",
+   "underSigns": "Leaves curl and flowers fall before forming fruit."
+  },
+  "soil": {
+   "text": "Use a rich mix in a pot of at least 12 inches; one plant per 12 to 15 litre pot.",
+   "why": "Heavy, thick-walled fruit needs a well-fed root ball to swell fully.",
+   "mix": "2 garden soil : 1 compost : 1 cocopeat, plus a handful of neem khali"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm every 3 weeks and mulch once the plant is 25 cm tall.",
+   "why": "Even moisture under a mulch is the best guard against blossom-end rot."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks from the first flower with vermicompost or seaweed liquid, and add a pinch of wood ash once a month.",
+   "why": "Capsicum is a heavy feeder and big fruit need regular potassium and calcium.",
+   "everyWeeks": 2,
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "pruning": {
+   "text": "Remove the very first flower bud that forms at the first fork, and keep 3 or 4 main stems.",
+   "why": "Removing the first bud lets the plant grow bigger before it starts carrying fruit.",
+   "months": [
+    11,
+    12,
+    1
+   ]
+  },
+  "repotting": {
+   "text": "Transplant seedlings once into the final pot; refresh the top soil in February if keeping it.",
+   "why": "Capsicum flowers less after root disturbance once it has started fruiting.",
+   "everyMonths": 8
+  },
+  "propagation": {
+   "text": "Seed: sow 0.5 cm deep in a tray in September to October (north plains), keep warm, and move seedlings into pots after 5 to 6 weeks. Germination is slow, 10 to 15 days.",
+   "why": "Capsicum seed needs warm soil and patience, so sow more than you need.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Put in a 75 cm stake at transplanting and tie the main stem as fruits form.",
+   "why": "Heavy fruit can snap the brittle branches at a fork."
+  },
+  "pests": {
+   "text": "Thrips and mites cause curled, crumpled leaves; aphids gather on tips. Spray soap water, then neem oil every 7 days for 3 weeks. Pick off fruit with soft sunken patches. Wait 3 days after neem and wash fruit.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "no-known",
+   "text": "The fruit is food. Leaves and stems are in the nightshade family and are not eaten; keep pets from chewing them.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 2,
+   "firstFruitMonths": 3,
+   "bloomMonths": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": "First fruit 2 to 3 months after transplanting; balcony plants usually give 4 to 8 fruit each."
+  },
+  "zoneNotes": {
+   "north-plains": "Transplant in October to November and protect from frost; fruit set stops in April heat.",
+   "hills": "Grows as a summer crop from March to September."
+  }
+ },
+ {
+  "id": "bottle-gourd",
+  "botanical": "Lagenaria siceraria",
+  "english": "Bottle gourd (Lauki)",
+  "hindi": "लौकी",
+  "hinglish": [
+   "lauki",
+   "ghiya",
+   "dudhi"
+  ],
+  "aliases": [
+   "loki",
+   "lauki plant"
+  ],
+  "group": "edible",
+  "kind": "vegetable",
+  "easy": 2,
+  "where": [
+   "terrace",
+   "balcony"
+  ],
+  "light": {
+   "text": "Give it 6 to 8 hours of sun. It needs room: a terrace or a sunny balcony railing to climb.",
+   "why": "Lauki is a vigorous summer vine that only flowers well in full sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water deeply when the top 3 cm is dry. In May a vine in a 30 litre grow bag may need water morning and evening; in the monsoon, only when the soil feels dry.",
+   "why": "A big leafy vine loses a lot of water through its leaves on a hot afternoon.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Leaves yellow and the stem base rots.",
+   "underSigns": "Big leaves wilt at noon and baby fruit shrivel."
+  },
+  "soil": {
+   "text": "Use a pot or grow bag of at least 25 to 30 litres per plant, with rich soil.",
+   "why": "A large vine needs a deep root run to feed many fruits.",
+   "mix": "2 garden soil : 1 compost : 1 cocopeat, plus 2 handfuls of neem khali"
+  },
+  "aeration": {
+   "text": "Loosen the top soil every month and keep a thick mulch in summer.",
+   "why": "Mulch keeps roots cool and stops the soil drying in a day."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks once vines start running, with vermicompost or diluted cow dung slurry.",
+   "why": "Vines grow fast and many fruits draw a lot from the soil.",
+   "everyWeeks": 2,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Pinch the main vine tip when it reaches 1.5 m to make side branches. Female flowers (with a tiny fruit behind the petals) come mostly on side branches.",
+   "why": "More side branches mean more female flowers and so more lauki.",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "No repotting. Sow straight into the final grow bag.",
+   "why": "Gourds hate root disturbance and recover slowly from transplanting.",
+   "everyMonths": 5
+  },
+  "propagation": {
+   "text": "Seed: soak overnight and sow 2 cm deep, 2 seeds per bag, in February to March or June to July. Sprouts in 5 to 8 days.",
+   "why": "Soaking softens the hard gourd seed coat for faster sprouting.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Give it a trellis or net at least 1.5 m tall, or a roof frame (pandal). Support heavy fruit in a cloth sling.",
+   "why": "A climbing vine fruits straight and clean off the ground."
+  },
+  "pests": {
+   "text": "Fruit fly stings young fruit, making it rot; cover baby fruit with paper bags. Hand-pollinate in the morning with a soft brush if fruit drops. Powdery mildew: spray diluted milk (1 part in 9 parts water) weekly.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Only eat lauki that tastes mild. A bitter-tasting bottle gourd, raw or as juice, can cause serious stomach poisoning in people; throw it away.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 2,
+   "firstFruitMonths": 3,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "note": "First female flowers about 45 to 55 days after sowing; pick fruit young and tender."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow in February to March for a summer crop and June to July for the rainy crop."
+  }
+ },
+ {
+  "id": "bitter-gourd",
+  "botanical": "Momordica charantia",
+  "english": "Bitter gourd (Karela)",
+  "hindi": "करेला",
+  "hinglish": [
+   "karela"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "vegetable",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 6 hours of direct sun. Karela is a lighter vine than lauki, so a sunny balcony railing is enough room for one or two plants.",
+   "why": "Karela flowers and sets fruit freely only in warm, full sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 to 3 cm is dry to your finger: daily in May and June, every 4 days in the monsoon if rain reaches the pot. Water the soil, keeping the leaves dry.",
+   "why": "A thirsty vine drops its baby fruit, and wet leaves invite mildew.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Leaves turn pale yellow all over and the stem base goes soft.",
+   "underSigns": "Leaves wilt in the afternoon and tiny fruits turn yellow and fall."
+  },
+  "soil": {
+   "text": "Use a pot or grow bag of 15 to 20 litres per plant, with rich, loose soil. One healthy vine gives roughly 15 to 30 fruit in a season.",
+   "why": "A vine carrying many fruits needs a generous root run to keep feeding them.",
+   "mix": "2 garden soil : 1 compost : 1 cocopeat, plus a handful of neem khali"
+  },
+  "aeration": {
+   "text": "Loosen the top soil with a fork each month and lay dry leaves over it in summer. If the soil surface cracks between waterings, the mulch is too thin.",
+   "why": "Mulched, loose soil holds moisture evenly so fruit swell without splitting."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks once it starts to flower: a handful of vermicompost, or 1 litre of cow dung slurry diluted ten times.",
+   "why": "Fruiting vines empty the soil of food quickly over a long season.",
+   "everyWeeks": 2,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Pinch the tip of the main vine once it reaches 1 m to push out side vines. Cut off yellow leaves at the base every week.",
+   "why": "Gourds carry most female flowers on side vines, so more side vines means more fruit.",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "No repotting. Sow straight into the final bag and clear the vine when it finishes in autumn.",
+   "why": "Karela roots resent disturbance, and a moved seedling stalls for weeks.",
+   "everyMonths": 5
+  },
+  "propagation": {
+   "text": "Seed: soak the hard seeds for 24 hours, or nick the edge with a nail cutter, then sow 2 cm deep, two to a spot, in February to March or June to July. Sprouts take 7 to 10 days.",
+   "why": "The seed coat is very hard, and soaking lets water in so the seed can sprout.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Tie a net or a few vertical strings from the pot to the railing, at least 1.5 m tall. Guide the first tendrils onto it with a loose twist tie.",
+   "why": "Karela climbs by tendrils, and fruit hanging off a trellis grows straight and clean."
+  },
+  "pests": {
+   "text": "Fruit fly lays eggs in young fruit and the fruit rots from inside; slip a paper bag over each fruit when it is 3 cm long. If baby fruit keep falling, dab pollen from a male flower onto a female one (the one with a tiny fruit behind it) in the morning. White powder on leaves: spray milk diluted 1 in 9 with water every week.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "The green fruit is cooked as food. The seeds and red pulp inside ripe fruit are reported to be poisonous to small children; keep ripe fruit away from children and pets.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 2,
+   "firstFruitMonths": 2,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "note": "Male flowers come first, about 5 weeks after sowing; the first fruit is ready around 2 months, picked green and firm before it turns yellow."
+  },
+  "zoneNotes": {
+   "north-plains": "Two sowings: February to March for summer and June to July for the rains."
+  }
+ },
+ {
+  "id": "cucumber",
+  "botanical": "Cucumis sativus",
+  "english": "Cucumber (Kheera)",
+  "hindi": "खीरा",
+  "hinglish": [
+   "kheera",
+   "khira",
+   "cucumber"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "vegetable",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 6 hours of sun. In the north plains, morning sun with some shade after 2 pm in April keeps the vine going longer.",
+   "why": "Kheera needs sun for fruit, but its large thin leaves scorch in the late summer heat.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Keep the soil evenly moist: water when the top 2 cm is dry to your finger, often every day in a 20 cm pot from March onward. Water in the morning at the base.",
+   "why": "Cucumbers are mostly water, and a dry day makes them bitter and misshapen.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 3
+   },
+   "overSigns": "Leaves yellow and the stem near the soil turns brown and soft.",
+   "underSigns": "Leaves wilt in the afternoon and fruit come out curved and pinched at one end."
+  },
+  "soil": {
+   "text": "Use a rich, loose mix in a pot or grow bag of at least 15 litres per plant.",
+   "why": "A fast vine needs plenty of food and water close to its roots to keep fruiting.",
+   "mix": "1 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Loosen the top gently every 2 weeks and mulch with straw or dry leaves.",
+   "why": "Cucumber roots sit near the surface and stay cool and damp under a mulch."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks from the first flower with vermicompost tea or seaweed liquid.",
+   "why": "Steady feeding keeps the vine producing new fruit every few days.",
+   "everyWeeks": 2,
+   "months": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Pinch out side shoots on the lowest 30 cm of the vine, then let the upper side shoots grow.",
+   "why": "Clearing the base lets air move freely and reduces mildew on the leaves.",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "No repotting; sow in place, or transplant very young seedlings in their paper cups.",
+   "why": "Cucumber roots break easily and the plant rarely recovers well from moving.",
+   "everyMonths": 4
+  },
+  "propagation": {
+   "text": "Seed: sow 2 cm deep, 2 seeds per spot, in February to March or June to July. Sprouts in 4 to 7 days. Seedless greenhouse varieties need no pollination and suit balconies with few bees.",
+   "why": "Warm soil gives fast, even sprouting within a week for cucumber seed.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Give it a 1.5 m net, string trellis or balcony grill to climb.",
+   "why": "Vines lifted off the ground stay cleaner and grow straighter fruit."
+  },
+  "pests": {
+   "text": "Powdery mildew (white dust on leaves) is common; spray diluted milk weekly and pick worst leaves. Red pumpkin beetle chews leaves; pick beetles off in the morning. Bag young fruit against fruit fly.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; cucumber is eaten raw. Bitter fruit can upset the stomach, so discard any that taste very bitter.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 1,
+   "firstFruitMonths": 2,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    7,
+    8,
+    9
+   ],
+   "note": "First fruit about 45 to 55 days after sowing; pick every 2 days when 15 to 20 cm long."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow in February to March and again in late June; it fades in the May loo."
+  }
+ },
+ {
+  "id": "french-beans",
+  "botanical": "Phaseolus vulgaris",
+  "english": "French beans",
+  "hindi": "फ्रेंच बीन्स",
+  "hinglish": [
+   "beans",
+   "french beans",
+   "faliyan"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "vegetable",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 5 to 6 hours of sun. Beans like mild weather and drop flowers in heat above about 30 C.",
+   "why": "French beans set pods well only in sunny but mild weather conditions.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger, about every second day once pods are forming. Pour it on the soil in the morning and keep the leaves dry.",
+   "why": "Bean roots rot in waterlogged soil, and wet leaves spread leaf spot.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Lower leaves yellow and fall, and seedlings collapse.",
+   "underSigns": "Flowers drop and pods are short and curled."
+  },
+  "soil": {
+   "text": "Use a light, well-drained mix; a 10 to 12 inch pot holds 3 to 4 bush plants or 2 climbers.",
+   "why": "Beans prefer loose soil where their roots can form nitrogen nodules freely.",
+   "mix": "2 garden soil : 1 cocopeat : 1 compost"
+  },
+  "aeration": {
+   "text": "Loosen the top soil gently every 3 weeks without disturbing roots.",
+   "why": "Air in the soil helps the root nodules that fix nitrogen for the plant."
+  },
+  "fertiliser": {
+   "text": "Mix compost in before sowing and feed once with vermicompost when flowering begins. Skip heavy nitrogen feeds.",
+   "why": "Beans make their own nitrogen, and too much feed gives leaves without pods.",
+   "everyWeeks": 4,
+   "months": [
+    2,
+    3,
+    9,
+    10,
+    11
+   ]
+  },
+  "pruning": {
+   "text": "No pruning needed. Pick pods every 2 to 3 days while they snap cleanly.",
+   "why": "Picking regularly tells the plant to keep flowering for more pods.",
+   "months": [
+    3,
+    10,
+    11
+   ]
+  },
+  "repotting": {
+   "text": "No repotting; sow in the final pot.",
+   "why": "Bean seedlings dislike transplanting and grow quickly from direct sowing.",
+   "everyMonths": 3
+  },
+  "propagation": {
+   "text": "Seed: sow 3 cm deep in September to October or February to March. Do not soak too long; 2 hours is enough. Sprouts in 5 to 8 days.",
+   "why": "Over-soaked bean seeds split and rot before they can sprout in soil.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Bush types need no support. Pole types need a 1.5 to 2 m trellis or strings.",
+   "why": "Pole beans twine up anything they can reach and grow much longer."
+  },
+  "pests": {
+   "text": "Aphids and bean pod borer: spray soap water and pick holed pods. Rust spots on leaves in damp weather: remove affected leaves.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Cooked beans are food. Raw beans contain lectins that cause vomiting; cook them fully and keep raw pods and seeds away from children and pets.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 2,
+   "firstFruitMonths": 2,
+   "bloomMonths": [
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "note": "Flowers 35 to 45 days after sowing; first pods 50 to 60 days."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow in September to October and in February; avoid sowing in hot months."
+  }
+ },
+ {
+  "id": "radish",
+  "botanical": "Raphanus sativus",
+  "english": "Radish (Mooli)",
+  "hindi": "मूली",
+  "hinglish": [
+   "mooli",
+   "muli"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "vegetable",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 4 to 6 hours of sun. With less light you get leaves and a thin, stringy root.",
+   "why": "The root swells from food made by the leaves, which needs good sunlight.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Keep the soil evenly moist: water when the top 2 cm feels dry to your finger, usually every 2 days in October and every 3 days in winter.",
+   "why": "Dry spells make mooli woody and sharp, and a sudden soak after them splits the roots.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 3
+   },
+   "overSigns": "Leaves yellow and the top of the root rots at soil level.",
+   "underSigns": "Leaves flop and the roots come out hollow or hot-tasting."
+  },
+  "soil": {
+   "text": "Use a deep, stone-free, loose mix: at least 12 inches deep for long white mooli; small round radish grows in 6 inches.",
+   "why": "Roots fork or stay stunted when they hit hard clay or lumps.",
+   "mix": "1 garden soil : 1 cocopeat : 1 compost, sieved"
+  },
+  "aeration": {
+   "text": "Keep the soil loose and break any crust after watering. If the root's shoulder pushes above the soil, cover it with a little more mix.",
+   "why": "Exposed shoulders turn green and tough, and crusted soil stops the root swelling."
+  },
+  "fertiliser": {
+   "text": "Mix compost in before sowing; avoid fresh manure. One feed of vermicompost tea at 3 weeks is plenty.",
+   "why": "Rich fresh manure gives forked, hairy roots and lots of leaves.",
+   "everyWeeks": null,
+   "months": [
+    9,
+    10,
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "pruning": {
+   "text": "Thin seedlings to 8 to 10 cm apart at 10 days. The thinnings make good salad greens.",
+   "why": "Crowded radish seedlings never form a proper root.",
+   "months": [
+    10,
+    11,
+    12,
+    1
+   ]
+  },
+  "repotting": {
+   "text": "Radish is never repotted. Sow it where it will grow, and refresh the mix with compost between sowings.",
+   "why": "Radish is a root crop and cannot be transplanted without damaging the root.",
+   "everyMonths": 2
+  },
+  "propagation": {
+   "text": "Seed: sow 1 cm deep in September to February (north plains); sprouts in 3 to 5 days. Sow small batches every 2 weeks.",
+   "why": "Radish grows so fast that small batches avoid a glut of woody roots.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Radish needs no stake or tie; just keep the pot out of a wind tunnel so leaves are not shredded.",
+   "why": "Radish leaves form a low rosette above a root that anchors the plant."
+  },
+  "pests": {
+   "text": "Aphids and the mustard sawfly caterpillar on leaves: rinse with water and pick the larvae off by hand. Wash roots and leaves before eating.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; root and leaves are eaten.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 2,
+   "firstFruitMonths": 3,
+   "bloomMonths": [
+    2,
+    3
+   ],
+   "note": "Ready in 30 to 50 days after sowing, depending on variety; pull promptly before it gets woody."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow from September to February; summer sowings bolt."
+  }
+ },
+ {
+  "id": "carrot",
+  "botanical": "Daucus carota",
+  "english": "Carrot (Gajar)",
+  "hindi": "गाजर",
+  "hinglish": [
+   "gajar",
+   "carrot"
+  ],
+  "aliases": [],
+  "group": "edible",
+  "kind": "vegetable",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it 5 to 6 hours of winter sun. A balcony that only gets sun after 2 pm still grows small, sweet carrots.",
+   "why": "Carrots need good sun for three months to fill out a sweet, thick root.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Keep the top 2 cm damp until the seeds sprout, which can take 2 weeks; a wet jute sack or cloth over the pot helps. After that, water when the top 3 cm is dry to your finger, about every 3 days in December.",
+   "why": "Carrot seed is tiny and slow, and dies if the surface dries even once before it sprouts.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Leaves yellow and the roots split or rot at the top.",
+   "underSigns": "Leaves droop and the roots come out pale, thin and tough."
+  },
+  "soil": {
+   "text": "Use a deep, fine, sandy mix sieved free of stones, at least 30 cm deep for long desi red carrots; short round varieties manage in 20 cm. A 20 litre grow bag gives roughly 25 to 30 carrots.",
+   "why": "Carrot roots fork and twist around lumps and hard clay.",
+   "mix": "1 garden soil : 1 sand : 1 cocopeat : 1 compost"
+  },
+  "aeration": {
+   "text": "Keep the surface loose by breaking any crust with your fingers. If an orange shoulder shows above the soil, cover it with a little mix.",
+   "why": "Shoulders left in the sun turn green and bitter, and a crust blocks seedlings."
+  },
+  "fertiliser": {
+   "text": "Mix well-rotted compost in before sowing and never use fresh cow dung. Water once with vermicompost tea at 4 weeks and once at 8 weeks.",
+   "why": "Fresh manure gives forked, hairy roots instead of one straight carrot.",
+   "everyWeeks": 4,
+   "months": [
+    10,
+    11,
+    12,
+    1
+   ]
+  },
+  "pruning": {
+   "text": "Thin seedlings to 5 cm apart when they are 5 cm tall, snipping with scissors instead of pulling. The thinnings are tender enough for a salad.",
+   "why": "Pulling seedlings disturbs the roots next to them, while snipping leaves them untouched.",
+   "months": [
+    10,
+    11,
+    12
+   ]
+  },
+  "repotting": {
+   "text": "No repotting. Carrots grow in the bag they are sown in, and you refresh the mix with compost before the next sowing.",
+   "why": "The taproot is the crop, and any move bends or breaks it.",
+   "everyMonths": 4
+  },
+  "propagation": {
+   "text": "Seed: mix the seed with a spoon of dry sand and sprinkle it along furrows 0.5 cm deep from September to November. Cover with a damp cloth and lift it daily; remove it when sprouts appear in 10 to 20 days.",
+   "why": "Mixing tiny seed with sand spreads it thinly so less thinning is needed later.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Carrots need nothing to lean on; the feathery tops stay low and the root anchors the plant.",
+   "why": "A root crop holds itself in the soil and never grows tall enough to fall."
+  },
+  "pests": {
+   "text": "Aphids on the tops: rinse them off with a jet of water and spray soap water if they return. Forked or cracked roots are almost always stony soil or uneven watering. Wash roots before eating.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "no-known",
+   "text": "Roots are eaten. Handling the leaves in sun gives some people a skin rash, and pets that chew a lot of foliage can get an upset stomach.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 5,
+   "firstFruitMonths": 6,
+   "bloomMonths": [
+    3,
+    4
+   ],
+   "note": "Desi red carrots are ready 85 to 100 days after sowing; pull one test carrot before harvesting the lot."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow from September to November for a January to February harvest; the red desi kind likes the cold."
+  }
+ }
+]
