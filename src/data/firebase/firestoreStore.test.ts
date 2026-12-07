@@ -180,3 +180,34 @@ describe('values and errors', () => {
     expect(seen).toEqual([null, { n: 1 }]);
   });
 });
+
+describe('watch refused by the rules (integrator, wave 9, s18 request)', () => {
+  function refusing() {
+    const fake = createFakeFirestore();
+    const api = {
+      ...fake.api,
+      onSnapshot: (_t: unknown, _next: unknown, error?: (e: { code: string }) => void) => {
+        setTimeout(() => error?.({ code: 'permission-denied' }), 0);
+        return () => undefined;
+      },
+    };
+    return createFirestoreStore(api as unknown as FirestoreApi, fake.db as unknown as FS.Firestore);
+  }
+
+  it('watchDoc answers null and watch answers [] on permission-denied', async () => {
+    const store = refusing();
+    const docs: unknown[] = [];
+    const cols: unknown[] = [];
+    const warn = console.warn;
+    console.warn = () => undefined;
+    try {
+      store.watchDoc('users/u1', (d) => docs.push(d));
+      store.watch('users/u1/plants', undefined, (r) => cols.push(r));
+      await new Promise((r) => setTimeout(r, 5));
+    } finally {
+      console.warn = warn;
+    }
+    expect(docs).toEqual([null]);
+    expect(cols).toEqual([[]]);
+  });
+});

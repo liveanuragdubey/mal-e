@@ -138,6 +138,15 @@ export function ServicesProvider(props: { children?: ReactNode; core?: CoreServi
   const uid = core?.auth.user()?.uid ?? null;
   const key = uid ?? '';
 
+  // Whether members/{uid} exists, live. The rules refuse a non-member's watch on users/{uid}, and a
+  // refused watch does not come back, so the profile watch below starts again once the person joins.
+  const [joined, setJoined] = useState<Loaded<boolean> | null>(null);
+  useEffect(() => {
+    if (!core || !uid || !core.store.watchDoc) return;
+    return core.store.watchDoc(paths.member(uid), (m) => setJoined({ key: uid, value: m !== null }));
+  }, [core, uid]);
+  const member = joined?.key === uid && joined.value;
+
   useEffect(() => {
     if (!core) return;
     if (!uid) {
@@ -157,7 +166,7 @@ export function ServicesProvider(props: { children?: ReactNode; core?: CoreServi
     return () => {
       live = false;
     };
-  }, [core, uid]);
+  }, [core, uid, member]);
 
   useEffect(() => {
     if (!core) return;

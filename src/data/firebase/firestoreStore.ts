@@ -227,7 +227,12 @@ export function createFirestoreStore(fs: FirestoreApi, db: FS.Firestore, opts: F
         (snap) => {
           if (live) cb(finishRows(rowsOf(snap), plan).map((r) => r.doc as T));
         },
-        (e) => console.warn(`Firestore watch on ${colPath} stopped:`, e.code),
+        (e) => {
+          console.warn(`Firestore watch on ${colPath} stopped:`, e.code);
+          // Refused by the rules (a signed-in non-member): answer with no rows so screens and the
+          // services stop waiting.
+          if (live && e.code === 'permission-denied') cb([]);
+        },
       );
       return () => {
         live = false;
@@ -243,7 +248,12 @@ export function createFirestoreStore(fs: FirestoreApi, db: FS.Firestore, opts: F
         (snap) => {
           if (live) cb(snap.exists() ? (decodeValue(fs, snap.data()) as T) : null);
         },
-        (e) => console.warn(`Firestore watch on ${docPath} stopped:`, e.code),
+        (e) => {
+          console.warn(`Firestore watch on ${docPath} stopped:`, e.code);
+          // Refused by the rules (a signed-in non-member's users/{uid}): answer null so
+          // ServicesProvider becomes ready and the gate can show the invite step.
+          if (live && e.code === 'permission-denied') cb(null);
+        },
       );
       return () => {
         live = false;

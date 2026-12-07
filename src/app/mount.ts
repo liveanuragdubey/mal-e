@@ -2,9 +2,11 @@
 // before the app renders. src/main.tsx loads this file first.
 // The integrator adds one line per slice at wave end, for example:
 //   import '../onboarding';
+import '../data/firebase';
 import '../analytics/core';
 import '../care';
 import '../onboarding';
 import '../garden';
 import '../light/ui';
+import '../vision';
 export {};

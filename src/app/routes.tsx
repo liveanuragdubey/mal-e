@@ -7,6 +7,8 @@ import { TodayScreen } from '../care';
 import { GardenScreen, PlantScreen } from '../garden';
 import { SpaceScreen } from '../light/ui';
 import { PlantsScreen, PlantPage, RequestsScreen } from '../catalog/ui';
+import { PhotoHelpScreen } from '../vision';
+import { PlanScreen } from '../plan';
 
 export type RouteName =
   | 'today'
@@ -64,10 +66,12 @@ export const SCREENS: Partial<Record<RouteName, ComponentType>> = {
   today: TodayScreen,
   garden: GardenScreen,
   'garden-plant': PlantScreen,
+  'garden-plan': PlanScreen,
   space: SpaceScreen,
   plants: PlantsScreen,
   plant: PlantPage,
   requests: RequestsScreen,
+  photo: PhotoHelpScreen,
 };
 
 /** A path that keeps `?demo=1` while the demo is on, so a reload stays in the demo. */

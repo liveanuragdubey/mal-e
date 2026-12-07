@@ -1,0 +1,470 @@
+rules_version = '2';
+
+// Mal-E security rules (s18). Everything not allowed below is refused.
+// Every promise on the consent screen is enforced here and proved by an emulator test in tests-rules/.
+// Two habits close the bugs that came back in earlier builds:
+//   - every create checks the caller's own id in the ownership field (by, owner, seller, buyer, uid);
+//   - every update checks that ownership fields and createdAt do not change.
+// Names other people see (byName, buyerName, sellerName) and attributions (a tap's author, an
+// enquiry's seller and ref.by) are checked against the token or the source document, never trusted.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- who is calling ----------
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    // An admin counts as a member, so the owner can enter before the first invite code exists.
+    function isMember() {
+      return signedIn()
+        && (exists(/databases/$(database)/documents/members/$(request.auth.uid)) || isAdmin());
+    }
+    function mine(uid) { return isOwner(uid) && isMember(); }
+    function tokenName() { return request.auth.token.name; }
+
+    // ---------- limits (tests-rules/limits.test.ts compares these with LIMITS in src/config/app.ts) ----------
+    // The meter day: UTC days since 1970, the same number the server function computes.
+    function today() { return string(int(request.time.toMillis() / 86400000)); }
+    function PER_USER() { return 8; }
+    function ALL() { return 60; }
+    function POST_TEXT() { return 500; }
+    function COMMENT_TEXT() { return 300; }
+    // LIMITS.photoMaxBytes is 300,000; the rules leave a little room above it.
+    function PHOTO_BYTES() { return 320000; }
+    // Photo slots: `${uid}_${n}`, n from 0 to 59 (LIMITS.photosPerUser).
+    function PHOTO_SLOT() { return '_([0-9]|[1-5][0-9])'; }
+
+    // ---------- small helpers ----------
+    function incoming() { return request.resource.data; }
+    function str(v, max) { return v is string && v.size() <= max; }
+    function nonEmpty(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
+    function optStr(d, k, max) { return !(k in d) || str(d[k], max); }
+    function optNum(d, k) { return !(k in d) || d[k] is number; }
+    function nullOrStr(d, k, max) { return d.get(k, null) == null || str(d.get(k, null), max); }
+    function optPos(d, k) {
+      return !(k in d) || (d[k] is map && d[k].x is number && d[k].y is number);
+    }
+    // put() writes the id inside the document; when it is there it must be the document's own id.
+    function idOk(d, id) { return d.get('id', id) == id; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function unchanged(keys) { return !changed().hasAny(keys); }
+    function onlyChanged(keys) { return changed().hasOnly(keys); }
+    function postDoc(postId) { return get(/databases/$(database)/documents/posts/$(postId)); }
+    function postExists(postId) { return exists(/databases/$(database)/documents/posts/$(postId)); }
+    function meterPath(uid, day) { return /databases/$(database)/documents/meters/$(uid)/days/$(day); }
+
+    // ---------- membership ----------
+    match /members/{uid} {
+      // The gate reads the caller's own document (missing for a non-member); the admin counts members.
+      allow get: if isOwner(uid) || isAdmin();
+      allow list: if isAdmin();
+      // Join: only with a code whose invite exists and is active. No update: a second join is refused.
+      allow create: if isOwner(uid)
+        && incoming().keys().hasOnly(['code', 'joinedAt'])
+        && nonEmpty(incoming().code, 64)
+        && incoming().joinedAt is number
+        && exists(/databases/$(database)/documents/invites/$(incoming().code))
+        && get(/databases/$(database)/documents/invites/$(incoming().code)).data.active == true;
+      // Delete my account removes this document last.
+      allow delete: if mine(uid);
+    }
+
+    match /invites/{code} {
+      // No client access, except the admin's.
+      allow read: if isAdmin();
+      allow create, update: if isAdmin() && incoming().active is bool;
+    }
+
+    match /admins/{uid} {
+      // How the app learns isAdmin: a caller may get only their own document. No list, no write:
+      // admins are added in the Firebase console.
+      allow get: if isOwner(uid);
+    }
+
+    // ---------- a person's own records: only that uid, and only as a member ----------
+    function validCity(c) {
+      return c is map
+        && str(c.id, 60) && str(c.name, 100) && str(c.state, 100)
+        && c.lat is number && c.lng is number
+        && c.zone in ['north-plains', 'west-arid', 'coastal-humid', 'deccan', 'east-humid', 'hills'];
+    }
+    function validProfile(d, uid) {
+      return d.uid == uid
+        && str(d.displayName, 100)
+        && optStr(d, 'photoUrl', 2048)
+        && (d.get('city', null) == null || validCity(d.get('city', null)))
+        && (d.get('consentAt', null) == null || d.get('consentAt', null) is number)
+        && (d.get('analyticsOn', null) == null || d.get('analyticsOn', null) is bool)
+        && d.isSeller is bool
+        && optStr(d, 'planPhotoId', 200)
+        && d.createdAt is number;
+    }
+    function validSpace(d, id) {
+      return idOk(d, id)
+        && str(d.name, 100)
+        && d.kind in ['balcony', 'window', 'room', 'terrace', 'other']
+        && (d.get('facing', null) == null
+            || d.get('facing', null) in ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'])
+        && d.openness in ['open', 'covered', 'window', 'inside']
+        && optPos(d, 'planPos')
+        && d.createdAt is number && d.updatedAt is number;
+    }
+    function validPlant(d, id) {
+      return idOk(d, id)
+        && nullOrStr(d, 'catalogId', 100)
+        && optStr(d, 'customName', 100) && optStr(d, 'customGroup', 60) && optStr(d, 'nickname', 100)
+        && d.status in ['have', 'planned', 'gone']
+        && nullOrStr(d, 'spaceId', 100)
+        && optStr(d, 'acquiredOn', 10)
+        && optNum(d, 'ageMonthsAtAdd') && optNum(d, 'heightCm') && optNum(d, 'potCm')
+        && d.waterAdjDays is number
+        && optStr(d, 'thumb', 20000) && optStr(d, 'photoId', 200)
+        && optPos(d, 'planPos')
+        && optStr(d, 'goneReason', 500)
+        && d.createdAt is number && d.updatedAt is number;
+    }
+    function validEvent(d, id) {
+      return idOk(d, id)
+        && str(d.plantId, 100)
+        && d.kind in ['water', 'skip-wet', 'fertilise', 'prune', 'repot', 'note']
+        && d.at is number
+        && optStr(d, 'note', 1000);
+    }
+    function validObservation(d, id) {
+      return idOk(d, id)
+        && str(d.spaceId, 100)
+        && d.at is number
+        && d.mark in ['direct', 'bright-shade', 'shade']
+        && optStr(d, 'photoId', 200) && optStr(d, 'thumb', 20000);
+    }
+    function validHealth(d, id) {
+      return idOk(d, id)
+        && nullOrStr(d, 'plantId', 100)
+        && d.kind in ['identify', 'diagnose']
+        && d.at is number
+        && d.mode in ['sample', 'live']
+        && optStr(d, 'photoId', 200) && optStr(d, 'thumb', 20000)
+        && d.result is map;
+    }
+
+    match /users/{uid} {
+      allow read, delete: if mine(uid);
+      allow create, update: if mine(uid) && validProfile(incoming(), uid);
+
+      match /spaces/{id} {
+        allow read, delete: if mine(uid);
+        allow create, update: if mine(uid) && validSpace(incoming(), id);
+      }
+      match /plants/{id} {
+        allow read, delete: if mine(uid);
+        allow create, update: if mine(uid) && validPlant(incoming(), id);
+      }
+      match /events/{id} {
+        allow read, delete: if mine(uid);
+        allow create, update: if mine(uid) && validEvent(incoming(), id);
+      }
+      match /observations/{id} {
+        allow read, delete: if mine(uid);
+        allow create, update: if mine(uid) && validObservation(incoming(), id);
+      }
+      match /health/{id} {
+        allow read, delete: if mine(uid);
+        allow create, update: if mine(uid) && validHealth(incoming(), id);
+      }
+    }
+
+    // The only garden figures the admin can read.
+    match /stats/{uid} {
+      allow get: if mine(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if mine(uid)
+        && incoming().keys().hasOnly(['have', 'planned', 'gone', 'lastActiveDay'])
+        && incoming().have is int && incoming().have >= 0
+        && incoming().planned is int && incoming().planned >= 0
+        && incoming().gone is int && incoming().gone >= 0
+        && str(incoming().lastActiveDay, 10);
+      allow delete: if mine(uid);
+    }
+
+    // ---------- photos: create-only slots ----------
+    match /photos/{photoId} {
+      // A query filtered on owner == the caller reads only the caller's photos (the slot counts).
+      allow read: if signedIn() && (
+        (resource.data.owner == request.auth.uid && isMember())
+        || (resource.data.visibility == 'members' && isMember())
+        || (resource.data.kind == 'request' && isAdmin()));
+      // An existing slot makes this an update, which is refused: two phones cannot take one slot.
+      allow create: if isMember()
+        && photoId.matches(request.auth.uid + PHOTO_SLOT())
+        && incoming().keys().hasOnly(['id', 'owner', 'kind', 'visibility', 'bytes', 'w', 'h', 'createdAt'])
+        && idOk(incoming(), photoId)
+        && incoming().owner == request.auth.uid
+        && incoming().bytes is bytes && incoming().bytes.size() <= PHOTO_BYTES()
+        && incoming().kind in ['plant', 'problem', 'space', 'plan', 'post', 'listing', 'request']
+        && incoming().visibility in ['private', 'members']
+        && incoming().w is number && incoming().h is number
+        && incoming().createdAt is number;
+      allow delete: if signedIn()
+        && ((resource.data.owner == request.auth.uid && isMember()) || isAdmin());
+    }
+
+    // ---------- daily photo-help meters ----------
+    // The server function commits both +1 steps in one write with the caller's own token. A step on
+    // _all is accepted only next to a +1 step on the caller's own meter for the same day.
+    function userStepped(day) {
+      return (!exists(meterPath(request.auth.uid, day))
+          && getAfter(meterPath(request.auth.uid, day)).data.count == 1)
+        || (exists(meterPath(request.auth.uid, day))
+          && getAfter(meterPath(request.auth.uid, day)).data.count
+             == get(meterPath(request.auth.uid, day)).data.count + 1);
+    }
+
+    match /meters/{uid}/days/{day} {
+      allow read: if (uid == '_all' && isMember()) || (uid != '_all' && mine(uid)) || isAdmin();
+      allow create: if isMember() && day == today()
+        && incoming().keys().hasOnly(['count'])
+        && incoming().count == 1
+        && ((uid != '_all' && isOwner(uid)) || (uid == '_all' && userStepped(day)));
+      allow update: if isMember() && day == today()
+        && incoming().keys().hasOnly(['count'])
+        && incoming().count == resource.data.count + 1
+        && ((uid != '_all' && isOwner(uid) && incoming().count <= PER_USER())
+            || (uid == '_all' && incoming().count <= ALL() && userStepped(day)));
+      // Past days only: deleting today's would reset the ceiling. The admin clears any day (60-day cleanup).
+      allow delete: if isAdmin() || (uid != '_all' && mine(uid) && int(day) < int(today()));
+    }
+
+    // ---------- catalogue requests and reports ----------
+    match /plantRequests/{id} {
+      allow read: if signedIn() && ((resource.data.by == request.auth.uid && isMember()) || isAdmin());
+      allow create: if isMember()
+        && incoming().keys().hasOnly(['id', 'by', 'name', 'note', 'photoId', 'status', 'adminNote',
+                                      'catalogId', 'createdAt', 'updatedAt'])
+        && idOk(incoming(), id)
+        && incoming().by == request.auth.uid
+        && incoming().status == 'new'
+        && nonEmpty(incoming().name, 120)
+        && optStr(incoming(), 'note', 600)
+        && optStr(incoming(), 'photoId', 200)
+        && !('adminNote' in incoming()) && !('catalogId' in incoming())
+        && incoming().createdAt is number && incoming().updatedAt is number;
+      allow update: if isAdmin()
+        && onlyChanged(['status', 'adminNote', 'catalogId', 'updatedAt'])
+        && incoming().status in ['new', 'accepted', 'declined', 'added']
+        && optStr(incoming(), 'adminNote', 1000)
+        && optStr(incoming(), 'catalogId', 100);
+      allow delete: if isMember() && resource.data.by == request.auth.uid;
+    }
+
+    match /catalogExtra/{id} {
+      allow read: if isMember();
+      allow write: if isAdmin();
+    }
+
+    match /reports/{id} {
+      allow read: if signedIn() && ((resource.data.by == request.auth.uid && isMember()) || isAdmin());
+      allow create: if isMember()
+        && incoming().keys().hasOnly(['id', 'by', 'targetType', 'targetId', 'reason', 'status', 'createdAt'])
+        && idOk(incoming(), id)
+        && incoming().by == request.auth.uid
+        && incoming().status == 'open'
+        && incoming().targetType in ['post', 'comment', 'listing', 'guide']
+        && nonEmpty(incoming().targetId, 200)
+        && nonEmpty(incoming().reason, 1500)
+        && incoming().createdAt is number;
+      allow update: if isAdmin() && onlyChanged(['status']) && incoming().status in ['open', 'closed'];
+      allow delete: if isMember() && resource.data.by == request.auth.uid;
+    }
+
+    // ---------- social ----------
+    function validPost(d, id) {
+      return d.keys().hasOnly(['id', 'by', 'byName', 'text', 'video', 'photoId', 'thumb', 'plantIds',
+                               'attach', 'hidden', 'createdAt'])
+        && idOk(d, id)
+        && d.by == request.auth.uid
+        && d.byName == tokenName()
+        && str(d.text, POST_TEXT())
+        && (!('video' in d) || (d.video is map
+            && d.video.keys().hasOnly(['provider', 'url', 'videoId'])
+            && d.video.provider in ['youtube', 'instagram']
+            && nonEmpty(d.video.url, 500)
+            && optStr(d.video, 'videoId', 100)))
+        && optStr(d, 'photoId', 200) && optStr(d, 'thumb', 20000)
+        && d.plantIds is list && d.plantIds.size() <= 20
+        && (!('attach' in d) || (d.attach is map
+            && ((d.attach.keys().hasOnly(['type', 'listingId']) && d.attach.type == 'listing'
+                 && nonEmpty(d.attach.listingId, 100))
+             || (d.attach.keys().hasOnly(['type', 'url']) && d.attach.type == 'link'
+                 && nonEmpty(d.attach.url, 500)))))
+        && d.hidden is bool
+        && d.createdAt is number;
+    }
+    function validComment(d, id) {
+      return d.keys().hasOnly(['id', 'by', 'byName', 'text', 'hidden', 'createdAt'])
+        && idOk(d, id)
+        && d.by == request.auth.uid
+        && d.byName == tokenName()
+        && nonEmpty(d.text, COMMENT_TEXT())
+        && d.hidden is bool
+        && d.createdAt is number;
+    }
+
+    match /posts/{postId} {
+      // Queries must filter hidden == false (or by == the caller for their own).
+      allow read: if (isMember() && (resource.data.hidden == false || resource.data.by == request.auth.uid))
+        || isAdmin();
+      allow create: if isMember() && validPost(incoming(), postId) && incoming().hidden == false;
+      allow update: if (isMember() && resource.data.by == request.auth.uid
+                        && validPost(incoming(), postId) && unchanged(['by', 'hidden', 'createdAt']))
+        || (isAdmin() && onlyChanged(['hidden']) && incoming().hidden is bool);
+      allow delete: if (isMember() && resource.data.by == request.auth.uid) || isAdmin();
+
+      match /likes/{uid} {
+        allow read: if isMember();
+        allow create: if mine(uid)
+          && incoming().keys().hasOnly(['by', 'at'])
+          && incoming().by == uid
+          && incoming().at is number
+          && postExists(postId);
+        // The liker, or the post's author (so Delete my account leaves nothing under a removed post).
+        allow delete: if isMember() && (isOwner(uid) || postDoc(postId).data.by == request.auth.uid);
+      }
+
+      match /comments/{cid} {
+        // Queries must filter hidden == false; the post's author may list every comment under the post.
+        allow read: if (isMember() && (resource.data.hidden == false
+                                       || resource.data.by == request.auth.uid
+                                       || postDoc(postId).data.by == request.auth.uid))
+          || isAdmin();
+        allow create: if isMember() && validComment(incoming(), cid) && incoming().hidden == false
+          && postExists(postId);
+        allow update: if (isMember() && resource.data.by == request.auth.uid
+                          && validComment(incoming(), cid) && unchanged(['by', 'hidden', 'createdAt']))
+          || (isAdmin() && onlyChanged(['hidden']) && incoming().hidden is bool);
+        allow delete: if (isMember() && (resource.data.by == request.auth.uid
+                                         || postDoc(postId).data.by == request.auth.uid))
+          || isAdmin();
+      }
+    }
+
+    // Collection-group reads (export, Delete my account): only the caller's own likes and comments.
+    match /{path=**}/likes/{likeId} {
+      allow list: if isMember() && resource.data.by == request.auth.uid;
+    }
+    match /{path=**}/comments/{commentId} {
+      allow list: if isMember() && resource.data.by == request.auth.uid;
+    }
+
+    // ---------- shop ----------
+    function validSeller(d, uid) {
+      return d.keys().hasOnly(['uid', 'name', 'kind', 'cityId', 'area', 'contact', 'about', 'createdAt'])
+        && d.uid == uid
+        && nonEmpty(d.name, 80)
+        && d.kind in ['nursery', 'shop', 'individual']
+        && str(d.cityId, 60)
+        && str(d.area, 100)
+        && d.contact is map && d.contact.keys().hasOnly(['whatsapp', 'phone'])
+        && optStr(d.contact, 'whatsapp', 40) && optStr(d.contact, 'phone', 40)
+        && str(d.about, 1000)
+        && d.createdAt is number;
+    }
+
+    match /sellers/{uid} {
+      allow read: if isMember();
+      allow create: if mine(uid) && validSeller(incoming(), uid);
+      allow update: if mine(uid) && validSeller(incoming(), uid) && unchanged(['uid', 'createdAt']);
+      allow delete: if mine(uid);
+    }
+
+    function validListing(d, id) {
+      return d.keys().hasOnly(['id', 'seller', 'sellerName', 'title', 'category', 'pricePaise', 'unit',
+                               'catalogId', 'photoId', 'thumb', 'cityId', 'fulfil', 'note', 'rewardText',
+                               'status', 'hidden', 'createdAt', 'updatedAt'])
+        && idOk(d, id)
+        && d.seller == request.auth.uid
+        && d.sellerName == get(/databases/$(database)/documents/sellers/$(request.auth.uid)).data.name
+        && nonEmpty(d.title, 100)
+        && d.category in ['plant', 'pot', 'soil', 'fertiliser', 'tool', 'seed', 'other']
+        && d.pricePaise is int && d.pricePaise > 0
+        && str(d.unit, 40)
+        && optStr(d, 'catalogId', 100) && optStr(d, 'photoId', 200) && optStr(d, 'thumb', 20000)
+        && str(d.cityId, 60)
+        && d.fulfil in ['pickup', 'delivery', 'both']
+        && str(d.note, 1000)
+        && optStr(d, 'rewardText', 300)
+        && d.status in ['active', 'paused', 'sold']
+        && d.hidden is bool
+        && d.createdAt is number && d.updatedAt is number;
+    }
+
+    match /listings/{listingId} {
+      // Queries must filter hidden == false (or seller == the caller for their own).
+      allow read: if (isMember() && (resource.data.hidden == false || resource.data.seller == request.auth.uid))
+        || isAdmin();
+      allow create: if isMember() && validListing(incoming(), listingId) && incoming().hidden == false;
+      allow update: if (isMember() && resource.data.seller == request.auth.uid
+                        && validListing(incoming(), listingId) && unchanged(['seller', 'hidden', 'createdAt']))
+        || (isAdmin() && onlyChanged(['hidden']) && incoming().hidden is bool);
+      allow delete: if (isMember() && resource.data.seller == request.auth.uid) || isAdmin();
+    }
+
+    match /enquiries/{eid} {
+      // Buyer, seller and the referrer. ref.by is checked last: it errors on an enquiry with no ref.
+      allow read: if isMember() && (resource.data.buyer == request.auth.uid
+                                    || resource.data.seller == request.auth.uid
+                                    || resource.data.ref.by == request.auth.uid);
+      allow create: if isMember()
+        && incoming().keys().hasOnly(['id', 'listingId', 'seller', 'buyer', 'buyerName', 'ref', 'at'])
+        && idOk(incoming(), eid)
+        && incoming().buyer == request.auth.uid
+        && incoming().buyerName == tokenName()
+        && nonEmpty(incoming().listingId, 100)
+        && incoming().seller == get(/databases/$(database)/documents/listings/$(incoming().listingId)).data.seller
+        && (!('ref' in incoming()) || (incoming().ref is map
+            && incoming().ref.keys().hasOnly(['postId', 'by'])
+            && nonEmpty(incoming().ref.postId, 100)
+            && incoming().ref.by == postDoc(incoming().ref.postId).data.by))
+        && incoming().at is number;
+      // The referrer may only take their name off (Delete my account).
+      allow update: if isMember() && resource.data.ref.by == request.auth.uid
+        && onlyChanged(['ref']) && !('ref' in incoming());
+      allow delete: if isMember() && (resource.data.buyer == request.auth.uid
+                                      || resource.data.seller == request.auth.uid);
+    }
+
+    match /taps/{tapId} {
+      // The author sees taps on their posts; the tapper lists their own to delete them.
+      allow read: if isMember() && (resource.data.author == request.auth.uid
+                                    || resource.data.by == request.auth.uid);
+      // One tap per person, post and day: the id is `${postId}_${by}_${epochDay}` and create-only.
+      allow create: if isMember()
+        && incoming().keys().hasOnly(['id', 'postId', 'author', 'by', 'target', 'at'])
+        && idOk(incoming(), tapId)
+        && nonEmpty(incoming().postId, 100)
+        && tapId.matches(incoming().postId + '_' + request.auth.uid + '_[0-9]+')
+        && incoming().by == request.auth.uid
+        && incoming().author == postDoc(incoming().postId).data.by
+        && incoming().author != request.auth.uid
+        && incoming().target in ['listing', 'link']
+        && incoming().at is number;
+      allow delete: if isMember() && resource.data.by == request.auth.uid;
+    }
+
+    // ---------- app state ----------
+    // Written by a member's client when the function answers 503; cleared (paused null) by the admin.
+    // `at` is the client's clock in ms (VisionState.at is Ms), so it must sit within an hour of the
+    // server's time; the store has no server timestamp to compare with request.time.
+    match /appState/{docId} {
+      allow get: if docId == 'vision' && isMember();
+      allow create, update: if docId == 'vision' && isMember()
+        && incoming().keys().hasOnly(['paused', 'at'])
+        && (incoming().paused in ['credits', 'key'] || (incoming().paused == null && isAdmin()))
+        && incoming().at is number
+        && incoming().at > request.time.toMillis() - 3600000
+        && incoming().at < request.time.toMillis() + 3600000;
+    }
+  }
+}

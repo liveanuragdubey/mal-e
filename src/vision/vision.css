@@ -1,0 +1,78 @@
+/* Photo help. Every colour is a var() from tokens.css. */
+
+.ui-screen > .ui-body.vis-body { padding-bottom: calc(var(--sp-8) + var(--tabbar-h)); }
+.vis-h2 { font-size: var(--fs-lg); font-weight: 750; }
+.vis-lead { font-size: var(--fs-base); font-weight: 600; color: var(--ink); }
+.vis-meta, .vis-note, .vis-tip, .vis-left { color: var(--soft); font-size: var(--fs-sm); }
+.vis-left { font-weight: 650; color: var(--ink); }
+
+.vis-choices { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.vis-choice {
+  min-height: 72px; padding: var(--sp-3); border-radius: var(--r-lg); cursor: pointer; text-align: left;
+  background: var(--surface); color: var(--ink); border: 1.5px solid var(--leaf2);
+  font: inherit; font-size: var(--fs-md); font-weight: 750; line-height: 1.25;
+}
+.vis-choice--on { background: var(--sun); color: var(--on-sun); border-color: var(--on-sun); }
+.vis-choice:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.vis-ask { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+/* The photo actions: a white bar fixed above the tab bar (and the home bar), inside the app column.
+   The start screen pads its foot by the bar's measured height (--vis-bar-h), so nothing hides behind it. */
+/* Specific enough to beat `.ui-screen > .ui-body`, whatever order the two files load in. */
+.ui-screen > .ui-body.vis-body--bar { padding-bottom: calc(var(--vis-bar-h, 136px) + var(--sp-4)); }
+.vis-bar {
+  position: fixed; z-index: 15;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: var(--sp-2);
+  padding: var(--sp-3) calc(var(--sp-4) + env(safe-area-inset-right)) var(--sp-3) calc(var(--sp-4) + env(safe-area-inset-left));
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+/* While a text field has focus the shell hides the tab bar; the photo bar then sits on the home bar line. */
+.app:has(.app-tabbar[hidden]) .vis-bar { bottom: env(safe-area-inset-bottom); }
+.vis-bar .ui-picker .ui-btn { width: 100%; }
+.vis-busy { display: flex; align-items: center; gap: var(--sp-2); color: var(--ink); font-weight: 600; }
+.vis-error { display: flex; flex-direction: column; gap: var(--sp-2); color: var(--danger); font-weight: 650; font-size: var(--fs-md); }
+.vis-error .ui-btn { align-self: flex-start; }
+
+.vis-sample {
+  background: var(--sun); color: var(--on-sun); border-radius: var(--r-md);
+  padding: var(--sp-2) var(--sp-3); font-size: var(--fs-sm); font-weight: 700;
+}
+
+.vis-cand { display: flex; flex-direction: column; gap: var(--sp-2); }
+.vis-cand__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-2); }
+.vis-cand__name { font-size: var(--fs-lg); font-weight: 750; }
+.vis-cand__bot { color: var(--soft); font-size: var(--fs-sm); font-style: italic; }
+.vis-cand__why { font-size: var(--fs-md); }
+.vis-cand__missing { color: var(--soft); font-size: var(--fs-sm); }
+.vis-cand .ui-btn, .vis-links .ui-btn, .vis-health .ui-btn { text-decoration: none; }
+
+.vis-diag { display: flex; flex-direction: column; gap: var(--sp-3); }
+.vis-issue { font-size: var(--fs-xl); font-weight: 800; }
+.vis-sec__title { font-size: var(--fs-md); font-weight: 750; margin-bottom: var(--sp-1); }
+.vis-list { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--sp-1); }
+.vis-safety {
+  border-top: 1px solid var(--line); padding-top: var(--sp-3);
+  display: flex; flex-direction: column; gap: var(--sp-2); color: var(--soft); font-size: var(--fs-sm);
+}
+.vis-saved { color: var(--ink); font-weight: 650; }
+.vis-saved a { color: var(--header); }
+
+.vis-paused { display: flex; flex-direction: column; gap: var(--sp-3); }
+.vis-links { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+.vis-photo { border-radius: var(--r-md); object-fit: cover; }
+
+.vis-last, .vis-health { display: flex; flex-direction: column; gap: var(--sp-2); }
+.vis-records { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.vis-record {
+  display: flex; align-items: center; gap: var(--sp-3); min-height: var(--tap); padding: var(--sp-2);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
+  color: var(--ink); text-decoration: none;
+}
+.vis-record__text { display: flex; flex-direction: column; min-width: 0; }
+.vis-record__title { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vis-record__meta { color: var(--soft); font-size: var(--fs-sm); }

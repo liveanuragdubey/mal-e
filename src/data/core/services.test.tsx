@@ -251,3 +251,41 @@ describe('touchActive', () => {
     expect(await store.size()).toBe(0);
   });
 });
+
+describe('profile after joining (integrator, wave 9, s18 request)', () => {
+  afterEach(cleanup);
+
+  it('watches users/{uid} again once members/{uid} appears, after a refused first watch', async () => {
+    const local = createLocalStore();
+    // Stands in for the rules: a non-member's watch on users/{uid} answers null once and then stays dead.
+    const store = {
+      ...local,
+      watch: local.watch.bind(local),
+      watchDoc<T>(path: string, cb: (d: T | null) => void): () => void {
+        if (path === 'users/u1' && !joined) {
+          setTimeout(() => cb(null), 0);
+          return () => undefined;
+        }
+        return local.watchDoc!<T>(path, cb);
+      },
+    };
+    let joined = false;
+    const core = createLocalServices({ store: store as unknown as LocalStore, user: { uid: 'u1', displayName: 'Kavya' } });
+    function Probe() {
+      const s = useServices();
+      return <p>{`profile:${s.profile?.displayName ?? '-'}`}</p>;
+    }
+    render(
+      <ServicesProvider core={core}>
+        <Probe />
+      </ServicesProvider>,
+    );
+    expect(await screen.findByText('profile:-')).toBeTruthy();
+    await act(async () => {
+      await local.set('users/u1', { uid: 'u1', displayName: 'Kavya' });
+      joined = true;
+      await local.set('members/u1', { code: 'MINT42', joinedAt: 1 });
+    });
+    expect(await screen.findByText('profile:Kavya')).toBeTruthy();
+  });
+});
