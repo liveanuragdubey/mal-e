@@ -82,6 +82,8 @@ export interface Photos {
    * Optional (s36): swaps the photo `oldId` for a new one. Below the cap the new photo is saved on the
    * server before the old one is removed; at the cap the old one is removed first to free its slot.
    * Use `replacePhoto` in photos.ts, which falls back to save then remove for Photos without it.
+   * s45: the input may carry `repoint` (`ReplaceInput` in photos.ts). The record is re-pointed to the
+   * new photo before the old one is removed; at the cap the pointer is cleared first.
    */
   replace?(oldId: string | null | undefined, input: PhotoInput): Promise<{ photoId: string; thumb: string }>;
 }

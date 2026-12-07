@@ -1,6 +1,6 @@
 // Health records: the saved answers under users/{uid}/health, and the current answer kept for a reload.
 import { paths } from '../data/core/paths';
-import { hasCode, type Photos, type Store } from '../data/core/store';
+import type { Photos, Store } from '../data/core/store';
 import { newId } from '../domain/ids';
 import type { DiagnoseResult, HealthRecord, IdentifyResult, Ms } from '../domain/types';
 import type { VisionMode, VisionTask } from './client';
@@ -22,26 +22,20 @@ export async function saveHealth(
 }
 
 /**
- * Removes a saved check (s42, requirements-5): its photo first, then the record, so a failed photo
- * removal leaves the record in place to try again and never strands a photo slot with no record
- * pointing at it. A photo that is already gone does not stop the record going.
+ * Removes a saved check (s42, requirements-5; order from s45): the record first, then its photo. When
+ * the record cannot be removed the photo stays, so the record keeps naming its own photo. When the
+ * photo removal then fails it stays in its slot with nothing pointing at it; Delete my account still
+ * clears it.
  */
 export async function removeHealth(
   services: { store: Store; photos: Pick<Photos, 'remove'>; uid: string | null },
   rec: Pick<HealthRecord, 'id' | 'photoId'>,
 ): Promise<void> {
   if (!services.uid) throw new Error('Sign in to remove photo help results');
-  if (rec.photoId) {
-    try {
-      await services.photos.remove(rec.photoId);
-    } catch (e) {
-      // The rules refuse a delete of a photo that no longer exists; any other failure keeps the record.
-      if (!hasCode(e, 'permission-denied') && !hasCode(e, 'not-found')) throw e;
-    }
-  }
   await services.store.remove(`${paths.health(services.uid)}/${rec.id}`);
   const c = loadCurrent();
   if (c?.recordId === rec.id) storeCurrent(null);
+  if (rec.photoId) await services.photos.remove(rec.photoId).catch(() => undefined);
 }
 
 /** The answer on screen, kept in sessionStorage so a reload shows it again. No photo goes in here. */

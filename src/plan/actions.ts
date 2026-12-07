@@ -2,7 +2,7 @@
 // `floor_plan_set` is fired after the new picture is saved and the profile points at it.
 import { track } from '../analytics/core';
 import { paths } from '../data/core/paths';
-import { oldPhotoGone, replacePhoto } from '../data/core/photos';
+import { replacePhoto } from '../data/core/photos';
 import type { Photos, Store } from '../data/core/store';
 import type { Ms, Profile } from '../domain/types';
 import { updateEntry } from '../garden/actions';
@@ -16,24 +16,18 @@ function needUid(s: { uid: string | null }): string {
 }
 
 /**
- * Saves the picture as a private photo of kind "plan" through Photos.replace (s36), then points the
- * profile at it. Below the cap the new picture is on the server before the older one is removed; at
- * 60 photos the older one is removed first to free its slot. With no connection nothing changes.
- * Returns the new photo id.
+ * Saves the picture as a private photo of kind "plan" through Photos.replace (s36), and moves the
+ * profile's pointer inside it (s45): below the cap the new picture is on the server, the profile points
+ * at it, then the older one is removed; at 60 photos the profile lets go of the older picture before it
+ * is removed to free its slot, and points at the new one once it is saved. With no connection nothing
+ * changes. Returns the new photo id.
  */
 export async function setPlanPhoto(services: PlanServices, file: Blob): Promise<string> {
   const uid = needUid(services);
   const profile = await services.store.get<Profile>(paths.user(uid));
   const old = profile?.planPhotoId;
-  let photoId: string;
-  try {
-    ({ photoId } = await replacePhoto(services.photos, old, { file, kind: 'plan', visibility: 'private' }));
-  } catch (e) {
-    // The older picture went to free its slot and the new one did not save: stop pointing at it.
-    if (oldPhotoGone(e)) await services.store.patch(paths.user(uid), { planPhotoId: undefined }).catch(() => undefined);
-    throw e;
-  }
-  await services.store.patch(paths.user(uid), { planPhotoId: photoId });
+  const repoint = (saved: { photoId: string } | null) => services.store.patch(paths.user(uid), { planPhotoId: saved ? saved.photoId : undefined });
+  const { photoId } = await replacePhoto(services.photos, old, { file, kind: 'plan', visibility: 'private' }, repoint);
   // At the cap the new picture can take the old one's slot, so the same id still counts as replaced.
   track('floor_plan_set', { replaced: !!old });
   return photoId;

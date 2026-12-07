@@ -39,16 +39,22 @@ export async function deleteSpace(services: LightServices, id: string): Promise<
   const plants = await services.store.list<PlantEntry>(paths.plants(uid), { where: [['spaceId', '==', id]] });
   for (const p of plants) await updateEntry(services, p.id, { spaceId: null });
   const obs = await services.store.list<LightObs>(paths.observations(uid), { where: [['spaceId', '==', id]] });
+  // s45: each observation goes before its photo, so no observation names a freed slot.
   for (const o of obs) {
-    if (o.photoId) await services.photos.remove(o.photoId).catch(() => undefined);
     await services.store.remove(`${paths.observations(uid)}/${o.id}`);
+    if (o.photoId) await services.photos.remove(o.photoId).catch(() => undefined);
   }
   await services.store.remove(`${paths.spaces(uid)}/${id}`);
 }
 
-/** Deletes one light photo: its picture first, which frees the photo slot, then the observation. */
+/**
+ * Deletes one light photo (s45): the observation first, then its picture, which frees the photo slot.
+ * When the observation cannot be removed the picture stays, so the observation keeps naming its own
+ * photo. When the picture removal then fails it stays in its slot with nothing pointing at it;
+ * Delete my account still clears it.
+ */
 export async function removeLightPhoto(services: Pick<LightServices, 'store' | 'uid' | 'photos'>, obs: LightObs): Promise<void> {
   const uid = needUid(services);
-  if (obs.photoId) await services.photos.remove(obs.photoId);
   await services.store.remove(`${paths.observations(uid)}/${obs.id}`);
+  if (obs.photoId) await services.photos.remove(obs.photoId).catch(() => undefined);
 }

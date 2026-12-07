@@ -9,7 +9,10 @@ import type { Ms, Photo, PlantEntry, PlantRequest, Profile, Space } from '../../
 import { GardenScreen } from '../../garden';
 import { FitBadge } from '../../light/ui/slots';
 import { ToastProvider } from '../../ui';
-import { allPlants, getPlant, isStub, NAMES, registerPhotos, type CatalogPlant } from '../core';
+import { allPlants, getPlant, isStub, NAMES, registerExtra, registerPhotos, type CatalogPlant } from '../core';
+import { clearRequest } from '../../admin/actions';
+import { fixturePlant } from '../../care/fixtures';
+import { PlantScreen } from '../../garden/PlantScreen';
 import { PlantPage } from './PlantPage';
 import { PlantsScreen } from './PlantsScreen';
 import { RequestsScreen } from './RequestsScreen';
@@ -60,6 +63,7 @@ function show(core: CoreServices, path: string) {
             <Route path="/plants/:catalogId" element={<PlantPage />} />
             <Route path="/requests" element={<RequestsScreen />} />
             <Route path="/garden" element={<GardenScreen />} />
+            <Route path="/garden/plant/:id" element={<PlantScreen />} />
             <Route path="*" element={<div data-testid="elsewhere" />} />
           </Routes>
           <Where />
@@ -114,13 +118,15 @@ describe('search to plant page to add (check 2)', () => {
     await waitFor(() => expect(events('plant_added')).toHaveLength(1));
     expect(events('plant_added')[0]).toMatchObject({ source: 'search', status: 'have', ms_since_plants: 12_345 });
 
-    // s34: once added, the bar says so and offers Open it; the add buttons are gone, so no second add.
+    // s34: once added, the bar says so and offers Open it; the first add buttons are gone, so no second add.
     // (Before s34 this test tapped Plan to buy after the add and expected a second entry: the review's
-    // requirements-1 finding names that duplicate as the bug.)
+    // requirements-1 finding names that duplicate as the bug.) s46: a second pot now goes through Add another
+    // and Plan another, which rest for a second after the add (requirements-r2-1).
     expect((await screen.findByTestId('plant-added')).textContent).toBe('In your garden.');
     expect(screen.getByTestId('act-open-entry').getAttribute('href')).toBe(`/garden/plant/${(await entries(core))[0]!.id}`);
     expect(screen.queryByTestId('act-add-garden')).toBeNull();
     expect(screen.queryByTestId('act-plan-plant')).toBeNull();
+    expect((screen.getByTestId('act-add-another') as HTMLButtonElement).disabled).toBe(true);
     expect(await entries(core)).toHaveLength(1);
     __resetSlotsForTest();
   });
@@ -311,7 +317,9 @@ describe('the plant page action bar (s34 check 2)', () => {
     expect(events('plant_added')).toHaveLength(1);
   });
 
-  it('a plant already planned opens showing Planned with Open it, and offers no add', async () => {
+  // s46 changes this decision (requirements-r2-1): the first add buttons stay gone, and Add another and
+  // Plan another are offered for a second pot. The old title said "offers no add".
+  it('a plant already planned opens showing Planned with Open it; the first add is gone and Add another is offered', async () => {
     const core = await makeServices();
     await core.store.put(paths.plants(UID), { id: 'e-old', catalogId: 'tulsi', status: 'planned', spaceId: null, waterAdjDays: 0, createdAt: T0, updatedAt: T0 } satisfies PlantEntry);
     show(core, '/plants/tulsi');
@@ -319,6 +327,8 @@ describe('the plant page action bar (s34 check 2)', () => {
     expect(screen.getByTestId('act-open-entry').getAttribute('href')).toBe('/garden/plant/e-old');
     expect(screen.queryByTestId('act-add-garden')).toBeNull();
     expect(screen.queryByTestId('act-plan-plant')).toBeNull();
+    expect((screen.getByTestId('act-add-another') as HTMLButtonElement).disabled).toBe(false);
+    expect((screen.getByTestId('act-plan-another') as HTMLButtonElement).disabled).toBe(false);
   });
 
   it('a plant that did not make it can be added again', async () => {
@@ -484,5 +494,161 @@ describe('My requests: Sent and Withdraw (s34 check 4)', () => {
     expect(await core.store.get(`${paths.plantRequests}/r-keep`)).not.toBeNull();
     await waitFor(() => expect(screen.getAllByTestId('request-row')).toHaveLength(1));
     expect(screen.queryByText('Zorblax moonvine')).toBeNull();
+  });
+});
+
+describe('a second pot of a plant (s46, requirements-r2-1)', () => {
+  const have = (id: string, over: Partial<PlantEntry> = {}): PlantEntry => ({ id, catalogId: 'money-plant', nickname: 'Goldie', status: 'have', spaceId: 'sp-east', waterAdjDays: 0, createdAt: T0 - 1000, updatedAt: T0 - 1000, ...over });
+
+  it('with a have entry for money-plant the bar offers Add another and Plan another; each makes a second entry with its own space', async () => {
+    const core = await makeServices();
+    await core.store.put(paths.spaces(UID), space('sp-east', 'East balcony', { createdAt: T0 - 3000 }));
+    await core.store.put(paths.spaces(UID), space('sp-bed', 'Bedroom window', { kind: 'window', createdAt: T0 - 2000 }));
+    await core.store.put(paths.plants(UID), have('e-goldie'));
+    show(core, '/plants/money-plant');
+    expect((await screen.findByTestId('plant-added')).textContent).toBe('In your garden.');
+    const bar = screen.getByTestId('plant-actions');
+    expect(bar.classList.contains('cat-bar--two')).toBe(true);
+    expect(within(bar).getByTestId('act-open-entry').getAttribute('href')).toBe('/garden/plant/e-goldie');
+    expect(within(bar).getByTestId('act-add-another').textContent).toBe('Add another');
+    expect(within(bar).getByTestId('act-plan-another').textContent).toBe('Plan another');
+    expect(screen.getByTestId('screen-plant').querySelector('.cat-page--bar2')).toBeTruthy();
+
+    // Add another asks the space, like Plan to buy.
+    fireEvent.click(within(bar).getByTestId('act-add-another'));
+    const sheet = await screen.findByTestId('sheet-add');
+    const select = within(sheet).getByTestId('input-space') as HTMLSelectElement;
+    await waitFor(() => expect([...select.options].map((o) => o.textContent)).toEqual(['Not sure yet', 'East balcony', 'Bedroom window']));
+    fireEvent.change(select, { target: { value: 'sp-bed' } });
+    fireEvent.click(within(sheet).getByTestId('act-save-add'));
+    await waitFor(async () => expect(await entries(core)).toHaveLength(2));
+    const second = (await entries(core)).find((e) => e.id !== 'e-goldie')!;
+    expect(second).toMatchObject({ catalogId: 'money-plant', status: 'have', spaceId: 'sp-bed' });
+    expect(await core.store.get(`${paths.plants(UID)}/e-goldie`)).toMatchObject({ spaceId: 'sp-east', nickname: 'Goldie' });
+    await waitFor(() => expect(screen.queryByTestId('sheet-add')).toBeNull());
+    await waitFor(() => expect(events('plant_added')).toEqual([expect.objectContaining({ status: 'have' })]));
+
+    // Plan another: a planned entry for another balcony, once the rest after the add is over.
+    await waitFor(() => expect((screen.getByTestId('act-plan-another') as HTMLButtonElement).disabled).toBe(false), { timeout: 2500 });
+    fireEvent.click(screen.getByTestId('act-plan-another'));
+    const plan = await screen.findByTestId('sheet-plan');
+    fireEvent.change(within(plan).getByTestId('input-space'), { target: { value: 'sp-east' } });
+    fireEvent.click(within(plan).getByTestId('act-save-plan'));
+    await waitFor(async () => expect(await entries(core)).toHaveLength(3));
+    expect((await entries(core)).filter((e) => e.status === 'planned')).toEqual([expect.objectContaining({ catalogId: 'money-plant', spaceId: 'sp-east' })]);
+    expect((await screen.findByTestId('plant-added')).textContent).toBe('2 in your garden.'); // Open it still goes to the oldest
+    expect(screen.getByTestId('act-open-entry').getAttribute('href')).toBe('/garden/plant/e-goldie');
+  });
+
+  it('a double tap on the sheet\'s save during one add still makes one entry', async () => {
+    const core = await makeServices();
+    await core.store.put(paths.plants(UID), have('e-goldie'));
+    show(core, '/plants/money-plant');
+    fireEvent.click(await screen.findByTestId('act-add-another'));
+    const save = within(await screen.findByTestId('sheet-add')).getByTestId('act-save-add');
+    fireEvent.click(save);
+    fireEvent.click(save);
+    await waitFor(async () => expect(await entries(core)).toHaveLength(2));
+    await new Promise((r) => setTimeout(r, 30));
+    expect(await entries(core)).toHaveLength(2);
+    expect(events('plant_added')).toHaveLength(1);
+  });
+
+  it('a double tap on Add to my garden makes one entry, and Add another ignores the second tap', async () => {
+    const core = await makeServices();
+    show(core, '/plants/money-plant');
+    const btn = await screen.findByTestId('act-add-garden');
+    fireEvent.click(btn);
+    fireEvent.click(btn);
+    const another = (await screen.findByTestId('act-add-another')) as HTMLButtonElement;
+    expect(another.disabled).toBe(true); // resting: the finger that just tapped lands on nothing new
+    fireEvent.click(another);
+    expect(screen.queryByTestId('sheet-add')).toBeNull();
+    // Open it sits where Add to my garden was: the bar's second row.
+    const rowsInBar = screen.getByTestId('plant-actions').querySelectorAll('.cat-bar__row');
+    expect(within(rowsInBar[1] as HTMLElement).getByTestId('act-open-entry')).toBeTruthy();
+    await new Promise((r) => setTimeout(r, 30));
+    expect(await entries(core)).toHaveLength(1);
+    expect(events('plant_added')).toHaveLength(1);
+    await waitFor(() => expect(another.disabled).toBe(false), { timeout: 2500 });
+  });
+});
+
+describe('a custom plant meets its catalogue page (s46, requirements-r2-4)', () => {
+  const custom = (id: string, name: string, over: Partial<PlantEntry> = {}): PlantEntry => ({ id, catalogId: null, customName: name, customGroup: 'flowering', status: 'have', spaceId: null, waterAdjDays: 0, createdAt: T0 - 5000, updatedAt: T0 - 5000, ...over });
+  const showPlant = (core: CoreServices, id: string) => show(core, `/garden/plant/${id}`);
+
+  it('"Rangoon creeper" shows Use it on its own page with the request, after the admin clears it and after the person removes it', async () => {
+    const core = await makeServices();
+    await core.store.put(paths.plants(UID), custom('c-rc', 'Rangoon creeper'));
+    const req: PlantRequest = { id: 'r-rc', by: UID, name: 'Rangoon creeper', status: 'added', catalogId: 'madhumalti', createdAt: T0, updatedAt: T0 };
+    await core.store.put(paths.plantRequests, req);
+
+    showPlant(core, 'c-rc');
+    expect(await screen.findByTestId('act-use-guide')).toBeTruthy();
+    cleanup();
+
+    await clearRequest({ store: core.store, clock: core.clock }, req);
+    expect(await core.store.list(paths.plantRequests)).toHaveLength(0);
+    showPlant(core, 'c-rc');
+    expect(await screen.findByTestId('act-use-guide')).toBeTruthy();
+    cleanup();
+
+    // The person's Remove on My requests.
+    await core.store.put(paths.plantRequests, req);
+    show(core, '/requests');
+    fireEvent.click(await screen.findByTestId('act-withdraw-request'));
+    fireEvent.click(within(await screen.findByTestId('confirm-dialog')).getByTestId('act-confirm'));
+    await waitFor(async () => expect(await core.store.list(paths.plantRequests)).toHaveLength(0));
+    cleanup();
+    showPlant(core, 'c-rc');
+    fireEvent.click(await screen.findByTestId('act-use-guide'));
+    await waitFor(async () => expect(await core.store.get(`${paths.plants(UID)}/c-rc`)).toMatchObject({ catalogId: 'madhumalti', customName: 'Rangoon creeper' }));
+  });
+
+  it('a made-up custom plant shows Use it only once a catalogue plant has its name', async () => {
+    const core = await makeServices();
+    await core.store.put(paths.plants(UID), custom('c-glim', 'Glimmer fern'));
+    showPlant(core, 'c-glim');
+    await screen.findByTestId('plant-head');
+    await new Promise((r) => setTimeout(r, 20));
+    expect(screen.queryByTestId('act-use-guide')).toBeNull();
+    cleanup();
+    act(() => registerExtra([fixturePlant({ id: 'glimmer-fern', english: 'Glimmer fern', hinglish: ['glimmer fern'], botanical: 'Glimmeria lucens' })]));
+    showPlant(core, 'c-glim');
+    expect(await screen.findByTestId('act-use-guide')).toBeTruthy();
+  });
+
+  it('on the catalogue page the bar offers to switch the custom entry before Add another', async () => {
+    const core = await makeServices();
+    await core.store.put(paths.plants(UID), custom('c-rc', 'rangoon  creeper', { spaceId: 'sp-1' }));
+    await core.store.put(paths.plants(UID), custom('c-other', 'Glimmer fern'));
+    show(core, '/plants/madhumalti');
+    const match = await screen.findByTestId('plant-custom-match');
+    expect(match.getAttribute('data-entry')).toBe('c-rc');
+    expect(match.textContent).toBe('Your rangoon  creeper is on general care.');
+    const bar = screen.getByTestId('plant-actions');
+    const buttons = [...bar.querySelectorAll('button, a')].map((b) => b.getAttribute('data-testid'));
+    expect(buttons).toContain('act-switch-custom');
+    expect(screen.queryByTestId('act-add-garden')).toBeNull(); // no blind add while a matching custom plant is waiting
+    fireEvent.click(screen.getByTestId('act-switch-custom'));
+    await waitFor(async () => expect(await core.store.get(`${paths.plants(UID)}/c-rc`)).toMatchObject({ catalogId: 'madhumalti', customName: 'rangoon  creeper', spaceId: 'sp-1' }));
+    expect(await core.store.get(`${paths.plants(UID)}/c-other`)).toMatchObject({ catalogId: null });
+    expect(await entries(core)).toHaveLength(2); // switched, nothing added
+    expect((await screen.findByTestId('plant-added')).textContent).toBe('In your garden.');
+    expect(screen.getByTestId('act-open-entry').getAttribute('href')).toBe('/garden/plant/c-rc');
+    expect(screen.queryByTestId('plant-custom-match')).toBeNull();
+  });
+
+  it('a custom plant whose shipped request names this plant is offered the switch too, whatever its name', async () => {
+    const core = await makeServices();
+    await core.store.put(paths.plants(UID), custom('c-aunt', 'Aunt Lila cutting'));
+    await core.store.put(paths.plantRequests, { id: 'r-aunt', by: UID, name: 'Aunt Lila cutting', status: 'added', catalogId: 'tulsi', createdAt: T0, updatedAt: T0 } satisfies PlantRequest);
+    show(core, '/plants/tulsi');
+    expect((await screen.findByTestId('plant-custom-match')).getAttribute('data-entry')).toBe('c-aunt');
+    cleanup();
+    show(core, '/plants/money-plant');
+    await screen.findByTestId('act-add-garden');
+    expect(screen.queryByTestId('plant-custom-match')).toBeNull();
   });
 });

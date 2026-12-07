@@ -61,10 +61,20 @@ describe('privacy rows', () => {
     const counts = row(/daily photo counts/);
     expect(counts?.kept).toMatch(/^Counts: 60 days/);
     expect(counts?.kept).toContain('for every member');
-    expect(counts?.kept).toContain("a person's counts go with their account");
+    // s44: the sentence starts the row's third sentence now (the brief's wording), so it is capitalised.
+    expect(counts?.kept).toContain("A person's counts go with their account");
     // The D15 usage row is unchanged.
     expect(row(/^Usage counts/)?.kept).toBe(
       "Event detail 2 months (Google's default), report totals after that. Switching off stops it at once and clears the cookie on that phone. Nothing in Google Analytics is linked to an account, so Delete has nothing there to remove.",
     );
+  });
+
+  it("s44: the counts row says what the cleanup does with the day a person deletes their account", () => {
+    const counts = PRIVACY_ROWS.find((r) => /daily photo counts/.test(r.what));
+    expect(counts?.kept).toBe(
+      "Counts: 60 days. The owner clears older ones for every member. A person's counts go with their account; the count for the day they delete it goes at the owner's next cleanup.",
+    );
+    // No promise that Delete removes that day's count at once: only the admin may delete today's count.
+    expect(counts?.kept).not.toMatch(/at once|immediately/);
   });
 });

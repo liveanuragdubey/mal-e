@@ -10,7 +10,10 @@ import { createLocalStore, type LocalStore } from '../data/core/localStore';
 import { ensureDemoSeed } from '../data/core/demo';
 import { paths } from '../data/core/paths';
 import { createLocalServices, ServicesProvider, type CoreServices } from '../data/core/services';
-import { StoreError, type AuthUser } from '../data/core/store';
+import { StoreError, type AuthUser, type Store, type WriteOptions } from '../data/core/store';
+import { createFakeFirestore, type FakeDocRef, type FakeQuery } from '../data/firebase/fakeFirestore';
+import { createFirestoreStore, type FirestoreApi } from '../data/firebase/firestoreStore';
+import type * as FS from 'firebase/firestore';
 import { epochDay } from '../domain/dates';
 import { PRIVACY_ROWS } from '../domain/privacy';
 import type { Enquiry, Profile, Report } from '../domain/types';
@@ -19,6 +22,7 @@ import { CreditsList } from './Credits';
 import { PACKAGES } from './creditList';
 import {
   __resetDeleteForTest,
+  CONNECTION_TEXT,
   DELETE_STEPS,
   deleteEverything,
   FINISH_TITLE,
@@ -258,8 +262,10 @@ describe('Delete my account', () => {
     await waitFor(() => expect(del).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(auth.user()).toBeNull());
     expect(await remaining(store)).toEqual(ALL_GONE);
-    // Today's count goes right after the membership: the rules allow it once that is gone (s39).
-    expect(await store.get(paths.meterDay(ME.uid, TODAY))).toBeNull();
+    // s44 (reverses s39's assertion, as the brief decides): today's count stays for the admin's next
+    // cleanup, and the run left the marker that names it.
+    expect(await store.get(paths.meterDay(ME.uid, TODAY))).toEqual({ count: 1 });
+    expect(await store.get(paths.leaver(ME.uid))).toEqual({ uid: ME.uid, day: String(TODAY) });
     await othersIntact(store);
 
     // Analytics is off on this phone: the next event sends nothing.
@@ -488,7 +494,10 @@ describe('Delete signs in again first (s38, data-1)', () => {
 });
 
 describe('Delete removes every past meter day (s38, data-3, harm-1)', () => {
-  it('days older than 70, back to the floor, go; today goes after the membership (s39)', async () => {
+  // s44 changes the last two assertions of this test and the whole of the next one: today's day is no
+  // longer deleted by the person (that let a member leave, clear it and rejoin); a left/{uid} marker
+  // takes its place and the admin's cleanup deletes the day.
+  it('days older than 70, back to the floor, go; today stays with a left marker (s44)', async () => {
     const { core, store, auth } = makeCore();
     signedInAt(auth, NOW - 10_000);
     await seed(store);
@@ -496,22 +505,228 @@ describe('Delete removes every past meter day (s38, data-3, harm-1)', () => {
     for (const d of old) await store.set(paths.meterDay(ME.uid, d), { count: 4 });
     expect(await deleteEverything({ ...core, uid: ME.uid })).toEqual({ ok: true });
     for (const d of [...old, TODAY - 3, TODAY - 1]) expect(await store.get(paths.meterDay(ME.uid, d))).toBeNull();
-    expect(await store.list(paths.meterDays(ME.uid))).toEqual([]);
-    expect(await store.get(paths.meterDay(ME.uid, TODAY))).toBeNull();
+    expect(await store.list(paths.meterDays(ME.uid))).toEqual([{ count: 1 }]);
+    expect(await store.get(paths.meterDay(ME.uid, TODAY))).toEqual({ count: 1 });
+    expect(await store.get(paths.leaver(ME.uid))).toEqual({ uid: ME.uid, day: String(TODAY) });
     expect(await store.get(paths.meterDay(OTHER, TODAY - 1))).not.toBeNull();
   });
 
-  it('the finish path (membership already gone) removes today\'s day before the sign-in record (s39)', async () => {
+  it('the finish path (membership already gone) deletes no meter day: only the admin may delete today\'s (s44)', async () => {
     const { core, store, auth } = makeCore();
     signedInAt(auth, NOW - 10_000);
     await store.set(paths.meterDay(ME.uid, TODAY), { count: 2 });
-    let dayAtAccountStep: unknown = 'not reached';
-    vi.spyOn(auth, 'deleteAccount').mockImplementation(async () => {
-      dayAtAccountStep = await store.get(paths.meterDay(ME.uid, TODAY));
+    const removed: string[] = [];
+    const remove = store.remove.bind(store);
+    vi.spyOn(store, 'remove').mockImplementation(async (p: string, o?: WriteOptions) => {
+      removed.push(p);
+      return remove(p, o);
     });
+    const del = vi.spyOn(auth, 'deleteAccount');
     expect(await deleteEverything({ ...core, uid: ME.uid })).toEqual({ ok: true });
-    expect(dayAtAccountStep).toBeNull();
-    expect(await store.get(paths.meterDay(ME.uid, TODAY))).toBeNull();
+    expect(del).toHaveBeenCalledTimes(1);
+    expect(removed).toEqual([]);
+    expect(await store.get(paths.meterDay(ME.uid, TODAY))).toEqual({ count: 2 });
+  });
+});
+
+describe('Delete reads from the server and confirms every delete (s44, data-r2-1, harm-r2-2)', () => {
+  const U1: AuthUser = { uid: 'u1', displayName: 'Tara Test' };
+  const photo = (id: string, owner: string) => ({ id, owner, kind: 'plant', visibility: 'private', w: 10, h: 10, createdAt: NOW });
+
+  /**
+   * The Firestore store over the fake. Offline, getDocs and getDoc answer from what this phone has
+   * cached, as Firestore does: only the paths in `cached`. Server reads and confirmed writes refuse.
+   */
+  function firestoreRun() {
+    const fake = createFakeFirestore();
+    const net = { up: false };
+    const cached = new Set<string>();
+    const api = {
+      ...fake.api,
+      async getDocs(q: FakeQuery) {
+        const snap = await fake.api.getDocs(q);
+        if (!fake.state.offline) return snap;
+        const docs = snap.docs.filter((d) => cached.has(d.ref.path));
+        return { ...snap, size: docs.length, docs };
+      },
+      async getDoc(ref: FakeDocRef) {
+        const snap = await fake.api.getDoc(ref);
+        if (!fake.state.offline || cached.has(ref.path)) return snap;
+        return { ...snap, exists: () => false, data: () => undefined };
+      },
+    };
+    const store = createFirestoreStore(api as unknown as FirestoreApi, fake.db as unknown as FS.Firestore, { online: () => net.up, uid: () => 'u1' });
+    const auth = signedInAt(createLocalAuth({ user: U1, persistKey: null }), NOW - 10_000);
+    const put = (path: string, doc: Record<string, unknown>, isCached: boolean) => {
+      fake.docs.set(path, doc);
+      if (isCached) cached.add(path);
+    };
+    // u1: some of it cached on this phone (what the screens watched), some only on the server.
+    put('members/u1', { code: 'MINT42', joinedAt: NOW - 5000, uid: 'u1' }, true);
+    put('users/u1', { ...profileOf(), uid: 'u1', displayName: U1.displayName }, true);
+    put('users/u1/plants/pl1', { id: 'pl1', catalogId: 'tulsi', status: 'have', spaceId: null, waterAdjDays: 0, createdAt: NOW, updatedAt: NOW }, true);
+    put('users/u1/events/e-new', { id: 'e-new', plantId: 'pl1', kind: 'water', at: NOW }, true);
+    put('users/u1/events/e-old', { id: 'e-old', plantId: 'pl1', kind: 'water', at: NOW - 90 * 86_400_000 }, false);
+    put('photos/u1_0', photo('u1_0', 'u1'), true);
+    put('photos/u1_3', photo('u1_3', 'u1'), false);
+    put(`plantRequests/rq1`, { id: 'rq1', by: 'u1', name: 'Blue ginger', status: 'new', createdAt: NOW, updatedAt: NOW }, false);
+    put(`meters/u1/days/${TODAY - 2}`, { count: 3 }, false);
+    put(`meters/u1/days/${TODAY}`, { count: 1 }, true);
+    put('stats/u1', { have: 1, planned: 0, gone: 0, lastActiveDay: '2026-12-07' }, true);
+    // Another person's records, which stay.
+    put('members/u2', { code: 'MINT42', joinedAt: NOW, uid: 'u2' }, false);
+    put('users/u2/plants/q1', { id: 'q1', catalogId: 'tulsi', status: 'have', spaceId: null, waterAdjDays: 0, createdAt: NOW, updatedAt: NOW }, false);
+    put('photos/u2_0', photo('u2_0', 'u2'), false);
+    const holding = (uid: string) => [...fake.docs.keys()].filter((p) => p.split('/').some((part) => part === uid || part.startsWith(`${uid}_`))).sort();
+    return { fake, store, auth, net, cached, holding, s: { store, auth, clock, uid: 'u1' } };
+  }
+
+  it('offline, the run stops before the member step with the connection message; members/u1 and every uncached document stay; online it finishes', async () => {
+    const { fake, store, auth, net, holding, s } = firestoreRun();
+    const del = vi.spyOn(auth, 'deleteAccount');
+    const before = holding('u1');
+    fake.state.offline = true;
+
+    const first = await deleteEverything(s);
+    expect(first).toMatchObject({ ok: false, reason: 'connection' });
+    if (first.ok) return;
+    const stoppedAt = DELETE_STEPS.findIndex((x) => x.key === first.failedAt);
+    expect(stoppedAt).toBeLessThan(DELETE_STEPS.findIndex((x) => x.key === 'member'));
+    expect(first.left).toContain('Your membership');
+    expect(fake.docs.has('members/u1')).toBe(true);
+    for (const p of ['users/u1/events/e-old', 'photos/u1_3', 'plantRequests/rq1', `meters/u1/days/${TODAY - 2}`]) expect(fake.docs.has(p)).toBe(true);
+    expect(holding('u1')).toEqual(before);
+    expect(del).not.toHaveBeenCalled();
+    // Delete never read this phone's cache, and left nothing queued.
+    expect(fake.calls.filter((c) => c.fn === 'getDocs' || c.fn === 'getDoc')).toEqual([]);
+    expect(store.pendingWrites()).toBe(0);
+    // The pending-delete marker stays, so Settings and the gate offer to finish.
+    expect(readPendingDelete()?.uid).toBe('u1');
+
+    fake.state.offline = false;
+    net.up = true;
+    expect(await deleteEverything(s)).toEqual({ ok: true });
+    expect(del).toHaveBeenCalledTimes(1);
+    expect(store.pendingWrites()).toBe(0);
+    // Only today's count and the marker that names it are left, for the admin's cleanup.
+    expect(holding('u1')).toEqual([`left/u1`, `meters/u1/days/${TODAY}`]);
+    expect(fake.docs.get('left/u1')).toEqual({ uid: 'u1', day: String(TODAY) });
+    for (const p of ['members/u2', 'users/u2/plants/q1', 'photos/u2_0']) expect(fake.docs.has(p)).toBe(true);
+    expect(readPendingDelete()).toBeNull();
+  });
+
+  it('a connection that drops part way stops before the membership goes; the rerun picks up the rest', async () => {
+    const { fake, store, auth, net, s } = firestoreRun();
+    net.up = true;
+    const del = vi.spyOn(auth, 'deleteAccount');
+    const first = await deleteEverything(s, (p) => {
+      if (p.kind === 'step' && p.key === 'photos') {
+        fake.state.offline = true;
+        net.up = false;
+      }
+    });
+    expect(first).toMatchObject({ ok: false, reason: 'connection', failedAt: 'photos' });
+    expect(fake.docs.has('users/u1/events/e-old')).toBe(false);
+    for (const p of ['members/u1', 'users/u1', 'photos/u1_0', 'photos/u1_3']) expect(fake.docs.has(p)).toBe(true);
+    expect(fake.docs.has('left/u1')).toBe(false);
+    expect(del).not.toHaveBeenCalled();
+    expect(store.pendingWrites()).toBe(0);
+
+    fake.state.offline = false;
+    net.up = true;
+    expect(await deleteEverything(s)).toEqual({ ok: true });
+    for (const p of ['members/u1', 'users/u1', 'photos/u1_0', 'photos/u1_3']) expect(fake.docs.has(p)).toBe(false);
+  });
+
+  /** A store whose removes only queue on this phone unless the server must confirm them. */
+  function queuing(inner: Store) {
+    const queue: string[] = [];
+    const store = new Proxy(inner, {
+      get(t, k, r) {
+        if (k === 'remove') {
+          return async (p: string, o?: WriteOptions) => {
+            if (o?.confirm === 'server') return t.remove(p, o);
+            queue.push(p);
+          };
+        }
+        if (k === 'pendingWrites') return () => queue.length;
+        const v = Reflect.get(t, k, r) as unknown;
+        return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(t) : v;
+      },
+    }) as Store;
+    return { store, queue };
+  }
+
+  it('every delete waits for the server: a run ends with nothing pending and deleteAccount once', async () => {
+    const { core, store: local, auth } = makeCore();
+    signedInAt(auth, NOW - 10_000);
+    await seed(local);
+    const { store, queue } = queuing(local);
+    const del = vi.spyOn(auth, 'deleteAccount');
+    expect(await deleteEverything({ ...core, store, uid: ME.uid })).toEqual({ ok: true });
+    expect(queue).toEqual([]);
+    expect(store.pendingWrites!()).toBe(0);
+    expect(del).toHaveBeenCalledTimes(1);
+    expect(await remaining(local)).toEqual(ALL_GONE);
+    await othersIntact(local);
+  });
+
+  it('a write still pending stops the run before the membership and never calls deleteAccount', async () => {
+    const { core, store: local, auth } = makeCore();
+    signedInAt(auth, NOW - 10_000);
+    await seed(local);
+    const { store, queue } = queuing(local);
+    queue.push('users/u-asha-test/plants/queued-earlier');
+    const del = vi.spyOn(auth, 'deleteAccount');
+    const out = await deleteEverything({ ...core, store, uid: ME.uid });
+    expect(out).toMatchObject({ ok: false, reason: 'connection', failedAt: 'member', error: 'unavailable' });
+    expect(del).not.toHaveBeenCalled();
+    expect(await local.get(paths.member(ME.uid))).not.toBeNull();
+
+    // The finish path too: with the membership gone, the account step waits for the queue.
+    await local.remove(paths.member(ME.uid));
+    const fin = await deleteEverything({ ...core, store, uid: ME.uid });
+    expect(fin).toMatchObject({ ok: false, reason: 'connection', failedAt: 'account' });
+    expect(del).not.toHaveBeenCalled();
+
+    queue.length = 0;
+    expect(await deleteEverything({ ...core, store, uid: ME.uid })).toEqual({ ok: true });
+    expect(del).toHaveBeenCalledTimes(1);
+  });
+
+  it('a marker refused as already there (an earlier run wrote it) does not stop the run', async () => {
+    const gate: { fn: Refuse | null } = { fn: (op, path) => op === 'write' && path === paths.leaver(ME.uid) };
+    const { core, store, auth } = makeCore({ refuse: gate });
+    signedInAt(auth, NOW - 10_000);
+    await seed(store);
+    expect(await deleteEverything({ ...core, uid: ME.uid })).toEqual({ ok: true });
+    expect(await remaining(store)).toEqual(ALL_GONE);
+  });
+
+  it('the sheet says deleting needs a connection and lists what is left', async () => {
+    const { core, store: local } = makeCore();
+    await seed(local);
+    const offline = new Proxy(local, {
+      get(t, k, r) {
+        const v = Reflect.get(t, k, r) as unknown;
+        if (typeof v !== 'function') return v;
+        const f = (v as (...a: unknown[]) => unknown).bind(t);
+        if (k !== 'list' && k !== 'get') return f;
+        return (...a: unknown[]) =>
+          (a[a.length - 1] as { source?: string } | undefined)?.source === 'server' ? Promise.reject(new StoreError('unavailable')) : f(...a);
+      },
+    }) as LocalStore;
+    renderAt({ ...core, store: offline }, <SettingsScreen />);
+    fireEvent.click(await screen.findByTestId('act-delete-account'));
+    fireEvent.change(screen.getByTestId('delete-word'), { target: { value: 'DELETE' } });
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('act-confirm-delete'));
+    });
+    expect((await screen.findByTestId('delete-offline')).textContent).toBe(CONNECTION_TEXT);
+    expect(CONNECTION_TEXT).toBe('Deleting needs a connection. Part of your data may already be gone. Your account stays until you finish online.');
+    expect(screen.getByTestId('delete-left').textContent).toContain('Your membership');
+    expect(screen.getByTestId('act-confirm-delete').textContent).toContain('Try again');
+    expect(await local.get(paths.member(ME.uid))).not.toBeNull();
   });
 });
 

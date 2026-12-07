@@ -9,7 +9,7 @@ import { createLocalServices } from '../data/core/services';
 import { PRIVACY_ROWS } from '../domain/privacy';
 import { StoreError } from '../data/core/store';
 import type { Profile } from '../domain/types';
-import { __resetDeleteForTest, deleteEverything, FINISH_TITLE, markPendingDelete, readPendingDelete, REAUTH_TEXT } from '../settings/deleteAll';
+import { __resetDeleteForTest, CONNECTION_TEXT, deleteEverything, FINISH_TITLE, markPendingDelete, readPendingDelete, REAUTH_TEXT } from '../settings/deleteAll';
 import { CITIES } from '../catalog/core';
 import { signOut } from './actions';
 import './index';
@@ -366,6 +366,29 @@ describe('Finish deleting your account (s38, data-1)', () => {
     });
     await screen.findByTestId('screen-deleted');
     expect(signIn).toHaveBeenCalledTimes(1);
+    expect(del).toHaveBeenCalledTimes(1);
+  });
+
+  it('s44: a write still waiting for the server stops the finish step with the connection message; the sign-in record stays until it lands', async () => {
+    const core = await member(Date.now());
+    await core.store.remove(`users/${USER.uid}/plants/pl1`);
+    await core.store.remove(`users/${USER.uid}`);
+    await core.store.remove(`members/${USER.uid}`);
+    let waiting = 1;
+    Object.assign(core.store, { pendingWrites: () => waiting });
+    markPendingDelete(USER.uid, Date.now() - 60_000);
+    const del = vi.spyOn(core.auth, 'deleteAccount');
+    renderGate(core);
+    expect((await screen.findByTestId('finish-failed')).textContent).toBe(CONNECTION_TEXT);
+    expect(del).not.toHaveBeenCalled();
+    expect(readPendingDelete()?.uid).toBe(USER.uid);
+    expect(screen.getByTestId('act-finish-delete').textContent).toBe('Try again');
+
+    waiting = 0;
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('act-finish-delete'));
+    });
+    await screen.findByTestId('screen-deleted');
     expect(del).toHaveBeenCalledTimes(1);
   });
 

@@ -6,19 +6,27 @@ import type { Store } from '../data/core/store';
 import { newId } from '../domain/ids';
 import type { CareEvent, Ms, PlantEntry, Report, TaskKind, Zone } from '../domain/types';
 import { seasonFor } from '../catalog/core';
-import { LATER_DAYS, adjAfterDryLate, adjAfterSkip, sameAdj } from './engine';
+import { LATER_DAYS, MAX_WATER_ADJ, adjAfterDryLate, adjAfterSkip, readAdj, sameAdj, seasonAdj, writeAdj } from './engine';
 
 export type CareServices = { store: Store; uid: string | null; clock: { now(): Ms } };
+
+/**
+ * A care event with the change it made to its season's watering adjustment: +1 for "Still wet, skip",
+ * -1 for an overdue "Dry, watered", 0 when the cap held it. Deleting the event reverses it.
+ * Local until `adj?: number` is on CareEvent in src/domain/types.ts (requested from the integrator).
+ */
+export type CareEventAdj = CareEvent & { adj?: number };
 
 function needUid(s: CareServices): string {
   if (!s.uid) throw new Error('Sign in to log care');
   return s.uid;
 }
 
-async function writeEvent(s: CareServices, plantId: string, kind: CareEvent['kind'], note?: string): Promise<CareEvent> {
+async function writeEvent(s: CareServices, plantId: string, kind: CareEvent['kind'], extra: { note?: string; at?: Ms; adj?: number } = {}): Promise<CareEventAdj> {
   const uid = needUid(s);
-  const e: CareEvent = { id: newId(), plantId, kind, at: s.clock.now() };
-  if (note) e.note = note;
+  const e: CareEventAdj = { id: newId(), plantId, kind, at: extra.at ?? s.clock.now() };
+  if (extra.note) e.note = extra.note;
+  if (typeof extra.adj === 'number') e.adj = extra.adj;
   await s.store.put(paths.events(uid), e);
   return e;
 }
@@ -38,13 +46,19 @@ export type LogOpts = {
 /** "Dry, watered" or Done: writes the event, marks the day active, reports task_done "done". */
 export async function logTask(s: CareServices, entryId: string, kind: TaskKind, opts: LogOpts = {}): Promise<CareEvent> {
   const uid = needUid(s);
-  const e = await writeEvent(s, entryId, kind);
+  const at = s.clock.now();
   if (kind === 'water' && opts.entry && (opts.overdueDays ?? 0) >= 1) {
-    const season = seasonFor(opts.zone ?? 'north-plains', e.at);
+    const season = seasonFor(opts.zone ?? 'north-plains', at);
     const before = opts.entry.waterAdjDays;
     const after = adjAfterDryLate(before, season);
+    // The event records what it took off (or 0), so deleting it from the log can put that back.
+    const e = await writeEvent(s, entryId, kind, { at, adj: seasonAdj(after, season) - seasonAdj(before, season) });
     if (!sameAdj(before, after)) await patchAdj(s, uid, entryId, before, after);
+    await touchActive(s);
+    track('task_done', { kind, result: 'done' });
+    return e;
   }
+  const e = await writeEvent(s, entryId, kind, { at });
   await touchActive(s);
   track('task_done', { kind, result: 'done' });
   return e;
@@ -56,8 +70,11 @@ export async function logTask(s: CareServices, entryId: string, kind: TaskKind, 
  */
 export async function skipWet(s: CareServices, entry: Pick<PlantEntry, 'id' | 'waterAdjDays'>, zone: Zone = 'north-plains'): Promise<CareEvent> {
   const uid = needUid(s);
-  const e = await writeEvent(s, entry.id, 'skip-wet');
-  const after = adjAfterSkip(entry.waterAdjDays, seasonFor(zone, e.at));
+  const at = s.clock.now();
+  const season = seasonFor(zone, at);
+  const after = adjAfterSkip(entry.waterAdjDays, season);
+  // +1, or 0 when the season was already at the cap: deleting the row from the log takes exactly this back.
+  const e = await writeEvent(s, entry.id, 'skip-wet', { at, adj: seasonAdj(after, season) - seasonAdj(entry.waterAdjDays, season) });
   if (after !== entry.waterAdjDays) await patchAdj(s, uid, entry.id, entry.waterAdjDays, after);
   await touchActive(s);
   track('task_done', { kind: 'water', result: 'skipped' });
@@ -76,17 +93,36 @@ export async function undoCare(s: CareServices, event: Pick<CareEvent, 'id' | 'p
   }
 }
 
-/** Deletes one row of a plant's log. */
-export async function deleteEvent(s: CareServices, event: Pick<CareEvent, 'id'>): Promise<void> {
+/**
+ * Deletes one row of a plant's log. A "Still wet, skip" or an overdue "Dry, watered" also takes back the
+ * change it made to its season's gap (the `adj` it recorded), the way Undo does, in the season it was logged.
+ * The adjustment is read fresh, so a change made since (another phone, a later skip) is kept.
+ */
+export async function deleteEvent(s: CareServices, event: Pick<CareEvent, 'id'> & Partial<Pick<CareEventAdj, 'plantId' | 'at' | 'adj'>>, zone: Zone = 'north-plains'): Promise<void> {
   const uid = needUid(s);
-  await s.store.remove(`${paths.events(uid)}/${event.id}`);
+  const path = `${paths.events(uid)}/${event.id}`;
+  // The caller may pass only the id: the stored event carries the change.
+  const stored = typeof event.plantId === 'string' && typeof event.at === 'number' ? event : await s.store.get<CareEventAdj>(path);
+  await s.store.remove(path);
+  const adj = stored?.adj;
+  if (!stored || typeof adj !== 'number' || adj === 0 || typeof stored.plantId !== 'string' || typeof stored.at !== 'number') return;
+  const entryPath = `${paths.plants(uid)}/${stored.plantId}`;
+  const entry = await s.store.get<PlantEntry>(entryPath);
+  if (!entry) return;
+  const season = seasonFor(zone, stored.at);
+  const a = readAdj(entry.waterAdjDays);
+  const cur = a[season];
+  // A skip comes off without going below zero (or below where it already is); a lowered gap goes back up to the cap.
+  a[season] = adj > 0 ? Math.max(Math.min(0, cur), cur - adj) : Math.min(MAX_WATER_ADJ, cur - adj);
+  const after = writeAdj(a);
+  if (!sameAdj(entry.waterAdjDays, after)) await s.store.patch(entryPath, { waterAdjDays: after, updatedAt: s.clock.now() });
 }
 
 /** A note on the plant's log. */
 export async function addNote(s: CareServices, entryId: string, text: string): Promise<CareEvent | null> {
   const t = text.trim();
   if (!t) return null;
-  const e = await writeEvent(s, entryId, 'note', t.slice(0, 500));
+  const e = await writeEvent(s, entryId, 'note', { note: t.slice(0, 500) });
   await touchActive(s);
   return e;
 }

@@ -69,7 +69,7 @@ export const PRIVACY_ROWS: readonly PrivacyRow[] = [
     what: 'Invite codes, the admin list, daily photo counts',
     where: 'Firestore',
     who: 'The owner; counts are visible to members',
-    kept: "Counts: 60 days (the owner clears older ones for every member; a person's counts go with their account)",
+    kept: "Counts: 60 days. The owner clears older ones for every member. A person's counts go with their account; the count for the day they delete it goes at the owner's next cleanup.",
   },
   {
     what:

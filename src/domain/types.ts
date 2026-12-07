@@ -62,6 +62,8 @@ export type CareEvent = {
   kind: 'water' | 'skip-wet' | 'fertilise' | 'prune' | 'repot' | 'note';
   at: Ms;
   note?: string;
+  /** s46: the change a "Still wet, skip" or an overdue "Dry, watered" made to the season's gap (+1, -1 or 0); deleting the event reverses it. */
+  adj?: number;
 };
 
 export type LightObs = {
@@ -214,6 +216,11 @@ export type Task = { entryId: string; kind: TaskKind; at: Ms; overdueDays: numbe
 
 /** members/{uid} */
 export type Member = { code: string; joinedAt: Ms; uid?: string };
+/**
+ * left/{uid} (s44): written by Delete my account just before members/{uid} goes. `day` is that day's
+ * epoch day as text, the id of the meter day the admin's next counts cleanup removes with the marker.
+ */
+export type Left = { uid: string; day: string };
 /** invites/{code} */
 export type Invite = { active: boolean };
 /** meters/{uid}/days/{epochDay} and meters/_all/days/{epochDay} */

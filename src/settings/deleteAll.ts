@@ -8,13 +8,20 @@
 // and the time, nothing else) and signs in again. On the live site that is a redirect: the page leaves,
 // and on return Settings (or the gate, once the membership is gone) offers "Finish deleting your
 // account" and runs every step while the sign-in is fresh.
+//
+// s44: every read asks the server (`{ source: 'server' }`) and every delete waits for the server
+// (`{ confirm: 'server' }`), so a run on a weak or absent connection never works from this phone's
+// cache or leaves deletes queued here. A read or delete that cannot reach the server, or a write still
+// waiting before the member or account step, stops the run before the membership goes, with
+// CONNECTION_TEXT. Today's photo count stays (no one but the admin may delete it, or a person could
+// leave, clear it and rejoin); the run leaves a `left/{uid}` marker for the admin's next cleanup.
 import { setAnalyticsAllowed } from '../analytics/core';
 import { signOut } from '../onboarding/actions';
 import { epochDay } from '../domain/dates';
 import { paths } from '../data/core/paths';
 import type { Services } from '../data/core/services';
 import { hasCode, type Auth, type Query } from '../data/core/store';
-import type { Comment, Enquiry, Like, Listing, Ms, Photo, PlantRequest, Post, Report, Tap } from '../domain/types';
+import type { Comment, Enquiry, Left, Like, Listing, Ms, Photo, PlantRequest, Post, Report, Tap } from '../domain/types';
 
 export type DeleteServices = Pick<Services, 'store' | 'auth' | 'clock'> & { uid?: string | null };
 
@@ -49,13 +56,18 @@ export type DeleteProgress =
   | { kind: 'step'; key: DeleteStepKey; label: string; index: number; total: number }
   | { kind: 'reauth'; text: string };
 
-/** reason: 'sign-in' when signing in again did not finish, 'other-account' when a different account came back. */
+/**
+ * reason: 'sign-in' when signing in again did not finish, 'other-account' when a different account came
+ * back, 'connection' when the server could not be reached (s44).
+ */
 export type DeleteOutcome =
   | { ok: true }
-  | { ok: false; failedAt: DeleteStepKey; left: string[]; error: string; reason?: 'sign-in' | 'other-account' };
+  | { ok: false; failedAt: DeleteStepKey; left: string[]; error: string; reason?: 'sign-in' | 'other-account' | 'connection' };
 
 export const REAUTH_TEXT = 'For your safety, sign in once more to finish';
 export const FINISH_TITLE = 'Finish deleting your account';
+/** s44: what the screens say when the run stopped for want of a connection. */
+export const CONNECTION_TEXT = 'Deleting needs a connection. Part of your data may already be gone. Your account stays until you finish online.';
 
 /** Firebase wants a sign-in from the last 5 minutes; 3 leaves room for the steps themselves. */
 export const FRESH_MS = 3 * 60_000;
@@ -65,6 +77,10 @@ export const AUTO_FINISH_MS = 10 * 60_000;
 export const METER_FLOOR_DAY = epochDay(Date.UTC(2026, 8, 1));
 
 const by = (field: string, uid: string): Query => ({ where: [[field, '==', uid]] });
+/** s44: reads come from the server, never this phone's cache. */
+const SERVER = { source: 'server' } as const;
+/** s44: a delete resolves only once the server has it; offline it refuses before anything is queued. */
+const CONFIRM = { confirm: 'server' } as const;
 
 // ---------- the pending-delete marker (localStorage: the uid and the time only) ----------
 
@@ -167,12 +183,25 @@ export async function shouldFinishNow(s: DeleteServices, uid: string | null): Pr
 
 // ---------- the steps ----------
 
-/** Removes every one of the paths, a few at a time. */
+/** Removes every one of the paths, a few at a time, each confirmed by the server. */
 async function removeAll(s: DeleteServices, docPaths: string[]): Promise<void> {
   const CHUNK = 10;
   for (let i = 0; i < docPaths.length; i += CHUNK) {
-    await Promise.all(docPaths.slice(i, i + CHUNK).map((p) => s.store.remove(p)));
+    await Promise.all(docPaths.slice(i, i + CHUNK).map((p) => s.store.remove(p, CONFIRM)));
   }
+}
+
+/** s44: the run could not reach the server, or a write of this phone is still waiting for it. */
+class NeedsConnection extends Error {
+  readonly code = 'unavailable';
+  constructor() {
+    super(CONNECTION_TEXT);
+  }
+}
+
+/** Throws NeedsConnection while the store holds a write the server has not confirmed. */
+function nothingPending(s: DeleteServices): void {
+  if ((s.store.pendingWrites?.() ?? 0) > 0) throw new NeedsConnection();
 }
 
 function message(e: unknown): string {
@@ -187,16 +216,16 @@ function message(e: unknown): string {
  */
 async function pastMeterDays(s: DeleteServices, uid: string): Promise<string[]> {
   const today = epochDay(s.clock.now());
-  const total = (await s.store.list<{ count?: number }>(paths.meterDays(uid))).length;
+  const total = (await s.store.list<{ count?: number }>(paths.meterDays(uid), undefined, SERVER)).length;
   if (!total) return [];
-  const todayHas = (await s.store.get(paths.meterDay(uid, today))) !== null;
+  const todayHas = (await s.store.get(paths.meterDay(uid, today), SERVER)) !== null;
   const want = total - (todayHas ? 1 : 0);
   const found: string[] = [];
   const CHUNK = 10;
   for (let d = today - 1; d >= METER_FLOOR_DAY && found.length < want; d -= CHUNK) {
     const days: number[] = [];
     for (let x = d; x > d - CHUNK && x >= METER_FLOOR_DAY; x--) days.push(x);
-    const hits = await Promise.all(days.map((x) => s.store.get(paths.meterDay(uid, x))));
+    const hits = await Promise.all(days.map((x) => s.store.get(paths.meterDay(uid, x), SERVER)));
     days.forEach((x, i) => {
       if (hits[i] !== null) found.push(paths.meterDay(uid, x));
     });
@@ -208,85 +237,92 @@ async function runStep(s: DeleteServices, uid: string, key: DeleteStepKey): Prom
   const { store } = s;
   switch (key) {
     case 'posts': {
-      const posts = (await store.list<Post>(paths.posts, by('by', uid))).filter((p) => p.by === uid);
+      const posts = (await store.list<Post>(paths.posts, by('by', uid), SERVER)).filter((p) => p.by === uid);
       for (const p of posts) {
         // Firestore keeps subcollections when a parent goes, so the author clears them first.
-        const comments = await store.list<Comment>(paths.comments(p.id));
+        const comments = await store.list<Comment>(paths.comments(p.id), undefined, SERVER);
         await removeAll(s, comments.map((c) => `${paths.comments(p.id)}/${c.id}`));
-        const likes = await store.list<Like>(paths.likes(p.id));
+        const likes = await store.list<Like>(paths.likes(p.id), undefined, SERVER);
         await removeAll(s, likes.map((l) => paths.like(p.id, l.by)));
-        await store.remove(paths.post(p.id));
+        await store.remove(paths.post(p.id), CONFIRM);
       }
       return;
     }
     case 'comments': {
-      const comments = (await store.listGroup<Comment>('comments', by('by', uid))).filter((c) => c.by === uid);
+      const comments = (await store.listGroup<Comment>('comments', by('by', uid), SERVER)).filter((c) => c.by === uid);
       await removeAll(s, comments.map((c) => c._path));
-      const likes = (await store.listGroup<Like>('likes', by('by', uid))).filter((l) => l.by === uid);
+      const likes = (await store.listGroup<Like>('likes', by('by', uid), SERVER)).filter((l) => l.by === uid);
       await removeAll(s, likes.map((l) => l._path));
       return;
     }
     case 'taps': {
-      const taps = (await store.list<Tap>(paths.taps, by('by', uid))).filter((t) => t.by === uid);
+      const taps = (await store.list<Tap>(paths.taps, by('by', uid), SERVER)).filter((t) => t.by === uid);
       await removeAll(s, taps.map((t) => `${paths.taps}/${t.id}`));
       return;
     }
     case 'enquiries': {
-      const asBuyer = await store.list<Enquiry>(paths.enquiries, by('buyer', uid));
-      const asSeller = await store.list<Enquiry>(paths.enquiries, by('seller', uid));
+      const asBuyer = await store.list<Enquiry>(paths.enquiries, by('buyer', uid), SERVER);
+      const asSeller = await store.list<Enquiry>(paths.enquiries, by('seller', uid), SERVER);
       const ids = new Set([...asBuyer, ...asSeller].filter((e) => e.buyer === uid || e.seller === uid).map((e) => e.id));
       await removeAll(s, [...ids].map((id) => `${paths.enquiries}/${id}`));
       // Enquiries this person referred stay with the buyer and seller; only the person's name comes off.
-      const referred = (await store.list<Enquiry>(paths.enquiries, by('ref.by', uid))).filter((e) => e.ref?.by === uid && !ids.has(e.id));
+      // A patch has no server confirm; one still waiting stops the run at the member step (nothingPending).
+      const referred = (await store.list<Enquiry>(paths.enquiries, by('ref.by', uid), SERVER)).filter((e) => e.ref?.by === uid && !ids.has(e.id));
       for (const e of referred) await store.patch(`${paths.enquiries}/${e.id}`, { ref: undefined });
       return;
     }
     case 'listings': {
-      const listings = (await store.list<Listing>(paths.listings, by('seller', uid))).filter((l) => l.seller === uid);
+      const listings = (await store.list<Listing>(paths.listings, by('seller', uid), SERVER)).filter((l) => l.seller === uid);
       await removeAll(s, listings.map((l) => `${paths.listings}/${l.id}`));
-      await store.remove(paths.seller(uid));
+      await store.remove(paths.seller(uid), CONFIRM);
       return;
     }
     case 'requests': {
-      const reqs = (await store.list<PlantRequest>(paths.plantRequests, by('by', uid))).filter((r) => r.by === uid);
+      const reqs = (await store.list<PlantRequest>(paths.plantRequests, by('by', uid), SERVER)).filter((r) => r.by === uid);
       await removeAll(s, reqs.map((r) => `${paths.plantRequests}/${r.id}`));
-      const reports = (await store.list<Report>(paths.reports, by('by', uid))).filter((r) => r.by === uid);
+      const reports = (await store.list<Report>(paths.reports, by('by', uid), SERVER)).filter((r) => r.by === uid);
       await removeAll(s, reports.map((r) => `${paths.reports}/${r.id}`));
       return;
     }
     case 'garden': {
       for (const col of [paths.events(uid), paths.observations(uid), paths.health(uid), paths.plants(uid), paths.spaces(uid)]) {
-        const rows = await store.list<{ id: string }>(col);
+        const rows = await store.list<{ id: string }>(col, undefined, SERVER);
         await removeAll(s, rows.map((r) => `${col}/${r.id}`));
       }
       return;
     }
     case 'photos': {
       // The rules let a query on owner == the caller read only the caller's photos.
-      const photos = (await store.list<Photo>(paths.photos, by('owner', uid))).filter((p) => p.owner === uid);
+      const photos = (await store.list<Photo>(paths.photos, by('owner', uid), SERVER)).filter((p) => p.owner === uid);
       await removeAll(s, photos.map((p) => paths.photo(p.id)));
       return;
     }
     case 'meters': {
-      // Every past day, however old. Today's count waits: a member may not delete it (that would
-      // reset the day's ceiling), so it goes right after the membership (below).
+      // Every past day, however old. Today's count stays: only the admin may delete it, or a person
+      // could reset the day's ceiling. The member step leaves a marker so the admin's cleanup finds it.
       await removeAll(s, await pastMeterDays(s, uid));
       return;
     }
     case 'profile': {
-      await store.remove(paths.stat(uid));
-      await store.remove(paths.user(uid));
+      await store.remove(paths.stat(uid), CONFIRM);
+      await store.remove(paths.user(uid), CONFIRM);
       return;
     }
     case 'member': {
-      await store.remove(paths.member(uid));
-      // With the membership gone the rules let the person delete today's meter day too (s39).
-      await store.remove(paths.meterDay(uid, epochDay(s.clock.now())));
+      // s44: the marker for today's count, written while the person is still a member (the rules allow
+      // only that). It is create-only, so a run that stopped after writing it earlier is refused here:
+      // the marker is there already, and the run goes on.
+      const mark: Left = { uid, day: String(epochDay(s.clock.now())) };
+      try {
+        await store.set(paths.leaver(uid), mark);
+      } catch (e) {
+        if (!hasCode(e, 'permission-denied')) throw e;
+      }
+      nothingPending(s);
+      await store.remove(paths.member(uid), CONFIRM);
       return;
     }
     case 'account': {
-      // The finish path starts here: today's meter day goes before the sign-in record (s39).
-      await store.remove(paths.meterDay(uid, epochDay(s.clock.now())));
       try {
         await s.auth.deleteAccount();
       } catch (e) {
@@ -333,16 +369,18 @@ async function signInAgain(s: DeleteServices, uid: string, onProgress?: (p: Dele
 
 /** True when the documents are gone already (the membership goes last of them), so only the sign-in record is left. */
 async function onlyAccountLeft(s: DeleteServices, uid: string): Promise<boolean> {
+  // From the server: a cached answer could say the membership is gone while it is still there.
   try {
-    if ((await s.store.get(paths.member(uid))) !== null) return false;
+    if ((await s.store.get(paths.member(uid), SERVER)) !== null) return false;
   } catch {
     return false;
   }
   try {
     // An admin counts as a member without a members document, so an admin runs every step.
-    if ((await s.store.get(paths.admin(uid))) !== null) return false;
-  } catch {
-    // refused: not an admin
+    if ((await s.store.get(paths.admin(uid), SERVER)) !== null) return false;
+  } catch (e) {
+    // refused: not an admin. Unreachable: run every step, and the first read stops the run.
+    if (hasCode(e, 'unavailable')) return false;
   }
   return true;
 }
@@ -356,6 +394,7 @@ async function run(s: DeleteServices, onProgress?: (p: DeleteProgress) => void):
   const failAt = (i: number, e: unknown): DeleteOutcome => {
     const out: DeleteOutcome = { ok: false, failedAt: DELETE_STEPS[i]!.key, left: DELETE_STEPS.slice(i).map((x) => x.label), error: message(e) };
     if (e instanceof SignInFailed) out.reason = e.reason;
+    else if (hasCode(e, 'unavailable')) out.reason = 'connection';
     return out;
   };
 
@@ -377,12 +416,16 @@ async function run(s: DeleteServices, onProgress?: (p: DeleteProgress) => void):
     setRun({ progress: p });
     onProgress?.(p);
     try {
+      // s44: nothing of this phone's may still wait for the server when the membership or the sign-in
+      // record goes: once either is gone, a queued delete can never land.
+      if (step.key === 'member' || step.key === 'account') nothingPending(s);
       try {
         await runStep(s, uid, step.key);
       } catch (e) {
         if (!(e instanceof ReauthNeeded)) throw e;
         // The steps took longer than Firebase allows: sign in once more, then try the last step again.
         await signInAgain(s, uid, onProgress);
+        nothingPending(s);
         await s.auth.deleteAccount();
       }
     } catch (e) {

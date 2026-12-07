@@ -60,6 +60,7 @@ How to read a row:
 | s39 cleanup (count after a day id) | collection | days | - | - | - | - |
 | s39 cleanup (members with their uid) | collection | members | - | - | - | - |
 | s39 clear closed reports | collection | reports | status == | - | - | - |
+| s44 cleanup (markers of deleted accounts) | collection | left | - | - | - | - |
 
 Notes:
 - `owner == ; id in` needs no composite (Firestore merges equality filters), but s32's brief asks for it to be
@@ -68,3 +69,5 @@ Notes:
   that could return a hidden comment by someone else (the post's author may list them all, for Delete).
 - s39's cleanup counts `meters/{uid}/days` with `startAfter` on the document id (the Store's `after` without
   `orderBy`); Firestore orders by `__name__` on its own, so no index is needed.
+- s44's cleanup lists the whole `left` collection (admin only, one small document per deleted account) and
+  deletes `meters/{uid}/days/{day}` for each past marker: plain gets and deletes, no index.

@@ -4,7 +4,14 @@ import { createLocalStore } from '../data/core/localStore';
 import { paths } from '../data/core/paths';
 import type { Store } from '../data/core/store';
 import type { PlantEntry, PlantRequest, Space, Stats } from '../domain/types';
-import { addEntry, adoptCatalogPlant, archiveEntry, createSpace, moveToHave, removeEntry, removeEntryPhoto, shippedRequestFor, updateEntry, writeStats } from './actions';
+import { clearRequest } from '../admin/actions';
+import { registerExtra } from '../catalog/core';
+import { withdrawRequest } from '../catalog/ui/RequestsScreen';
+import { fixturePlant } from '../care/fixtures';
+import {
+  addEntry, adoptCatalogPlant, archiveEntry, catalogIdForName, createSpace, customEntriesFor, guideFor, moveToHave, removeEntry, removeEntryPhoto,
+  shippedRequestFor, updateEntry, writeStats,
+} from './actions';
 
 const UID = 'u-garden-1';
 const NOW = new Date(2026, 0, 15, 12).getTime();
@@ -189,5 +196,69 @@ describe('Custom plant to guide (s33, requirements-10 b)', () => {
     const c = await addEntry(svc(store), { catalogId: null, customName: 'Aunt Lila cutting', customGroup: 'succulent', status: 'have', spaceId: 's1' });
     await adoptCatalogPlant(svc(store), c.id, 'tulsi');
     expect(await store.get<PlantEntry>(`${paths.plants(UID)}/${c.id}`)).toMatchObject({ catalogId: 'tulsi', customName: 'Aunt Lila cutting', spaceId: 's1', status: 'have' });
+  });
+});
+
+describe('a custom plant finds its guide by name (s46, requirements-r2-4)', () => {
+  const custom = (name: string, over: Partial<PlantEntry> = {}): PlantEntry =>
+    ({ id: 'c-' + name.length, catalogId: null, customName: name, customGroup: 'flowering', status: 'have', spaceId: 's1', waterAdjDays: 0, createdAt: NOW, updatedAt: NOW, ...over }) as PlantEntry;
+
+  it('matches English, Hindi, Hinglish, botanical and alias names, case, spaces and spellings folded', () => {
+    for (const n of ['Rangoon creeper', 'rangoon  CREEPER', 'Rangooncreeper', 'Madhumalti', 'madhu malti', 'Combretum indicum', 'मधुमालती', 'Madhumalti (Rangoon creeper)']) {
+      expect(catalogIdForName(n), n).toBe('madhumalti');
+    }
+    expect(catalogIdForName('Tulsi')).toBe('tulsi');
+    expect(catalogIdForName('Aunt Lila cutting')).toBeNull();
+    expect(catalogIdForName('')).toBeNull();
+    // A name two plants share gets no guess.
+    expect(catalogIdForName('Begonia')).toBeNull();
+  });
+
+  it('a made-up plant finds its guide once the admin adds a plant with that name (extras included)', () => {
+    const entry = custom('Zorblax moonvine');
+    expect(guideFor(entry)).toBeNull();
+    expect(shippedRequestFor(entry, [])).toBeNull();
+    registerExtra([fixturePlant({ id: 'zorblax-moonvine', english: 'Zorblax moonvine', hinglish: ['zorblax'], aliases: [], botanical: 'Zorblaxia lunaris' })]);
+    expect(guideFor(entry)).toEqual({ catalogId: 'zorblax-moonvine', via: 'name' });
+    expect(shippedRequestFor(entry, [])?.catalogId).toBe('zorblax-moonvine');
+  });
+
+  it('"Rangoon creeper" keeps its way to the guide after the admin clears the request and after the person removes it', async () => {
+    const store = mem();
+    const entry = await addEntry(svc(store), { catalogId: null, customName: 'Rangoon creeper', customGroup: 'flowering', status: 'have', spaceId: 's1' });
+    const req: PlantRequest = { id: 'r-rc', by: UID, name: 'Rangoon creeper', status: 'added', catalogId: 'madhumalti', createdAt: NOW, updatedAt: NOW };
+    await store.put(paths.plantRequests, req);
+    const mine = () => store.list<PlantRequest>(paths.plantRequests, { where: [['by', '==', UID]] });
+
+    expect(shippedRequestFor(entry, await mine())?.id).toBe('r-rc');
+    expect(guideFor(entry, await mine())).toEqual({ catalogId: 'madhumalti', via: 'request' });
+
+    await clearRequest({ store, clock: { now: () => NOW } }, req);
+    expect(await mine()).toHaveLength(0);
+    expect(shippedRequestFor(entry, await mine())?.catalogId).toBe('madhumalti');
+    expect(guideFor(entry, await mine())).toEqual({ catalogId: 'madhumalti', via: 'name' });
+
+    await store.put(paths.plantRequests, req);
+    await withdrawRequest({ store, photos: { remove: async () => undefined } }, req);
+    expect(await mine()).toHaveLength(0);
+    expect(shippedRequestFor(entry, await mine())?.catalogId).toBe('madhumalti');
+
+    // Use it: the entry takes the guide and keeps its name and space.
+    await adoptCatalogPlant(svc(store), entry.id, guideFor(entry)!.catalogId);
+    const saved = (await store.get<PlantEntry>(`${paths.plants(UID)}/${entry.id}`))!;
+    expect(saved).toMatchObject({ catalogId: 'madhumalti', customName: 'Rangoon creeper', spaceId: 's1' });
+    expect(guideFor(saved)).toBeNull();
+  });
+
+  it('the person\'s own shipped request still wins when its name is not a catalogue name', () => {
+    const entry = custom('Aunt Lila cutting');
+    const req: PlantRequest = { id: 'r1', by: UID, name: 'aunt lila cutting', status: 'added', catalogId: 'tulsi', createdAt: NOW, updatedAt: NOW };
+    expect(guideFor(entry, [req])).toEqual({ catalogId: 'tulsi', via: 'request' });
+    expect(guideFor(entry, [{ ...req, status: 'accepted' }])).toBeNull();
+  });
+
+  it('customEntriesFor lists the custom have and planned entries a catalogue page can switch', () => {
+    const rows = [custom('Rangoon creeper'), custom('rangoon creeper', { id: 'c-gone', status: 'gone' }), custom('Madhumalti', { id: 'c-plan', status: 'planned' }), custom('Tulsi', { id: 'c-tulsi' }), { ...custom('x'), id: 'k1', catalogId: 'madhumalti' } as PlantEntry];
+    expect(customEntriesFor('madhumalti', rows).map((e) => e.id)).toEqual([rows[0]!.id, 'c-plan']);
   });
 });

@@ -1,7 +1,9 @@
 // One plant at `/plants/:catalogId` (R-1, R-4, R-9, R-11): picture, the four names, quick facts and the guide
 // slot, with Add to my garden and Plan to buy in a bar fixed above the tab bar, so they are in reach while the
 // guide scrolls. Plan to buy asks which space the plant would go to. Once the plant is in the garden or
-// planned, the bar says so and offers Open it, so a second tap cannot add a duplicate.
+// planned, the bar says so and offers Open it where the add button was, so a double tap cannot add a
+// duplicate; above it sit Add another and Plan another (s46), for a second pot or a second spot, each asking
+// the space and resting for a second after an add. A custom plant of the same name is offered this guide first.
 // A stub (names only) says its guide is coming and still adds.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -9,8 +11,8 @@ import { track } from '../../analytics/core';
 import { Slot } from '../../app/slots';
 import { paths } from '../../data/core/paths';
 import { useCol, useServices } from '../../data/core/services';
-import type { PlantEntry, Space, Zone } from '../../domain/types';
-import { addEntry } from '../../garden/actions';
+import type { PlantEntry, PlantRequest, Space, Zone } from '../../domain/types';
+import { addEntry, adoptCatalogPlant, customEntriesFor } from '../../garden/actions';
 import { Button, Card, EmptyState, Field, Form, Screen, Select, Sheet, TopBar, useToast } from '../../ui';
 import { getPlant, isStub, seasonFor } from '../core';
 import { PlantPicture } from './PlantPicture';
@@ -33,42 +35,62 @@ function Fact({ label, value }: { label: string; value: string }) {
   );
 }
 
-/** "Where would it go?": the person's spaces and Not sure yet, then the save. */
-function PlanSheet({ open, busy, onClose, onSave }: { open: boolean; busy: boolean; onClose: () => void; onSave: (spaceId: string | null) => void }) {
+/** The space form inside both sheets: the person's spaces and Not sure yet, then the save. */
+function SpaceForm({ have, busy, onSave }: { have: boolean; busy: boolean; onSave: (spaceId: string | null) => void }) {
   const { uid } = useServices();
   const { rows } = useCol<Space>(uid ? paths.spaces(uid) : null);
   const spaces = useMemo(() => [...rows].sort((a, b) => a.createdAt - b.createdAt || a.name.localeCompare(b.name)), [rows]);
+  // A fresh form each time a sheet opens (the sheet renders nothing while closed), so it starts at Not sure yet.
   const [choice, setChoice] = useState(NOT_SURE);
 
-  useEffect(() => {
-    if (open) setChoice(NOT_SURE);
-  }, [open]);
-
   return (
-    <Sheet open={open} onClose={onClose} title="Where would it go?" testId="sheet-plan">
-      <Form onSubmit={() => onSave(choice === NOT_SURE ? null : choice)} aria-label="Plan to buy">
-        <Field
-          label="Space"
-          hint={
-            spaces.length
-              ? 'Pick the spot you have in mind. My garden then shows if its light suits this plant.'
-              : 'No spaces yet. Add one in My garden with New space, or save it as Not sure yet for now.'
-          }
-        >
-          <Select
-            value={choice}
-            onChange={(e) => setChoice(e.currentTarget.value)}
-            options={[{ value: NOT_SURE, label: 'Not sure yet' }, ...spaces.map((s) => ({ value: s.id, label: s.name }))]}
-            data-testid="input-space"
-          />
-        </Field>
+    <Form onSubmit={() => onSave(choice === NOT_SURE ? null : choice)} aria-label={have ? 'Add another' : 'Plan to buy'}>
+      <Field
+        label="Space"
+        hint={
+          spaces.length
+            ? have
+              ? 'Pick its spot. Each pot keeps its own space, light check and tasks.'
+              : 'Pick the spot you have in mind. My garden then shows if its light suits this plant.'
+            : 'No spaces yet. Add one in My garden with New space, or save it as Not sure yet for now.'
+        }
+      >
+        <Select
+          value={choice}
+          onChange={(e) => setChoice(e.currentTarget.value)}
+          options={[{ value: NOT_SURE, label: 'Not sure yet' }, ...spaces.map((s) => ({ value: s.id, label: s.name }))]}
+          data-testid="input-space"
+        />
+      </Field>
+      {have ? (
+        <Button type="submit" variant="main" block busy={busy} data-testid="act-save-add">
+          Add to my garden
+        </Button>
+      ) : (
         <Button type="submit" variant="main" block busy={busy} data-testid="act-save-plan">
           Add to my plan
         </Button>
-      </Form>
-    </Sheet>
+      )}
+    </Form>
   );
 }
+
+/** "Where would it go?" for Plan to buy and Plan another; "Where does the new one live?" for Add another. */
+function SpaceSheet({ status, busy, onClose, onSave }: { status: 'have' | 'planned' | null; busy: boolean; onClose: () => void; onSave: (spaceId: string | null) => void }) {
+  return (
+    <>
+      <Sheet open={status === 'have'} onClose={onClose} title="Where does the new one live?" testId="sheet-add">
+        <SpaceForm have busy={busy} onSave={onSave} />
+      </Sheet>
+      <Sheet open={status === 'planned'} onClose={onClose} title="Where would it go?" testId="sheet-plan">
+        <SpaceForm have={false} busy={busy} onSave={onSave} />
+      </Sheet>
+    </>
+  );
+}
+
+/** After an add or a switch, Add another and Plan another ignore taps this long, so a double tap adds one. */
+const REST_MS = 1000;
 
 export function PlantPage() {
   const { catalogId = '' } = useParams();
@@ -82,17 +104,36 @@ export function PlantPage() {
   const plant = getPlant(catalogId);
   const [busy, setBusy] = useState<'have' | 'planned' | null>(null);
   const [added, setAdded] = useState<PlantEntry | null>(null);
-  const [planning, setPlanning] = useState(false);
+  // The space sheet: Plan to buy and Plan another ('planned'), Add another ('have').
+  const [sheet, setSheet] = useState<'have' | 'planned' | null>(null);
+  const [switching, setSwitching] = useState(false);
+  const [resting, setResting] = useState(false);
   const openedFired = useRef(false);
   const adding = useRef(false);
+  const restTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (restTimer.current) clearTimeout(restTimer.current);
+  }, []);
 
   // This plant already in the garden or planned (from this page, an earlier visit or another phone).
   const q = useMemo(() => ({ where: [['catalogId', '==', catalogId] as [string, '==', unknown]] }), [catalogId]);
   const { rows: mine } = useCol<PlantEntry>(uid && plant ? paths.plants(uid) : null, q);
-  const current = useMemo(() => {
-    const live = mine.filter((e) => e.status === 'have' || e.status === 'planned');
-    return live.find((e) => e.status === 'have') ?? live[0] ?? added;
-  }, [mine, added]);
+  // Open it goes to the oldest pot; with more than one the state line counts them.
+  const live = useMemo(() => mine.filter((e) => e.status === 'have' || e.status === 'planned').sort((a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id)), [mine]);
+  const current = live.find((e) => e.status === 'have') ?? live[0] ?? added;
+  const count = current ? Math.max(1, live.filter((e) => e.status === current.status).length) : 0;
+
+  // The person's own custom plants with this plant's name: offered this guide before Add another.
+  const customQ = useMemo(() => ({ where: [['catalogId', '==', null] as [string, '==', unknown]] }), []);
+  const { rows: customs } = useCol<PlantEntry>(uid && plant && !isStub(plant) ? paths.plants(uid) : null, customQ);
+  // The person's own requests count too ("Aunt Lila's cutting" shipped as this plant); read only while a custom plant exists.
+  const reqQ = useMemo(() => (uid ? { where: [['by', '==', uid] as [string, '==', unknown]] } : undefined), [uid]);
+  const { rows: requests } = useCol<PlantRequest>(uid && customs.length ? paths.plantRequests : null, reqQ);
+  const switchable = useMemo(
+    () => (plant && !isStub(plant) ? customEntriesFor(plant.id, customs, requests).sort((a, b) => a.createdAt - b.createdAt)[0] ?? null : null),
+    [customs, requests, plant],
+  );
 
   useEffect(() => {
     if (from === 'photo') {
@@ -138,17 +179,27 @@ export function PlantPage() {
   const zone = profile?.city?.zone ?? DEFAULT_ZONE;
   const season = seasonFor(zone, clock.now());
 
-  const add = async (status: 'have' | 'planned', spaceId: string | null) => {
-    // A ref as well as state: two taps in one frame both see busy as null.
-    if (adding.current || current) return;
+  const rest = () => {
+    setResting(true);
+    if (restTimer.current) clearTimeout(restTimer.current);
+    restTimer.current = setTimeout(() => setResting(false), REST_MS);
+  };
+
+  /** One add. `another` is Add another or Plan another: the person already has this plant and wants a second. */
+  const add = async (status: 'have' | 'planned', spaceId: string | null, another = false) => {
+    // A ref as well as state: two taps in one frame both see busy as null. The first add stops once the
+    // plant is here; a second pot goes through Add another or Plan another.
+    if (adding.current || (!another && current)) return;
     adding.current = true;
     setBusy(status);
     try {
       const entry = await addEntry(services, { catalogId: plant.id, status, spaceId });
       track('plant_added', { source: from ?? 'browse', status, ms_since_plants: msSincePlants(clock.now()) });
-      setAdded(entry);
-      setPlanning(false);
-      toast.show(status === 'have' ? 'Added to your garden. Its care shows on Today.' : 'On your list to buy.');
+      setAdded((prev) => (prev?.status === 'have' ? prev : entry));
+      setSheet(null);
+      rest();
+      if (another) toast.show(status === 'have' ? 'Another one added. Its care shows on Today too.' : 'Another one on your list to buy.');
+      else toast.show(status === 'have' ? 'Added to your garden. Its care shows on Today.' : 'On your list to buy.');
     } catch (e) {
       toast.show(e instanceof Error ? e.message : 'Could not add it. Try again.', { tone: 'error' });
     } finally {
@@ -157,10 +208,30 @@ export function PlantPage() {
     }
   };
 
+  /** The custom plant of the same name takes this guide. Its name, space, photo and log stay. */
+  const switchToGuide = async (entry: PlantEntry) => {
+    if (adding.current) return;
+    adding.current = true;
+    setSwitching(true);
+    try {
+      await adoptCatalogPlant(services, entry.id, plant.id);
+      rest();
+      toast.show(`Done. ${entry.nickname || entry.customName} now follows this guide.`);
+    } catch {
+      toast.show('That did not save. Try again.', { tone: 'error' });
+    } finally {
+      adding.current = false;
+      setSwitching(false);
+    }
+  };
+
+  const has = !!current || !!switchable;
+  const moreOff = busy !== null || switching || resting;
+
   return (
     <Screen name="plant">
       <TopBar title={plant.english} back={back} />
-      <div className="ui-body cat-page cat-page--bar">
+      <div className={`ui-body cat-page cat-page--bar${has ? ' cat-page--bar2' : ''}`}>
         <PlantPicture id={plant.id} alt={plant.english} />
         <Card className="cat-names" data-testid="plant-names">
           <h2 className="cat-names__en">{plant.english}</h2>
@@ -193,30 +264,55 @@ export function PlantPage() {
         )}
       </div>
 
-      {/* Fixed above the tab bar (and the home indicator), so the main action never sits two screens down. */}
-      <div className="cat-bar ui-col-fixed" data-testid="plant-actions">
-        {current ? (
+      {/* Fixed above the tab bar (and the home indicator), so the main action never sits two screens down.
+          With the plant already here the bar has two rows: Add another and Plan another on top, and below,
+          where Add to my garden was, the state with Open it (or the custom plant's switch to this guide). */}
+      <div className={`cat-bar ui-col-fixed${has ? ' cat-bar--two' : ''}`} data-testid="plant-actions">
+        {has ? (
           <>
-            <p className="cat-bar__state" data-testid="plant-added" data-status={current.status}>
-              {current.status === 'have' ? 'In your garden.' : 'Planned.'}
-            </p>
-            <Link className="ui-btn ui-btn--main cat-bar__open" to={demoPath(`/garden/plant/${current.id}`, demo)} data-testid="act-open-entry">
-              Open it
-            </Link>
+            <div className="cat-bar__row">
+              <Button className="cat-bar__more" busy={busy === 'have'} disabled={moreOff} onClick={() => setSheet('have')} data-testid="act-add-another">
+                Add another
+              </Button>
+              <Button className="cat-bar__more" busy={busy === 'planned'} disabled={moreOff} onClick={() => setSheet('planned')} data-testid="act-plan-another">
+                Plan another
+              </Button>
+            </div>
+            <div className="cat-bar__row">
+              {switchable ? (
+                <>
+                  <p className="cat-bar__state cat-bar__state--small" data-testid="plant-custom-match" data-entry={switchable.id}>
+                    Your {switchable.nickname || switchable.customName} is on general care.
+                  </p>
+                  <Button variant="main" className="cat-bar__open" busy={switching} disabled={busy !== null} onClick={() => void switchToGuide(switchable)} data-testid="act-switch-custom">
+                    Use this guide
+                  </Button>
+                </>
+              ) : current ? (
+                <>
+                  <p className="cat-bar__state" data-testid="plant-added" data-status={current.status}>
+                    {current.status === 'have' ? (count > 1 ? `${count} in your garden.` : 'In your garden.') : count > 1 ? `${count} planned.` : 'Planned.'}
+                  </p>
+                  <Link className="ui-btn ui-btn--main cat-bar__open" to={demoPath(`/garden/plant/${current.id}`, demo)} data-testid="act-open-entry">
+                    Open it
+                  </Link>
+                </>
+              ) : null}
+            </div>
           </>
         ) : (
           <>
             <Button variant="main" className="cat-bar__main" busy={busy === 'have'} disabled={busy !== null} onClick={() => void add('have', null)} data-testid="act-add-garden">
               Add to my garden
             </Button>
-            <Button className="cat-bar__plan" busy={busy === 'planned'} disabled={busy !== null} onClick={() => setPlanning(true)} data-testid="act-plan-plant">
+            <Button className="cat-bar__plan" busy={busy === 'planned'} disabled={busy !== null} onClick={() => setSheet('planned')} data-testid="act-plan-plant">
               Plan to buy
             </Button>
           </>
         )}
       </div>
 
-      <PlanSheet open={planning && !current} busy={busy === 'planned'} onClose={() => setPlanning(false)} onSave={(spaceId) => void add('planned', spaceId)} />
+      <SpaceSheet status={sheet} busy={busy !== null} onClose={() => setSheet(null)} onSave={(spaceId) => void add(sheet ?? 'planned', spaceId, has)} />
     </Screen>
   );
 }

@@ -7,7 +7,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { hasSlot, Slot } from '../app/slots';
 import { carePlantFor, isGeneral } from '../care/engine';
 import { paths } from '../data/core/paths';
-import { oldPhotoGone, replacePhoto } from '../data/core/photos';
+import { replacePhoto } from '../data/core/photos';
 import { useCol, useDoc, useServices } from '../data/core/services';
 import { APP_NAME } from '../config/app';
 import type { PlantEntry, PlantRequest, Space } from '../domain/types';
@@ -30,7 +30,7 @@ import {
   useToast,
 } from '../ui';
 import { savedText } from '../ui/format';
-import { adoptCatalogPlant, archiveEntry, GONE_REASONS, moveToHave, removeEntry, removeEntryPhoto, shippedRequestFor, updateEntry } from './actions';
+import { adoptCatalogPlant, archiveEntry, GONE_REASONS, guideFor, moveToHave, removeEntry, removeEntryPhoto, updateEntry } from './actions';
 import { BOUGHT_TOAST, demoPath, GONE_KIND, namesOf } from './shared';
 import { checkEdit, editFormOf, type EditErrors, type EditFields, type EditForm } from './text';
 import './garden.css';
@@ -224,7 +224,7 @@ export function PlantScreen() {
     }
   };
 
-  const shipped = shippedRequestFor(entry, requests);
+  const shipped = guideFor(entry, requests);
 
   const remove = async () => {
     setConfirm(null);
@@ -257,14 +257,15 @@ export function PlantScreen() {
     if (busy) return;
     setBusy(true);
     try {
-      // s36: replace keeps the old photo until the new one is on the server, and at 60 photos frees
-      // the old slot first. Photos with no connection are refused before anything changes.
-      const saved = await replacePhoto(photos, entry.photoId, { file, kind: 'plant', visibility: 'private' });
-      await updateEntry(services, entry.id, { photoId: saved.photoId, thumb: saved.thumb });
+      // s36, s45: replace keeps the old photo until the new one is on the server, and the entry is
+      // re-pointed before the old photo is removed. At 60 photos the entry lets go of the old photo
+      // before its slot is freed, so it never names a slot another photo can take. Photos with no
+      // connection are refused before anything changes.
+      const repoint = (saved: { photoId: string; thumb: string } | null) =>
+        updateEntry(services, entry.id, saved ? { photoId: saved.photoId, thumb: saved.thumb } : { photoId: undefined, thumb: undefined });
+      await replacePhoto(photos, entry.photoId, { file, kind: 'plant', visibility: 'private' }, repoint);
       toast.show('Photo saved.');
     } catch (e) {
-      // The old photo went to free its slot and the new one did not save: stop pointing at it.
-      if (oldPhotoGone(e)) await updateEntry(services, entry.id, { photoId: undefined, thumb: undefined }).catch(() => undefined);
       toast.show(photoErrorText(e), { tone: 'error' });
     } finally {
       setBusy(false);

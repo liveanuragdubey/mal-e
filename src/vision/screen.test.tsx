@@ -202,15 +202,40 @@ describe('Remove a saved photo check (s42, requirements-5)', () => {
     expect(await held()).toBe(3);
   });
 
-  it('when the photo cannot be removed (no connection) the check stays and the screen says so', async () => {
+  // s45 (data-r2-2) changed the order: the record goes first, then its photo. The s42 test "when the
+  // photo cannot be removed the check stays" is replaced by the two tests below.
+  it('when the record cannot be removed (no connection) the check and its photo stay, and the screen says so', async () => {
+    const { core, rec, held } = await withRealPhotos(0);
+    const healthPath = paths.health(UID);
+    const store = {
+      ...core.store,
+      remove: (path: string, o?: { confirm?: 'server' }) =>
+        path.startsWith(healthPath) ? Promise.reject(new StoreError('unavailable')) : core.store.remove(path, o),
+    };
+    const failing = { ...core, store } as CoreServices;
+    render(<PhotoRoutes core={failing} path={`/photo?record=${rec.id}`} />);
+    fireEvent.click(await screen.findByTestId('act-remove-check'));
+    fireEvent.click(within(await screen.findByTestId('confirm-dialog')).getByTestId('act-confirm'));
+    expect(text(await screen.findByTestId('vision-remove-error'))).toContain('could not be removed');
+    expect(await core.store.get(`${healthPath}/${rec.id}`)).toMatchObject({ photoId: rec.photoId });
+    expect(await core.store.get(paths.photo(rec.photoId!))).toMatchObject({ kind: 'problem' });
+    expect(await held()).toBe(1);
+    // A later photo takes another slot, so the record still names its own problem photo.
+    const next = await core.photos.save(image(), 'plant', 'private');
+    expect(next.photoId).not.toBe(rec.photoId);
+    expect(await core.store.get(paths.photo(rec.photoId!))).toMatchObject({ kind: 'problem' });
+  });
+
+  it('when the photo removal fails after the record went, the check is gone and the photo waits in its slot with nothing naming it', async () => {
     const { core, rec, held } = await withRealPhotos(0);
     const failing = { ...core, photos: { ...core.photos, remove: async () => Promise.reject(new StoreError('unavailable')) } } as CoreServices;
     render(<PhotoRoutes core={failing} path={`/photo?record=${rec.id}`} />);
     fireEvent.click(await screen.findByTestId('act-remove-check'));
     fireEvent.click(within(await screen.findByTestId('confirm-dialog')).getByTestId('act-confirm'));
-    expect(text(await screen.findByTestId('vision-remove-error'))).toContain('could not be removed');
-    expect(await core.store.get(`${paths.health(UID)}/${rec.id}`)).not.toBeNull();
+    expect(await screen.findByText('Photo check removed.')).toBeTruthy();
+    expect(await core.store.get(`${paths.health(UID)}/${rec.id}`)).toBeNull();
     expect(await held()).toBe(1);
+    expect(await core.store.list(paths.health(UID), { where: [['photoId', '==', rec.photoId]] })).toEqual([]);
   });
 
   it('a saved identify answer (no photo) can be removed too, and leaves Last results', async () => {

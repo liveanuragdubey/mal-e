@@ -5,7 +5,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { getPlant, isStub, registerExtra, type CatalogPlant } from '../catalog/core';
 import { paths } from '../data/core/paths';
 import type { CareEvent, PlantEntry, Space } from '../domain/types';
-import { logTask, skipWet } from './actions';
+import { deleteEvent, logTask, skipWet } from './actions';
 import { expectation, readAdj, seasonAdj, waterCheck, waterGapDays } from './engine';
 import { DAY, at, ev, fixtureEntry, fixturePlant } from './fixtures';
 import { PlantLog } from './PlantSlots';
@@ -328,5 +328,95 @@ describe('the Light check card (wave 11, s22)', () => {
     expect(warnings).toHaveLength(1);
     expect(warnings[0]!.textContent).toMatch(/^Test marigold is short of sun: /);
     expect(screen.getByTestId('today-fit').textContent).toMatch(/Light check/);
+  });
+});
+
+describe('deleting a skip or a late watering from the log (s46, requirements-r2-2)', () => {
+  const watered = at(2026, 1, 10);
+  const now = watered + 4 * DAY; // 3-day plant, a day overdue, in winter
+
+  it('after skipWet and deleting that event from the log, seasonAdj is back to its value before the skip', async () => {
+    const core = await makeServices(now);
+    const s = { ...core, uid: UID };
+    const { writeAdj } = await import('./engine');
+    const start = fixtureEntry({ id: 'p1', waterAdjDays: writeAdj({ summer: 1, monsoon: 2, autumn: 0, winter: 0 }) });
+    await core.store.put(paths.plants(UID), start);
+    await core.store.put(paths.events(UID), ev('p1', 'water', watered));
+    const gapBefore = waterGapDays(start, plant, 'north-plains', now);
+
+    const skip = await skipWet(s, start, 'north-plains');
+    expect((skip as CareEvent & { adj?: number }).adj).toBe(1);
+    const stored = await core.store.get<CareEvent & { adj?: number }>(`${paths.events(UID)}/${skip.id}`);
+    expect(stored?.adj).toBe(1);
+    expect(seasonAdj((await core.store.get<PlantEntry>(entryPath('p1')))!.waterAdjDays, 'winter')).toBe(1);
+
+    render(
+      <Wrap core={core}>
+        <PlantLog entryId="p1" />
+      </Wrap>,
+    );
+    await waitFor(() => expect(screen.getAllByTestId('log-item')).toHaveLength(2));
+    expect(screen.getAllByTestId('log-item')[0]!.textContent).toMatch(/Soil still wet, skipped/);
+    fireEvent.click(screen.getByTestId('act-delete-log'));
+    expect((await screen.findByTestId('confirm-dialog')).textContent).toMatch(/watering gap goes back to what it was/);
+    fireEvent.click(await screen.findByTestId('act-confirm'));
+    await waitFor(() => expect(screen.getAllByTestId('log-item')).toHaveLength(1));
+    await waitFor(async () => expect(seasonAdj((await core.store.get<PlantEntry>(entryPath('p1')))!.waterAdjDays, 'winter')).toBe(0));
+    const after = (await core.store.get<PlantEntry>(entryPath('p1')))!;
+    expect(readAdj(after.waterAdjDays)).toEqual(readAdj(start.waterAdjDays)); // other seasons untouched
+    expect(waterGapDays(after, plant, 'north-plains', now)).toBe(gapBefore);
+  });
+
+  it('a skip the cap held records 0, and deleting it leaves the cap where it is', async () => {
+    const core = await makeServices(now);
+    const s = { ...core, uid: UID };
+    const { writeAdj } = await import('./engine');
+    const start = fixtureEntry({ id: 'p1', waterAdjDays: writeAdj({ summer: 0, monsoon: 0, autumn: 0, winter: 2 }) });
+    await core.store.put(paths.plants(UID), start);
+    const skip = await skipWet(s, start, 'north-plains');
+    expect((skip as CareEvent & { adj?: number }).adj).toBe(0);
+    await deleteEvent(s, { id: skip.id }, 'north-plains');
+    expect(await core.store.get(`${paths.events(UID)}/${skip.id}`)).toBeNull();
+    expect(seasonAdj((await core.store.get<PlantEntry>(entryPath('p1')))!.waterAdjDays, 'winter')).toBe(2);
+  });
+
+  it('deleting an overdue "Dry, watered" that lowered the gap restores it; an on-time one changes nothing', async () => {
+    const core = await makeServices(now);
+    const s = { ...core, uid: UID };
+    const { writeAdj } = await import('./engine');
+    const start = fixtureEntry({ id: 'p2', waterAdjDays: writeAdj({ summer: 0, monsoon: 0, autumn: 0, winter: 2 }) });
+    await core.store.put(paths.plants(UID), start);
+    const late = await logTask(s, 'p2', 'water', { entry: start, overdueDays: 1, zone: 'north-plains' });
+    expect((late as CareEvent & { adj?: number }).adj).toBe(-1);
+    expect(seasonAdj((await core.store.get<PlantEntry>(entryPath('p2')))!.waterAdjDays, 'winter')).toBe(1);
+    await deleteEvent(s, late, 'north-plains');
+    expect(seasonAdj((await core.store.get<PlantEntry>(entryPath('p2')))!.waterAdjDays, 'winter')).toBe(2);
+
+    const onTime = await logTask(s, 'p2', 'water', { entry: (await core.store.get<PlantEntry>(entryPath('p2')))!, overdueDays: 0, zone: 'north-plains' });
+    expect((onTime as CareEvent & { adj?: number }).adj).toBeUndefined();
+    await deleteEvent(s, onTime, 'north-plains');
+    expect(seasonAdj((await core.store.get<PlantEntry>(entryPath('p2')))!.waterAdjDays, 'winter')).toBe(2);
+  });
+
+  it('an overdue "Dry, watered" at zero records 0 and deleting it leaves zero', async () => {
+    const core = await makeServices(now);
+    const s = { ...core, uid: UID };
+    const start = fixtureEntry({ id: 'p3' });
+    await core.store.put(paths.plants(UID), start);
+    const late = await logTask(s, 'p3', 'water', { entry: start, overdueDays: 2, zone: 'north-plains' });
+    expect((late as CareEvent & { adj?: number }).adj).toBe(0);
+    await deleteEvent(s, late, 'north-plains');
+    expect(seasonAdj((await core.store.get<PlantEntry>(entryPath('p3')))!.waterAdjDays, 'winter')).toBe(0);
+  });
+
+  it('a skip deleted after another phone already lowered the gap never takes it below zero', async () => {
+    const core = await makeServices(now);
+    const s = { ...core, uid: UID };
+    const start = fixtureEntry({ id: 'p4' });
+    await core.store.put(paths.plants(UID), start);
+    const skip = await skipWet(s, start, 'north-plains');
+    await core.store.patch(entryPath('p4'), { waterAdjDays: 0 });
+    await deleteEvent(s, skip, 'north-plains');
+    expect(seasonAdj((await core.store.get<PlantEntry>(entryPath('p4')))!.waterAdjDays, 'winter')).toBe(0);
   });
 });

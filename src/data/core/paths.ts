@@ -17,6 +17,9 @@ export const paths = {
   // Membership and admin.
   members: 'members',
   member: (uid: string) => `members/${uid}`,
+  // s44: the marker Delete my account leaves for the day's photo count (admin-only read).
+  left: 'left',
+  leaver: (uid: string) => `left/${uid}`,
   invites: 'invites',
   invite: (code: string) => `invites/${code}`,
   admins: 'admins',

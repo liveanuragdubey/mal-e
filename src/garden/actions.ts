@@ -1,6 +1,7 @@
 // Garden writes: add a plant, edit it, move a planned plant home, archive one that died, remove one
 // added by mistake, quick spaces. Every change ends with writeStats, so stats/{uid} holds the current counts.
 // Edits patch only the fields that changed (s33), so a phone with a stale copy never undoes another phone's work.
+import { allPlants, getPlant, isStub, NAMES, normalize, type AnyPlant } from '../catalog/core';
 import { paths } from '../data/core/paths';
 import { hasCode, type Photos, type Store } from '../data/core/store';
 import { dayString } from '../domain/dates';
@@ -126,10 +127,73 @@ export async function removeEntryPhoto(services: GardenServices & { photos: Pick
 /** A name compared with case and spaces ignored. */
 export const sameName = (a: string, b: string) => a.replace(/\s+/g, '').toLowerCase() === b.replace(/\s+/g, '').toLowerCase();
 
-/** The person's own request that shipped for this custom plant (status 'added' with a catalogId), if any. */
+/** A name as the Plants search folds it (case, punctuation, Hinglish spellings), with the spaces taken out. */
+const nameKey = (s: string) => normalize(s).replace(/ /g, '');
+
+/** The names a catalogue plant answers to: the same ones the Plants search indexes. */
+function namesOf(p: AnyPlant): string[] {
+  const out = [p.botanical, p.english, p.hindi, ...p.hinglish, ...p.aliases, p.id.replace(/-/g, ' ')];
+  // "Madhumalti (Rangoon creeper)" also answers to "Madhumalti" and to "Rangoon creeper".
+  const m = p.english.match(/^(.*?)\s*\((.*)\)\s*$/);
+  if (m) out.push(m[1]!, m[2]!);
+  return out;
+}
+
+/**
+ * The catalogue plant with a guide whose name is this one: English, Hindi, Hinglish, botanical or an alias,
+ * folded the way the Plants search folds it, admin extras included. Null when none matches, when the
+ * plant has no guide yet (a stub), or when two plants share the name ("Lily", "Begonia"): a guess there
+ * would hand the wrong care to the plant.
+ */
+export function catalogIdForName(name: string | undefined | null): string | null {
+  const key = name ? nameKey(name) : '';
+  if (!key) return null;
+  const ids = new Set<string>([...NAMES.map((n) => n.id), ...allPlants().map((p) => p.id)]);
+  const found = new Set<string>();
+  for (const id of ids) {
+    const p = getPlant(id);
+    if (!p) continue;
+    if (namesOf(p).some((n) => nameKey(n) === key)) found.add(p.id);
+  }
+  if (found.size !== 1) return null;
+  const [id] = [...found];
+  const p = getPlant(id!);
+  return p && !isStub(p) ? p.id : null;
+}
+
+/**
+ * The catalogue guide a custom plant can switch to: the person's own answered request for it (status
+ * 'added' with a catalogId), or else a catalogue plant with the same name. The name match needs no request
+ * document, so it still works after the admin clears the request or the person removes it.
+ */
+export function guideFor(entry: PlantEntry, requests: PlantRequest[] = []): { catalogId: string; via: 'request' | 'name' } | null {
+  if (entry.catalogId || !entry.customName) return null;
+  const req = requests.find((r) => r.status === 'added' && !!r.catalogId && sameName(r.name, entry.customName!) && !!getPlant(r.catalogId));
+  if (req?.catalogId) return { catalogId: req.catalogId, via: 'request' };
+  const byName = catalogIdForName(entry.customName);
+  return byName ? { catalogId: byName, via: 'name' } : null;
+}
+
+/**
+ * The person's own request that shipped for this custom plant, if any; with no request, a stand-in carrying
+ * the catalogue id of a plant with the same name (see guideFor), so "Use it" shows either way. The stand-in
+ * has an empty id and is never written. New code should call guideFor.
+ */
 export function shippedRequestFor(entry: PlantEntry, requests: PlantRequest[]): PlantRequest | null {
   if (entry.catalogId || !entry.customName) return null;
-  return requests.find((r) => r.status === 'added' && !!r.catalogId && sameName(r.name, entry.customName!)) ?? null;
+  const req = requests.find((r) => r.status === 'added' && !!r.catalogId && sameName(r.name, entry.customName!));
+  if (req) return req;
+  const byName = catalogIdForName(entry.customName);
+  if (!byName) return null;
+  return { id: '', by: '', name: entry.customName, status: 'added', catalogId: byName, createdAt: entry.createdAt, updatedAt: entry.updatedAt };
+}
+
+/**
+ * The person's custom plants (have or planned) that can switch to this catalogue plant's guide: by their
+ * own shipped request for it, or by name (see guideFor).
+ */
+export function customEntriesFor(catalogId: string, entries: PlantEntry[], requests: PlantRequest[] = []): PlantEntry[] {
+  return entries.filter((e) => (e.status === 'have' || e.status === 'planned') && guideFor(e, requests)?.catalogId === catalogId);
 }
 
 /** "Use it": the custom plant takes the catalogue guide. Name, space, photo and log stay as they are. */

@@ -9,6 +9,7 @@ import { AUTH_EMAIL } from '../config/app';
 import { paths } from '../data/core/paths';
 import { useDoc, useServices, type Services } from '../data/core/services';
 import {
+  CONNECTION_TEXT,
   deleteEverything,
   deleteRunState,
   FINISH_TITLE,
@@ -74,7 +75,9 @@ export function FinishDeleteStep({ services }: { services: Services }) {
           <p className="onb-error" role="alert" data-testid="finish-failed">
             {failed.reason === 'other-account'
               ? 'That was a different account. Sign in with the account you are deleting.'
-              : 'That did not finish. Check the connection and try again.'}
+              : failed.reason === 'connection'
+                ? CONNECTION_TEXT
+                : 'That did not finish. Check the connection and try again.'}
           </p>
         ) : null}
         <Button variant="main" block busy={run.running} disabled={run.running} onClick={finish} data-testid="act-finish-delete">

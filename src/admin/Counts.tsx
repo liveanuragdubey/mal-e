@@ -7,7 +7,7 @@ import { useCol, useDoc, useServices } from '../data/core/services';
 import { epochDay } from '../domain/dates';
 import type { Stats, VisionState } from '../domain/types';
 import { Button, Card, ConfirmDialog, Spinner, formatDay, useToast } from '../ui';
-import { ANSWERED_KEEP_DAYS, clearOldAnswered, clearOldMeters, clearVisionPause, METER_KEEP_DAYS, meterOwners, sumStats } from './actions';
+import { ANSWERED_KEEP_DAYS, clearLeftDays, clearOldAnswered, clearOldMeters, clearVisionPause, METER_KEEP_DAYS, meterOwners, sumStats } from './actions';
 
 const REASON: Record<'credits' | 'key', { what: string; todo: string }> = {
   credits: {
@@ -71,13 +71,15 @@ export function CountsPanel() {
     try {
       const owners = await meterOwners(services);
       const n = await clearOldMeters(services, owners.uids);
+      const gone = await clearLeftDays(services);
       const what = n === 1 ? '1 old day' : `${n} old days`;
       const people = owners.uids.length === 1 ? '1 person' : `${owners.uids.length} people`;
       const gap =
         owners.missing === 0
           ? ''
           : `. ${owners.missing === 1 ? '1 member' : `${owners.missing} members`} joined before the app kept their id, so their counts were not checked`;
-      toast.show(`${n === 0 ? `Nothing older than ${METER_KEEP_DAYS} days` : `Cleared ${what}`} for the group total and ${people}${gap}`);
+      const left = gone === 0 ? '' : `. Cleared the last day's count of ${gone === 1 ? '1 deleted account' : `${gone} deleted accounts`}`;
+      toast.show(`${n === 0 ? `Nothing older than ${METER_KEEP_DAYS} days` : `Cleared ${what}`} for the group total and ${people}${gap}${left}`);
     } catch {
       toast.show('The cleanup stopped part way. Try again.', { tone: 'error' });
     } finally {
@@ -140,7 +142,10 @@ export function CountsPanel() {
       </Card>
       <Card className="adm-card">
         <h2 className="adm-h2">Daily photo counts</h2>
-        <p className="adm-text">The app promises to keep daily photo counts for 60 days. Clear the older ones once a month. This checks every member.</p>
+        <p className="adm-text">
+          The app promises to keep daily photo counts for 60 days. Clear the older ones once a month. This checks every member, and clears the
+          last day's count of anyone who deleted their account.
+        </p>
         {busy === 'meters' ? <Spinner /> : null}
         <Button variant="outline" disabled={busy !== null} onClick={() => void clearMeters()} data-testid="act-clear-counts">
           Clear counts older than 60 days

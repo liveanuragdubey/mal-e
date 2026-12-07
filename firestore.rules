@@ -134,7 +134,8 @@ service cloud.firestore {
         && str(d.plantId, 100)
         && d.kind in ['water', 'skip-wet', 'fertilise', 'prune', 'repot', 'note']
         && d.at is number
-        && optStr(d, 'note', 1000);
+        && optStr(d, 'note', 1000)
+        && optNum(d, 'adj');
     }
     function validObservation(d, id) {
       return idOk(d, id)
@@ -237,12 +238,24 @@ service cloud.firestore {
         && incoming().count == resource.data.count + 1
         && ((uid != '_all' && isOwner(uid) && incoming().count <= PER_USER())
             || (uid == '_all' && incoming().count <= ALL() && userStepped(day)));
-      // Past days only: deleting today's would reset the ceiling. The admin clears any day (60-day cleanup).
-      // Once members/{uid} is gone (Delete my account), the person may delete every own day, today's
-      // too: a non-member can neither create nor step a meter, so no ceiling is reset this way (s39).
+      // Past days only, and only by a member: deleting today's would reset the ceiling, and a person who
+      // left could clear it and rejoin with the invite code (s44 reverses s39's non-member branch). The
+      // admin clears any day: the 60-day cleanup, and the day a person deleted their account (left/{uid}).
       allow delete: if isAdmin()
-        || (uid != '_all' && mine(uid) && int(day) < int(today()))
-        || (uid != '_all' && isOwner(uid) && !isMember());
+        || (uid != '_all' && mine(uid) && int(day) < int(today()));
+    }
+
+    // ---------- the day a person deleted their account (s44) ----------
+    // Delete my account writes { uid, day } while the person is still a member, just before members/{uid}
+    // goes; `day` is today's meter day id. The admin's counts cleanup removes that day's meter and the
+    // marker once the day is past. Create-only: no update, so no one moves a marker to another day.
+    match /left/{uid} {
+      allow get, list, delete: if isAdmin();
+      allow create: if mine(uid)
+        && incoming().keys().hasOnly(['uid', 'day'])
+        && incoming().keys().hasAll(['uid', 'day'])
+        && incoming().uid == uid
+        && incoming().day == today();
     }
 
     // ---------- catalogue requests and reports ----------

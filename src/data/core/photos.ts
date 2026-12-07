@@ -283,6 +283,23 @@ function range(from: number, to: number): number[] {
   return out;
 }
 
+/**
+ * The step that moves a record's pointer (s45), passed as `input.repoint`: `saved` points the record at the new photo, `null`
+ * clears it. `replace` calls it at the one moment that keeps every pointer true: below the cap after
+ * the new photo is on the server and before the old one is removed; at the cap before the old one is
+ * removed (null), and again once the new photo is saved.
+ */
+export type Repoint = (saved: { photoId: string; thumb: string } | null) => Promise<void>;
+
+/**
+ * The input `createPhotos().replace` takes: a PhotoInput that may carry the re-point step. It rides in
+ * the input so `Photos.replace` in the spine keeps its two arguments.
+ */
+export type ReplaceInput = PhotoInput & { repoint?: Repoint };
+
+/** `Photos.replace` as `createPhotos` implements it. */
+export type ReplaceWithRepoint = (oldId: string | null | undefined, input: ReplaceInput) => Promise<{ photoId: string; thumb: string }>;
+
 /** A shrunk photo and its thumbnail, ready to store. */
 type Prepared = { shrunk: Shrunk; thumb: string };
 
@@ -291,7 +308,7 @@ function offline(e: unknown): boolean {
   return hasCode(e, 'unavailable') || (typeof e === 'object' && e !== null && (e as { code?: unknown }).code === 'unavailable');
 }
 
-export function createPhotos(opts: PhotosOptions): Photos & { replace: NonNullable<Photos['replace']> } {
+export function createPhotos(opts: PhotosOptions): Photos & { replace: ReplaceWithRepoint } {
   const { store } = opts;
   const codec = opts.codec ?? browserCodec;
   const urls = new Map<string, string>();
@@ -355,6 +372,20 @@ export function createPhotos(opts: PhotosOptions): Photos & { replace: NonNullab
     if (url?.startsWith('blob:')) URL.revokeObjectURL(url);
   }
 
+  /**
+   * Points the record at a photo that is already on the server. When that write fails the new photo
+   * is removed again (nothing names it), and the error goes on to the caller.
+   */
+  async function pointOrDrop(saved: { photoId: string; thumb: string }, repoint: Repoint): Promise<void> {
+    try {
+      await repoint(saved);
+    } catch (e) {
+      await store.remove(paths.photo(saved.photoId)).catch(() => undefined);
+      forget(saved.photoId);
+      throw e;
+    }
+  }
+
   async function save(file: Blob, kind: Photo['kind'], visibility: Photo['visibility']) {
     const uid = needUid();
     // Counts only: listing the person's photos would download every one of them (up to 60 x 300 KB).
@@ -367,23 +398,32 @@ export function createPhotos(opts: PhotosOptions): Photos & { replace: NonNullab
   return {
     save,
 
-    async replace(oldId, input: PhotoInput) {
-      if (!oldId) return save(input.file, input.kind, input.visibility);
+    async replace(oldId, input: ReplaceInput) {
+      const { repoint } = input;
       const uid = needUid();
+      if (!oldId) {
+        const saved = await save(input.file, input.kind, input.visibility);
+        if (repoint) await pointOrDrop(saved, repoint);
+        return saved;
+      }
       const first = await plan(uid);
       // Read the image before anything is removed, so an unreadable file never costs the old photo.
       const ready = await prepare(input.file);
       if (first.held < LIMITS.photosPerUser) {
-        // Below the cap: the new photo is on the server before the old one goes.
+        // Below the cap: the new photo is on the server, then the record points at it, then the old one goes.
         const saved = await store1(uid, first, ready, input.kind, input.visibility);
+        if (repoint) await pointOrDrop(saved, repoint);
         if (saved.photoId !== oldId) {
-          // A failed removal leaves an orphan photo; the new one is already in place.
+          // Nothing points at the old photo now; a failed removal leaves an orphan and no wrong picture.
           await store.remove(paths.photo(oldId)).catch(() => undefined);
           forget(oldId);
         }
         return saved;
       }
-      // At the cap: free the old slot on the server first, then save into it.
+      // At the cap (s45): the record lets go of the old photo first, so a record never names a slot
+      // that is free or that another photo took. Then the old slot is freed on the server and the new
+      // photo saved into it. If anything after the clear fails, the record stays cleared.
+      if (repoint) await repoint(null);
       try {
         await store.remove(paths.photo(oldId), { confirm: 'server' });
       } catch (e) {
@@ -391,11 +431,20 @@ export function createPhotos(opts: PhotosOptions): Photos & { replace: NonNullab
         throw e;
       }
       forget(oldId);
+      let saved: { photoId: string; thumb: string };
       try {
-        return await store1(uid, await plan(uid), ready, input.kind, input.visibility);
+        saved = await store1(uid, await plan(uid), ready, input.kind, input.visibility);
       } catch (e) {
         throw new PhotoOldGone(e);
       }
+      if (repoint) {
+        try {
+          await pointOrDrop(saved, repoint);
+        } catch (e) {
+          throw new PhotoOldGone(e);
+        }
+      }
+      return saved;
     },
 
     async url(photoId) {
@@ -437,16 +486,36 @@ export function createPhotos(opts: PhotosOptions): Photos & { replace: NonNullab
 }
 
 /**
- * Swaps a photo through `Photos.replace` (s36). Photos without it (test stand-ins) save the new photo
- * and then remove the old one, the order replace uses below the cap.
+ * Swaps a photo through `Photos.replace` (s36) and moves the record's pointer with `repoint` (s45), so
+ * the record never names a photo that is about to go. Photos without `replace` (test stand-ins) save the
+ * new photo, re-point, then remove the old one, the order replace uses below the cap. A `replace` that
+ * ignores `repoint` gets it called once it returns.
  */
 export async function replacePhoto(
   photos: Pick<Photos, 'save' | 'remove' | 'replace'>,
   oldId: string | null | undefined,
   input: PhotoInput,
+  repoint?: Repoint,
 ): Promise<{ photoId: string; thumb: string }> {
-  if (photos.replace) return photos.replace(oldId, input);
+  if (photos.replace) {
+    const replace = photos.replace as ReplaceWithRepoint;
+    if (!repoint) return replace.call(photos, oldId, input);
+    let called = false;
+    const step: Repoint = (saved) => ((called = true), repoint(saved));
+    const withStep: ReplaceInput = { ...input, repoint: step };
+    const saved = await replace.call(photos, oldId, withStep);
+    if (!called) await repoint(saved);
+    return saved;
+  }
   const saved = await photos.save(input.file, input.kind, input.visibility);
+  if (repoint) {
+    try {
+      await repoint(saved);
+    } catch (e) {
+      if (saved.photoId !== oldId) await photos.remove(saved.photoId).catch(() => undefined);
+      throw e;
+    }
+  }
   if (oldId && oldId !== saved.photoId) await photos.remove(oldId).catch(() => undefined);
   return saved;
 }

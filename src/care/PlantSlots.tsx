@@ -5,7 +5,7 @@ import { useCol, useDoc, useServices } from '../data/core/services';
 import type { Query } from '../data/core/store';
 import type { CareEvent, PlantEntry } from '../domain/types';
 import { Button, Card, ConfirmDialog, Field, Form, TextInput, formatDay, useToast } from '../ui';
-import { addNote, deleteEvent } from './actions';
+import { addNote, deleteEvent, type CareEventAdj } from './actions';
 import { carePlantFor, expectation } from './engine';
 import './care.css';
 
@@ -23,7 +23,7 @@ const LABEL: Record<CareEvent['kind'], string> = {
 export function PlantLog({ entryId }: { entryId: string }) {
   const services = useServices();
   const toast = useToast();
-  const { uid } = services;
+  const { uid, profile } = services;
   const q: Query = { where: [['plantId', '==', entryId]], orderBy: ['at', 'desc'], limit: 60 };
   const { rows, loading } = useCol<CareEvent>(uid ? paths.events(uid) : null, q);
   const [text, setText] = useState('');
@@ -50,7 +50,8 @@ export function PlantLog({ entryId }: { entryId: string }) {
     setToDelete(null);
     if (!e) return;
     try {
-      await deleteEvent(services, e);
+      // A skip or a late watering also takes back what it did to this season's gap.
+      await deleteEvent(services, e, profile?.city?.zone ?? DEFAULT_ZONE);
       toast.show('Removed from the log.');
     } catch {
       toast.show('That did not delete. Try again.', { tone: 'error' });
@@ -92,7 +93,13 @@ export function PlantLog({ entryId }: { entryId: string }) {
       <ConfirmDialog
         open={!!toDelete}
         title="Delete this log entry?"
-        body={toDelete ? `${LABEL[toDelete.kind]}, ${formatDay(toDelete.at)}. Today works out the next task from what is left.` : undefined}
+        body={
+          toDelete
+            ? `${LABEL[toDelete.kind]}, ${formatDay(toDelete.at)}. Today works out the next task from what is left${
+                (toDelete as CareEventAdj).adj ? ', and the watering gap goes back to what it was.' : '.'
+              }`
+            : undefined
+        }
         confirmLabel="Delete"
         danger
         onConfirm={() => void remove()}

@@ -116,7 +116,8 @@ async function deleteEverything() {
   await gone(ids(await assertSucceeds(list(db, 'reports', fs.where('by', '==', 'asha')))));
   await gone(ids(await assertSucceeds(list(db, 'photos', fs.where('owner', '==', 'asha')))));
   await gone(['stats/asha', 'users/asha']);
-  // 7. Last: membership.
+  // 7. Last: the marker for today's count (s44), while she is still a member, then the membership.
+  await assertSucceeds(set(db, 'left/asha', { uid: 'asha', day: String(DAY) }));
   await gone(['members/asha']);
 }
 
@@ -145,6 +146,7 @@ describe('Delete my account through the rules', () => {
     expect(await left('plantRequests')).toEqual([]);
     expect(await left('reports')).toEqual([]);
     expect(await left('meters/asha/days')).toEqual([String(DAY)]);
+    expect(await s.peek('left/asha')).toEqual({ uid: 'asha', day: String(DAY) });
   });
 
   it('members/{uid} must go last: without it nothing else can be deleted', async () => {

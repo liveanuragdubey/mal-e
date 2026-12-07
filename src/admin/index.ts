@@ -19,6 +19,7 @@ export {
   sumStats,
   clearVisionPause,
   clearOldMeters,
+  clearLeftDays,
   meterOwners,
   METER_KEEP_DAYS,
   METER_FLOOR_DAY,

@@ -11,7 +11,7 @@ import { signOut } from '../onboarding';
 import { Avatar, Button, Card, Field, Form, Screen, Sheet, TextArea, TextInput, TopBar, useToast } from '../ui';
 import { changeCity, cityChangedText, reportAbout, setUsageCounts } from './actions';
 import { CreditsList } from './Credits';
-import { clearPendingDelete, DELETE_STEPS, deleteEverything, FINISH_TITLE, pendingDeleteFor, shouldFinishNow, type DeleteOutcome } from './deleteAll';
+import { clearPendingDelete, CONNECTION_TEXT, DELETE_STEPS, deleteEverything, FINISH_TITLE, pendingDeleteFor, shouldFinishNow, type DeleteOutcome } from './deleteAll';
 import { buildExport, downloadExport, ExportNeedsConnection } from './export';
 import { APP_VERSION } from './version';
 import './settings.css';
@@ -398,7 +398,7 @@ function DeleteSheet({ open, finish, onClose, onKeep }: { open: boolean; finish:
   }, [finish]); // once per finish mode
 
   const failed = outcome && !outcome.ok ? outcome : null;
-  const nothingDeleted = failed?.reason !== undefined && failed.left.length === DELETE_STEPS.length;
+  const nothingDeleted = failed?.reason === 'sign-in' && failed.left.length === DELETE_STEPS.length;
 
   return (
     <Sheet open={open} onClose={running ? () => undefined : onClose} title={finish ? FINISH_TITLE : 'Delete my account'} testId="delete-sheet">
@@ -451,6 +451,18 @@ function DeleteSheet({ open, finish, onClose, onKeep }: { open: boolean; finish:
             <p className="st-error" role="alert" data-testid="delete-failed">
               The sign-in did not finish, so nothing was deleted. Try again when you are ready.
             </p>
+          ) : failed && failed.reason === 'connection' ? (
+            <div className="st-section" role="alert" data-testid="delete-failed">
+              <p className="st-error" data-testid="delete-offline">
+                {CONNECTION_TEXT}
+              </p>
+              <p className="st-fine">Still left:</p>
+              <ul className="st-steps" data-testid="delete-left">
+                {failed.left.map((l) => (
+                  <li key={l}>{l}</li>
+                ))}
+              </ul>
+            </div>
           ) : failed ? (
             <div className="st-section" role="alert" data-testid="delete-failed">
               <p className="st-error">It stopped part-way. Nothing is lost by trying again; it picks up where it stopped. Still left:</p>

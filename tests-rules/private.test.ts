@@ -88,6 +88,9 @@ describe('users/{uid}, everything under it, and stats/{uid}', () => {
     await assertFails(set(db, 'users/asha/plants/p2', { ...plant('p2'), id: 'p3' }));
     await assertFails(set(db, 'users/asha/plants/p2', { ...plant('p2'), waterAdjDays: 'two' }));
     await assertFails(set(db, 'users/asha/events/e2', { ...careEvent('e2'), kind: 'dance' }));
+    // s46: a skip or a late watering records the change it made to the gap as a number.
+    await assertFails(set(db, 'users/asha/events/e2', { ...careEvent('e2'), kind: 'skip-wet', adj: 'one' }));
+    await assertSucceeds(set(db, 'users/asha/events/e3', { ...careEvent('e3'), kind: 'skip-wet', adj: 1 }));
     await assertFails(set(db, 'users/asha/spaces/s2', { ...space('s2'), name: 'x'.repeat(101) }));
     await assertFails(set(db, 'users/asha/spaces/s2', { ...space('s2'), facing: 'up' }));
     await assertFails(set(db, 'users/asha/observations/o2', { ...observation('o2'), mark: 'dark' }));

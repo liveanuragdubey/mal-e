@@ -25,6 +25,7 @@ import {
   sumStats,
   targetPath,
 } from './index';
+import { clearLeftDays } from './actions';
 
 const ADMIN = 'u-admin-1';
 const MEMBER = 'u-member-2';
@@ -472,6 +473,43 @@ describe('Admin: counts', () => {
     renderAdmin(core, '/admin?tab=counts');
     fireEvent.click(await screen.findByTestId('act-clear-counts'));
     await waitFor(() => expect(document.body.textContent).toContain('1 member joined before the app kept their id, so their counts were not checked'));
+  });
+
+  it('s44: the cleanup deletes the day a person deleted their account, then the marker; a marker for today waits', async () => {
+    const { core, calls } = await make();
+    // u7 deleted their account 3 days ago, u9 today; u8 is a member whose days stay.
+    await core.store.set(paths.leaver('u7'), { uid: 'u7', day: String(TODAY - 3) });
+    await core.store.set(paths.meterDay('u7', TODAY - 3), { count: 5 });
+    await core.store.set(paths.leaver('u9'), { uid: 'u9', day: String(TODAY) });
+    await core.store.set(paths.meterDay('u9', TODAY), { count: 2 });
+    await core.store.set(paths.meterDay('u8', TODAY - 3), { count: 1 });
+    calls.length = 0;
+    expect(await clearLeftDays(core)).toBe(1);
+    expect(calls.filter((c) => c.startsWith('list '))).toEqual([`list ${paths.left}`]);
+    expect(await core.store.get(paths.meterDay('u7', TODAY - 3))).toBeNull();
+    expect(await core.store.get(paths.leaver('u7'))).toBeNull();
+    expect(await core.store.get(paths.meterDay('u9', TODAY))).toEqual({ count: 2 });
+    expect(await core.store.get(paths.leaver('u9'))).toEqual({ uid: 'u9', day: String(TODAY) });
+    expect(await core.store.get(paths.meterDay('u8', TODAY - 3))).toEqual({ count: 1 });
+    expect(await clearLeftDays(core)).toBe(0);
+  });
+
+  it('s44: "Clear counts older than 60 days" also clears past left markers and the toast says how many', async () => {
+    const { core } = await make();
+    await seed(core);
+    for (const u of ['u7', 'u10']) {
+      await core.store.set(paths.leaver(u), { uid: u, day: String(TODAY - 1) });
+      await core.store.set(paths.meterDay(u, TODAY - 1), { count: 3 });
+    }
+    renderAdmin(core, '/admin?tab=counts');
+    const button = await screen.findByTestId('act-clear-counts');
+    expect(document.body.textContent).toContain("clears the last day's count of anyone who deleted their account");
+    fireEvent.click(button);
+    await waitFor(() => expect(document.body.textContent).toContain("Cleared the last day's count of 2 deleted accounts"));
+    for (const u of ['u7', 'u10']) {
+      expect(await core.store.get(paths.meterDay(u, TODAY - 1))).toBeNull();
+      expect(await core.store.get(paths.leaver(u))).toBeNull();
+    }
   });
 
   it('s39: "Clear answered items older than 60 days" removes old decided requests with photos and old closed reports', async () => {

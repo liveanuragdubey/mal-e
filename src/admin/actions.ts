@@ -4,7 +4,7 @@ import { getPlant, isStub, registerExtra, searchPlants, validatePlant, type Cata
 import { paths } from '../data/core/paths';
 import type { Store } from '../data/core/store';
 import { addDays, dayString, epochDay } from '../domain/dates';
-import type { Ms, PlantRequest, Report, Stats, VisionState } from '../domain/types';
+import type { Left, Ms, PlantRequest, Report, Stats, VisionState } from '../domain/types';
 
 export type AdminServices = { store: Store; clock: { now(): Ms } };
 
@@ -255,6 +255,28 @@ export async function clearOldMeters(s: AdminServices, uids: string[]): Promise<
     }
   }
   return removed;
+}
+
+/**
+ * s44: the day a person deleted their account. Delete leaves `left/{uid}` = { uid, day } and keeps that
+ * day's meter, since no one but the admin may delete today's count. For each marker whose day is past
+ * this deletes `meters/{uid}/days/{day}`, then the marker. A marker for today waits for the next
+ * cleanup. Reads come from the server. Returns how many markers it cleared.
+ */
+export async function clearLeftDays(s: AdminServices): Promise<number> {
+  const today = epochDay(s.clock.now());
+  const rows = await s.store.list<Partial<Left>>(paths.left, undefined, { source: 'server' });
+  let cleared = 0;
+  for (const m of rows) {
+    // The rules make uid the document id and day today's meter day id when the marker is written.
+    if (typeof m.uid !== 'string' || !m.uid || m.uid === '_all' || typeof m.day !== 'string') continue;
+    const day = Number(m.day);
+    if (!Number.isInteger(day) || day >= today) continue;
+    await s.store.remove(paths.meterDay(m.uid, day));
+    await s.store.remove(paths.leaver(m.uid));
+    cleared++;
+  }
+  return cleared;
 }
 
 /* ---------- clearing what has been answered (s39) ---------- */

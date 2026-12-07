@@ -80,7 +80,7 @@ const entry = {
   createdAt: at,
   updatedAt: at,
 } satisfies Required<PlantEntry>;
-const event = { id: 'e1', plantId: 'p1', kind: 'skip-wet', at, note: 'soil still wet' } satisfies Required<CareEvent>;
+const event = { id: 'e1', plantId: 'p1', kind: 'skip-wet', at, note: 'soil still wet', adj: 1 } satisfies Required<CareEvent>;
 const obs = { id: 'o1', spaceId: 's1', at, mark: 'bright-shade', photoId: 'u1_2', thumb: 'data:,' } satisfies Required<LightObs>;
 const identify = {
   isPlant: true,
