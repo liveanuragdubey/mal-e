@@ -1,11 +1,21 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ComponentType, ReactNode } from 'react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { DEMO_UID, ensureDemoSeed } from '../data/core/demo';
+import { paths } from '../data/core/paths';
+import { createLocalServices, ServicesProvider } from '../data/core/services';
 import { Screen, TextArea, TextInput, TopBar } from '../ui';
 import { ROUTES, SCREENS, type RouteName } from './routes';
 import { Shell } from './Shell';
 import { __resetSlotsForTest, registerSlot, Slot } from './slots';
+
+// Leave the demo runs for real (session flag and all); only the page load at the end is recorded.
+const leave = vi.hoisted(() => ({ go: vi.fn() }));
+vi.mock('../data/core/demo', async (importOriginal) => {
+  const m = await importOriginal<typeof import('../data/core/demo')>();
+  return { ...m, leaveDemo: () => m.leaveDemo(sessionStorage, leave.go) };
+});
 
 // Built screens need a ServicesProvider; these tests check the shell and its routing only, so each
 // screen in SCREENS is swapped for a stub with the same root test id and a TopBar, which carries the
@@ -117,6 +127,89 @@ describe('tabs and menu (R-36)', () => {
     renderShell('/');
     expect(screen.queryByTestId('demo-label')).toBeNull();
     expect(screen.getByTestId('nav-garden').getAttribute('href')).toBe('/garden');
+  });
+});
+
+describe('the drawer (wave 2 note)', () => {
+  it('makes the page behind it inert while open, and closing it puts focus back on the menu button', async () => {
+    renderShell('/garden', { demo: true });
+    const main = screen.getByTestId('app-main');
+    const opener = screen.getByTestId('menu-open');
+    opener.focus();
+    fireEvent.click(opener);
+    expect(main.hasAttribute('inert')).toBe(true);
+    expect(screen.getByTestId('tabbar').hasAttribute('inert')).toBe(true);
+    expect(screen.getByTestId('demo-label').closest('[inert]')).toBeTruthy();
+    expect(screen.getByTestId('menu').closest('[inert]')).toBeNull();
+    expect(document.activeElement).toBe(screen.getByTestId('menu-close'));
+
+    fireEvent.click(screen.getByTestId('menu-close'));
+    expect(main.hasAttribute('inert')).toBe(false);
+    expect(screen.getByTestId('tabbar').hasAttribute('inert')).toBe(false);
+    await vi.waitFor(() => expect(document.activeElement).toBe(screen.getByTestId('menu-open')));
+  });
+
+  it('Escape and the scrim also close it and return focus, even when the tap did not focus the button', async () => {
+    renderShell('/');
+    fireEvent.click(screen.getByTestId('menu-open'));
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.getByTestId('app-main').hasAttribute('inert')).toBe(false);
+    await vi.waitFor(() => expect(document.activeElement).toBe(screen.getByTestId('menu-open')));
+    (document.activeElement as HTMLElement).blur();
+    fireEvent.click(screen.getByTestId('menu-open'));
+    fireEvent.click(screen.getByTestId('menu-scrim'));
+    await vi.waitFor(() => expect(document.activeElement).toBe(screen.getByTestId('menu-open')));
+  });
+});
+
+describe('a way out of the demo (phone-3)', () => {
+  afterEach(() => {
+    leave.go.mockClear();
+    sessionStorage.clear();
+  });
+
+  it('the Demo data label opens a sheet with Leave the demo; Leave clears the flag and opens /?demo=0', () => {
+    sessionStorage.setItem('mal-e-demo', '1');
+    renderShell('/settings?demo=1', { demo: true });
+    const label = screen.getByTestId('demo-label');
+    expect(label.tagName).toBe('BUTTON');
+    expect(label.textContent).toBe('Demo data');
+    fireEvent.click(label);
+    const sheet = screen.getByTestId('demo-sheet');
+    expect(sheet.textContent).toContain('You are looking at sample data.');
+    expect(screen.getByTestId('act-leave-demo').textContent).toBe('Leave the demo');
+    fireEvent.click(screen.getByTestId('act-leave-demo'));
+    expect(sessionStorage.getItem('mal-e-demo')).toBeNull();
+    expect(leave.go).toHaveBeenCalledWith('/?demo=0');
+  });
+
+  it('Reset demo in the same sheet puts the demo garden back as it started', async () => {
+    const core = createLocalServices({ demo: true });
+    await ensureDemoSeed(core.store as Parameters<typeof ensureDemoSeed>[0], core.clock.now());
+    const plants = await core.store.count(paths.plants(DEMO_UID));
+    await core.store.put(paths.plants(DEMO_UID), { id: 'added-by-visitor', catalogId: 'tulsi', status: 'planned', spaceId: null, waterAdjDays: 0, createdAt: 1, updatedAt: 1 });
+    render(
+      <ServicesProvider core={core}>
+        <MemoryRouter initialEntries={['/garden?demo=1']}>
+          <Shell isAdmin={false} demo screens={STUB_SCREENS} />
+        </MemoryRouter>
+      </ServicesProvider>,
+    );
+    fireEvent.click(await screen.findByTestId('demo-label'));
+    expect(screen.getByTestId('act-leave-demo')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('act-reset-demo-data'));
+    await vi.waitFor(() => expect(screen.queryByTestId('demo-sheet')).toBeNull());
+    expect(await core.store.count(paths.plants(DEMO_UID))).toBe(plants);
+    expect(await core.store.get(`${paths.plants(DEMO_UID)}/added-by-visitor`)).toBeNull();
+    expect(screen.getByTestId('screen-today')).toBeTruthy();
+    expect(leave.go).not.toHaveBeenCalled();
+  });
+
+  it('without a demo store the sheet offers Leave only', () => {
+    renderShell('/', { demo: true });
+    fireEvent.click(screen.getByTestId('demo-label'));
+    expect(screen.getByTestId('act-leave-demo')).toBeTruthy();
+    expect(screen.queryByTestId('act-reset-demo-data')).toBeNull();
   });
 });
 

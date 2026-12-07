@@ -18,7 +18,8 @@ export async function joinWithCode(s: Svc, uid: string, raw: string): Promise<'o
   const code = normalizeCode(raw);
   if (!code) return 'empty';
   try {
-    await s.store.set(paths.member(uid), { code, joinedAt: s.clock.now() });
+    // `uid` too: the Store lists documents without their ids, and the admin's 60-day counts cleanup reads it (s39).
+    await s.store.set(paths.member(uid), { code, joinedAt: s.clock.now(), uid });
   } catch {
     return 'refused';
   }

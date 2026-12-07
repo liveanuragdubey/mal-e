@@ -6,9 +6,25 @@ import { paths } from '../data/core/paths';
 import { createLocalServices, ServicesProvider, type CoreServices } from '../data/core/services';
 import type { Photos, Store } from '../data/core/store';
 import { epochDay } from '../domain/dates';
+import { PRIVACY_ROWS } from '../domain/privacy';
 import type { Ms, PlantRequest, Report, Stats, VisionState } from '../domain/types';
 import { ToastProvider } from '../ui';
-import { AdminScreen, INVITE_ALPHABET, checkDraft, clearOldMeters, newInviteCode, sumStats, targetPath } from './index';
+import {
+  ANSWERED_KEEP_DAYS,
+  AdminScreen,
+  INVITE_ALPHABET,
+  METER_FLOOR_DAY,
+  METER_KEEP_DAYS,
+  checkDraft,
+  clearOldAnswered,
+  clearOldMeters,
+  clearReport,
+  clearRequest,
+  meterOwners,
+  newInviteCode,
+  sumStats,
+  targetPath,
+} from './index';
 
 const ADMIN = 'u-admin-1';
 const MEMBER = 'u-member-2';
@@ -18,26 +34,18 @@ const DAY = 86_400_000;
 
 const text = (el: Element | null | undefined) => el?.textContent ?? '';
 
-/** A store that records every call and can list document ids (the requested `listIds`). */
-function spyStore(inner: Store, withIds: boolean) {
+/**
+ * A store that records every call. s39: it no longer fakes the `listIds` the spine never had (finding
+ * data-3), so the cleanup is tested with exactly the Store both adapters offer.
+ */
+function spyStore(inner: Store) {
   const calls: string[] = [];
-  const docs = new Set<string>();
   const handler: ProxyHandler<Store> = {
     get(t, k, r) {
-      if (k === 'listIds') {
-        if (!withIds) return undefined;
-        return async (col: string) => {
-          calls.push(`listIds ${col}`);
-          return [...docs].filter((p) => p.startsWith(col + '/') && !p.slice(col.length + 1).includes('/')).map((p) => p.slice(col.length + 1));
-        };
-      }
       const v = Reflect.get(t, k, r) as unknown;
       if (typeof v !== 'function') return v;
       return (...a: unknown[]) => {
         calls.push(`${String(k)} ${String(a[0])}`);
-        if (k === 'set') docs.add(a[0] as string);
-        if (k === 'put') docs.add(`${a[0] as string}/${(a[1] as { id: string }).id}`);
-        if (k === 'remove') docs.delete(a[0] as string);
         return (v as (...x: unknown[]) => unknown).apply(t, a);
       };
     },
@@ -62,12 +70,12 @@ function fakePhotos(): Photos {
 
 type Made = { core: CoreServices; calls: string[] };
 
-async function make(opts: { admin?: boolean; withIds?: boolean } = {}): Promise<Made> {
+async function make(opts: { admin?: boolean } = {}): Promise<Made> {
   const uid = opts.admin === false ? MEMBER : ADMIN;
   const base = createLocalServices({ user: { uid, displayName: 'Asha Test' }, clock: { now: () => NOW } });
-  const { store, calls } = spyStore(base.store, opts.withIds ?? true);
+  const { store, calls } = spyStore(base.store);
   await store.set(paths.user(uid), { uid, displayName: 'Asha Test', city: null, consentAt: NOW, analyticsOn: false, isSeller: false, createdAt: NOW });
-  await store.set(paths.member(uid), { code: 'TESTCODE', joinedAt: NOW });
+  await store.set(paths.member(uid), { code: 'TESTCODE', joinedAt: NOW, uid });
   if (opts.admin !== false) await store.set(paths.admin(uid), { note: 'test' });
   calls.length = 0;
   return { core: { ...base, store, photos: fakePhotos() }, calls };
@@ -192,6 +200,46 @@ describe('Admin: plant requests', () => {
   it('checkDraft reports bad JSON as one fault', () => {
     expect(checkDraft('{ nope').faults[0]?.field).toBe('JSON');
   });
+
+  it('s39: a declined request with a photo offers Clear; after the confirm the request and photos/{photoId} are gone', async () => {
+    const { core } = await make();
+    const photoId = `${MEMBER}_4`;
+    await core.store.set(paths.photo(photoId), { id: photoId, owner: MEMBER, kind: 'request', visibility: 'private', bytes: new Uint8Array(4), w: 4, h: 4, createdAt: NOW - DAY });
+    await core.store.put(paths.plantRequests, req('r-dec', { name: 'Balcony mystery', status: 'declined', photoId, adminNote: 'Not a plant we can guide' }));
+    await core.store.put(paths.plantRequests, req('r-new', { name: 'Kadi patta', createdAt: NOW - 2 * DAY }));
+    renderAdmin(core);
+    const card = await screen.findByTestId('request-r-dec');
+    expect(within(screen.getByTestId('request-r-new')).queryByTestId('act-clear-request')).toBeNull();
+    fireEvent.click(within(card).getByTestId('act-clear-request'));
+    const dialog = await screen.findByTestId('confirm-dialog');
+    expect(text(dialog)).toContain('photo sent with it');
+    // Cancel keeps everything.
+    fireEvent.click(within(dialog).getByTestId('act-cancel-confirm'));
+    expect(await core.store.get(`${paths.plantRequests}/r-dec`)).not.toBeNull();
+    fireEvent.click(within(screen.getByTestId('request-r-dec')).getByTestId('act-clear-request'));
+    fireEvent.click(within(await screen.findByTestId('confirm-dialog')).getByTestId('act-confirm'));
+    await waitFor(async () => expect(await core.store.get(`${paths.plantRequests}/r-dec`)).toBeNull());
+    expect(await core.store.get(paths.photo(photoId))).toBeNull();
+    await waitFor(() => expect(screen.queryByTestId('request-r-dec')).toBeNull());
+    expect(await core.store.get(`${paths.plantRequests}/r-new`)).not.toBeNull();
+  });
+
+  it('s39: accepted and added requests offer Clear too; clearRequest refuses a new one', async () => {
+    const { core } = await make();
+    await core.store.put(paths.plantRequests, req('r-acc', { name: 'Zzyzx unknown bush', status: 'accepted' }));
+    await core.store.put(paths.plantRequests, req('r-add', { name: 'Tulsi', status: 'added', catalogId: 'tulsi', createdAt: NOW - 3 * DAY }));
+    renderAdmin(core);
+    expect(within(await screen.findByTestId('request-r-acc')).getByTestId('act-clear-request')).toBeTruthy();
+    expect(within(screen.getByTestId('request-r-add')).getByTestId('act-clear-request')).toBeTruthy();
+    await expect(clearRequest(core, req('r-x', { status: 'new' }))).rejects.toThrow();
+  });
+
+  it('s39: a request whose photo is already gone still clears (an earlier try stopped part way)', async () => {
+    const { core } = await make();
+    await core.store.put(paths.plantRequests, req('r1', { status: 'declined', photoId: `${MEMBER}_9` }));
+    await clearRequest(core, req('r1', { status: 'declined', photoId: `${MEMBER}_9` }));
+    expect(await core.store.get(`${paths.plantRequests}/r1`)).toBeNull();
+  });
 });
 
 describe('Admin: reports', () => {
@@ -253,6 +301,33 @@ describe('Admin: reports', () => {
     await waitFor(() => expect(screen.queryByTestId('report-rg')).toBeNull());
   });
 
+  it('s39: a closed report waits under Closed with Clear; after the confirm it is gone; open ones offer no Clear', async () => {
+    const { core } = await make();
+    await seed(core);
+    renderAdmin(core, '/admin?tab=reports');
+    const closed = await screen.findByTestId('closed-rx');
+    expect(within(screen.getByTestId('reports-closed')).getByTestId('closed-rx')).toBeTruthy();
+    expect(text(closed)).toContain('Old one');
+    expect(within(await screen.findByTestId('report-rp')).queryByTestId('act-clear-report')).toBeNull();
+    fireEvent.click(within(closed).getByTestId('act-clear-report'));
+    fireEvent.click(within(await screen.findByTestId('confirm-dialog')).getByTestId('act-confirm'));
+    await waitFor(async () => expect(await core.store.get('reports/rx')).toBeNull());
+    await waitFor(() => expect(screen.queryByTestId('closed-rx')).toBeNull());
+    expect(await core.store.get('reports/rp')).not.toBeNull();
+    await expect(clearReport(core, { id: 'rp', status: 'open' })).rejects.toThrow();
+  });
+
+  it('s39: Close then Clear: a report just closed moves under Closed and can be cleared', async () => {
+    const { core } = await make();
+    await seed(core);
+    renderAdmin(core, '/admin?tab=reports');
+    fireEvent.click(within(await screen.findByTestId('report-rg')).getByTestId('act-close-report'));
+    const closed = await screen.findByTestId('closed-rg');
+    fireEvent.click(within(closed).getByTestId('act-clear-report'));
+    fireEvent.click(within(await screen.findByTestId('confirm-dialog')).getByTestId('act-confirm'));
+    await waitFor(async () => expect(await core.store.get('reports/rg')).toBeNull());
+  });
+
   it('targetPath maps each target type', () => {
     expect(targetPath({ targetType: 'post', targetId: 'p' })).toBe('posts/p');
     expect(targetPath({ targetType: 'comment', targetId: 'p/c' })).toBe('posts/p/comments/c');
@@ -300,8 +375,8 @@ describe('Admin: counts', () => {
     await s.set(paths.stat('u1'), st(3, 1, 2, today));
     await s.set(paths.stat('u2'), st(1, 0, 1, '2026-12-01'));
     await s.set(paths.stat('u3'), st(2, 2, 0, '2026-11-20'));
-    await s.set(paths.member('u1'), { code: 'X', joinedAt: NOW });
-    await s.set(paths.member('u2'), { code: 'X', joinedAt: NOW });
+    await s.set(paths.member('u1'), { code: 'X', joinedAt: NOW, uid: 'u1' });
+    await s.set(paths.member('u2'), { code: 'X', joinedAt: NOW, uid: 'u2' });
     await s.set(paths.meterAllDay(TODAY), { count: 5 });
   }
 
@@ -338,28 +413,101 @@ describe('Admin: counts', () => {
     const { core } = await make();
     await seed(core);
     const days = [TODAY - 90, TODAY - 61, TODAY - 60, TODAY - 5, TODAY];
-    for (const owner of ['_all', 'u1', 'u3']) for (const d of days) await core.store.set(paths.meterDay(owner, d), { count: 1 });
+    for (const owner of ['_all', 'u1', 'u2']) for (const d of days) await core.store.set(paths.meterDay(owner, d), { count: 1 });
     renderAdmin(core, '/admin?tab=counts');
     fireEvent.click(await screen.findByTestId('act-clear-counts'));
-    await waitFor(async () => expect(await core.store.get(paths.meterDay('u3', TODAY - 61))).toBeNull());
-    for (const owner of ['_all', 'u1', 'u3']) {
+    await waitFor(async () => expect(await core.store.get(paths.meterDay('u2', TODAY - 61))).toBeNull());
+    for (const owner of ['_all', 'u1', 'u2']) {
       expect(await core.store.get(paths.meterDay(owner, TODAY - 90))).toBeNull();
       expect(await core.store.get(paths.meterDay(owner, TODAY - 61))).toBeNull();
       expect(await core.store.get(paths.meterDay(owner, TODAY - 60))).not.toBeNull();
       expect(await core.store.get(paths.meterDay(owner, TODAY - 5))).not.toBeNull();
       expect(await core.store.get(paths.meterDay(owner, TODAY))).not.toBeNull();
     }
+    expect(document.body.textContent).toContain('Cleared 6 old days for the group total and 3 people');
   });
 
-  it('without listIds it probes the days for _all and the people seen in requests', async () => {
-    const { core } = await make({ withIds: false });
-    await core.store.put(paths.plantRequests, req('r1', { by: 'u7' }));
-    for (const owner of ['_all', 'u7']) for (const d of [TODAY - 61, TODAY - 60]) await core.store.set(paths.meterDay(owner, d), { count: 2 });
-    const n = await clearOldMeters(core, ['u7']);
-    expect(n).toBe(2);
-    expect(await core.store.get(paths.meterDay('_all', TODAY - 61))).toBeNull();
-    expect(await core.store.get(paths.meterDay('u7', TODAY - 61))).toBeNull();
-    expect(await core.store.get(paths.meterDay('_all', TODAY - 60))).not.toBeNull();
+  it('s39 check 2: takes uids from members and _all, deletes every day older than 60 for each, with no listIds', async () => {
+    const { core, calls } = await make();
+    expect('listIds' in core.store).toBe(false);
+    // u4: a member who uses Photo help and never sends a request or report (data-3, harm-1 part a).
+    await core.store.set(paths.member('u4'), { code: 'X', joinedAt: NOW, uid: 'u4' });
+    await core.store.set(paths.stat('u4'), { have: 1, planned: 0, gone: 0, lastActiveDay: '2026-12-07' });
+    const old = [METER_FLOOR_DAY, METER_FLOOR_DAY + 1, TODAY - 90, TODAY - 85, TODAY - 71, TODAY - 61];
+    for (const owner of ['_all', 'u4', ADMIN]) for (const d of [...old, TODAY - 60, TODAY]) await core.store.set(paths.meterDay(owner, d), { count: 4 });
+    calls.length = 0;
+    const owners = await meterOwners({ ...core, uid: ADMIN });
+    expect(owners.uids.sort()).toEqual([ADMIN, 'u4'].sort());
+    expect(owners.missing).toBe(0);
+    const n = await clearOldMeters(core, owners.uids);
+    const made = [...calls];
+    expect(n).toBe(old.length * 3);
+    for (const owner of ['_all', 'u4', ADMIN]) {
+      for (const d of old) expect(await core.store.get(paths.meterDay(owner, d))).toBeNull();
+      expect(await core.store.get(paths.meterDay(owner, TODAY - 60))).toEqual({ count: 4 });
+      expect(await core.store.get(paths.meterDay(owner, TODAY))).toEqual({ count: 4 });
+    }
+    // The owners come from members alone; the days are found with counts, never one get per day.
+    expect(made.filter((c) => c.startsWith('list '))).toEqual([`list ${paths.members}`]);
+    expect(made.some((c) => c.includes(paths.plantRequests) || c.includes(paths.reports))).toBe(false);
+    expect(made.filter((c) => c.startsWith('get '))).toEqual([]);
+    expect(made.filter((c) => c.startsWith('count meters/')).length).toBeLessThan(80);
+  });
+
+  it('s39: the cleanup scans each member from the floor, whenever they were first seen (no per-phone cutoff)', async () => {
+    const { core } = await make();
+    await core.store.set(paths.member('u5'), { code: 'X', joinedAt: NOW, uid: 'u5' });
+    await clearOldMeters(core, (await meterOwners(core)).uids);
+    // A later member with an old day (data-3 point 5): the second run still reaches it.
+    await core.store.set(paths.member('u6'), { code: 'X', joinedAt: NOW, uid: 'u6' });
+    await core.store.set(paths.meterDay('u6', TODAY - 95), { count: 2 });
+    expect(await clearOldMeters(core, (await meterOwners(core)).uids)).toBe(1);
+    expect(await core.store.get(paths.meterDay('u6', TODAY - 95))).toBeNull();
+  });
+
+  it('s39: a members document without a uid is counted as missing, and the toast says so', async () => {
+    const { core } = await make();
+    await core.store.set(paths.member('u8'), { code: 'X', joinedAt: NOW });
+    expect((await meterOwners(core)).missing).toBe(1);
+    renderAdmin(core, '/admin?tab=counts');
+    fireEvent.click(await screen.findByTestId('act-clear-counts'));
+    await waitFor(() => expect(document.body.textContent).toContain('1 member joined before the app kept their id, so their counts were not checked'));
+  });
+
+  it('s39: "Clear answered items older than 60 days" removes old decided requests with photos and old closed reports', async () => {
+    const { core } = await make();
+    const old = NOW - (ANSWERED_KEEP_DAYS + 1) * DAY;
+    const recent = NOW - 10 * DAY;
+    const pid = `${MEMBER}_5`;
+    await core.store.set(paths.photo(pid), { id: pid, owner: MEMBER, kind: 'request', visibility: 'private', createdAt: old });
+    await core.store.put(paths.plantRequests, req('q-old', { status: 'declined', photoId: pid, createdAt: old, updatedAt: old }));
+    await core.store.put(paths.plantRequests, req('q-added', { status: 'added', createdAt: old, updatedAt: old }));
+    await core.store.put(paths.plantRequests, req('q-recent', { status: 'declined', createdAt: old, updatedAt: recent }));
+    await core.store.put(paths.plantRequests, req('q-new', { status: 'new', createdAt: old, updatedAt: old }));
+    const rep = (id: string, status: Report['status'], createdAt: Ms): Report => ({ id, by: MEMBER, targetType: 'guide', targetId: 'tulsi', reason: 'Watering: too much', status, createdAt });
+    await core.store.put(paths.reports, rep('p-old', 'closed', old));
+    await core.store.put(paths.reports, rep('p-recent', 'closed', recent));
+    await core.store.put(paths.reports, rep('p-open', 'open', old));
+
+    renderAdmin(core, '/admin?tab=counts');
+    fireEvent.click(await screen.findByTestId('act-clear-answered'));
+    fireEvent.click(within(await screen.findByTestId('confirm-dialog')).getByTestId('act-confirm'));
+    await waitFor(() => expect(document.body.textContent).toContain('Cleared 2 requests and 1 report'));
+    for (const gone of ['plantRequests/q-old', 'plantRequests/q-added', `photos/${pid}`, 'reports/p-old']) expect(await core.store.get(gone)).toBeNull();
+    for (const kept of ['plantRequests/q-recent', 'plantRequests/q-new', 'reports/p-recent', 'reports/p-open']) expect(await core.store.get(kept)).not.toBeNull();
+    expect(await clearOldAnswered(core)).toEqual({ requests: 0, reports: 0 });
+  });
+
+  it('s39: the privacy rows promise what Admin can clear', () => {
+    const asked = PRIVACY_ROWS.find((r) => r.what.startsWith('Plant requests'));
+    const counts = PRIVACY_ROWS.find((r) => r.what.includes('daily photo counts'));
+    // Requests: cleared once answered (Clear on any non-new request, with its photo). Reports: once closed.
+    expect(asked?.kept).toContain('the owner clears it, once the request is answered or the report closed');
+    expect(asked?.kept).toContain("a request's photo goes with it");
+    // Counts: the cleanup keeps METER_KEEP_DAYS and reaches every member.
+    expect(METER_KEEP_DAYS).toBe(60);
+    expect(counts?.kept).toContain(`Counts: ${METER_KEEP_DAYS} days`);
+    expect(counts?.kept).toContain('for every member');
   });
 
   it('sumStats counts active people over the last 7 days, today included', () => {

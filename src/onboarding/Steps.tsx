@@ -67,12 +67,15 @@ export function InviteStep({ services, onDone }: { services: Services; onDone: (
             Continue
           </Button>
         </Form>
-        <p className="onb-fine">
-          Setting this app up? Your user id is <code className="onb-uid">{uid}</code>.{' '}
+        <p className="onb-fine">Setting this app up? This is your user id.</p>
+        <div className="onb-uidrow">
+          <code className="onb-uid" data-testid="uid">
+            {uid}
+          </code>
           <Button variant="plain" className="onb-copy" onClick={() => void copy()} data-testid="act-copy-uid">
             {copied ? 'Copied' : 'Copy'}
           </Button>
-        </p>
+        </div>
         <SignOutLink services={services} />
       </div>
     </Screen>

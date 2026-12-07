@@ -1,11 +1,12 @@
 // Requests tab: plant requests, newest first, with the photo; Accept or Decline with a note; Mark as
-// added once the plant is in the catalogue; and the paste route for a plant record drafted elsewhere.
+// added once the plant is in the catalogue; Clear on an answered request removes it and its photo (s39);
+// and the paste route for a plant record drafted elsewhere.
 import { useEffect, useMemo, useState } from 'react';
 import { paths } from '../data/core/paths';
 import { useCol, useServices } from '../data/core/services';
 import type { PlantRequest } from '../domain/types';
-import { Badge, Button, Card, EmptyState, Field, Form, Select, Sheet, Spinner, TextArea, TextInput, formatDay, useToast } from '../ui';
-import { checkDraft, decideRequest, markAdded, matchingPlants, saveExtra, type DraftCheck } from './actions';
+import { Badge, Button, Card, ConfirmDialog, EmptyState, Field, Form, Select, Sheet, Spinner, TextArea, TextInput, formatDay, useToast } from '../ui';
+import { checkDraft, clearRequest, decideRequest, isDecided, markAdded, matchingPlants, saveExtra, type DraftCheck } from './actions';
 
 const STATUS: Record<PlantRequest['status'], { label: string; tone: 'sun' | 'pink' | 'leaf' }> = {
   new: { label: 'New', tone: 'sun' },
@@ -63,6 +64,7 @@ function RequestCard({ req }: { req: PlantRequest }) {
   const [busy, setBusy] = useState(false);
   const matches = useMemo(() => (req.status === 'accepted' ? matchingPlants(req) : []), [req]);
   const [pick, setPick] = useState('');
+  const [confirm, setConfirm] = useState(false);
   const chosen = pick || matches[0]?.id || '';
   const st = STATUS[req.status];
 
@@ -121,6 +123,26 @@ function RequestCard({ req }: { req: PlantRequest }) {
         </div>
       ) : null}
       {req.status === 'added' && req.catalogId ? <p className="adm-meta">Linked to {req.catalogId}</p> : null}
+
+      {isDecided(req) ? (
+        <div className="adm-actions">
+          <Button variant="outline" disabled={busy} onClick={() => setConfirm(true)} data-testid="act-clear-request">
+            Clear
+          </Button>
+        </div>
+      ) : null}
+      <ConfirmDialog
+        open={confirm}
+        title="Clear this request?"
+        body={req.photoId ? 'The request and the photo sent with it are deleted for good.' : 'The request is deleted for good.'}
+        confirmLabel="Clear"
+        danger
+        onCancel={() => setConfirm(false)}
+        onConfirm={() => {
+          setConfirm(false);
+          void run(() => clearRequest(services, req), 'Request cleared');
+        }}
+      />
     </Card>
   );
 }

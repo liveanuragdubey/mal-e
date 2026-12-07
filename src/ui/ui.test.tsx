@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   Button,
   ConfirmDialog,
+  DemoLabel,
   Field,
   Form,
   formatDay,
@@ -186,6 +187,60 @@ describe('components', () => {
     );
     act(() => fireEvent.click(screen.getByText('go')));
     expect(screen.getByTestId('toast').textContent).toBe('Saved');
+  });
+});
+
+describe('the Demo data label (phone-3, wave 11 note)', () => {
+  it('is a button that opens a sheet with Leave the demo and Reset demo', async () => {
+    const onLeave = vi.fn();
+    let finish!: () => void;
+    const onReset = vi.fn(() => new Promise<void>((r) => (finish = r)));
+    render(<DemoLabel onLeave={onLeave} onReset={onReset} />);
+    const label = screen.getByTestId('demo-label');
+    expect(label.tagName).toBe('BUTTON');
+    expect(label.textContent).toBe('Demo data');
+    expect(screen.queryByTestId('demo-sheet')).toBeNull();
+    fireEvent.click(label);
+    expect(screen.getByTestId('demo-sheet').textContent).toContain('You are looking at sample data.');
+    fireEvent.click(screen.getByTestId('act-reset-demo-data'));
+    expect(onReset).toHaveBeenCalledTimes(1);
+    expect((screen.getByTestId('act-reset-demo-data') as HTMLButtonElement).disabled).toBe(true);
+    await act(async () => finish());
+    expect(screen.queryByTestId('demo-sheet')).toBeNull();
+    fireEvent.click(label);
+    fireEvent.click(screen.getByTestId('act-leave-demo'));
+    expect(onLeave).toHaveBeenCalledTimes(1);
+  });
+
+  it('sits in the room kept for it and scrolls away with the page, so it never floats over content', () => {
+    const css = readFileSync(join(here, 'ui.css'), 'utf8');
+    const rule = (sel: string) => css.match(new RegExp(`\\n${sel.replace('.', '\\.')} \\{([^}]*)\\}`))?.[1] ?? '';
+    expect(rule('.ui-demo')).toMatch(/position: absolute/);
+    expect(rule('.ui-demo')).toMatch(/height: var\(--demo-gap\)/);
+    expect(rule('.ui-demo__pill')).toMatch(/min-height: var\(--tap\)/);
+    // The sticky top bar lets its demo strip slide off once stuck.
+    expect(rule('.ui-topbar')).toMatch(/top: calc\(-1 \* var\(--demo-gap\)\)/);
+    const shell = readFileSync(join(process.cwd(), 'src', 'app', 'shell.css'), 'utf8');
+    expect(shell).toMatch(/\.app\[data-demo\] \{ --demo-gap: 44px; \}/);
+  });
+});
+
+describe('the header at 360 px (wave 6 note)', () => {
+  it('the pill takes the room the menu button leaves, and the line stops short of the yellow circle', () => {
+    const css = readFileSync(join(here, 'ui.css'), 'utf8');
+    const pill = css.match(/\n\.ui-band__pill \{([^}]*)\}/)?.[1] ?? '';
+    expect(pill).toMatch(/max-width: calc\(100% - var\(--tap\) - var\(--sp-2\)\)/);
+    expect(pill).toMatch(/white-space: nowrap/);
+    // At 360 px the band's content box is 320 px and the yellow circle starts 232 px in.
+    const line = css.match(/\n\.ui-band__line \{([^}]*)\}/)?.[1] ?? '';
+    expect(line).toMatch(/max-width: min\(250px, calc\(100% - 96px\)\)/);
+    expect(320 - 96).toBeLessThanOrEqual(232);
+  });
+
+  it('HeaderBand shows the pill beside the menu button in one bar', () => {
+    render(<HeaderBand title="3 to do" line="Two want a minute of you." pill="Gurugram · Winter · Tue 8 Dec" />);
+    const bar = document.querySelector('.ui-band__bar')!;
+    expect(bar.querySelector('.ui-band__pill')!.textContent).toBe('Gurugram · Winter · Tue 8 Dec');
   });
 });
 

@@ -109,4 +109,12 @@ describe('photos: delete', () => {
     await assertSucceeds(del(s.db('asha'), 'photos/asha_0'));
     await assertSucceeds(del(s.db('zoya'), 'photos/kabir_0'));
   });
+
+  it('s39: the admin clears a request photo; another member, a non-member and signed out do not', async () => {
+    await assertFails(del(s.db('kabir'), 'photos/asha_2'));
+    await assertFails(del(s.db('meher'), 'photos/asha_2'));
+    await assertFails(del(s.anon(), 'photos/asha_2'));
+    await assertSucceeds(del(s.db('zoya'), 'photos/asha_2'));
+    expect(await s.peek('photos/asha_2')).toBeNull();
+  });
 });

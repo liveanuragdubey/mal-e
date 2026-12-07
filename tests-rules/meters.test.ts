@@ -1,6 +1,7 @@
 // Check 4: the meters accept only a +1 step on today's epoch day by a member; the 9th step of a person's
 // day and the 61st of _all are refused; no resets, no other days; the owner deletes past days only;
-// the admin reads and deletes any day.
+// the admin reads, counts and deletes any day; once members/{uid} is gone the person deletes their own
+// days, today's too (s39).
 import { describe, expect, it } from 'vitest';
 import { assertFails, assertSucceeds, del, fs, get, list, set, today, useRulesSuite, type Who } from './helpers';
 
@@ -118,7 +119,10 @@ describe('meters: deletes', () => {
     await s.seed({ [mine('asha', DAY - 3)]: { count: 4 }, [all(DAY - 3)]: { count: 9 } });
     await assertFails(del(s.db('kabir'), mine('asha', DAY - 3)));
     await assertFails(del(s.db('asha'), all(DAY - 3)));
-    await assertFails(del(s.db('meher'), mine('meher', DAY - 3)));
+    // s39 (brief note after wave 13): a signed-in person with no members document may delete their
+    // own days, so this line, which asserted a refusal, now asserts success. See the next describe.
+    await assertSucceeds(del(s.db('meher'), mine('meher', DAY - 3)));
+    await assertFails(del(s.db('meher'), mine('asha', DAY - 3)));
   });
 
   it('the admin reads and deletes any day (the 60-day cleanup)', async () => {
@@ -132,5 +136,41 @@ describe('meters: deletes', () => {
     await assertSucceeds(del(zoya, mine('asha')));
     // ...and writes no count.
     await assertFails(set(zoya, mine('asha'), { count: 1 }));
+  });
+
+  it('s39: the admin counts a person’s days after a day id (how the cleanup finds days older than 60)', async () => {
+    await s.seed({ [mine('asha', DAY - 90)]: { count: 4 }, [mine('asha', DAY - 61)]: { count: 1 }, [mine('asha')]: { count: 2 } });
+    const zoya = s.db('zoya');
+    const days = (db: fs.Firestore, ...c: fs.QueryConstraint[]) => fs.getCountFromServer(fs.query(fs.collection(db, 'meters/asha/days'), ...c));
+    const after = (d: number) => [fs.orderBy(fs.documentId()), fs.startAfter(String(d))];
+    expect((await assertSucceeds(days(zoya))).data().count).toBe(3);
+    expect((await assertSucceeds(days(zoya, ...after(DAY - 91)))).data().count).toBe(3);
+    expect((await assertSucceeds(days(zoya, ...after(DAY - 61)))).data().count).toBe(1);
+    await assertFails(days(s.db('kabir')));
+  });
+});
+
+describe('meters: a person whose membership is gone (s39, Delete my account)', () => {
+  it('a member still cannot delete today’s day; once members/{uid} is gone the same person can', async () => {
+    await s.seed({ [mine('asha')]: { count: 2 }, [mine('asha', DAY - 3)]: { count: 1 }, [all()]: { count: 9 }, [mine('kabir')]: { count: 1 } });
+    await assertFails(del(s.db('asha'), mine('asha')));
+    await s.env().withSecurityRulesDisabled(async (ctx) => {
+      await ctx.firestore().doc('members/asha').delete();
+    });
+    expect(await s.peek('members/asha')).toBeNull();
+    await assertSucceeds(del(s.db('asha'), mine('asha')));
+    await assertSucceeds(del(s.db('asha'), mine('asha', DAY - 3)));
+    expect(await s.peek(mine('asha'))).toBeNull();
+  });
+
+  it('...never _all or another person’s day, and no new step: the ceiling cannot be reset', async () => {
+    await s.seed({ [all()]: { count: 9 }, [mine('kabir')]: { count: 1 } });
+    await assertFails(del(s.db('meher'), all()));
+    await assertFails(del(s.db('meher'), mine('kabir')));
+    await assertFails(step('meher', 1, 10));
+    await assertFails(set(s.db('meher'), mine('meher'), { count: 1 }));
+    await assertFails(del(s.anon(), mine('kabir')));
+    expect(await s.peek(mine('kabir'))).toEqual({ count: 1 });
+    expect(await s.peek(all())).toEqual({ count: 9 });
   });
 });

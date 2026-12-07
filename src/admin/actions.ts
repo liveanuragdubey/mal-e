@@ -186,73 +186,124 @@ export async function clearVisionPause(s: AdminServices): Promise<void> {
 export const METER_KEEP_DAYS = 60;
 /** No meter day can be older than this: 1 Sep 2026, UTC, before the app existed. */
 export const METER_FLOOR_DAY = epochDay(Date.UTC(2026, 8, 1));
-const CLEARED_KEY = 'mal-e-admin-meters-cleared';
-
-/** A store that can list document ids (requested from the spine; neither adapter has it yet). */
-export type StoreWithIds = Store & { listIds?: (colPath: string) => Promise<string[]> };
 
 /**
- * Whose meters to clear. With `listIds` these are the ids of stats/{uid}; without it the stats documents
- * carry no uid, so this falls back to the people seen in plant requests and reports (complete: false).
+ * Whose meters to clear: the `uid` on each members document (the Store lists documents without their
+ * ids, so the join writes its own uid into the document), plus the admin's own uid, since an admin
+ * may have no members document. `missing` counts members documents that carry no uid: their counts
+ * cannot be found, and the Counts tab says so.
  */
-export async function meterOwners(s: AdminServices): Promise<{ uids: string[]; complete: boolean }> {
-  const store = s.store as StoreWithIds;
-  if (typeof store.listIds === 'function') return { uids: await store.listIds(paths.stats), complete: true };
+export async function meterOwners(s: AdminServices & { uid?: string | null }): Promise<{ uids: string[]; missing: number }> {
+  const rows = await s.store.list<{ uid?: unknown }>(paths.members, undefined, { source: 'server' });
   const seen = new Set<string>();
-  for (const col of [paths.plantRequests, paths.reports]) {
-    try {
-      for (const r of await s.store.list<{ by?: string }>(col)) if (typeof r.by === 'string' && r.by) seen.add(r.by);
-    } catch {
-      /* refused: nothing to add */
-    }
+  let missing = 0;
+  for (const r of rows) {
+    if (typeof r.uid === 'string' && r.uid && r.uid !== '_all') seen.add(r.uid);
+    else missing++;
   }
-  return { uids: [...seen], complete: false };
-}
-
-function readCleared(): number {
-  try {
-    const v = Number(globalThis.localStorage?.getItem(CLEARED_KEY));
-    return Number.isInteger(v) && v > METER_FLOOR_DAY ? v : METER_FLOOR_DAY;
-  } catch {
-    return METER_FLOOR_DAY;
-  }
-}
-
-function writeCleared(day: number) {
-  try {
-    globalThis.localStorage?.setItem(CLEARED_KEY, String(day));
-  } catch {
-    /* private mode: the next run scans from the floor again */
-  }
+  if (s.uid) seen.add(s.uid);
+  return { uids: [...seen], missing };
 }
 
 /**
- * Deletes meter days more than 60 days before today, for `_all` and each uid. The Store's list gives
- * documents without their ids and a meter day holds only `{count}`, so this probes each day from the
- * last cleared day (kept on this phone) up to the cutoff, unless the store offers `listIds`.
- * Returns the number of days deleted.
+ * The meter days of one owner that exist in [lo, hi). The Store lists documents without their ids and a
+ * day holds only `{count}`, so this asks `count` with the `after` cursor on the document id and splits
+ * the range in two until each day is pinned down: a few counts per old day, two when there is none.
+ * The counts come from the server: a cached answer offline could name days that are not there.
+ * Day ids are epoch days written as plain numbers; every day since METER_FLOOR_DAY has five digits, so
+ * their order as text is their order as numbers.
+ */
+async function daysIn(store: Store, col: string, lo: number, hi: number): Promise<number[]> {
+  const above = new Map<number, Promise<number>>();
+  const countAbove = (d: number) => {
+    let n = above.get(d);
+    if (!n) {
+      n = store.count(col, { after: String(d) }, { source: 'server' });
+      above.set(d, n);
+    }
+    return n;
+  };
+  const between = async (a: number, b: number) => (await countAbove(a - 1)) - (await countAbove(b - 1));
+  const out: number[] = [];
+  async function walk(a: number, b: number, n: number) {
+    if (n <= 0 || b <= a) return;
+    if (n >= b - a) {
+      for (let d = a; d < b; d++) out.push(d);
+      return;
+    }
+    const mid = Math.floor((a + b) / 2);
+    const left = await between(a, mid);
+    await walk(a, mid, left);
+    await walk(mid, b, n - left);
+  }
+  await walk(lo, hi, await between(lo, hi));
+  return out;
+}
+
+/**
+ * Deletes every meter day more than 60 days before today, for `_all` and each uid, from METER_FLOOR_DAY
+ * on. Returns the number of days deleted.
  */
 export async function clearOldMeters(s: AdminServices, uids: string[]): Promise<number> {
-  const today = epochDay(s.clock.now());
-  const cutoff = today - METER_KEEP_DAYS; // days with id < cutoff go
-  const owners = ['_all', ...uids.filter((u) => u && u !== '_all')];
-  const store = s.store as StoreWithIds;
+  const cutoff = epochDay(s.clock.now()) - METER_KEEP_DAYS; // days with id < cutoff go
+  const owners = ['_all', ...new Set(uids.filter((u) => u && u !== '_all'))];
   let removed = 0;
   for (const uid of owners) {
-    let days: number[];
-    if (typeof store.listIds === 'function') {
-      days = (await store.listIds(paths.meterDays(uid))).map(Number).filter((d) => Number.isInteger(d) && d < cutoff);
-    } else {
-      days = [];
-      for (let d = Math.max(readCleared() - 7, METER_FLOOR_DAY); d < cutoff; d++) {
-        if (await s.store.get(paths.meterDay(uid, d))) days.push(d);
-      }
-    }
-    for (const d of days) {
+    for (const d of await daysIn(s.store, paths.meterDays(uid), METER_FLOOR_DAY, cutoff)) {
       await s.store.remove(paths.meterDay(uid, d));
       removed++;
     }
   }
-  writeCleared(cutoff);
   return removed;
+}
+
+/* ---------- clearing what has been answered (s39) ---------- */
+
+/** A request the admin has answered: accepted, declined or added. The rules let the admin delete only these. */
+export const isDecided = (r: Pick<PlantRequest, 'status'>) => r.status !== 'new';
+
+/**
+ * Removes a decided request and the photo sent with it. The photo goes first, so a request is never
+ * left pointing at nothing; a photo that is already gone (an earlier try that stopped part way) is fine.
+ */
+export async function clearRequest(s: AdminServices, r: Pick<PlantRequest, 'id' | 'status' | 'photoId'>): Promise<void> {
+  if (!isDecided(r)) throw new Error('Answer the request before clearing it');
+  if (r.photoId) {
+    try {
+      await s.store.remove(paths.photo(r.photoId));
+    } catch (e) {
+      if ((await s.store.get(paths.photo(r.photoId)).catch(() => 'unknown')) !== null) throw e;
+    }
+  }
+  await s.store.remove(`${paths.plantRequests}/${r.id}`);
+}
+
+/** Removes a closed report. The rules let the admin delete only closed ones. */
+export async function clearReport(s: AdminServices, r: Pick<Report, 'id' | 'status'>): Promise<void> {
+  if (r.status !== 'closed') throw new Error('Close the report before clearing it');
+  await s.store.remove(`${paths.reports}/${r.id}`);
+}
+
+/** How long answered requests and closed reports stay before "Clear old answered items" removes them. */
+export const ANSWERED_KEEP_DAYS = 60;
+
+/**
+ * Clears every decided request last changed more than 60 days ago (with its photo) and every closed
+ * report made more than 60 days ago. A report has no closing date, so its own date is used.
+ */
+export async function clearOldAnswered(s: AdminServices): Promise<{ requests: number; reports: number }> {
+  const before = s.clock.now() - ANSWERED_KEEP_DAYS * 86_400_000;
+  let requests = 0;
+  let reports = 0;
+  for (const r of await s.store.list<PlantRequest>(paths.plantRequests, { orderBy: ['createdAt', 'desc'] })) {
+    if (!isDecided(r) || (r.updatedAt ?? r.createdAt) >= before) continue;
+    await clearRequest(s, r);
+    requests++;
+  }
+  for (const r of await s.store.list<Report>(paths.reports, { where: [['status', '==', 'closed']] })) {
+    if (r.createdAt >= before) continue;
+    await clearReport(s, r);
+    reports++;
+  }
+  return { requests, reports };
 }

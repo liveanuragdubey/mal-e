@@ -5,6 +5,7 @@ import {
   useEffect,
   useId,
   useRef,
+  useState,
   type ButtonHTMLAttributes,
   type ChangeEvent,
   type HTMLAttributes,
@@ -94,9 +95,9 @@ export function Button({ variant = 'outline', block, busy, className, children, 
   );
 }
 
-export function IconButton({ label, className, children, type = 'button', ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string }) {
+export function IconButton({ label, className, children, type = 'button', ref, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string; ref?: Ref<HTMLButtonElement> }) {
   return (
-    <button type={type} className={cx('ui-iconbtn', className)} aria-label={label} title={label} {...rest}>
+    <button ref={ref} type={type} className={cx('ui-iconbtn', className)} aria-label={label} title={label} {...rest}>
       {children}
     </button>
   );
@@ -402,11 +403,49 @@ export function PhotoPicker({ onPick, disabled, cameraLabel = 'Take a photo', li
   );
 }
 
-export function DemoLabel() {
+/** Copy for the demo sheet. */
+export const DEMO_SHEET_TEXT = 'You are looking at sample data.';
+export const DEMO_SHEET_FINE = 'Leave the demo to sign in with your own account. Reset demo puts the sample garden back as it started.';
+
+/**
+ * The "Demo data" label: a button at the top of the column, in the room the shell keeps free for it,
+ * so it scrolls away with the page and covers nothing. It opens a sheet with Leave the demo and
+ * Reset demo. The shell passes the two actions; Reset is left out when there is no demo store.
+ */
+export function DemoLabel({ onLeave, onReset, inert }: { onLeave: () => void; onReset?: () => Promise<void>; inert?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const close = () => setOpen(false);
+  async function reset() {
+    if (!onReset) return;
+    setBusy(true);
+    try {
+      await onReset();
+      setOpen(false);
+    } finally {
+      setBusy(false);
+    }
+  }
   return (
-    <div className="ui-demo" data-testid="demo-label">
-      <span className="ui-demo__pill">Demo data</span>
-    </div>
+    <>
+      <div className="ui-demo" inert={inert || undefined}>
+        <button type="button" className="ui-demo__pill" aria-haspopup="dialog" onClick={() => setOpen(true)} data-testid="demo-label">
+          Demo data
+        </button>
+      </div>
+      <Sheet open={open} onClose={close} title="Demo data" testId="demo-sheet">
+        <p className="ui-demo__text">{DEMO_SHEET_TEXT}</p>
+        <p className="ui-demo__fine">{DEMO_SHEET_FINE}</p>
+        <Button variant="main" block onClick={onLeave} data-testid="act-leave-demo">
+          Leave the demo
+        </Button>
+        {onReset ? (
+          <Button block busy={busy} disabled={busy} onClick={() => void reset()} data-testid="act-reset-demo-data">
+            Reset demo
+          </Button>
+        ) : null}
+      </Sheet>
+    </>
   );
 }
 

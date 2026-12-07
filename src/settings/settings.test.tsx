@@ -258,8 +258,8 @@ describe('Delete my account', () => {
     await waitFor(() => expect(del).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(auth.user()).toBeNull());
     expect(await remaining(store)).toEqual(ALL_GONE);
-    // Today's count stays: the rules refuse it, the admin's cleanup removes it.
-    expect(await store.get(paths.meterDay(ME.uid, TODAY))).not.toBeNull();
+    // Today's count goes right after the membership: the rules allow it once that is gone (s39).
+    expect(await store.get(paths.meterDay(ME.uid, TODAY))).toBeNull();
     await othersIntact(store);
 
     // Analytics is off on this phone: the next event sends nothing.
@@ -488,7 +488,7 @@ describe('Delete signs in again first (s38, data-1)', () => {
 });
 
 describe('Delete removes every past meter day (s38, data-3, harm-1)', () => {
-  it('days older than 70, back to the floor, go; today stays for the rules', async () => {
+  it('days older than 70, back to the floor, go; today goes after the membership (s39)', async () => {
     const { core, store, auth } = makeCore();
     signedInAt(auth, NOW - 10_000);
     await seed(store);
@@ -496,9 +496,22 @@ describe('Delete removes every past meter day (s38, data-3, harm-1)', () => {
     for (const d of old) await store.set(paths.meterDay(ME.uid, d), { count: 4 });
     expect(await deleteEverything({ ...core, uid: ME.uid })).toEqual({ ok: true });
     for (const d of [...old, TODAY - 3, TODAY - 1]) expect(await store.get(paths.meterDay(ME.uid, d))).toBeNull();
-    expect(await store.list(paths.meterDays(ME.uid))).toEqual([{ count: 1 }]);
-    expect(await store.get(paths.meterDay(ME.uid, TODAY))).not.toBeNull();
+    expect(await store.list(paths.meterDays(ME.uid))).toEqual([]);
+    expect(await store.get(paths.meterDay(ME.uid, TODAY))).toBeNull();
     expect(await store.get(paths.meterDay(OTHER, TODAY - 1))).not.toBeNull();
+  });
+
+  it('the finish path (membership already gone) removes today\'s day before the sign-in record (s39)', async () => {
+    const { core, store, auth } = makeCore();
+    signedInAt(auth, NOW - 10_000);
+    await store.set(paths.meterDay(ME.uid, TODAY), { count: 2 });
+    let dayAtAccountStep: unknown = 'not reached';
+    vi.spyOn(auth, 'deleteAccount').mockImplementation(async () => {
+      dayAtAccountStep = await store.get(paths.meterDay(ME.uid, TODAY));
+    });
+    expect(await deleteEverything({ ...core, uid: ME.uid })).toEqual({ ok: true });
+    expect(dayAtAccountStep).toBeNull();
+    expect(await store.get(paths.meterDay(ME.uid, TODAY))).toBeNull();
   });
 });
 

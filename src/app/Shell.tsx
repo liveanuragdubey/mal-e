@@ -1,8 +1,12 @@
 // The frame: the four tabs, the drawer, the routes, the gate and tracker slots, the demo label.
 // It takes isAdmin and demo as props so it renders in tests without services; App.tsx feeds it from useServices().
-import { useCallback, useEffect, useState, type ComponentType, type ReactNode } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { DemoLabel, IconButton, IconCamera, IconClose, IconGarden, IconSearch, IconToday, MenuContext, ToastProvider } from '../ui';
+// While the drawer is open the page behind it is inert; closing it puts focus back on the menu button.
+import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { leaveDemo, resetDemo } from '../data/core/demo';
+import { useServices, type Services } from '../data/core/services';
+import type { Store } from '../data/core/store';
+import { DemoLabel, IconButton, IconCamera, IconClose, IconGarden, IconSearch, IconToday, MenuContext, ToastProvider, useToast } from '../ui';
 import { AppRoutes, withDemo, type RouteName } from './routes';
 import { Slot, SlotOr } from './slots';
 import './shell.css';
@@ -52,9 +56,9 @@ export function useTyping(): boolean {
   return typing;
 }
 
-function TabBar({ hidden, demo }: { hidden: boolean; demo: boolean }) {
+function TabBar({ hidden, demo, inert }: { hidden: boolean; demo: boolean; inert: boolean }) {
   return (
-    <nav className="app-tabbar ui-col-fixed" aria-label="Main" hidden={hidden} data-testid="tabbar">
+    <nav className="app-tabbar ui-col-fixed" aria-label="Main" hidden={hidden} inert={inert || undefined} data-testid="tabbar">
       {TABS.map(({ id, to, label, Icon }) => (
         <NavLink key={id} to={withDemo(to, demo)} end={to === '/'} className={({ isActive }) => (isActive ? 'app-tab app-tab--on' : 'app-tab')} data-testid={`nav-${id}`}>
           <Icon />
@@ -74,6 +78,10 @@ function Drawer({ open, onClose, isAdmin, demo }: { open: boolean; onClose: () =
     document.addEventListener('keydown', h);
     return () => document.removeEventListener('keydown', h);
   }, [open, onClose]);
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (open) closeBtn.current?.focus();
+  }, [open]);
   if (!open) return null;
   return (
     <>
@@ -81,7 +89,7 @@ function Drawer({ open, onClose, isAdmin, demo }: { open: boolean; onClose: () =
       <aside className="app-drawer" role="dialog" aria-modal="true" aria-label="Menu" data-testid="menu">
         <div className="app-drawer__head">
           <h2 className="app-drawer__title">More</h2>
-          <IconButton label="Close menu" onClick={onClose} data-testid="menu-close">
+          <IconButton ref={closeBtn} label="Close menu" onClick={onClose} data-testid="menu-close">
             <IconClose />
           </IconButton>
         </div>
@@ -104,26 +112,69 @@ export type ShellProps = {
   screens?: Partial<Record<RouteName, ComponentType>>;
 };
 
+/** The services when a ServicesProvider is above (the app); null in shell tests that render without one. */
+function useOptionalServices(): Services | null {
+  try {
+    return useServices();
+  } catch {
+    return null;
+  }
+}
+
+function canClear(store: Store): store is Store & { clear: () => Promise<void> } {
+  return typeof (store as { clear?: unknown }).clear === 'function';
+}
+
+/** The Demo data label with its sheet: Leave the demo, and Reset demo when the demo store allows it. */
+function ShellDemoLabel({ inert }: { inert: boolean }) {
+  const services = useOptionalServices();
+  const navigate = useNavigate();
+  const toast = useToast();
+  const store = services?.demo ? services.store : null;
+  const onReset =
+    store && services && canClear(store)
+      ? async () => {
+          await resetDemo(store, services.clock.now());
+          navigate('/?demo=1');
+          toast.show('The demo is back as it started.');
+        }
+      : undefined;
+  return <DemoLabel onLeave={() => leaveDemo()} onReset={onReset} inert={inert} />;
+}
+
 /** Must sit inside a router. */
 export function Shell({ isAdmin, demo, screens }: ShellProps): ReactNode {
   const [menuOpen, setMenuOpen] = useState(false);
   const typing = useTyping();
-  const openMenu = useCallback(() => setMenuOpen(true), []);
-  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const opener = useRef<HTMLElement | null>(null);
+  const openMenu = useCallback(() => {
+    const active = typeof document !== 'undefined' ? document.activeElement : null;
+    opener.current = active instanceof HTMLElement && active !== document.body ? active : null;
+    setMenuOpen(true);
+  }, []);
+  const mainRef = useRef<HTMLDivElement>(null);
+  const closeMenu = useCallback(() => {
+    setMenuOpen(false);
+    // Back to the button that opened the menu, or the screen's own menu button.
+    window.setTimeout(() => {
+      const back = opener.current?.isConnected ? opener.current : mainRef.current?.querySelector<HTMLElement>('[data-testid="menu-open"]');
+      back?.focus();
+    }, 0);
+  }, []);
   const { pathname } = useLocation();
   useEffect(() => setMenuOpen(false), [pathname]);
 
   return (
     <ToastProvider>
       <div className="app" data-demo={demo ? '' : undefined}>
-        {demo ? <DemoLabel /> : null}
+        {demo ? <ShellDemoLabel inert={menuOpen} /> : null}
         <Slot name="app.tracker" />
         <SlotOr name="gate">
           <MenuContext.Provider value={openMenu}>
-            <div className="app-main" data-testid="app-main">
+            <div className="app-main" data-testid="app-main" ref={mainRef} inert={menuOpen || undefined}>
               <AppRoutes demo={demo} screens={screens} />
             </div>
-            <TabBar hidden={typing} demo={demo} />
+            <TabBar hidden={typing} demo={demo} inert={menuOpen} />
             <Drawer open={menuOpen} onClose={closeMenu} isAdmin={isAdmin} demo={demo} />
           </MenuContext.Provider>
         </SlotOr>

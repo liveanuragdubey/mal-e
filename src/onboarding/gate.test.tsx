@@ -68,8 +68,9 @@ describe('gate (R-18, R-29, R-32, R-52, R-53)', () => {
     fireEvent.click(screen.getByTestId('act-save-city'));
 
     await screen.findByTestId('app-inside');
-    const member = await core.store.get<{ code: string }>(`members/${LOCAL_USER.uid}`);
+    const member = await core.store.get<{ code: string; uid?: string }>(`members/${LOCAL_USER.uid}`);
     expect(member?.code).toBe(GOOD_CODE);
+    expect(member?.uid).toBe(LOCAL_USER.uid); // s39: the admin's counts cleanup reads it
     const p = await core.store.get<Profile>(`users/${LOCAL_USER.uid}`);
     expect(p?.city?.id).toBe('gurugram');
     expect(typeof p?.consentAt).toBe('number');

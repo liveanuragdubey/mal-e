@@ -268,8 +268,8 @@ async function runStep(s: DeleteServices, uid: string, key: DeleteStepKey): Prom
       return;
     }
     case 'meters': {
-      // Every past day, however old. Today's count stays: the rules refuse it (deleting it would
-      // reset the day's ceiling), and the admin's cleanup removes it.
+      // Every past day, however old. Today's count waits: a member may not delete it (that would
+      // reset the day's ceiling), so it goes right after the membership (below).
       await removeAll(s, await pastMeterDays(s, uid));
       return;
     }
@@ -280,9 +280,13 @@ async function runStep(s: DeleteServices, uid: string, key: DeleteStepKey): Prom
     }
     case 'member': {
       await store.remove(paths.member(uid));
+      // With the membership gone the rules let the person delete today's meter day too (s39).
+      await store.remove(paths.meterDay(uid, epochDay(s.clock.now())));
       return;
     }
     case 'account': {
+      // The finish path starts here: today's meter day goes before the sign-in record (s39).
+      await store.remove(paths.meterDay(uid, epochDay(s.clock.now())));
       try {
         await s.auth.deleteAccount();
       } catch (e) {

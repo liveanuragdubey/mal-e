@@ -1,6 +1,7 @@
 // The sign-in step: the app's name, one line, Continue with Google, and "Try the demo" in every case.
 // In an in-app browser there is no Google button (Google refuses sign-in there); on iPhone Safari
-// outside the Home Screen the main action is to install first.
+// outside the Home Screen the main action is to install first. The buttons sit in the lower half of
+// the screen, in thumb reach (the card is pushed to the foot of the screen).
 import { useEffect, useRef, useState } from 'react';
 import { track } from '../analytics/core';
 import { APP_NAME, TAGLINE } from '../config/app';
@@ -8,6 +9,9 @@ import type { Auth } from '../data/core/store';
 import { Button, Field, Form, HeaderBand, Screen, TextInput } from '../ui';
 import { rememberSignInMethod, forgetSignInMethod } from './actions';
 import { welcomeMode, type Where } from './where';
+
+/** One line on what the app does, above the buttons. */
+export const WELCOME_WHAT = "Your plants, your balcony's light and your city's season, turned into one clear next step.";
 
 function TryDemo() {
   return (
@@ -163,9 +167,10 @@ export function Welcome({ auth, where, authEmail }: { auth: Auth; where: Where; 
   }
 
   return (
-    <Screen name="welcome" className="onb">
+    <Screen name="welcome" className="onb onb--welcome">
       <HeaderBand title={APP_NAME} line={TAGLINE} menu={false} />
-      <div className="onb-card">
+      <div className="onb-card" data-testid="welcome-card">
+        <p className="onb-p onb-what">{WELCOME_WHAT}</p>
         {body}
         <TryDemo />
       </div>

@@ -58,9 +58,30 @@ describe('plantRequests', () => {
     await assertFails(patch(s.db('kabir'), 'plantRequests/r1', { status: 'declined' }));
   });
 
-  it('the author deletes; nobody else', async () => {
+  it('the author deletes; nobody else while it is new', async () => {
     await assertFails(del(s.db('kabir'), 'plantRequests/r1'));
+    await assertFails(del(s.db('zoya'), 'plantRequests/r1'));
     await assertSucceeds(del(s.db('asha'), 'plantRequests/r1'));
+  });
+
+  it('s39: the admin clears a decided request (accepted, declined or added); another member does not', async () => {
+    await s.seed({
+      'plantRequests/rd': request('rd', 'asha', { status: 'declined', photoId: 'asha_2' }),
+      'plantRequests/ra': request('ra', 'asha', { status: 'accepted' }),
+      'plantRequests/rx': request('rx', 'asha', { status: 'added', catalogId: 'tulsi' }),
+    });
+    for (const id of ['rd', 'ra', 'rx']) {
+      await assertFails(del(s.db('kabir'), `plantRequests/${id}`));
+      await assertFails(del(s.db('meher'), `plantRequests/${id}`));
+      await assertFails(del(s.anon(), `plantRequests/${id}`));
+      await assertSucceeds(del(s.db('zoya'), `plantRequests/${id}`));
+      expect(await s.peek(`plantRequests/${id}`)).toBeNull();
+    }
+  });
+
+  it('s39: the author still deletes a decided request', async () => {
+    await s.seed({ 'plantRequests/rd': request('rd', 'asha', { status: 'declined' }) });
+    await assertSucceeds(del(s.db('asha'), 'plantRequests/rd'));
   });
 });
 
@@ -82,9 +103,24 @@ describe('reports', () => {
     await assertFails(patch(s.db('asha'), 'reports/rp1', { status: 'closed' }));
   });
 
-  it('the author deletes; nobody else', async () => {
+  it('the author deletes; nobody else while it is open', async () => {
     await assertFails(del(s.db('kabir'), 'reports/rp1'));
+    await assertFails(del(s.db('zoya'), 'reports/rp1'));
     await assertSucceeds(del(s.db('asha'), 'reports/rp1'));
+  });
+
+  it('s39: the admin clears a closed report; another member does not', async () => {
+    await s.seed({ 'reports/rc': report('rc', 'asha', { status: 'closed' }) });
+    await assertFails(del(s.db('kabir'), 'reports/rc'));
+    await assertFails(del(s.db('meher'), 'reports/rc'));
+    await assertFails(del(s.anon(), 'reports/rc'));
+    await assertSucceeds(del(s.db('zoya'), 'reports/rc'));
+    expect(await s.peek('reports/rc')).toBeNull();
+  });
+
+  it('s39: the author still deletes a closed report', async () => {
+    await s.seed({ 'reports/rc': report('rc', 'asha', { status: 'closed' }) });
+    await assertSucceeds(del(s.db('asha'), 'reports/rc'));
   });
 });
 
@@ -124,6 +160,20 @@ describe('appState/vision', () => {
     await assertFails(get(s.db('meher'), 'appState/vision'));
     await assertFails(set(s.db('meher'), 'appState/vision', { paused: 'key', at: Date.now() }));
     await assertFails(get(s.anon(), 'appState/vision'));
+  });
+});
+
+describe('members: the uid the cleanup reads (s39)', () => {
+  it('a join may carry its own uid, never another; the admin lists members with it', async () => {
+    await assertSucceeds(set(s.db('meher'), 'members/meher', { code: 'GREEN1', joinedAt: T, uid: 'meher' }));
+    const rows = await assertSucceeds(list(s.db('zoya'), 'members'));
+    expect(rows.docs.map((d) => d.data().uid).filter(Boolean)).toEqual(['meher']);
+    await assertFails(list(s.db('asha'), 'members'));
+  });
+
+  it('a join with someone else’s uid, or a uid that is not a string id, is refused', async () => {
+    await assertFails(set(s.db('meher'), 'members/meher', { code: 'GREEN1', joinedAt: T, uid: 'asha' }));
+    await assertFails(set(s.db('meher'), 'members/meher', { code: 'GREEN1', joinedAt: T, uid: 7 }));
   });
 });
 

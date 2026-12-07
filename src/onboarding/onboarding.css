@@ -7,6 +7,12 @@
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
   padding: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-3);
 }
+/* Welcome: the band at the top, the card with its buttons at the foot, in thumb reach. */
+.onb--welcome { min-height: 100dvh; display: flex; flex-direction: column; }
+.onb--welcome > .onb-card { margin-top: auto; }
+.onb--welcome > .ui-band { flex: none; }
+.onb-what { color: var(--soft); }
+
 .onb-card .ui-form { display: flex; flex-direction: column; gap: var(--sp-3); }
 
 .onb-h { margin: 0; font-size: var(--fs-xl); font-weight: 750; color: var(--ink); }
@@ -20,8 +26,13 @@
 .onb-row { display: flex; gap: 10px; }
 .onb-row > * { flex: 1; }
 
-.onb-uid { font-size: var(--fs-sm); word-break: break-all; color: var(--ink); }
-.onb-copy { min-height: var(--tap); padding: 0 var(--sp-2); font-size: var(--fs-sm); }
+/* The uid sits whole on its own line in a box, beside its Copy button; it never breaks mid-id. */
+.onb-uidrow { display: flex; align-items: center; gap: var(--sp-2); }
+.onb-uid {
+  flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; user-select: all; -webkit-user-select: all;
+  font-size: var(--fs-sm); color: var(--ink); background: var(--leaf); border-radius: var(--r-sm); padding: 10px var(--sp-2);
+}
+.onb-copy { flex: none; min-height: var(--tap); min-width: var(--tap); padding: 0 var(--sp-2); font-size: var(--fs-sm); }
 
 .onb-privacy { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
 .onb-privacy__row { display: flex; flex-direction: column; gap: 2px; padding-bottom: var(--sp-2); border-bottom: 1px solid var(--line); }

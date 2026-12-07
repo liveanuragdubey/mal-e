@@ -1,8 +1,11 @@
 import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setAnalyticsAllowed } from '../analytics/core';
 import './index';
-import { freshAnalytics, makeCore, renderGate, setUserAgent, UA, type Sent } from './testkit';
+import { freshAnalytics, makeCore, renderGate, setUserAgent, UA, USER, type Sent } from './testkit';
+import { WELCOME_WHAT } from './Welcome';
 import { welcomeMode, whereAmI } from './where';
 
 let sink: ReturnType<typeof freshAnalytics>;
@@ -108,5 +111,36 @@ describe('Welcome step (R-18)', () => {
       expectDemoLink();
       cleanup();
     }
+  });
+});
+
+describe('layout on a 360 px phone (wave 6 notes)', () => {
+  const css = readFileSync(join(process.cwd(), 'src', 'onboarding', 'onboarding.css'), 'utf8');
+  const rule = (sel: string) => css.match(new RegExp(`\\n${sel.replace(/[.>]/g, (c) => `\\${c}`)} \\{([^}]*)\\}`))?.[1] ?? '';
+
+  it('Welcome: the band on top and the card with the buttons at the foot of the screen, in thumb reach', async () => {
+    setUserAgent(UA.androidChrome);
+    renderGate(makeCore(null));
+    const root = await screen.findByTestId('screen-welcome');
+    expect(root.className).toContain('onb--welcome');
+    const card = screen.getByTestId('welcome-card');
+    expect(root.lastElementChild).toBe(card);
+    expect(card.contains(screen.getByTestId('act-sign-in'))).toBe(true);
+    expect(card.contains(screen.getByTestId('act-try-demo'))).toBe(true);
+    expect(card.textContent).toContain(WELCOME_WHAT);
+    expect(rule('.onb--welcome')).toMatch(/min-height: 100dvh/);
+    expect(rule('.onb--welcome')).toMatch(/flex-direction: column/);
+    expect(rule('.onb--welcome > .onb-card')).toMatch(/margin-top: auto/);
+  });
+
+  it('the invite step shows the uid whole in its own box beside Copy, never broken mid-id', async () => {
+    renderGate(makeCore(USER));
+    await screen.findByTestId('screen-invite');
+    const uid = screen.getByTestId('uid');
+    expect(uid.tagName).toBe('CODE');
+    expect(uid.textContent).toBe(USER.uid);
+    expect(uid.parentElement!.contains(screen.getByTestId('act-copy-uid'))).toBe(true);
+    expect(css).not.toMatch(/break-all/);
+    expect(rule('.onb-uid')).toMatch(/white-space: nowrap/);
   });
 });

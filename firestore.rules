@@ -58,12 +58,15 @@ service cloud.firestore {
 
     // ---------- membership ----------
     match /members/{uid} {
-      // The gate reads the caller's own document (missing for a non-member); the admin counts members.
+      // The gate reads the caller's own document (missing for a non-member); the admin counts members
+      // and lists them for the 60-day cleanup of photo counts (s39), which reads the optional `uid`.
       allow get: if isOwner(uid) || isAdmin();
       allow list: if isAdmin();
       // Join: only with a code whose invite exists and is active. No update: a second join is refused.
+      // `uid`, when present, is the document's own id: the Store lists documents without their ids.
       allow create: if isOwner(uid)
-        && incoming().keys().hasOnly(['code', 'joinedAt'])
+        && incoming().keys().hasOnly(['code', 'joinedAt', 'uid'])
+        && incoming().get('uid', uid) == uid
         && nonEmpty(incoming().code, 64)
         && incoming().joinedAt is number
         && exists(/databases/$(database)/documents/invites/$(incoming().code))
@@ -207,6 +210,7 @@ service cloud.firestore {
         && incoming().visibility in ['private', 'members']
         && incoming().w is number && incoming().h is number
         && incoming().createdAt is number;
+      // The admin's delete covers a request photo, cleared with its decided request (s39).
       allow delete: if signedIn()
         && ((resource.data.owner == request.auth.uid && isMember()) || isAdmin());
     }
@@ -234,7 +238,11 @@ service cloud.firestore {
         && ((uid != '_all' && isOwner(uid) && incoming().count <= PER_USER())
             || (uid == '_all' && incoming().count <= ALL() && userStepped(day)));
       // Past days only: deleting today's would reset the ceiling. The admin clears any day (60-day cleanup).
-      allow delete: if isAdmin() || (uid != '_all' && mine(uid) && int(day) < int(today()));
+      // Once members/{uid} is gone (Delete my account), the person may delete every own day, today's
+      // too: a non-member can neither create nor step a meter, so no ceiling is reset this way (s39).
+      allow delete: if isAdmin()
+        || (uid != '_all' && mine(uid) && int(day) < int(today()))
+        || (uid != '_all' && isOwner(uid) && !isMember());
     }
 
     // ---------- catalogue requests and reports ----------
@@ -256,7 +264,9 @@ service cloud.firestore {
         && incoming().status in ['new', 'accepted', 'declined', 'added']
         && optStr(incoming(), 'adminNote', 1000)
         && optStr(incoming(), 'catalogId', 100);
-      allow delete: if isMember() && resource.data.by == request.auth.uid;
+      // The author, any time; the admin, once the request is decided (s39: "until answered and cleared").
+      allow delete: if (isMember() && resource.data.by == request.auth.uid)
+        || (isAdmin() && resource.data.status in ['accepted', 'declined', 'added']);
     }
 
     match /catalogExtra/{id} {
@@ -276,7 +286,9 @@ service cloud.firestore {
         && nonEmpty(incoming().reason, 1500)
         && incoming().createdAt is number;
       allow update: if isAdmin() && onlyChanged(['status']) && incoming().status in ['open', 'closed'];
-      allow delete: if isMember() && resource.data.by == request.auth.uid;
+      // The author, any time; the admin, once the report is closed (s39).
+      allow delete: if (isMember() && resource.data.by == request.auth.uid)
+        || (isAdmin() && resource.data.status == 'closed');
     }
 
     // ---------- social ----------

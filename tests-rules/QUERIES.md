@@ -57,9 +57,14 @@ How to read a row:
 | s20 counts | collection | stats | - | - | - | - |
 | s20 counts | collection | members | - | - | - | - |
 | s20 cleanup, s21 delete | collection | days | - | - | - | - |
+| s39 cleanup (count after a day id) | collection | days | - | - | - | - |
+| s39 cleanup (members with their uid) | collection | members | - | - | - | - |
+| s39 clear closed reports | collection | reports | status == | - | - | - |
 
 Notes:
 - `owner == ; id in` needs no composite (Firestore merges equality filters), but s32's brief asks for it to be
   declared, so it is.
 - The comments sheet and the comment count must filter `hidden == false`: the rules refuse a comments query
   that could return a hidden comment by someone else (the post's author may list them all, for Delete).
+- s39's cleanup counts `meters/{uid}/days` with `startAfter` on the document id (the Store's `after` without
+  `orderBy`); Firestore orders by `__name__` on its own, so no index is needed.

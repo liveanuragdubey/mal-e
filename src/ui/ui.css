@@ -26,9 +26,9 @@ h1, h2, h3, p { margin: 0; }
 }
 
 /* Edge-anchored things keep to the app column: full width on phones, 430 px centred on wide screens. */
-.ui-col-fixed, .ui-sheet, .ui-toast-host, .ui-demo { left: 0; right: 0; }
+.ui-col-fixed, .ui-sheet, .ui-toast-host { left: 0; right: 0; }
 @media (min-width: 521px) {
-  .ui-col-fixed, .ui-sheet, .ui-toast-host, .ui-demo {
+  .ui-col-fixed, .ui-sheet, .ui-toast-host {
     left: calc(50% - var(--col) / 2);
     right: calc(50% - var(--col) / 2);
   }
@@ -45,8 +45,9 @@ h1, h2, h3, p { margin: 0; }
 .ui-screen > .ui-body, .ui-body { padding: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-3); }
 
 /* ---------- top bar ---------- */
+/* In the demo the bar's top strip holds the Demo data label; once stuck, that strip slides off the top. */
 .ui-topbar {
-  position: sticky; top: 0; z-index: 5;
+  position: sticky; top: calc(-1 * var(--demo-gap)); z-index: 5;
   display: grid; grid-template-columns: 52px 1fr 52px; align-items: center;
   min-height: calc(56px + env(safe-area-inset-top) + var(--demo-gap));
   padding: calc(env(safe-area-inset-top) + var(--demo-gap)) var(--sp-2) 0;
@@ -68,13 +69,14 @@ h1, h2, h3, p { margin: 0; }
 .ui-band__shape--1 { width: 176px; height: 176px; right: -48px; top: -34px; background: var(--shape-1); }
 .ui-band__shape--2 { width: 64px; height: 64px; right: 44px; bottom: 44px; background: var(--shape-2); }
 .ui-band__shape--3 { width: 30px; height: 30px; right: 20px; bottom: 16px; background: var(--shape-3); }
-.ui-band__bar { position: relative; display: flex; justify-content: space-between; align-items: center; min-height: var(--tap); }
+.ui-band__bar { position: relative; display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); min-height: var(--tap); }
+/* One line at 360 px: the pill takes all the room the menu button leaves. */
 .ui-band__pill {
-  font-size: var(--fs-sm); font-weight: 700; background: var(--surface); color: var(--header);
-  padding: var(--sp-2) 14px; border-radius: var(--r-pill); max-width: 70%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  min-width: 0; font-size: var(--fs-sm); font-weight: 700; background: var(--surface); color: var(--header);
+  padding: var(--sp-2) 12px; border-radius: var(--r-pill); max-width: calc(100% - var(--tap) - var(--sp-2)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .ui-band__title { position: relative; font-size: var(--fs-hero); line-height: 1.05; margin: 14px 0 6px; font-weight: 800; letter-spacing: -1px; max-width: 75%; }
-.ui-band__line { position: relative; font-size: var(--fs-base); font-weight: 600; max-width: 250px; line-height: 1.3; }
+.ui-band__line { position: relative; font-size: var(--fs-base); font-weight: 600; max-width: min(250px, calc(100% - 96px)); line-height: 1.3; }
 /* Content that follows the band tucks up under it, as in the mock. */
 .ui-band + .ui-body { margin-top: -28px; position: relative; }
 
@@ -199,14 +201,22 @@ h1, h2, h3, p { margin: 0; }
 .ui-picker { display: flex; flex-direction: column; gap: var(--sp-2); }
 
 .ui-demo {
-  position: fixed; z-index: 30; pointer-events: none; display: flex; justify-content: center;
-  top: calc(env(safe-area-inset-top) + 2px);
+  position: absolute; z-index: 6; left: 0; right: 0; top: env(safe-area-inset-top);
+  height: var(--demo-gap); display: flex; justify-content: center; align-items: center; pointer-events: none;
 }
-/* A white pill, so it reads on the green band and on the page alike. */
+/* The button is a full tap target; the white pill inside it reads on the green band and on the page alike. */
 .ui-demo__pill {
+  pointer-events: auto; min-height: var(--tap); padding: 0 var(--sp-2); border: 0; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center;
   font-size: var(--fs-xs); font-weight: 700; line-height: 1; color: var(--header);
-  background: var(--surface); border-radius: var(--r-pill); padding: 4px 10px; box-shadow: var(--shadow-1);
 }
+.ui-demo__pill::before {
+  content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: calc(100% - 2px); height: 24px; background: var(--surface); border-radius: var(--r-pill); box-shadow: var(--shadow-1);
+}
+.ui-demo__pill { position: relative; isolation: isolate; }
+.ui-demo__text { font-size: var(--fs-base); font-weight: 650; }
+.ui-demo__fine { font-size: var(--fs-md); color: var(--soft); line-height: var(--lh); }
 
 .ui-spinner {
   display: inline-block; width: 28px; height: 28px; border-radius: 50%;

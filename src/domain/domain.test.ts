@@ -45,4 +45,26 @@ describe('privacy rows', () => {
     expect(text).toContain('Google Analytics');
     expect(text).not.toMatch(/anonymous/i);
   });
+
+  it('s39: the rows for requests, reports and counts say how long each is kept, as Admin can clear it', () => {
+    const row = (re: RegExp) => PRIVACY_ROWS.find((r) => re.test(r.what));
+    const asked = row(/^Plant requests/);
+    expect(asked?.what).toContain('mistake reports');
+    // Admin clears a request once answered (with its photo) and a report once closed; Delete removes both.
+    expect(asked?.kept).toMatch(/owner clears it/);
+    expect(asked?.kept).toMatch(/request is answered/);
+    expect(asked?.kept).toMatch(/report closed/);
+    expect(asked?.kept).toMatch(/photo goes with it/);
+    expect(asked?.kept).toMatch(/Deleting the account removes them/);
+    expect(asked?.kept).not.toBe('Until closed and cleared');
+    // Daily photo counts: 60 days for every member; Delete takes a person's counts.
+    const counts = row(/daily photo counts/);
+    expect(counts?.kept).toMatch(/^Counts: 60 days/);
+    expect(counts?.kept).toContain('for every member');
+    expect(counts?.kept).toContain("a person's counts go with their account");
+    // The D15 usage row is unchanged.
+    expect(row(/^Usage counts/)?.kept).toBe(
+      "Event detail 2 months (Google's default), report totals after that. Switching off stops it at once and clears the cookie on that phone. Nothing in Google Analytics is linked to an account, so Delete has nothing there to remove.",
+    );
+  });
 });

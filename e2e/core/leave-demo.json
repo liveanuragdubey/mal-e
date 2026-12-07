@@ -1,0 +1,56 @@
+{
+  "dir": "../../dist",
+  "device": "iphone",
+  "engine": "both",
+  "clock": "2026-12-08T17:00:00+05:30",
+  "blockExternal": true,
+  "timeout": 8000,
+  "name": "core-leave-demo",
+  "steps": [
+    {
+      "goto": "/garden?demo=1",
+      "note": "s41 phone-3: the demo has a way out with no address bar"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-garden\"]"
+    },
+    {
+      "tap": "[data-testid=\"nav-today\"]",
+      "note": "a tab link drops nothing: the session flag keeps the demo"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-today\"]"
+    },
+    {
+      "tap": "[data-testid=\"demo-label\"]",
+      "note": "the Demo data label is a button"
+    },
+    {
+      "expectSelector": "[data-testid=\"demo-sheet\"]"
+    },
+    {
+      "expect": "You are looking at sample data.",
+      "in": "[data-testid=\"demo-sheet\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"act-reset-demo-data\"]"
+    },
+    {
+      "tap": "[data-testid=\"act-leave-demo\"]",
+      "note": "Leave the demo"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-welcome\"]"
+    },
+    {
+      "expectNot": "Demo data"
+    },
+    {
+      "goto": "/garden",
+      "note": "the flag is gone: a plain address no longer opens the demo"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-welcome\"]"
+    }
+  ]
+}

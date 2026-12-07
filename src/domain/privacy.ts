@@ -45,7 +45,7 @@ export const PRIVACY_ROWS: readonly PrivacyRow[] = [
     what: 'Plant requests (with an optional photo) and mistake reports',
     where: 'Firestore',
     who: 'The person and the owner, who sees the request photo',
-    kept: 'Until closed and cleared',
+    kept: "Until the owner clears it, once the request is answered or the report closed; a request's photo goes with it. Deleting the account removes them too",
   },
   {
     what: 'Posts, comments, likes, post photos',
@@ -69,7 +69,7 @@ export const PRIVACY_ROWS: readonly PrivacyRow[] = [
     what: 'Invite codes, the admin list, daily photo counts',
     where: 'Firestore',
     who: 'The owner; counts are visible to members',
-    kept: "Counts: 60 days (the admin clears older ones; a person's past counts go with their account)",
+    kept: "Counts: 60 days (the owner clears older ones for every member; a person's counts go with their account)",
   },
   {
     what:
