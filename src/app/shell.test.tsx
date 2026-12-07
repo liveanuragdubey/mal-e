@@ -61,12 +61,12 @@ describe('tabs and menu (R-36)', () => {
     expect(screen.getByTestId('nav-today').className).not.toContain('app-tab--on');
   });
 
-  it('menu holds Social, Shop, My shop, My requests, Settings and no Admin for a member', () => {
+  it('menu holds Social, Shop, My shop, My referrals, My requests, Settings and no Admin for a member', () => {
     renderShell();
     fireEvent.click(screen.getByTestId('menu-open'));
     const menu = screen.getByTestId('menu');
     const labels = [...menu.querySelectorAll('a')].map((a) => a.textContent);
-    expect(labels).toEqual(['Social', 'Shop', 'My shop', 'My requests', 'Settings']);
+    expect(labels).toEqual(['Social', 'Shop', 'My shop', 'My referrals', 'My requests', 'Settings']);
     expect(screen.queryByTestId('menu-admin')).toBeNull();
   });
 

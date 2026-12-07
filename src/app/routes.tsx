@@ -11,6 +11,9 @@ import { PhotoHelpScreen } from '../vision';
 import { PlanScreen } from '../plan';
 import { AdminScreen } from '../admin';
 import { SettingsScreen, PrivacyScreen } from '../settings';
+import { ShopScreen, ListingScreen } from '../shop/browse';
+import { MyShopScreen } from '../shop/seller';
+import { ReferralsScreen } from '../shop/referrals';
 
 export type RouteName =
   | 'today'
@@ -77,6 +80,10 @@ export const SCREENS: Partial<Record<RouteName, ComponentType>> = {
   settings: SettingsScreen,
   privacy: PrivacyScreen,
   admin: AdminScreen,
+  shop: ShopScreen,
+  'shop-listing': ListingScreen,
+  'my-shop': MyShopScreen,
+  referrals: ReferralsScreen,
 };
 
 /** A path that keeps `?demo=1` while the demo is on, so a reload stays in the demo. */

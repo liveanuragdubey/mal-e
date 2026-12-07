@@ -11,5 +11,8 @@ import '../light/ui';
 import '../vision';
 import '../catalog/photos';
 import '../admin';
+import '../shop/browse';
+import '../shop/seller';
+import '../shop/referrals';
 import '../demo/seed';
 export {};

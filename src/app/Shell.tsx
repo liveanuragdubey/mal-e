@@ -24,6 +24,7 @@ export const MENU_ITEMS: { id: string; to: string; label: string; adminOnly?: bo
   { id: 'social', to: '/social', label: 'Social' },
   { id: 'shop', to: '/shop', label: 'Shop' },
   { id: 'my-shop', to: '/my-shop', label: 'My shop' },
+  { id: 'referrals', to: '/referrals', label: 'My referrals' },
   { id: 'my-requests', to: '/requests', label: 'My requests' },
   { id: 'settings', to: '/settings', label: 'Settings' },
   { id: 'admin', to: '/admin', label: 'Admin', adminOnly: true },

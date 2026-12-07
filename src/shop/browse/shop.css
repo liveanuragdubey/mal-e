@@ -1,0 +1,60 @@
+/* Shop: listings, a listing page and the compact card for posts. Colours from tokens.css only. */
+
+.shop-search .ui-input { width: 100%; }
+.shop-chips { display: flex; gap: var(--sp-2); overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.shop-chips::-webkit-scrollbar { display: none; }
+.shop-chips .ui-chip { flex: none; }
+
+.shop-list { display: flex; flex-direction: column; gap: var(--sp-2); }
+.shop-row { padding: 0; }
+.shop-row__link { display: flex; gap: var(--sp-3); align-items: center; padding: var(--sp-3); min-height: var(--tap); color: var(--ink); text-decoration: none; }
+.shop-row__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.shop-row__title { font-weight: 750; font-size: var(--fs-base); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shop-row__price { font-weight: 800; font-size: var(--fs-md); }
+.shop-row__unit, .shop-row__seller { color: var(--soft); font-weight: 500; font-size: var(--fs-sm); }
+.shop-row__seller { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* The listing page. The foot pad leaves room for the Contact seller bar. */
+.ui-screen > .ui-body.shop-listing { padding-bottom: calc(72px + var(--sp-4)); }
+.shop-photo { border-radius: var(--r-lg); overflow: hidden; background: var(--leaf); display: grid; place-items: center; aspect-ratio: 4 / 3; max-height: 34vh; width: 100%; }
+.shop-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shop-detail { display: flex; flex-direction: column; gap: var(--sp-1); }
+.shop-detail__chips { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.shop-plant { text-decoration: none; min-height: 28px; }
+.shop-detail__title { font-size: var(--fs-xl); font-weight: 800; line-height: 1.2; margin: var(--sp-1) 0 0; color: var(--ink); }
+.shop-detail__price { font-size: var(--fs-lg); font-weight: 800; margin: 0; color: var(--ink); }
+.shop-detail__unit { color: var(--soft); font-weight: 500; font-size: var(--fs-md); }
+.shop-detail__fulfil, .shop-detail__note { margin: 0; color: var(--soft); font-size: var(--fs-md); line-height: var(--lh); }
+.shop-reward { margin: var(--sp-1) 0 0; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-sm); background: var(--sun); color: var(--on-sun); font-size: var(--fs-md); line-height: var(--lh); }
+.shop-seller { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-3); }
+.shop-seller__name { margin: 0; font-size: var(--fs-base); font-weight: 750; color: var(--ink); }
+.shop-seller__area, .shop-seller__about { margin: 2px 0 0; color: var(--soft); font-size: var(--fs-md); line-height: var(--lh); }
+.shop-pay { margin: 0; color: var(--ink); font-size: var(--fs-md); font-weight: 650; line-height: var(--lh); }
+
+.shop-bar {
+  position: fixed; z-index: 15;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: var(--sp-3);
+  min-height: 72px;
+  padding: var(--sp-3) calc(var(--sp-4) + env(safe-area-inset-right)) var(--sp-3) calc(var(--sp-4) + env(safe-area-inset-left));
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  box-shadow: var(--shadow-1);
+}
+.app:has(.app-tabbar[hidden]) .shop-bar { bottom: env(safe-area-inset-bottom); }
+.shop-bar__state { flex: 1 1 auto; min-width: 0; margin: 0; font-weight: 750; font-size: var(--fs-base); color: var(--ink); }
+.shop-bar__go { flex: 0 0 auto; min-height: 48px; min-width: 150px; text-decoration: none; }
+
+/* The compact card in a post (the listing.card slot). */
+.shop-mini {
+  display: flex; gap: var(--sp-3); align-items: center;
+  padding: var(--sp-2); min-height: 64px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
+  color: var(--ink); text-decoration: none;
+}
+.shop-mini__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.shop-mini__title { font-weight: 750; font-size: var(--fs-md); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shop-mini__meta, .shop-mini__text { color: var(--soft); font-size: var(--fs-sm); }
+.shop-mini--gone .shop-mini__text { font-weight: 700; }
+.shop-mini__go { color: var(--soft); font-size: var(--fs-xl); padding: 0 var(--sp-1); }
