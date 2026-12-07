@@ -41,7 +41,9 @@ describe('photoErrorText', () => {
   it('maps the three photo errors to their messages', () => {
     expect(photoErrorText(new PhotoTooLarge())).toBe('This photo is too big even after shrinking. Try another.');
     expect(photoErrorText(new PhotoUnreadable())).toBe('This photo format could not be read. Take a new photo with the camera button.');
-    expect(photoErrorText(new PhotoCapReached())).toBe('You have reached 60 photos. Remove a few to add more.');
+    expect(photoErrorText(new PhotoCapReached())).toBe(
+      "You have reached 60 photos. To free one, remove a plant's photo, a light photo, a saved photo check or a plant request.",
+    );
   });
   it('matches a class whose name is only its constructor name, and has a fallback', () => {
     class PhotoCapReached2 extends Error {}
