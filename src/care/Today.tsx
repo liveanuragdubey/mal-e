@@ -1,10 +1,11 @@
 // Today at `/`: what to do now so nothing dies (R-13, R-14). Watering starts with a soil check.
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getPlant, seasonFor } from '../catalog/core';
+import { getPlant, isStub, seasonFor } from '../catalog/core';
 import { paths } from '../data/core/paths';
 import { useCol, useServices } from '../data/core/services';
-import type { CareEvent, PlantEntry, Space, Task, TaskKind, Zone } from '../domain/types';
+import type { CareEvent, LightClass, LightObs, PlantEntry, Space, Task, TaskKind, Zone } from '../domain/types';
+import { fit, spaceLight } from '../light/engine';
 import { Button, Card, Chip, EmptyState, HeaderBand, PlantThumb, Screen, formatDay, relDay, useToast } from '../ui';
 import { isPutOff, laterMap, logTask, putOffTask, skipWet } from './actions';
 import { carePlantFor, dueTasks, isGeneral, isTopUp, nextUpcoming, waterGapDays, type CarePlant } from './engine';
@@ -22,6 +23,9 @@ const CHIP: Record<TaskKind, { label: string; tone: 'sun' | 'pink' | 'leaf' }> =
 };
 
 const VERB: Record<TaskKind, string> = { water: 'water check', fertilise: 'feed', prune: 'prune', repot: 'repot' };
+
+/** Classes ranked by how much sun they mean, to word a poor fit as too little or too much. */
+const SUN_RANK: Record<LightClass, number> = { low: 0, 'bright-indirect': 1, 'part-sun': 2, 'full-sun': 3 };
 
 const firstSentence = (t: string) => (t.split(/(?<=[.!?])\s+/)[0] ?? t).trim();
 
@@ -140,6 +144,7 @@ export function TodayScreen() {
   const { rows: entries, loading: loadingPlants } = useCol<PlantEntry>(uid ? paths.plants(uid) : null);
   const { rows: events, loading: loadingEvents } = useCol<CareEvent>(uid ? paths.events(uid) : null);
   const { rows: spaces } = useCol<Space>(uid ? paths.spaces(uid) : null);
+  const { rows: observations } = useCol<LightObs>(uid ? paths.observations(uid) : null);
   const [, bump] = useState(0);
 
   const now = clock.now();
@@ -170,6 +175,25 @@ export function TodayScreen() {
     let g = groups.find((x) => x.key === key);
     if (!g) groups.push((g = { key, name: key ? spaceName.get(key)! : 'Not in a space yet', tasks: [] }));
     g.tasks.push(t);
+  }
+
+  // Fit warnings (PRD section 6): a plant at home whose space's light fits poorly, as light/ui's FitBadge judges it.
+  const fitWarnings: { entryId: string; text: string }[] = [];
+  const homeCity = profile?.city ?? null;
+  if (homeCity) {
+    const season = seasonFor(homeCity.zone, now);
+    const spaceById = new Map(spaces.map((s) => [s.id, s]));
+    for (const e of have) {
+      const space = e.catalogId && e.spaceId ? spaceById.get(e.spaceId) : undefined;
+      const plant = space && e.catalogId ? getPlant(e.catalogId) : null;
+      if (!space || !plant || isStub(plant)) continue;
+      const light = spaceLight(space, observations, homeCity, season, now);
+      if (!light) continue;
+      const f = fit(plant, light);
+      if (f.level !== 'poor') continue;
+      const short = SUN_RANK[light.cls] < SUN_RANK[plant.light.need];
+      fitWarnings.push({ entryId: e.id, text: `${entryName(e).name} ${short ? 'is short of sun' : 'gets more sun than it likes'}: ${f.text}.` });
+    }
   }
 
   const upcoming = nextUpcoming(have, events, now, zone, plantOf);
@@ -240,6 +264,20 @@ export function TodayScreen() {
             </section>
           ))
         )}
+        {!loading && fitWarnings.length ? (
+          <Card className="care-fit" data-testid="today-fit">
+            <div className="care-fit__head">
+              <p className="care-h">Light check</p>
+              <Chip tone="pink">Wrong light</Chip>
+            </div>
+            {fitWarnings.map((w) => (
+              <p key={w.entryId} className="care-fit__line" data-testid="today-fit-warning">
+                {w.text}
+              </p>
+            ))}
+            <p className="care-fit__hint">Its plant page says what light it likes. A move often helps more than extra care.</p>
+          </Card>
+        ) : null}
         {!loading && upcoming && nextName ? (
           <p className="care-next" data-testid="today-next">
             Next: {VERB[upcoming.kind]} for {entryName(nextName).name}, {WEEKDAYS[new Date(upcoming.at).getDay()]} {formatDay(upcoming.at)}.

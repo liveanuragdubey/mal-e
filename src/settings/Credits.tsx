@@ -17,7 +17,8 @@ export function CreditsList() {
               <span className="st-credits__name">{p.plantName}</span>
               <br />
               <span className="st-credits__meta">
-                {p.credit} · {p.licence}
+                {p.credit}
+                {p.licence && !p.credit.includes(p.licence) ? ` · ${p.licence}` : ''}
                 {p.source ? (
                   <>
                     {' · '}

@@ -17,6 +17,10 @@
 
 .care-next { color: var(--soft); font-size: var(--fs-md); text-align: center; margin: var(--sp-2) var(--sp-4) 0; }
 .care-empty { text-align: center; }
+.care-fit__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.care-fit__head .care-h { margin: 0; }
+.care-fit__line { margin: var(--sp-2) 0 0; font-size: var(--fs-md); line-height: var(--lh); }
+.care-fit__hint { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); color: var(--soft); }
 
 .care-guide { display: flex; flex-direction: column; gap: var(--sp-3); }
 .care-topic { padding: 0; overflow: hidden; }

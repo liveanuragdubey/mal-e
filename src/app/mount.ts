@@ -9,4 +9,7 @@ import '../onboarding';
 import '../garden';
 import '../light/ui';
 import '../vision';
+import '../catalog/photos';
+import '../admin';
+import '../demo/seed';
 export {};

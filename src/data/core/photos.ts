@@ -191,6 +191,70 @@ export type PhotosOptions = {
 /** How many refused writes save tolerates before giving up (a slot another phone took first). */
 const SLOT_TRIES = 3;
 
+/**
+ * Slots per block in the gap search. With held at most 59 that is at most 8 block counts, and the
+ * first block with room needs at most 7 single counts (its last slot follows from the block count),
+ * so a save makes at most 1 + 8 + 7 = 16 count calls. Firestore's `in` takes at most 30 values.
+ */
+const SLOT_BLOCK = 8;
+
+/** The result of the slot search: free slot numbers, lowest first, and how many slots the person holds. */
+export type SlotPlan = { free: number[]; held: number };
+
+/**
+ * Finds the lowest free photo slots with `count` queries only: no photo document is read.
+ * Every query has ['owner', '==', uid] first, so the rules can prove it reads only the caller's photos.
+ * Returns up to `want` slots known to be free, lowest first, stopping at the first slot it cannot vouch for.
+ */
+export async function findFreeSlots(store: Store, uid: string, want = SLOT_TRIES): Promise<SlotPlan> {
+  const cap = LIMITS.photosPerUser;
+  const owner: [string, '==', string] = ['owner', '==', uid];
+  const countIds = (ns: number[]) =>
+    store.count(paths.photos, { where: [owner, ['id', 'in', ns.map((n) => paths.photoSlot(uid, n))]] });
+
+  // Round 1: how many photos the person holds.
+  const held = await store.count(paths.photos, { where: [owner] });
+  if (held >= cap) return { free: [], held };
+
+  // Round 2: blocks over slots 0 to held-1. When all `held` photos sit there, there is no gap below held.
+  const blocks: number[][] = [];
+  for (let start = 0; start < held; start += SLOT_BLOCK) {
+    blocks.push(range(start, Math.min(start + SLOT_BLOCK, held)));
+  }
+  const blockCounts = await Promise.all(blocks.map(countIds));
+  const below = blockCounts.reduce((a, b) => a + b, 0);
+  if (below >= held) {
+    return { free: range(held, Math.min(held + want, cap)), held };
+  }
+
+  // Round 3: single slots in the first block with room (all but its last slot, which the block count gives).
+  const first = blocks.findIndex((b, i) => blockCounts[i]! < b.length);
+  const free: number[] = [];
+  if (first >= 0) {
+    const block = blocks[first]!;
+    const singles = await Promise.all(block.slice(0, -1).map((n) => countIds([n])));
+    const lastTaken = blockCounts[first]! - singles.reduce((a, b) => a + b, 0) > 0;
+    block.forEach((n, i) => {
+      const taken = i < singles.length ? singles[i]! > 0 : lastTaken;
+      if (!taken) free.push(n);
+    });
+    // Later blocks: an empty block is free throughout, a full one is skipped, a mixed one ends what we know.
+    for (let i = first + 1; i < blocks.length && free.length < want; i++) {
+      const c = blockCounts[i]!;
+      if (c === 0) free.push(...blocks[i]!);
+      else if (c < blocks[i]!.length) break;
+    }
+  }
+  // Slots from `held` up are not vouched for here: held - below of them are taken.
+  return { free: free.slice(0, want), held };
+}
+
+function range(from: number, to: number): number[] {
+  const out: number[] = [];
+  for (let n = from; n < to; n++) out.push(n);
+  return out;
+}
+
 export function createPhotos(opts: PhotosOptions): Photos {
   const { store } = opts;
   const codec = opts.codec ?? browserCodec;
@@ -205,14 +269,15 @@ export function createPhotos(opts: PhotosOptions): Photos {
   return {
     async save(file, kind, visibility) {
       const uid = needUid();
-      const mine = await store.list<Photo>(paths.photos, { where: [['owner', '==', uid]] });
-      const taken = new Set(mine.map((p) => p.id));
-      const free: string[] = [];
-      for (let n = 0; n < LIMITS.photosPerUser; n++) {
-        const id = paths.photoSlot(uid, n);
-        if (!taken.has(id)) free.push(id);
+      // Counts only: listing the person's photos would download every one of them (up to 60 x 300 KB).
+      const plan = await findFreeSlots(store, uid);
+      if (plan.held >= LIMITS.photosPerUser) throw new PhotoCapReached();
+      if (plan.free.length === 0) {
+        // Only when the photos changed between the counts (another phone saving or removing).
+        throw new StoreError('permission-denied', 'Your photos changed while saving. Try again.');
       }
-      if (free.length === 0) throw new PhotoCapReached();
+      const free = plan.free.map((n) => paths.photoSlot(uid, n));
+      const freeTotal = LIMITS.photosPerUser - plan.held;
 
       const src = await decodeOrThrow(file, codec);
       let shrunk: Shrunk;
@@ -235,7 +300,7 @@ export function createPhotos(opts: PhotosOptions): Photos {
           lastError = e; // another phone took this slot first: try the next one
         }
       }
-      if (free.length <= SLOT_TRIES) throw new PhotoCapReached();
+      if (freeTotal <= free.length) throw new PhotoCapReached();
       throw lastError;
     },
 

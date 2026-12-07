@@ -27,8 +27,9 @@ export function PlantPicture({ id, alt }: { id: string; alt: string }) {
     <figure className="cat-pic">
       <img className="cat-pic__img" src={photo.url} alt={alt} data-testid="plant-photo" loading="lazy" />
       <figcaption className="cat-pic__credit" data-testid="photo-credit">
-        Photo: {photo.credit}
-        {photo.licence ? `, ${photo.licence}` : ''}
+        {/* the photos slice's credit is already the whole line ("Photo: author, licence, via Wikimedia Commons") */}
+        {/^photo\b/i.test(photo.credit) ? photo.credit : `Photo: ${photo.credit}`}
+        {photo.licence && !photo.credit.includes(photo.licence) ? `, ${photo.licence}` : ''}
         {photo.source ? (
           <>
             {' · '}

@@ -1,0 +1,109 @@
+{
+  "dir": "../../dist",
+  "device": "iphone",
+  "engine": "both",
+  "clock": "2026-12-08T17:00:00+05:30",
+  "blockExternal": true,
+  "timeout": 8000,
+  "name": "core-planned",
+  "steps": [
+    {
+      "goto": "/?demo=1",
+      "note": "Flow B: will it live here?"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-today\"]"
+    },
+    {
+      "tap": "[data-testid=\"nav-plants\"]"
+    },
+    {
+      "fill": "[data-testid=\"input-plant-search\"]",
+      "text": "curry leaf"
+    },
+    {
+      "tap": "[data-testid=\"open-plant-curry-leaf\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-plant\"]"
+    },
+    {
+      "tap": "[data-testid=\"act-plan-plant\"]",
+      "note": "Plan to buy"
+    },
+    {
+      "expect": "On your plan to buy.",
+      "in": "[data-testid=\"plant-added\"]"
+    },
+    {
+      "tap": "[data-testid=\"act-open-entry\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-garden-plant\"]"
+    },
+    {
+      "tap": "[data-testid=\"act-move-plant\"]",
+      "note": "choose the space it would go to"
+    },
+    {
+      "expectSelector": "[data-testid=\"sheet-move\"] [data-testid=\"input-space\"]"
+    },
+    {
+      "eval": "const s=document.querySelector(\"[data-testid=\\\"sheet-move\\\"] [data-testid=\\\"input-space\\\"]\");if(!s)throw new Error('no select '+\"[data-testid=\\\"sheet-move\\\"] [data-testid=\\\"input-space\\\"]\");const set=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set;set.call(s,\"guest-balcony\");s.dispatchEvent(new Event('change',{bubbles:true}));",
+      "note": "the guest room balcony"
+    },
+    {
+      "expect": "Guest room balcony",
+      "in": "[data-testid=\"plant-space\"]"
+    },
+    {
+      "goto": "/garden?view=planned&demo=1"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-garden\"]"
+    },
+    {
+      "expect": "3 planned",
+      "in": "[data-testid=\"screen-garden\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"garden-row\"]:has-text(\"Curry leaf\") [data-testid=\"fit-badge\"]",
+      "note": "light needed against light available"
+    },
+    {
+      "expect": "wants 5 or more hours",
+      "in": "[data-testid=\"garden-row\"]:has-text(\"Curry leaf\")"
+    },
+    {
+      "shot": "planned-fit"
+    },
+    {
+      "tap": "[data-testid=\"garden-row\"]:has-text(\"Curry leaf\") [data-testid=\"act-bought-plant\"]",
+      "note": "I bought it"
+    },
+    {
+      "expect": "Welcome home. Its care now shows on Today.",
+      "in": "[data-testid=\"toast\"]"
+    },
+    {
+      "tap": "role=radio[name=\"Plants\"]"
+    },
+    {
+      "expect": "8 plants at home, 2 planned."
+    },
+    {
+      "tap": "[data-testid=\"nav-today\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-today\"]"
+    },
+    {
+      "expect": "Curry leaf",
+      "in": "[data-testid=\"screen-today\"]",
+      "note": "Today starts its tasks"
+    },
+    {
+      "noConsoleErrors": true
+    }
+  ]
+}

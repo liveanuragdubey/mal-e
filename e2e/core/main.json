@@ -1,0 +1,170 @@
+{
+  "dir": "../../dist",
+  "device": "iphone",
+  "engine": "both",
+  "clock": "2026-12-08T17:00:00+05:30",
+  "blockExternal": true,
+  "timeout": 8000,
+  "name": "core-main",
+  "steps": [
+    {
+      "goto": "/?demo=1",
+      "note": "Flow A on the demo: no sign-in, no invite code"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-today\"]"
+    },
+    {
+      "expect": "Demo data",
+      "in": "[data-testid=\"demo-label\"]"
+    },
+    {
+      "expect": "Gurugram",
+      "in": "[data-testid=\"screen-today\"]"
+    },
+    {
+      "tap": "[data-testid=\"nav-garden\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-garden\"]"
+    },
+    {
+      "expect": "7 plants at home, 2 planned.",
+      "note": "the seed's count"
+    },
+    {
+      "shot": "garden-seed"
+    },
+    {
+      "tap": "[data-testid=\"nav-plants\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-plants\"]"
+    },
+    {
+      "fill": "[data-testid=\"input-plant-search\"]",
+      "text": "aparajita",
+      "note": "in neither seed"
+    },
+    {
+      "tap": "[data-testid=\"open-plant-aparajita\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-plant\"]"
+    },
+    {
+      "expect": "Aparajita",
+      "in": "[data-testid=\"plant-names\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"guide\"]",
+      "note": "the care guide, nine topics"
+    },
+    {
+      "tap": "[data-testid=\"act-add-garden\"]"
+    },
+    {
+      "expect": "In your garden.",
+      "in": "[data-testid=\"plant-added\"]"
+    },
+    {
+      "reload": true
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-plant\"]"
+    },
+    {
+      "tap": "[data-testid=\"nav-garden\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-garden\"]"
+    },
+    {
+      "expect": "8 plants at home, 2 planned.",
+      "note": "one more after the reload"
+    },
+    {
+      "expectSelector": "[data-testid=\"garden-row\"][data-entry] >> text=Aparajita"
+    },
+    {
+      "tap": "role=radio[name=\"By space\"]"
+    },
+    {
+      "tap": "[data-testid=\"open-space-master-balcony\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-space\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"light-hours\"]",
+      "note": "hours of sun by season"
+    },
+    {
+      "expect": "direct sun",
+      "in": "[data-testid=\"light-card\"]"
+    },
+    {
+      "tap": "[data-testid=\"nav-today\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-today\"]"
+    },
+    {
+      "clock": "+4d",
+      "note": "four days on"
+    },
+    {
+      "tap": "[data-testid=\"nav-garden\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-garden\"]"
+    },
+    {
+      "tap": "[data-testid=\"nav-today\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"act-log-water\"]",
+      "note": "Today has watering to do"
+    },
+    {
+      "expect": "Dry, watered"
+    },
+    {
+      "tap": "[data-testid=\"act-log-water\"]"
+    },
+    {
+      "expect": "Watered. Nice.",
+      "in": "[data-testid=\"toast\"]"
+    },
+    {
+      "shot": "today-after-water"
+    },
+    {
+      "tap": "[data-testid=\"nav-photo\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-photo\"]"
+    },
+    {
+      "tap": "[data-testid=\"act-diagnose-plant\"]"
+    },
+    {
+      "eval": "const c=document.createElement('canvas');c.width=320;c.height=240;const x=c.getContext('2d');x.fillStyle='#6f9a55';x.fillRect(0,0,320,240);x.fillStyle='#e8d26a';x.fillRect(120,90,70,50);const b=await new Promise((r)=>c.toBlob(r,'image/jpeg',0.85));const f=new File([b],'photo.jpg',{type:'image/jpeg'});const i=document.querySelector(\"[data-testid=\\\"input-library-plant-photo\\\"]\");if(!i)throw new Error('no file input '+\"[data-testid=\\\"input-library-plant-photo\\\"]\");const d=new DataTransfer();d.items.add(f);i.files=d.files;i.dispatchEvent(new Event('change',{bubbles:true}));",
+      "note": "pick a photo"
+    },
+    {
+      "expectSelector": "[data-testid=\"vision-diagnosis\"]",
+      "timeout": 10000,
+      "note": "a sample answer, no request"
+    },
+    {
+      "expectSelector": "[data-testid=\"vision-sample-label\"]"
+    },
+    {
+      "shot": "photo-help-sample"
+    },
+    {
+      "noConsoleErrors": true
+    }
+  ]
+}

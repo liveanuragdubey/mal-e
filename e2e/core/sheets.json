@@ -1,0 +1,94 @@
+{
+  "dir": "../../dist",
+  "device": "iphone",
+  "engine": "both",
+  "clock": "2026-12-08T17:00:00+05:30",
+  "blockExternal": true,
+  "timeout": 8000,
+  "name": "core-sheets",
+  "steps": [
+    {
+      "goto": "/plants?demo=1",
+      "note": "the sheets the layout checker cannot see"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-plants\"]"
+    },
+    {
+      "fill": "[data-testid=\"input-plant-search\"]",
+      "text": "zorblax"
+    },
+    {
+      "expectSelector": "[data-testid=\"search-empty\"]"
+    },
+    {
+      "tap": "[data-testid=\"act-request-plant\"]",
+      "note": "Request this plant"
+    },
+    {
+      "expectSelector": "[data-testid=\"request-sheet\"]"
+    },
+    {
+      "fill": "[data-testid=\"input-request-name\"]",
+      "text": "Zorblax creeper"
+    },
+    {
+      "eval": "const c=document.createElement('canvas');c.width=320;c.height=240;const x=c.getContext('2d');x.fillStyle='#7a8fd0';x.fillRect(0,0,320,240);x.fillStyle='#e8d26a';x.fillRect(120,90,70,50);const b=await new Promise((r)=>c.toBlob(r,'image/jpeg',0.85));const f=new File([b],'photo.jpg',{type:'image/jpeg'});const i=document.querySelector(\"[data-testid=\\\"request-sheet\\\"] [data-testid=\\\"input-library-request-photo\\\"]\");if(!i)throw new Error('no file input '+\"[data-testid=\\\"request-sheet\\\"] [data-testid=\\\"input-library-request-photo\\\"]\");const d=new DataTransfer();d.items.add(f);i.files=d.files;i.dispatchEvent(new Event('change',{bubbles:true}));",
+      "note": "pick a photo"
+    },
+    {
+      "expectSelector": "[data-testid=\"request-photo-chosen\"]"
+    },
+    {
+      "shot": "request-sheet"
+    },
+    {
+      "tap": "[data-testid=\"act-send-request\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"request-sent\"]",
+      "timeout": 10000
+    },
+    {
+      "tap": "[data-testid=\"act-close-request\"]"
+    },
+    {
+      "goto": "/garden/plant/demo-syngonium?demo=1"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-garden-plant\"]"
+    },
+    {
+      "tap": "[data-testid=\"act-gone-plant\"]",
+      "note": "Didn't make it"
+    },
+    {
+      "expectSelector": "[data-testid=\"sheet-gone\"]"
+    },
+    {
+      "tap": "[data-testid=\"sheet-gone\"] >> text=Pests or disease"
+    },
+    {
+      "shot": "gone-sheet"
+    },
+    {
+      "tap": "[data-testid=\"act-archive-plant\"]"
+    },
+    {
+      "expect": "Saved. Its page and log stay here.",
+      "in": "[data-testid=\"toast\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"plant-gone\"]"
+    },
+    {
+      "goto": "/garden?demo=1"
+    },
+    {
+      "expect": "6 plants at home, 2 planned."
+    },
+    {
+      "noConsoleErrors": true
+    }
+  ]
+}
