@@ -1,0 +1,50 @@
+/* Care: Today, the guide, the log and the expectation card. Colours only from tokens.css. */
+
+.care-group-wrap { display: flex; flex-direction: column; gap: var(--sp-3); }
+.care-group { font-size: var(--fs-sm); font-weight: 750; color: var(--soft); text-transform: uppercase; letter-spacing: 0.04em; margin: var(--sp-2) var(--sp-1) 0; }
+
+.care-task__row { display: flex; gap: var(--sp-3); align-items: center; }
+.care-task__who { flex: 1; min-width: 0; }
+.care-task__name { font-weight: 650; font-size: var(--fs-lg); line-height: 1.25; }
+.care-task__hi { color: var(--soft); font-size: var(--fs-sm); font-weight: 400; }
+.care-task__sub { color: var(--soft); font-size: var(--fs-sm); }
+.care-task__label { margin: 10px 0 0; font-size: var(--fs-md); font-weight: 750; }
+.care-task__label + .care-task__step { margin-top: var(--sp-1); }
+.care-task__step { margin: var(--sp-2) 0 0; font-size: var(--fs-base); line-height: var(--lh); }
+.care-task__when { margin: 6px 0 0; font-size: var(--fs-sm); color: var(--soft); }
+.care-task__btns { display: flex; gap: 10px; margin-top: 14px; }
+.care-task__btns > * { flex: 1; min-height: 46px; }
+
+.care-next { color: var(--soft); font-size: var(--fs-md); text-align: center; margin: var(--sp-2) var(--sp-4) 0; }
+.care-empty { text-align: center; }
+
+.care-guide { display: flex; flex-direction: column; gap: var(--sp-3); }
+.care-topic { padding: 0; overflow: hidden; }
+.care-topic__head {
+  display: flex; width: 100%; min-height: 52px; align-items: center; justify-content: space-between; gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4); background: transparent; border: 0; color: var(--ink);
+  font: inherit; font-size: var(--fs-lg); font-weight: 700; text-align: left; cursor: pointer;
+}
+.care-topic__chev { color: var(--soft); font-size: var(--fs-xl); line-height: 1; transition: transform 0.15s ease-out; }
+.care-topic__head[aria-expanded='true'] .care-topic__chev { transform: rotate(90deg); }
+.care-topic__body { padding: 0 var(--sp-4) 14px; font-size: var(--fs-md); line-height: var(--lh); }
+.care-topic__body p { margin: 0 0 var(--sp-2); }
+.care-topic__body p:last-child { margin-bottom: 0; }
+.care-why { color: var(--soft); }
+.care-why b { color: var(--ink); }
+.care-fact { background: var(--leaf); border-radius: var(--r-sm); padding: var(--sp-2) var(--sp-3); }
+.care-safety { border-left: 4px solid var(--sun); padding-left: var(--sp-3); }
+
+.care-tox__head { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+.care-tox__title { font-weight: 700; font-size: var(--fs-lg); }
+.care-tox p { margin: var(--sp-2) 0 0; font-size: var(--fs-md); line-height: var(--lh); }
+
+.care-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.care-log__item { display: flex; gap: var(--sp-3); padding: var(--sp-2) 0; border-top: 1px solid var(--line); font-size: var(--fs-md); }
+.care-log__item:first-child { border-top: 0; }
+.care-log__what { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.care-log__when { color: var(--soft); font-size: var(--fs-sm); flex: none; }
+.care-log__note { color: var(--soft); }
+
+.care-h { font-size: var(--fs-lg); font-weight: 750; margin: 0 0 var(--sp-2); }
+.care-expect p { margin: var(--sp-1) 0 0; font-size: var(--fs-md); line-height: var(--lh); }

@@ -1,16 +1,31 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import type { ReactNode } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { TextArea, TextInput } from '../ui';
-import { ROUTES, SCREENS } from './routes';
+import { Screen, TextArea, TextInput, TopBar } from '../ui';
+import { ROUTES, SCREENS, type RouteName } from './routes';
 import { Shell } from './Shell';
 import { __resetSlotsForTest, registerSlot, Slot } from './slots';
+
+// Built screens need a ServicesProvider; these tests check the shell and its routing only, so each
+// screen in SCREENS is swapped for a stub with the same root test id and a TopBar, which carries the
+// menu button as every screen's header does (integrator, wave 5).
+const STUB_SCREENS: Partial<Record<RouteName, ComponentType>> = Object.fromEntries(
+  Object.keys(SCREENS).map((name) => [
+    name,
+    () => (
+      <Screen name={name}>
+        <TopBar title={name} />
+        <p data-stub={name}>{name}</p>
+      </Screen>
+    ),
+  ]),
+);
 
 function renderShell(path = '/', props: { isAdmin?: boolean; demo?: boolean } = {}) {
   return render(
     <MemoryRouter initialEntries={[path]}>
-      <Shell isAdmin={props.isAdmin ?? false} demo={props.demo ?? false} />
+      <Shell isAdmin={props.isAdmin ?? false} demo={props.demo ?? false} screens={STUB_SCREENS} />
     </MemoryRouter>,
   );
 }
@@ -191,6 +206,9 @@ describe('routes', () => {
       // the placeholder names the route
       expect(root.querySelector(`[data-route="${name}"]`)).toBeTruthy();
       expect(root.textContent).toMatch(/is on its way/);
+    } else {
+      // a built screen is mounted on its route (stubbed here, see STUB_SCREENS)
+      expect(root.querySelector(`[data-stub="${name}"]`)).toBeTruthy();
     }
   });
 

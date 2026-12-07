@@ -1,0 +1,1112 @@
+[
+  {
+    "id": "ginseng-ficus",
+    "botanical": "Ficus microcarpa",
+    "english": "Ginseng ficus (bonsai ficus)",
+    "hindi": "फाइकस माइक्रोकार्पा",
+    "hinglish": [
+      "ginseng ficus",
+      "bonsai ficus",
+      "microcarpa"
+    ],
+    "aliases": [
+      "ficus ginseng",
+      "chinese banyan",
+      "ficus bonsai"
+    ],
+    "group": "indoor",
+    "kind": "tree",
+    "easy": 2,
+    "where": [
+      "indoor",
+      "balcony"
+    ],
+    "light": {
+      "text": "Keep it on a sill that gets 2 to 3 hours of morning sun, or within a metre of a bright west window behind a sheer curtain. If it drops a shower of leaves in the first two weeks at home, that is the move: keep it in one spot and it regrows them.",
+      "why": "Ficus sheds leaves whenever its light changes, and settles once it stops being moved.",
+      "need": "bright-indirect",
+      "ok": [
+        "part-sun",
+        "bright-indirect"
+      ]
+    },
+    "water": {
+      "text": "Push a finger 2 cm into the soil and water when it is dry at that depth. Bonsai pots are shallow, so in May that can be every 2 days and in winter every 7 days. Water until it drips from the hole, twice, so the whole root ball wets.",
+      "why": "A shallow bonsai pot holds little water and dries far faster than a normal pot.",
+      "everyDays": {
+        "summer": 2,
+        "monsoon": 5,
+        "autumn": 4,
+        "winter": 7
+      },
+      "overSigns": "Leaves yellow and drop while the soil still feels wet, and the soil smells musty.",
+      "underSigns": "Leaves curl, go dull and drop green, and the soil pulls away from the pot's sides."
+    },
+    "soil": {
+      "text": "Use 1 part garden soil, 1 part cocopeat and 1 part coarse sand or brick bits. Nursery bonsai often come in sticky clay: pour a mug of water on and if it takes over a minute to sink in, repot into this mix in spring.",
+      "why": "Shallow roots need air, and clay in a small pot stays soggy or sets like brick.",
+      "mix": "1 garden soil : 1 cocopeat : 1 coarse sand"
+    },
+    "aeration": {
+      "text": "Check the bonsai tray has a hole and is not sitting in water in its decorative saucer. Scratch the top 1 cm with a toothpick once a month; moss on the surface is fine if water still sinks in quickly.",
+      "why": "A blocked hole in a shallow tray drowns the roots in a single heavy watering."
+    },
+    "fertiliser": {
+      "text": "Feed every 3 weeks from March to October with a balanced liquid feed at half strength, or a pinch of neem khali mixed into the top soil every 2 months. Pale new leaves in good light are the hungry sign.",
+      "why": "The small amount of soil in a bonsai pot runs out of nutrients quickly.",
+      "everyWeeks": 3,
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "pruning": {
+      "text": "Once a shoot has 6 to 8 leaves, cut it back to 2 leaves with sharp scissors. Wear gloves; the milky sap irritates skin. Hard pruning of thick branches is best in March.",
+      "why": "Cutting shoots back makes it branch and keeps the small-tree shape.",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "repotting": {
+      "text": "Repot every 2 years in March. Lift it out, comb out the outer roots and trim a third of them, then put it back in the same pot with fresh mix. The thick swollen roots on top stay above the soil.",
+      "why": "Trimming roots and giving fresh soil keeps a bonsai small and healthy at once.",
+      "everyMonths": 24
+    },
+    "propagation": {
+      "text": "Root a 10 cm cutting in water or damp sand in summer; it takes 3 to 4 weeks. The fat 'ginseng' roots you see at the nursery come from seedlings grown in fields for years, so a cutting gives you a normal small ficus.",
+      "why": "The thick roots take years to form, so cuttings will not copy them.",
+      "methods": [
+        "cutting",
+        "layering"
+      ]
+    },
+    "support": {
+      "text": "No support needed. To shape a branch, wrap it in thin aluminium wire in a spiral, bend it gently and remove the wire after 6 to 8 weeks before it bites in.",
+      "why": "Wire left on too long cuts into the bark and leaves lasting scars."
+    },
+    "pests": {
+      "text": "Scale shows as brown bumps on the stems, and thrips leave silvery, curled new leaves. Scrape scale off with a fingernail and spray neem oil once a week for a month.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "toxic",
+      "children": "caution",
+      "text": "Toxic to cats and dogs: the milky sap of ficus irritates the mouth and stomach. The sap can also cause a skin rash in people, so keep it from children and wear gloves when pruning.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": false,
+      "fruits": false,
+      "note": "It does not flower or fruit indoors in a way you would notice. Shaping is slow: a good bonsai is years of small trims."
+    }
+  },
+  {
+    "id": "dragon-tree",
+    "botanical": "Dracaena marginata",
+    "english": "Dragon tree (Dracaena marginata)",
+    "hindi": "ड्रेसीना मार्जिनेटा",
+    "hinglish": [
+      "marginata",
+      "dragon tree"
+    ],
+    "aliases": [
+      "dracaena marginata",
+      "madagascar dragon tree",
+      "dracena",
+      "red edge dracaena"
+    ],
+    "group": "indoor",
+    "kind": "foliage",
+    "easy": 1,
+    "where": [
+      "indoor"
+    ],
+    "light": {
+      "text": "Keep it 1 to 2 metres from a window; an hour of morning sun is fine. It copes with a dim room for months, but the new leaves come out thinner and the red edges fade.",
+      "why": "It tolerates low light but grows thin and weak when kept dark for too long.",
+      "need": "bright-indirect",
+      "ok": [
+        "bright-indirect",
+        "low"
+      ]
+    },
+    "water": {
+      "text": "Water when the top 5 cm is dry to your finger: about every 5 days in summer and every 2 to 3 weeks in winter. Tap water high in fluoride or salt browns the tips, so let a bucket stand overnight or use RO reject water mixed with stored rain water.",
+      "why": "It prefers to dry out between waterings, and wet roots rot quickly.",
+      "everyDays": {
+        "summer": 5,
+        "monsoon": 10,
+        "autumn": 9,
+        "winter": 18
+      },
+      "overSigns": "The trunk goes soft at the base and many leaves yellow at once.",
+      "underSigns": "Lower leaves go brown and crisp and droop down the trunk."
+    },
+    "soil": {
+      "text": "Mix 2 parts garden soil, 1 part cocopeat and 1 part coarse sand. Water should start dripping from the hole within a minute.",
+      "why": "A gritty mix stops the canes from rotting at soil level.",
+      "mix": "2 garden soil : 1 cocopeat : 1 coarse sand"
+    },
+    "aeration": {
+      "text": "Use a pot with a hole, and keep the soil level 2 cm below the rim. Poke a few holes in the surface with a chopstick every month.",
+      "why": "Water reaches the roots when the soil is open and can drain freely."
+    },
+    "fertiliser": {
+      "text": "Feed once a month from March to September with a half-strength liquid feed. Dark brown tips on new leaves right after feeding mean the salts are too strong; water heavily to flush them.",
+      "why": "It is a slow grower and builds up salts in the pot easily.",
+      "everyWeeks": 4,
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "pruning": {
+      "text": "If a cane gets too tall, cut it at the height you want. Two or three new heads sprout below the cut within a month. Pull off yellow lower leaves by hand.",
+      "why": "Cutting the cane makes the plant branch and fill out.",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "repotting": {
+      "text": "Repot every 2 to 3 years in spring, when roots circle the pot. Choose a heavy pot so the canes do not tip it.",
+      "why": "Tall canes on a light pot tip over easily once they grow.",
+      "everyMonths": 30
+    },
+    "propagation": {
+      "text": "Cut the top 15 cm with leaves and root it in water or damp sand. Cut a bare cane into 10 cm pieces and lay them on damp soil; shoots appear from the buds in 6 weeks.",
+      "why": "Cane cuttings make new plants easily because buds are hidden all along the stem.",
+      "methods": [
+        "cutting"
+      ]
+    },
+    "support": {
+      "text": "No support needed while it is under a metre. Taller canes that lean can be tied to a bamboo stake.",
+      "why": "Thin canes can bend under the weight of the leaf heads."
+    },
+    "pests": {
+      "text": "Spider mites show as fine webbing and pale specks. Wipe leaves with a damp cloth and spray neem oil weekly for three weeks.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "toxic",
+      "children": "caution",
+      "text": "Toxic to cats and dogs: dracaenas contain saponins that cause vomiting and drooling. Keep it out of reach of children as well.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": false,
+      "fruits": false,
+      "note": "It rarely flowers indoors; it grows slowly, about 15 to 30 cm a year."
+    }
+  },
+  {
+    "id": "ti-plant",
+    "botanical": "Cordyline fruticosa",
+    "english": "Ti plant (Cordyline)",
+    "hindi": "कॉर्डिलाइन",
+    "hinglish": [
+      "cordyline",
+      "ti plant"
+    ],
+    "aliases": [
+      "cordeline",
+      "good luck plant",
+      "red cordyline",
+      "hawaiian ti"
+    ],
+    "group": "indoor",
+    "kind": "foliage",
+    "easy": 2,
+    "where": [
+      "indoor",
+      "balcony"
+    ],
+    "light": {
+      "text": "Give it a bright spot with 1 to 2 hours of morning sun, such as an east window or a covered balcony. If the pink and red streaks turn a muddy green, it wants more light; bleached, papery patches mean the sun is too strong.",
+      "why": "The bright pink and red colours only hold in strong light that is filtered.",
+      "need": "bright-indirect",
+      "ok": [
+        "part-sun",
+        "bright-indirect"
+      ]
+    },
+    "water": {
+      "text": "Water when the top 3 cm is dry to your finger, about every 3 days in May and every 10 days in winter. Hard tap water browns the tips, so fill a bucket the evening before and use that.",
+      "why": "It likes evenly damp soil, and the salts in hard water collect in the leaf tips.",
+      "everyDays": {
+        "summer": 3,
+        "monsoon": 6,
+        "autumn": 6,
+        "winter": 10
+      },
+      "overSigns": "Lower leaves turn yellow one after another and the cane goes soft at soil level.",
+      "underSigns": "Leaf tips turn brown and the leaves hang limp from the cane."
+    },
+    "soil": {
+      "text": "Mix 2 parts garden soil, 1 part cocopeat and 1 part compost. Squeeze a wet handful and poke it: it should crumble, and if it holds like a lump of clay, work in another part cocopeat.",
+      "why": "Loose, rich soil keeps the roots growing and the leaves coming in steadily.",
+      "mix": "2 garden soil : 1 cocopeat : 1 compost"
+    },
+    "aeration": {
+      "text": "Use a pot with a hole and loosen the top 3 cm with a fork every month. If water stands on top for more than a minute after watering, the soil has packed down.",
+      "why": "Packed soil keeps air from the roots and they start to rot."
+    },
+    "fertiliser": {
+      "text": "Feed every 3 weeks from March to September with a balanced liquid feed at half strength, or a handful of vermicompost every 6 weeks. Small, pale new leaves in a bright spot tell you it is hungry.",
+      "why": "Steady feeding in the warm months keeps the new leaves large and richly coloured.",
+      "everyWeeks": 3,
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "pruning": {
+      "text": "When a cane grows tall and bare with a tuft of leaves on top, cut it back to 20 cm in March. Two or three shoots sprout below the cut within a month. Pull brown lower leaves downwards to remove them.",
+      "why": "Cutting a leggy cane gives you a shorter, fuller plant and a top to root.",
+      "months": [
+        3,
+        4,
+        5
+      ]
+    },
+    "repotting": {
+      "text": "Repot every 2 years in spring into a pot 3 to 5 cm wider, when white roots show at the hole or the plant lifts in its pot.",
+      "why": "Its thick roots fill a pot quickly and push the whole plant upwards.",
+      "everyMonths": 24
+    },
+    "propagation": {
+      "text": "Cut a bare cane into 7 cm pieces, each with at least one node (a ring scar on the cane), and lay them flat, half buried, in damp sand. Keep them warm and shaded; shoots appear in 4 to 6 weeks. The cut-off leafy top roots in a glass of water.",
+      "why": "Every ring on the cane hides a bud that can grow into a plant.",
+      "methods": [
+        "cutting"
+      ]
+    },
+    "support": {
+      "text": "No support needed for a plant under a metre. A tall cane that leans can be tied loosely to a bamboo stake with soft cloth.",
+      "why": "Old canes grow top-heavy and bend towards the window over time."
+    },
+    "pests": {
+      "text": "Spider mites leave pale speckles and webbing in dry rooms, and mealybugs sit where leaves join the cane. Wipe leaves with a damp cloth and spray neem oil weekly for three weeks.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "toxic",
+      "children": "caution",
+      "text": "Toxic to cats and dogs: cordyline contains saponins that cause vomiting and drooling. Keep it out of reach of children too.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": true,
+      "fruits": false,
+      "firstFlowerMonths": 36,
+      "bloomMonths": [
+        6,
+        7,
+        8
+      ],
+      "note": "A mature plant may send out small lilac flower sprays in summer; most pot plants are grown for the leaves alone."
+    }
+  },
+  {
+    "id": "alocasia",
+    "botanical": "Alocasia amazonica",
+    "english": "Alocasia (Elephant ear)",
+    "hindi": "अलोकेसिया",
+    "hinglish": [
+      "alocasia",
+      "elephant ear",
+      "african mask"
+    ],
+    "aliases": [
+      "alocasia polly",
+      "alokasia",
+      "amazonica",
+      "alocasia amazonica"
+    ],
+    "group": "indoor",
+    "kind": "foliage",
+    "easy": 3,
+    "where": [
+      "indoor",
+      "balcony"
+    ],
+    "light": {
+      "text": "Place it within a metre of an east window, or on a covered balcony that gets only morning sun. Pale, washed-out new leaves mean too much sun; stalks stretching long towards the glass mean too little.",
+      "why": "The broad dark leaves need plenty of light and scorch easily in direct sun.",
+      "need": "bright-indirect",
+      "ok": [
+        "bright-indirect",
+        "part-sun"
+      ]
+    },
+    "water": {
+      "text": "Water when the top 3 cm is dry to your finger, about every 3 days in May. From November it often drops leaves and rests: water only every 2 weeks, lightly, until a new leaf appears in spring.",
+      "why": "It drinks hard in warm months and rots quickly if kept wet while resting.",
+      "everyDays": {
+        "summer": 3,
+        "monsoon": 5,
+        "autumn": 6,
+        "winter": 14
+      },
+      "overSigns": "Leaves yellow, stalks go soft at the base and the bulb-like stem at soil level feels mushy.",
+      "underSigns": "Leaves droop on their stalks and the edges go brown and crisp."
+    },
+    "soil": {
+      "text": "Mix 2 parts cocopeat, 1 part bark chips and 1 part compost, with no garden clay. Squeeze a wet handful: it should feel airy and fall apart when you open your fingers.",
+      "why": "Its thick roots rot in heavy clay and need pockets of air around them.",
+      "mix": "2 cocopeat : 1 bark chips : 1 compost"
+    },
+    "aeration": {
+      "text": "Use a pot with several holes on a tray of pebbles. Lift the pot after watering and again 4 days later: if it still feels as heavy, the mix is holding too much water and needs more bark.",
+      "why": "Wet roots are the commonest way an alocasia dies in a flat."
+    },
+    "fertiliser": {
+      "text": "Feed every 3 weeks from March to September with a half-strength liquid feed. Stop when it slows down in winter; a new leaf in spring is the sign to start again.",
+      "why": "It grows fast in warmth and uses food only while it is making leaves.",
+      "everyWeeks": 3,
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "pruning": {
+      "text": "Cut off the oldest leaf at the base of its stalk once it yellows. It usually keeps 3 to 5 leaves and drops one as each new one opens.",
+      "why": "Losing an old leaf for each new one is how this plant normally grows.",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "repotting": {
+      "text": "Repot every spring into fresh mix and a pot only 2 to 3 cm wider. This is also when you find the corms (small bulb-like lumps) among the roots.",
+      "why": "Fresh airy mix each year keeps its fussy roots free of rot.",
+      "everyMonths": 12
+    },
+    "propagation": {
+      "text": "At repotting, separate offsets that have their own roots and pot them alone. Loose corms can be set half-buried in damp sphagnum moss in a closed box; they sprout in 4 to 8 weeks and then go into soil.",
+      "why": "Offsets and corms already carry roots or stored food, so they start easily.",
+      "methods": [
+        "division",
+        "offsets"
+      ]
+    },
+    "support": {
+      "text": "No support needed. Turn the pot a quarter every week so the stalks grow straight.",
+      "why": "The heavy leaves lean towards the light and pull the plant lopsided."
+    },
+    "pests": {
+      "text": "Spider mites are its main enemy in dry rooms: look for pale speckles and fine webbing under the leaves. Wipe both sides weekly with a damp cloth and spray neem oil once a week for three weeks.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "toxic",
+      "children": "toxic",
+      "text": "Toxic: alocasia contains calcium oxalate crystals that burn the mouth and throat and cause drooling and swelling. Keep it away from pets and children, and wash your hands after handling it.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": true,
+      "fruits": false,
+      "note": "It rarely flowers indoors. Expect it to sulk in winter and lose leaves; a firm stem at the soil means it will come back in March."
+    }
+  },
+  {
+    "id": "caladium",
+    "botanical": "Caladium bicolor",
+    "english": "Caladium",
+    "hindi": "कैलेडियम",
+    "hinglish": [
+      "caladium",
+      "angel wings"
+    ],
+    "aliases": [
+      "kaladium",
+      "elephant ear caladium",
+      "heart of jesus"
+    ],
+    "group": "indoor",
+    "kind": "bulb",
+    "easy": 2,
+    "where": [
+      "indoor",
+      "balcony"
+    ],
+    "light": {
+      "text": "Keep it in bright shade: a covered balcony or a metre from an east window. Sun after 10 am bleaches the pink and white leaves and burns brown holes in them within days.",
+      "why": "The paper-thin leaves cannot take direct midday sun without scorching.",
+      "need": "bright-indirect",
+      "ok": [
+        "bright-indirect",
+        "low"
+      ]
+    },
+    "water": {
+      "text": "While it is in leaf, March to October, water when the top 2 cm is dry: about every 2 days in May. When the leaves flop and die in November, stop; the tuber (the swollen root it grows from) rests almost dry until February, with a splash once a month.",
+      "why": "It grows from a tuber that drinks while in leaf and rots if wet while asleep.",
+      "everyDays": {
+        "summer": 2,
+        "monsoon": 4,
+        "autumn": 5,
+        "winter": 30
+      },
+      "overSigns": "Leaves turn yellow while the soil is wet, and stalks rot at the base.",
+      "underSigns": "Leaves droop and their edges turn brown and crisp."
+    },
+    "soil": {
+      "text": "Use 2 parts cocopeat, 1 part garden soil and 1 part compost. A wet handful should crumble easily; if it sets in a hard ball, the tubers will rot in it.",
+      "why": "A loose, rich mix lets the tubers swell without sitting in wet clay.",
+      "mix": "2 cocopeat : 1 garden soil : 1 compost"
+    },
+    "aeration": {
+      "text": "Use a pot 15 to 20 cm deep with a hole; deeper pots hold a wet layer at the bottom. If water takes more than a minute to sink in, loosen the top 2 cm gently around the stalks.",
+      "why": "Tubers sitting in a cold wet layer rot over the resting months."
+    },
+    "fertiliser": {
+      "text": "Feed every 3 weeks from April to September with a balanced liquid feed at half strength. If new leaves come out smaller than the last ones in summer, it is short of food.",
+      "why": "Food taken in while it is in leaf builds a bigger tuber for next year.",
+      "everyWeeks": 3,
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "pruning": {
+      "text": "Cut off the small hooded flower spikes as they appear, and remove leaves that yellow during the season.",
+      "why": "Flowers draw energy away from the leaves and the tuber underneath.",
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "repotting": {
+      "text": "Lift the tubers in November once the leaves have died, brush off the soil and store them in a paper bag of dry cocopeat at room temperature. Replant in fresh mix in February or March, 5 cm deep, knobbly side up.",
+      "why": "Fresh soil each spring keeps the tubers clean and free of rot.",
+      "everyMonths": 12
+    },
+    "propagation": {
+      "text": "In February cut a large tuber into pieces with a clean knife, each with at least one eye (a pointed bud). Let the cuts dry for a day, then plant 5 cm deep in damp mix and keep warm.",
+      "why": "Each eye on a tuber can grow into a full plant of its own.",
+      "methods": [
+        "division",
+        "bulb"
+      ]
+    },
+    "support": {
+      "text": "No support needed. Keep it out of wind and away from doorways; the leaves tear like paper.",
+      "why": "Thin leaves on long stalks rip and fold easily in a breeze."
+    },
+    "pests": {
+      "text": "Aphids and mealybugs collect under young leaves. Spray soap water every 5 days, aiming under the leaves, until they are gone.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "toxic",
+      "children": "toxic",
+      "text": "Toxic: caladium contains calcium oxalate crystals that cause pain and swelling in the mouth if chewed. Keep it away from pets and children.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": true,
+      "fruits": false,
+      "note": "It dies down every winter and returns in spring; the first year many people throw out a sleeping tuber, so keep the pot."
+    }
+  },
+  {
+    "id": "satin-pothos",
+    "botanical": "Scindapsus pictus",
+    "english": "Satin pothos (Silver pothos)",
+    "hindi": "सिल्वर पोथोस",
+    "hinglish": [
+      "silver pothos",
+      "satin pothos",
+      "scindapsus"
+    ],
+    "aliases": [
+      "silver money plant",
+      "scindapsus pictus",
+      "satin money plant",
+      "argyraeus"
+    ],
+    "group": "indoor",
+    "kind": "climber",
+    "easy": 1,
+    "where": [
+      "indoor"
+    ],
+    "light": {
+      "text": "A metre or two from an east or north window suits it. In a room where you need a light on at noon, the silver spots fade and the vines grow long with small, widely spaced leaves.",
+      "why": "Moderate light keeps the silver markings bright and the vine dense.",
+      "need": "bright-indirect",
+      "ok": [
+        "bright-indirect",
+        "low"
+      ]
+    },
+    "water": {
+      "text": "Water when the top 3 cm is dry. Its leaves curl inwards along the middle when it is thirsty, which makes it easy to read. That is about every 4 days in May and every 12 days in winter.",
+      "why": "Its roots dislike soggy soil, and the curling leaves warn you before damage happens.",
+      "everyDays": {
+        "summer": 4,
+        "monsoon": 7,
+        "autumn": 7,
+        "winter": 12
+      },
+      "overSigns": "Leaves turn yellow and the stems go black at the soil.",
+      "underSigns": "Leaves curl inwards like a taco and feel thin."
+    },
+    "soil": {
+      "text": "Mix 2 parts cocopeat, 1 part garden soil and 1 part perlite. Pour a mug of water through: it should drain in under a minute and leave the mix evenly damp.",
+      "why": "A light mix lets the roots dry a little between waterings.",
+      "mix": "2 cocopeat : 1 garden soil : 1 perlite"
+    },
+    "aeration": {
+      "text": "Use a pot with a hole. Stir the top 2 cm with a chopstick every month; dry crust or green slime on top are both signs to stir.",
+      "why": "Loose top soil lets water and air reach the roots evenly."
+    },
+    "fertiliser": {
+      "text": "Feed every 4 weeks from March to September with a balanced liquid feed at half strength. A plant that holds its leaf colour and puts out a new leaf every week or two is getting enough.",
+      "why": "It grows slower than a money plant and needs only light feeding.",
+      "everyWeeks": 4,
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "pruning": {
+      "text": "Trim long, bare vines just above a node (the bump where a leaf meets the stem). Root the cut pieces and push them back into the same pot to fill it.",
+      "why": "Cutting a vine wakes the buds at the nodes and makes the pot fuller.",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "repotting": {
+      "text": "Repot every 2 years in spring, into a pot only 2 to 3 cm wider, when roots circle the bottom.",
+      "why": "It grows well slightly root-bound and sulks in a pot of extra wet soil.",
+      "everyMonths": 24
+    },
+    "propagation": {
+      "text": "Cut a 10 cm piece of vine with 2 nodes and stand it in water with the leaves above the line. Roots appear in 2 to 3 weeks; pot it when they are 3 cm long.",
+      "why": "Its nodes root readily in water or damp cocopeat.",
+      "methods": [
+        "cutting"
+      ]
+    },
+    "support": {
+      "text": "Let it trail from a shelf, or train it up a moss pole or a coir stick with soft ties every 15 cm.",
+      "why": "Vines that climb grow larger leaves than vines that hang down."
+    },
+    "pests": {
+      "text": "Mealybugs and scale settle on the stems. Wipe them off with soap water on a cloth and check again every week for a month.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "toxic",
+      "children": "toxic",
+      "text": "Toxic: satin pothos contains calcium oxalate crystals that irritate the mouth and throat of cats, dogs and children. Keep trailing vines out of reach.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": false,
+      "fruits": false,
+      "note": "It does not flower indoors. Expect 30 to 60 cm of vine a year, slower than a money plant."
+    }
+  },
+  {
+    "id": "hoya",
+    "botanical": "Hoya carnosa",
+    "english": "Hoya (Wax plant)",
+    "hindi": "होया",
+    "hinglish": [
+      "hoya",
+      "wax plant"
+    ],
+    "aliases": [
+      "wax flower",
+      "porcelain flower",
+      "hoya carnosa",
+      "hoiya"
+    ],
+    "group": "indoor",
+    "kind": "climber",
+    "easy": 2,
+    "where": [
+      "indoor",
+      "balcony"
+    ],
+    "light": {
+      "text": "Give it a window with 2 to 3 hours of morning sun, or hang it on a covered balcony facing east. In a room with no sun it stays green and healthy but never flowers.",
+      "why": "Flower buds form only when the plant gets some direct light each day.",
+      "need": "bright-indirect",
+      "ok": [
+        "part-sun",
+        "bright-indirect"
+      ]
+    },
+    "water": {
+      "text": "Water when the mix is dry halfway down the pot, about every 5 days in May and every 3 weeks in winter. Squeeze a leaf gently: firm means wait, soft and bendy means water.",
+      "why": "The thick waxy leaves store water, and roots kept wet rot quickly.",
+      "everyDays": {
+        "summer": 5,
+        "monsoon": 10,
+        "autumn": 10,
+        "winter": 20
+      },
+      "overSigns": "Leaves go yellow and soft, and stems shrivel near the soil.",
+      "underSigns": "Leaves wrinkle and bend easily when pressed."
+    },
+    "soil": {
+      "text": "Mix 1 part cocopeat, 1 part bark chips and 1 part perlite. Water should run straight through the pot, and the mix should look chunky with gaps you can see.",
+      "why": "In the wild it grows on tree bark and needs an airy, chunky mix.",
+      "mix": "1 cocopeat : 1 bark chips : 1 perlite"
+    },
+    "aeration": {
+      "text": "Use a small pot with holes; a 12 to 15 cm pot is enough for years. If the bark breaks down into fine mud after 2 years, replace it.",
+      "why": "A small pot of chunky mix dries quickly, which pushes a hoya to bloom."
+    },
+    "fertiliser": {
+      "text": "Feed every 4 weeks from March to September with a balanced liquid feed at half strength; switch to a bloom feed when you see buds.",
+      "why": "A little food in the warm months gives it the strength to flower.",
+      "everyWeeks": 4,
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "pruning": {
+      "text": "Never cut the short leafless spurs where flowers hang; they bloom again from the same spot. Trim only long bare vines that have no leaves.",
+      "why": "Each flower spur blooms year after year if it is left in place.",
+      "months": [
+        3,
+        4,
+        9
+      ]
+    },
+    "repotting": {
+      "text": "Repot only every 2 to 3 years, when roots fill the pot completely. Move up just one size.",
+      "why": "Roots that are a little crowded encourage the plant to flower.",
+      "everyMonths": 30
+    },
+    "propagation": {
+      "text": "Root a 10 cm cutting with 2 nodes in water or damp perlite; roots appear in 3 to 4 weeks. Or pin a vine to a small pot of mix beside it and cut it free once it roots: that is layering.",
+      "why": "Both methods are easy because hoya stems root readily at the nodes.",
+      "methods": [
+        "cutting",
+        "layering"
+      ]
+    },
+    "support": {
+      "text": "Train it around a small bamboo hoop or trellis, twisting the new vines gently around it, or let it trail from a hanging basket.",
+      "why": "It climbs by twining and needs something to grip as it grows."
+    },
+    "pests": {
+      "text": "Mealybugs hide in leaf joints and under flower spurs. Remove them with surgical spirit on a cotton bud and check weekly for a month.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "no-known",
+      "children": "no-known",
+      "text": "No known toxicity: hoya is on the common lists of plants that are not poisonous to cats, dogs or people.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": true,
+      "fruits": false,
+      "firstFlowerMonths": 36,
+      "bloomMonths": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "note": "Clusters of waxy pink stars often come only after 3 years; leave a budding plant in its spot, as moving it can drop the buds."
+    }
+  },
+  {
+    "id": "lipstick-plant",
+    "botanical": "Aeschynanthus radicans",
+    "english": "Lipstick plant",
+    "hindi": "लिपस्टिक प्लांट",
+    "hinglish": [
+      "lipstick plant",
+      "aeschynanthus"
+    ],
+    "aliases": [
+      "lipstick vine",
+      "aeschynanthus radicans",
+      "lip stick plant"
+    ],
+    "group": "indoor",
+    "kind": "climber",
+    "easy": 2,
+    "where": [
+      "indoor"
+    ],
+    "light": {
+      "text": "Hang it near an east window where it gets an hour or two of soft morning sun. In a dim spot it grows long stems with no flowers; if leaves turn reddish-yellow, the sun is too strong.",
+      "why": "Bright light is what sets the red flower buds at the stem tips.",
+      "need": "bright-indirect",
+      "ok": [
+        "bright-indirect",
+        "part-sun"
+      ]
+    },
+    "water": {
+      "text": "Water when the top 2 cm is dry to your finger, about every 3 days in May and every 10 days in winter. Use water at room temperature; cold water from the fridge spots the leaves.",
+      "why": "It likes evenly damp roots but rots if the basket stays wet.",
+      "everyDays": {
+        "summer": 3,
+        "monsoon": 6,
+        "autumn": 6,
+        "winter": 10
+      },
+      "overSigns": "Leaves drop in numbers and the stems go soft and brown near the soil.",
+      "underSigns": "Leaves look dull and shrivel, and the buds fall before opening."
+    },
+    "soil": {
+      "text": "Mix 2 parts cocopeat, 1 part bark and 1 part perlite. A wet handful should hold together loosely and break apart at a touch.",
+      "why": "Its fine roots grow on tree branches in the wild and need air.",
+      "mix": "2 cocopeat : 1 bark : 1 perlite"
+    },
+    "aeration": {
+      "text": "Use a hanging basket or pot with holes, and tip out any water in its drip tray after 15 minutes. Never let the pot hang in a closed bucket-style cover.",
+      "why": "Its roots rot quickly if they sit in water, as in a sealed cover."
+    },
+    "fertiliser": {
+      "text": "Feed every 3 weeks from March to September with a balanced liquid feed at half strength. Pale leaves and no buds by May often mean it needs a feed.",
+      "why": "Steady light feeding helps it set buds for the summer flowers.",
+      "everyWeeks": 3,
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "pruning": {
+      "text": "After the summer flowering ends, cut long bare stems back by a third, just above a pair of leaves.",
+      "why": "Pruning after flowering gives new shoots, which carry next year's flowers.",
+      "months": [
+        9,
+        10
+      ]
+    },
+    "repotting": {
+      "text": "Repot every 2 years in spring into a basket only one size up. Tease the old mix off the roots gently.",
+      "why": "It flowers best when its roots are snug and slightly crowded.",
+      "everyMonths": 24
+    },
+    "propagation": {
+      "text": "Root 10 cm tip cuttings with 3 or 4 pairs of leaves, lower pair removed, in water or damp perlite. Plant 4 or 5 together in one basket for a full look.",
+      "why": "Cuttings root easily in warm months and fill a basket within a year.",
+      "methods": [
+        "cutting"
+      ]
+    },
+    "support": {
+      "text": "No support needed. Let the stems trail from a basket at eye height, where you can see the flowers.",
+      "why": "The stems naturally hang down and the flowers face outwards."
+    },
+    "pests": {
+      "text": "Mealybugs and aphids cluster at the stem tips. Wash them off with soap water in the sink and repeat after 5 days.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "no-known",
+      "children": "no-known",
+      "text": "No known toxicity: lipstick plant is on the common lists of plants that are not poisonous to cats, dogs or people.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": true,
+      "fruits": false,
+      "firstFlowerMonths": 12,
+      "bloomMonths": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "note": "Red tubes push out of dark cups like a lipstick from its case; a plant that rested cool and dry in winter flowers best."
+    }
+  },
+  {
+    "id": "guzmania",
+    "botanical": "Guzmania lingulata",
+    "english": "Guzmania (Bromeliad)",
+    "hindi": "गुज़मानिया",
+    "hinglish": [
+      "guzmania",
+      "bromeliad"
+    ],
+    "aliases": [
+      "guzmania bromeliad",
+      "scarlet star",
+      "bromiliad"
+    ],
+    "group": "indoor",
+    "kind": "foliage",
+    "easy": 2,
+    "where": [
+      "indoor"
+    ],
+    "light": {
+      "text": "Keep it a metre from an east or north window, out of direct sun. If the leaves go yellowish and the red star fades fast, it is getting too much light; very dark floppy leaves mean too little.",
+      "why": "Direct sun burns the leaves and fades the bright bract (the coloured leaf that looks like a flower).",
+      "need": "bright-indirect",
+      "ok": [
+        "bright-indirect",
+        "low"
+      ]
+    },
+    "water": {
+      "text": "Keep the central cup a quarter full of water and pour it out and refill it once a week. Water the mix lightly when the top 2 cm feels dry, about every 4 days in May and every 12 days in winter.",
+      "why": "It drinks mostly through its central cup, while the roots mainly hold it in place.",
+      "everyDays": {
+        "summer": 4,
+        "monsoon": 7,
+        "autumn": 7,
+        "winter": 12
+      },
+      "overSigns": "The base of the rosette turns brown and soft and leaves pull out easily.",
+      "underSigns": "Leaf tips go brown and the central cup stays bone dry."
+    },
+    "soil": {
+      "text": "Use 2 parts orchid bark to 1 part cocopeat. It should look like chunky mulch, and a mug of water should run straight through.",
+      "why": "Its few roots need air and rot fast in normal potting soil.",
+      "mix": "2 orchid bark : 1 cocopeat"
+    },
+    "aeration": {
+      "text": "Use a small 10 to 12 cm pot with holes, and weight it with a stone in the base if it tips. Empty the saucer after watering.",
+      "why": "A small root ball in a big pot sits in wet mix and rots."
+    },
+    "fertiliser": {
+      "text": "From April to August add a quarter-strength liquid feed to the cup water once a month. Flush the cup with plain water the next week.",
+      "why": "It feeds through the leaves, and old feed left in the cup turns smelly.",
+      "everyWeeks": 4,
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "pruning": {
+      "text": "When the coloured star fades to brown after 3 to 4 months, cut the stalk off at the base with clean scissors.",
+      "why": "The flower is spent, and the plant then puts its energy into pups.",
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "repotting": {
+      "text": "No repotting for the parent; it lives out its life in the nursery pot. Pot up the pups once they are big enough.",
+      "why": "The parent rosette dies slowly after flowering, so repotting it is wasted effort.",
+      "everyMonths": 12
+    },
+    "propagation": {
+      "text": "Pups (small rosettes) grow from the base after flowering. When one is a third the height of the parent, cut it off with its roots using a clean knife, pot it in bark mix and fill its cup with water.",
+      "why": "Pups are the plant's next generation and flower in 2 to 3 years.",
+      "methods": [
+        "offsets"
+      ]
+    },
+    "support": {
+      "text": "No support needed. A tall pup can be held upright with a stone on each side until its roots grip.",
+      "why": "A new pup has few roots and can tip over in loose bark."
+    },
+    "pests": {
+      "text": "Scale and mealybugs hide at leaf bases. Wipe them off with a cotton bud in soap water and rinse the cup afterwards.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "no-known",
+      "children": "no-known",
+      "text": "No known toxicity: bromeliads such as guzmania are on the common lists of plants that are not poisonous to cats, dogs or people.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": true,
+      "fruits": false,
+      "note": "It is sold in flower and flowers only once; the colour lasts 3 to 4 months, then the pups carry on."
+    }
+  },
+  {
+    "id": "moth-orchid",
+    "botanical": "Phalaenopsis amabilis",
+    "english": "Moth orchid (Phalaenopsis)",
+    "hindi": "फेलेनोप्सिस",
+    "hinglish": [
+      "phalaenopsis",
+      "moth orchid"
+    ],
+    "aliases": [
+      "phalenopsis",
+      "falenopsis",
+      "orchid plant"
+    ],
+    "group": "indoor",
+    "kind": "flowering-shrub",
+    "easy": 2,
+    "where": [
+      "indoor"
+    ],
+    "light": {
+      "text": "Set it within a metre of an east window, or by a north window with nothing blocking the sky. Look at the leaves: medium olive-green is right, dark green means too little light, and yellow with red edges means too much.",
+      "why": "It needs bright light to flower, but its wide leaves scorch in direct sun.",
+      "need": "bright-indirect",
+      "ok": [
+        "bright-indirect"
+      ]
+    },
+    "water": {
+      "text": "Look at the roots through the clear pot: silver-grey means dry, so water; bright green means wait. Run water through the bark for a minute, let it drain fully and never leave water in the crown. That is about every 5 days in May, every 12 in winter.",
+      "why": "Its roots soak up water like a sponge and rot if they never dry.",
+      "everyDays": {
+        "summer": 5,
+        "monsoon": 8,
+        "autumn": 8,
+        "winter": 12
+      },
+      "overSigns": "Roots turn brown and mushy, and leaves go yellow and limp from the bottom.",
+      "underSigns": "Leaves wrinkle and go leathery, and roots look flat and silver."
+    },
+    "soil": {
+      "text": "Use orchid bark chunks, alone or with a little sphagnum moss: 3 parts bark to 1 part moss. Never pot it in garden soil or cocopeat alone. When bark crumbles to dust, it is time for fresh bark.",
+      "why": "In the wild its roots cling to tree bark and need air all around them.",
+      "mix": "3 orchid bark : 1 sphagnum moss"
+    },
+    "aeration": {
+      "text": "Use a clear plastic pot with holes in the base and sides; slip it inside a decorative pot. Tip out any water in the outer pot after watering.",
+      "why": "The roots make food from light and need air, so a clear airy pot helps."
+    },
+    "fertiliser": {
+      "text": "Feed every 2 weeks from March to October with an orchid feed at quarter strength; skip every fourth watering and use plain water to wash out salts.",
+      "why": "Little and often suits an orchid, as strong feed burns its roots.",
+      "everyWeeks": 2,
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "pruning": {
+      "text": "When the last flower drops, cut the spike just above the second node (a small bump) below the lowest flower; it may branch and flower again. If the spike turns brown, cut it at the base.",
+      "why": "A green spike can rebloom, while a brown one is finished.",
+      "months": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "repotting": {
+      "text": "Repot every 2 years after flowering, in spring. Cut off mushy brown roots with clean scissors, keep firm ones, and set the plant at the same height in fresh bark.",
+      "why": "Old bark breaks down, holds water and rots the roots.",
+      "everyMonths": 24
+    },
+    "propagation": {
+      "text": "Sometimes a keiki (baby plant) grows on the flower spike. Wait until it has 3 leaves and roots 5 cm long, then cut it off with a bit of spike and pot it in bark.",
+      "why": "A keiki is a copy of the parent and grows on its own once rooted.",
+      "methods": [
+        "offsets"
+      ]
+    },
+    "support": {
+      "text": "Stake the flower spike with a thin bamboo stick and a clip every 10 cm as it grows, before the buds open.",
+      "why": "The heavy flowers bend or snap the spike if it is not supported."
+    },
+    "pests": {
+      "text": "Mealybugs hide in the leaf bases and on the spike. Remove them with surgical spirit on a cotton bud and check weekly.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "no-known",
+      "children": "no-known",
+      "text": "No known toxicity: moth orchids are on the common lists of plants that are not poisonous to cats, dogs or people.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": true,
+      "fruits": false,
+      "firstFlowerMonths": 12,
+      "bloomMonths": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "note": "Flowers last 2 to 3 months; a night drop to about 18 degrees in autumn sets the next spike, so a north-plains winter helps."
+    }
+  }
+]

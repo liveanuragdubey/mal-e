@@ -1,0 +1,1133 @@
+[
+ {
+  "id": "canna",
+  "botanical": "Canna indica",
+  "english": "Canna lily",
+  "hindi": "सर्वजया",
+  "hinglish": [
+   "canna",
+   "sarvajaya"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "bulb",
+  "easy": 1,
+  "where": [
+   "terrace",
+   "balcony"
+  ],
+  "light": {
+   "text": "Canna needs 6 hours or more of direct sun; it is made for a hot terrace or south-facing balcony. With 3 to 4 hours on an east balcony you get big leaves and a few flower spikes; on a north balcony, leaves only.",
+   "why": "Sarvajaya is a tropical sun plant that flowers in proportion to its heat and light.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Canna is thirsty: water when the top 2 cm is dry to your finger, which in May means every day and sometimes twice for a 30 cm pot. In winter, when it slows down, every 5 to 6 days.",
+   "why": "The broad leaves lose a lot of water in heat, and flowering stops when the pot dries.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 6
+   },
+   "overSigns": "Only in cold weather: leaves yellow and the rhizome feels soft.",
+   "underSigns": "The big leaves roll up lengthways like a cigar and their edges brown."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part compost and 1 part well-rotted cow dung in a pot at least 30 cm wide. Canna tolerates heavier soil than most, but check that a mug of water still drains out within 2 minutes.",
+   "why": "A heavy feeder, canna wants a rich soil that holds moisture.",
+   "mix": "2 garden soil : 1 compost : 1 cow dung manure"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm every 3 weeks between the clumps, and pull out roots poking from the drainage hole. Spreading rhizomes that heave the soil up mean it needs dividing.",
+   "why": "Packed roots and soil stop water soaking in, so the plant dries even after watering."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from March to September with 2 tablespoons of vermicompost or neem khali. Cannas can take more food than most balcony plants.",
+   "why": "Large leaves and repeated flower spikes need a lot of food from a small pot.",
+   "everyWeeks": 3,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut each flowered stem down to the soil once its spike finishes, and remove brown, torn leaves. In January, cut all old stems back to 10 cm.",
+   "why": "Removing spent stems makes room for new shoots from the rhizome.",
+   "months": [
+    1,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "repotting": {
+   "text": "Every year in February, tip the pot out, cut the rhizome into pieces with 2 or 3 eyes (the pointed buds) each, and replant one or two pieces per 30 cm pot in fresh mix.",
+   "why": "Canna rhizomes multiply fast and choke a pot within one year.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Division of the rhizome in February to March is the usual way. Seeds are rock hard: file a nick in the coat and soak for a day before sowing.",
+   "why": "Rhizome pieces flower in the same season, while seed takes much longer.",
+   "methods": [
+    "division",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed; canna stems stand up on their own. On a windy terrace, tall types can be tied loosely to a bamboo stick.",
+   "why": "Its thick stems carry the spikes upright in all but strong winds."
+  },
+  "pests": {
+   "text": "Leaf rollers stick leaves together with silk and feed inside; unroll and remove them. Rust shows as orange dots: cut off spotted leaves and spray neem oil.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; canna is on the common non-toxic lists for cats and dogs.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Rhizomes planted in March flower by June and keep going until October; it rests in winter and looks shabby, which is normal."
+  },
+  "zoneNotes": {
+   "north-plains": "Plant February to March; flowers April to October.",
+   "coastal-humid": "Flowers most of the year.",
+   "deccan": "Flowers most of the year."
+  }
+ },
+ {
+  "id": "spider-lily",
+  "botanical": "Hymenocallis littoralis",
+  "english": "Spider lily",
+  "hindi": "स्पाइडर लिली",
+  "hinglish": [
+   "spider lily"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "bulb",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Spider lily flowers with 4 to 6 hours of sun and still does well on an east balcony with morning sun. In deep shade it keeps its strap leaves but flowers rarely.",
+   "why": "Hymenocallis tolerates part shade, but flower stalks come from good light.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 to 3 cm is dry to your finger. In May that is every day; in December and January every 6 to 7 days.",
+   "why": "The bulb needs water in growth and dislikes cold, wet soil in winter.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 7
+   },
+   "overSigns": "Leaves yellow from the base and the bulb neck turns soft.",
+   "underSigns": "Strap leaves fold down and the tips go brown and papery."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part compost and 1 part sand in a pot at least 25 cm deep. Squeeze a wet handful: if it holds a hard ball, add sand until it crumbles.",
+   "why": "Spider lily bulbs need well-drained soil to avoid neck rot.",
+   "mix": "2 garden soil : 1 compost : 1 sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm every month with a fork, keeping 5 cm from the bulb necks, and clear roots out of the drainage hole.",
+   "why": "A packed surface keeps water around the bulb neck."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to August with 2 tablespoons of vermicompost or diluted seaweed liquid. Stop once the leaves start to yellow in autumn.",
+   "why": "Summer feeding builds the bulb for next year's flower stalks.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "pruning": {
+   "text": "Cut flower stalks to the base when the flowers fade. Pull off yellow leaves at the base.",
+   "why": "Removing spent stalks keeps the bulb's energy for leaves and next flowers.",
+   "months": [
+    7,
+    8,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "Every 2 to 3 years in February, when bulbs crowd the pot edge, tip it out, pull the clump apart and replant the biggest bulbs with their necks at the soil surface.",
+   "why": "Crowded bulbs flower less, but a little crowding is fine for spider lily.",
+   "everyMonths": 30
+  },
+  "propagation": {
+   "text": "In February separate the small bulbs growing beside the mother bulb, keeping their roots on, and plant each in a 15 cm pot with its neck just showing above the soil. They flower in 1 to 2 years.",
+   "why": "Offsets are clones that flower in a year or two.",
+   "methods": [
+    "offsets",
+    "bulb"
+   ]
+  },
+  "support": {
+   "text": "No support needed; spider lily forms a 60 cm clump of strap leaves.",
+   "why": "Its stiff flower stalks stand up on their own."
+  },
+  "pests": {
+   "text": "Lily borer caterpillars (striped, black and yellow) chew into leaves and the bulb neck in the monsoon; look for holes and pick them out by hand. Snails come out at night: go out with a torch and pick them off.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic: the bulbs contain alkaloids that are poisonous to children, cats and dogs.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 6,
+   "bloomMonths": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "note": "Fragrant white spidery flowers from May to August, mostly in the monsoon."
+  },
+  "zoneNotes": {
+   "north-plains": "Flowers May to August; leaves may brown in January cold.",
+   "coastal-humid": "Evergreen; flowers through the monsoon."
+  }
+ },
+ {
+  "id": "lotus",
+  "botanical": "Nelumbo nucifera",
+  "english": "Lotus (bowl lotus)",
+  "hindi": "कमल",
+  "hinglish": [
+   "kamal",
+   "lotus",
+   "bowl lotus"
+  ],
+  "aliases": [
+   "kamal phool"
+  ],
+  "group": "balcony",
+  "kind": "bulb",
+  "easy": 3,
+  "where": [
+   "terrace",
+   "balcony"
+  ],
+  "light": {
+   "text": "A bowl lotus needs 6 hours or more of full sun to flower; only a terrace or an unshaded south or west balcony will do. With less, it grows leaves and never sends up a bud.",
+   "why": "Lotus is a sun-hungry water plant that flowers only in long, strong sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Grow it in a tub with no drainage hole and keep 5 to 10 cm of water above the soil. Look at the water line every day in summer and top up with rain or tap water when it drops 2 cm; in winter the tub just needs checking weekly.",
+   "why": "The roots and growing tips must stay under water at all times.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 7,
+    "autumn": 3,
+    "winter": 7
+   },
+   "overSigns": "Lotus cannot be overwatered, but a tub that overflows in rain can wash out the soil.",
+   "underSigns": "Leaf edges go brown and crisp as soon as the water drops below the soil."
+  },
+  "soil": {
+   "text": "Fill the bottom half of the tub with heavy garden clay, the sticky kind other plants hate, mixed with a handful of old cow dung. Leave out cocopeat, compost and anything light, because it floats up and fouls the water.",
+   "why": "Lotus roots anchor in heavy pond mud, and light material floats away.",
+   "mix": "heavy garden clay with a handful of old cow dung"
+  },
+  "aeration": {
+   "text": "No loosening and no drainage holes: lotus lives in waterlogged mud. Once a month scoop out dead leaves and floating debris so the water stays clear.",
+   "why": "Rotting leaves in still water starve it of oxygen and attract mosquitoes."
+  },
+  "fertiliser": {
+   "text": "From April to August, every 4 weeks, wrap a tablespoon of vermicompost or a fertiliser tablet in a ball of clay and push it 10 cm into the soil, away from the growing tips.",
+   "why": "Food buried in clay feeds the roots without turning the water green.",
+   "everyWeeks": 4,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "pruning": {
+   "text": "Snip off yellowing leaves below the water line and cut spent flower stems once the seed head has dried.",
+   "why": "Clearing old leaves keeps the water clean for the new ones.",
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "repotting": {
+   "text": "Every year in February or early March, before new growth, empty the tub, cut the old soil away and replant one healthy tuber with a growing tip in fresh clay. Lay it flat, 5 cm deep, with the tip pointing up and slightly above the soil.",
+   "why": "A lotus fills a small tub with tubers in one season and stops flowering.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Tubers are the reliable way: plant a 10 to 15 cm piece with a growing tip in February. Seeds work too: file through the hard coat on one side until you see cream, drop them in warm water, and plant once a sprout and two small leaves show in about 2 weeks.",
+   "why": "Tubers give a flowering plant in one season, while seed plants can take two.",
+   "methods": [
+    "bulb",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed; the leaves and flowers stand on their own stalks above the water.",
+   "why": "Lotus stalks are stiff and designed to hold leaves and flowers upright."
+  },
+  "pests": {
+   "text": "Aphids on leaves and buds: wash them into the water, where fish eat them. Keep two or three small fish such as guppies in the tub to eat mosquito larvae.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: lotus root and seeds are eaten across India, but a deep tub of standing water is a hazard for small children and pets.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 4,
+   "bloomMonths": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "note": "A tuber planted in February flowers from May; in the north it dies down completely in winter and returns in spring, which is normal."
+  },
+  "zoneNotes": {
+   "north-plains": "Plant tubers February to March; flowers May to September; dormant November to February.",
+   "coastal-humid": "Flowers most of the year; dormancy is short.",
+   "east-humid": "Kolkata's heat and humidity suit it well."
+  }
+ },
+ {
+  "id": "petrea",
+  "botanical": "Petrea volubilis",
+  "english": "Petrea (Purple wreath)",
+  "hindi": "नीलमणि",
+  "hinglish": [
+   "petrea",
+   "purple wreath",
+   "sandpaper vine"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "climber",
+  "easy": 2,
+  "where": [
+   "terrace",
+   "balcony"
+  ],
+  "light": {
+   "text": "Petrea needs 5 to 6 hours of sun to cover itself in purple sprays; a south or west balcony or terrace suits it. On an east balcony it climbs but flowers lightly; on a north balcony it will not flower.",
+   "why": "Purple wreath flowers only on stems that have ripened in strong sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger, soaking it through. In May that is daily for a 40 cm pot; in winter every 7 days.",
+   "why": "Petrea is a woody vine that rides out short dry spells and rots in soggy soil.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 7
+   },
+   "overSigns": "The rough leaves yellow and fall and the soil smells sour.",
+   "underSigns": "Leaves droop and the flower sprays drop before they open fully."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part compost and 1 part sand in a pot at least 40 cm wide. A mug of water should drain through within a minute; if it takes longer, mix in more sand.",
+   "why": "A long-lived woody vine needs well-drained soil that stays open for years.",
+   "mix": "2 garden soil : 1 compost : 1 sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 to 3 cm every month, keeping 10 cm from the trunk, and keep the drainage hole clear.",
+   "why": "Air in the soil keeps the deep roots of a big vine healthy."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to September with vermicompost and a pinch of wood ash. Avoid heavy nitrogen if you see plenty of leaves and no flowers.",
+   "why": "Potash helps petrea set its spring flower sprays.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Prune right after the spring flowering, in April: shorten long shoots by a third and remove tangled or dead stems.",
+   "why": "Petrea flowers on wood made the year before, so late pruning cuts off next year's flowers.",
+   "months": [
+    4,
+    5
+   ]
+  },
+  "repotting": {
+   "text": "Move up one size every 2 to 3 years in March, after flowering. Once in a 50 cm pot, refresh the top 5 cm of soil each spring instead.",
+   "why": "A slow vine takes years to fill a large pot.",
+   "everyMonths": 30
+  },
+  "propagation": {
+   "text": "Air layering in the monsoon is the reliable home method: scrape a ring of bark, wrap it in wet cocopeat and plastic, and cut it off once roots show in 8 to 10 weeks. Cuttings root slowly and often fail.",
+   "why": "Petrea is hard to root from cuttings, so layering is the dependable way.",
+   "methods": [
+    "layering",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "Petrea twines slowly: tie the main stems to a strong railing, grille or pergola with jute every 30 cm, and guide new shoots around the bars.",
+   "why": "A heavy woody vine needs a firm frame to hold it up for years."
+  },
+  "pests": {
+   "text": "Mostly pest-free. Mealybugs occasionally appear in leaf joints; wipe them off with soap water.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: petrea is not on the main lists, and the effect of eating it is unclear.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 18,
+   "bloomMonths": [
+    2,
+    3,
+    4
+   ],
+   "note": "Slow to start: a young plant may take one or two years to flower, but an established vine bursts into purple from February to April."
+  },
+  "zoneNotes": {
+   "north-plains": "Flowers February to April, sometimes again after the monsoon.",
+   "coastal-humid": "Flowers more than once a year."
+  }
+ },
+ {
+  "id": "carnation",
+  "botanical": "Dianthus caryophyllus",
+  "english": "Carnation",
+  "hindi": "कार्नेशन",
+  "hinglish": [
+   "carnation"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 3,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Carnation needs 5 to 6 hours of winter sun to flower; an east balcony with full morning sun works, while a north balcony gives grey leaves and no buds. In March, move it out of the afternoon sun to stretch the season.",
+   "why": "Carnations flower in cool, bright weather and dislike harsh heat.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water only when the top 3 cm is dry to your finger, at the soil and away from the leaves. In December that is every 4 to 5 days; in March every 2.",
+   "why": "Carnation roots and stem bases rot quickly in wet soil.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 5
+   },
+   "overSigns": "The base of the stem turns soft and brown and the plant topples.",
+   "underSigns": "Grey-green leaves turn dull and the buds dry before opening."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part sand and 1 part compost, with a spoon of lime or crushed eggshell. Test it: a mug of water should drain away in under a minute.",
+   "why": "Carnations need a gritty, slightly alkaline soil that drains instantly.",
+   "mix": "2 garden soil : 1 sand : 1 compost, plus a spoon of crushed eggshell"
+  },
+  "aeration": {
+   "text": "Keep the stem base exposed and loosen the top 1 cm every 2 weeks. Never pile soil or mulch around the stems.",
+   "why": "Moisture trapped against the stem base causes the rot that kills most carnations."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from November to February with diluted seaweed liquid or a little vermicompost. Add a pinch of wood ash when buds form.",
+   "why": "Steady feeding gives stronger stems, and potash helps flower colour.",
+   "everyWeeks": 3,
+   "months": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "pruning": {
+   "text": "Pinch the tip when the plant has 6 to 8 pairs of leaves. For bigger flowers, rub off side buds and keep only the top one on each stem.",
+   "why": "Pinching gives more stems, and disbudding gives larger flowers.",
+   "months": [
+    11,
+    12,
+    1
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: plant in a 20 cm pot in October and treat it as a one-season plant. In the plains most carnations rot in the monsoon even with care.",
+   "why": "The hot, humid monsoon is the usual end for carnations in the plains.",
+   "everyMonths": 7
+  },
+  "propagation": {
+   "text": "Sow seed 0.5 cm deep in September to October; it sprouts in 1 to 2 weeks. Or root 10 cm side shoots in moist sand in October.",
+   "why": "Seed and cuttings both work in the cool start of the season.",
+   "methods": [
+    "seed",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "Tall carnations need a thin bamboo stick and a loose jute tie when buds form. Dwarf types stand on their own.",
+   "why": "Long, thin flower stems bend over in wind or after watering."
+  },
+  "pests": {
+   "text": "Aphids and thrips damage buds: spray soap water, then neem oil every 5 days. Stem rot at the base cannot be cured; remove the plant and use fresh soil next time.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Toxic to cats and dogs; carnation is on the toxic lists for mild stomach upset and skin irritation. Keep out of children's reach.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 4,
+   "bloomMonths": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": "Flowers from January to April, about 4 months after sowing; it is a perennial in cool places but treated here as one season."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow September to October; flowers January to April.",
+   "deccan": "Grown commercially around Pune and Bengaluru.",
+   "hills": "Sow March; can live for years."
+  }
+ },
+ {
+  "id": "larkspur",
+  "botanical": "Consolida ajacis",
+  "english": "Larkspur",
+  "hindi": "लार्कस्पर",
+  "hinglish": [
+   "larkspur"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Larkspur needs 6 hours of direct sun; a south or west balcony or terrace is right. On a north or east balcony it grows tall, floppy and flowerless.",
+   "why": "Larkspur's tall spikes need strong winter sun to form and stand straight.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger, always at the base. In February that is every 2 days; in December every 4.",
+   "why": "Larkspur rots at the base if kept wet, but drops buds when dry.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Feathery lower leaves yellow and the stem base softens.",
+   "underSigns": "Fine leaves droop and the spike tips wilt."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part compost and 1 part sand in a pot at least 25 cm deep. A wet fistful should break apart when poked.",
+   "why": "Larkspur grows a taproot that needs depth and good drainage.",
+   "mix": "2 garden soil : 1 compost : 1 sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 1 cm every 2 weeks, staying 5 cm from the stems, and keep the drainage hole open.",
+   "why": "A loose surface helps water reach the deep root without waterlogging it."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from November to February with vermicompost or diluted seaweed liquid.",
+   "why": "Steady food builds the tall spikes larkspur is grown for.",
+   "everyWeeks": 3,
+   "months": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "pruning": {
+   "text": "Cut spikes for a vase when a third of the flowers are open. Remove faded spikes to the base to get smaller side spikes.",
+   "why": "Removing spent spikes keeps side shoots flowering for longer.",
+   "months": [
+    2,
+    3,
+    4
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: sow straight into the final pot in October, because larkspur hates being moved, and pull it out after flowering in April.",
+   "why": "A one-season plant with a taproot needs only one pot.",
+   "everyMonths": 6
+  },
+  "propagation": {
+   "text": "Sow seed 0.5 cm deep directly in the final pot in October; it needs cool soil and sprouts in 2 to 3 weeks. Thin to 3 plants per 30 cm pot.",
+   "why": "Larkspur seed sprouts only in cool weather and resents transplanting.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Push a 90 cm bamboo stake in beside each plant when it reaches 30 cm and tie the spike with jute every 20 cm.",
+   "why": "Tall, heavy spikes fall over in wind without support."
+  },
+  "pests": {
+   "text": "Powdery mildew in February: remove white-dusted leaves and spray neem oil weekly. Aphids on tips wash off with soap water.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic: all parts, especially the seeds, are poisonous to children, cats and dogs.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 4,
+   "bloomMonths": [
+    2,
+    3,
+    4
+   ],
+   "note": "Spikes open about 4 months after sowing, from February to April, and then the plant dies, as annuals do."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow October; flowers February to April.",
+   "west-arid": "Sow October; flowers by March.",
+   "hills": "Sow March; flowers in summer."
+  }
+ },
+ {
+  "id": "gaillardia",
+  "botanical": "Gaillardia pulchella",
+  "english": "Gaillardia (Blanket flower)",
+  "hindi": "गैलार्डिया",
+  "hinglish": [
+   "gaillardia",
+   "blanket flower"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Gaillardia needs 6 hours of hot sun and is one of the few flowers that keeps going into May on a west balcony. On an east balcony with 3 hours it flowers thinly; on a north balcony it will not.",
+   "why": "Blanket flower comes from dry, sunny prairies and flowers best in heat.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger; let it get properly dry between waterings. In May that is daily for a small pot; in winter every 5 days.",
+   "why": "Gaillardia is drought-tolerant and rots quickly in constantly moist soil.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 5
+   },
+   "overSigns": "Hairy leaves turn yellow and the crown at the soil goes black.",
+   "underSigns": "Leaves droop in the afternoon and flowers fade quickly."
+  },
+  "soil": {
+   "text": "Use a lean, sandy mix: 2 parts garden soil and 1 part sand with a small handful of compost. A wet handful should fall apart completely when you open your hand.",
+   "why": "Rich, moist soil makes gaillardia floppy and short-lived.",
+   "mix": "2 garden soil : 1 sand : a handful of compost"
+  },
+  "aeration": {
+   "text": "Loosen the top 1 to 2 cm every 2 weeks and keep the crown, where stems meet soil, dry and exposed.",
+   "why": "A dry, airy crown prevents the rot that kills gaillardia in wet weather."
+  },
+  "fertiliser": {
+   "text": "Feed only once a month from December to April with a spoon of vermicompost.",
+   "why": "Gaillardia flowers best on poor soil and flops when overfed.",
+   "everyWeeks": 4,
+   "months": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "pruning": {
+   "text": "Deadhead every few days by cutting the faded flower stem to the leaves. Cut the plant back by half if it sprawls in April.",
+   "why": "Deadheading keeps new flowers coming for months instead of seed.",
+   "months": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: sow or plant in the final 20 cm pot and pull it out when it declines in the monsoon.",
+   "why": "In the plains, gaillardia usually rots in the monsoon after one long season.",
+   "everyMonths": 8
+  },
+  "propagation": {
+   "text": "Sow seed on the surface of moist soil in October or in February, pressing it in lightly; it sprouts in 1 to 2 weeks. Seed saved from dry heads comes up next season.",
+   "why": "Gaillardia seed needs light and sprouts easily in mild weather.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed; gaillardia forms a 30 to 45 cm mound of stiff stems.",
+   "why": "Its low, sprawling habit holds the daisy flowers up on their own."
+  },
+  "pests": {
+   "text": "Mostly pest-free. Aphids on buds wash off with water. A plant that suddenly collapses in the rains has crown rot: remove it.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: gaillardia is not on the main lists, and its hairy leaves can irritate skin.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "note": "Flowers from February to June, through the heat, and then usually dies in the monsoon, which is its natural end."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow October or February; flowers February to June.",
+   "west-arid": "One of the best flowers for desert heat.",
+   "deccan": "Sow October; flowers through spring."
+  }
+ },
+ {
+  "id": "morpankhi",
+  "botanical": "Platycladus orientalis",
+  "english": "Morpankhi (Thuja)",
+  "hindi": "मोरपंखी",
+  "hinglish": [
+   "morpankhi",
+   "mor pankhi",
+   "thuja"
+  ],
+  "aliases": [
+   "morpanki"
+  ],
+  "group": "balcony",
+  "kind": "tree",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Morpankhi wants 5 to 6 hours of sun on all sides, so turn the pot a quarter every week. With under 3 hours it goes thin and brown on the shaded side.",
+   "why": "A conifer grown for its feathery shape needs even sun to stay full.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger, soaking the pot through. In May that is every 1 to 2 days; in winter every 5 to 7 days.",
+   "why": "Morpankhi tolerates dry spells, but roots that stay wet turn it brown from inside.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 5,
+    "autumn": 3,
+    "winter": 7
+   },
+   "overSigns": "Foliage turns brown and soft from the inside out and the soil smells sour.",
+   "underSigns": "Tips go yellow-brown and dry, and the feathery sprays feel brittle."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part sand and 1 part compost. Pour a mug of water on the pot: it should drain through in under a minute.",
+   "why": "Conifer roots rot quickly when they sit in heavy, wet clay.",
+   "mix": "2 garden soil : 1 sand : 1 compost"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm every month and keep the pot on feet so the drainage hole never sits in water.",
+   "why": "Air at the roots keeps this slow conifer green inside."
+  },
+  "fertiliser": {
+   "text": "Feed every 6 weeks from March to September with vermicompost or neem khali, a tablespoon per 30 cm pot.",
+   "why": "Light feeding keeps the colour fresh without soft, weak growth.",
+   "everyWeeks": 6,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Trim lightly with scissors in February to March to keep the shape. Pull out the brown, dead inner foliage by hand, which is normal.",
+   "why": "Conifers shed old inner leaves every year and need only light shaping.",
+   "months": [
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "Move up one pot size every 2 to 3 years in February, keeping the soil level the same on the stem.",
+   "why": "Slow root growth means the plant takes years to fill a pot.",
+   "everyMonths": 30
+  },
+  "propagation": {
+   "text": "Take 15 cm cuttings of firm, year-old growth in December to January, strip the lower foliage and root in moist sand under a plastic bag; roots take 2 to 3 months. Seed also works.",
+   "why": "Conifer cuttings root slowly and need cool weather and patience.",
+   "methods": [
+    "cutting",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed in a pot; a young plant in a windy spot can be tied to a stake for its first year.",
+   "why": "Morpankhi has a stiff trunk that holds itself up once established."
+  },
+  "pests": {
+   "text": "Red spider mite in dry heat makes foliage dull and speckled; spray water through the plant every 2 days, then neem oil. Bagworms hanging in little cases can be picked off.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: thuja relatives contain oils that can upset a stomach if chewed.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": false,
+   "fruits": false,
+   "note": "Morpankhi is grown for its feathery leaves and never makes showy flowers; it grows 15 to 30 cm a year in a pot and can live for decades."
+  },
+  "zoneNotes": {
+   "north-plains": "Shade from the hottest May afternoons helps.",
+   "hills": "Grows well in the ground."
+  }
+ },
+ {
+  "id": "mandevilla",
+  "botanical": "Mandevilla sanderi",
+  "english": "Mandevilla (Dipladenia)",
+  "hindi": "मैंडेविला",
+  "hinglish": [
+   "mandevilla",
+   "dipladenia"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "climber",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Mandevilla flowers with 5 to 6 hours of sun; an east balcony with full morning sun is good, a south one with afternoon shade from April is ideal. A north balcony gives leaves and very few flowers.",
+   "why": "Mandevilla flowers best in bright sun but scorches in the peak heat.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 to 3 cm is dry to your finger. In May that is daily; in winter every 6 to 7 days, because it rests in cold weather.",
+   "why": "Mandevilla stores water in thick roots and dislikes cold, wet soil in winter.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 7
+   },
+   "overSigns": "Leaves yellow and drop in winter and the stem softens.",
+   "underSigns": "Glossy leaves droop and the flower buds fall."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part cocopeat and 1 part compost in a 25 to 30 cm pot. Pour a mug of water on the filled pot: it should run out of the hole within a minute, and a wet fistful should crumble when poked.",
+   "why": "Mandevilla's thick, storage roots want food and moisture but rot when air is shut out.",
+   "mix": "2 garden soil : 1 cocopeat : 1 compost"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm with a fork every 3 weeks from March to October, keeping clear of the stem, and check that roots are not plugging the drainage hole.",
+   "why": "Air at the roots keeps the plant flowering steadily through the long summer."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from March to September with seaweed liquid or vermicompost, adding a pinch of wood ash when buds form.",
+   "why": "A vine flowering for six months needs steady food.",
+   "everyWeeks": 3,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "In February cut every stem back by a third, just above a node (the bump where a leaf pair grows). In summer pinch the tips of runaway shoots. Wear gloves: the cut stems ooze white sap.",
+   "why": "Mandevilla flowers only on the new growth that follows a cut.",
+   "months": [
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "Every 2 years in March, move it into a pot 5 cm wider with fresh mix. Untie it from its support first, and tie it back the same day.",
+   "why": "The vine fills its pot with thick roots in two seasons and then dries out daily.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "In July take 10 cm tip cuttings with 2 nodes, let the white sap stop running, then push them into moist cocopeat and cover the pot with a clear plastic bag. Roots form in 4 to 6 weeks in shade.",
+   "why": "Cuttings root only with monsoon warmth and the humidity a plastic bag traps.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "Tie 3 or 4 jute strings from the pot to the top of the railing, or fix a small bamboo trellis. The stems twine round thin supports by themselves up to about 2 metres; wind new shoots on once a week.",
+   "why": "Mandevilla is a twining vine that needs thin supports to wrap around and climb."
+  },
+  "pests": {
+   "text": "Mealybugs hide in the leaf joints and red spider mite under the leaves in dry heat. Wipe or spray with soap water, then neem oil every 5 days for 3 rounds.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: the milky sap can irritate skin and eyes, and mandevilla is a relative of plants that are poisonous when eaten.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Nursery plants arrive in flower and keep going from April to October; in a cold north Indian January it sheds leaves and rests, which is normal."
+  },
+  "zoneNotes": {
+   "north-plains": "Move it against a wall in January; nights below 10 degrees blacken the leaves.",
+   "coastal-humid": "Flowers almost all year.",
+   "deccan": "Flowers most of the year."
+  }
+ },
+ {
+  "id": "cineraria",
+  "botanical": "Pericallis hybrida",
+  "english": "Cineraria",
+  "hindi": "सिनेरेरिया",
+  "hinglish": [
+   "cineraria"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "indoor"
+  ],
+  "light": {
+   "text": "Cineraria is the winter flower for a north or east balcony: bright open shade or 2 to 3 hours of morning sun is all it wants. In full afternoon sun the big leaves wilt by noon even in wet soil.",
+   "why": "Cineraria comes from cool, misty islands and its soft leaves cannot take hot sun.",
+   "need": "part-sun",
+   "ok": [
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Water when the surface feels dry to your fingertip, at the soil edge and never over the leaf crown. In a December week that is every 3 days; by late February every day or two.",
+   "why": "Its large leaves wilt quickly when dry, while water in the crown rots it.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 2,
+    "autumn": 2,
+    "winter": 3
+   },
+   "overSigns": "The crown at the centre turns brown and slimy and the plant collapses.",
+   "underSigns": "Every leaf hangs down flat like a wet cloth, then recovers an hour after watering."
+  },
+  "soil": {
+   "text": "Mix 1 part garden soil, 1 part cocopeat and 1 part vermicompost. A day after watering the mix should feel damp but springy when pressed, with no water oozing out.",
+   "why": "Cineraria wants a soft, moisture-holding mix that still lets air in.",
+   "mix": "1 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "The leaves cover the pot, so skip the forking; just tip the pot slightly after watering to see water run out of the hole, and empty the saucer.",
+   "why": "Soft cineraria roots rot quickly in water trapped below the pot."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks from December to February with half-strength seaweed liquid, until the flower buds show colour.",
+   "why": "A plant that builds a dome of flowers in a small pot needs light, frequent food.",
+   "everyWeeks": 2,
+   "months": [
+    12,
+    1,
+    2
+   ]
+  },
+  "pruning": {
+   "text": "Snip off flower stems as each cluster fades and pull away yellow lower leaves at the base.",
+   "why": "Clearing dead flowers and leaves keeps mould away from the dense crown.",
+   "months": [
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: buy or move a seedling into a 15 to 20 cm pot in November, and let it finish there when the heat arrives in March.",
+   "why": "Cineraria is grown as a one-winter plant in every Indian city outside the hills.",
+   "everyMonths": 5
+  },
+  "propagation": {
+   "text": "Sow the fine seed on moist cocopeat in September, barely covered, and keep it shaded and cool; it sprouts in 10 to 14 days. Most people buy nursery seedlings in November instead.",
+   "why": "Seed needs cool nights to sprout, which the plains give only from late September.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed for cineraria; it forms a compact 25 to 35 cm dome of leaves and flowers.",
+   "why": "Its short, thick stems carry the flower heads without staking."
+  },
+  "pests": {
+   "text": "Aphids love cineraria: check under the leaves and on flower stems every few days, and spray soap water, then neem oil. Leaf miners leave white trails; pick off those leaves.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Toxic to pets to be on the careful side: cineraria is related to senecio plants that are poisonous to animals. Keep out of children's reach.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 4,
+   "bloomMonths": [
+    1,
+    2,
+    3
+   ],
+   "note": "A dome of blue, purple or pink daisies from January to March; it collapses with the first hot week, which is the end of its life and no fault of yours."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow September or buy seedlings in November; flowers January to March.",
+   "deccan": "Plant November in Bengaluru and Pune.",
+   "coastal-humid": "Short season, December to February, in the shadiest spot.",
+   "hills": "Sow March to April; flowers in summer."
+  }
+ }
+]

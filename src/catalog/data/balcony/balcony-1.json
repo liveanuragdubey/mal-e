@@ -1,0 +1,1122 @@
+[
+ {
+  "id": "verbena",
+  "botanical": "Verbena hybrida",
+  "english": "Verbena",
+  "hindi": "वर्बेना",
+  "hinglish": [
+   "verbena"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Put verbena on the railing edge where it gets 6 hours of direct sun, most of it before 2 pm. If the stems stretch apart with long bare gaps between leaf pairs and the flower heads shrink to a few florets, it is getting too little; a north balcony will not flower it.",
+   "why": "Verbena builds its flat flower clusters only from strong sun on its leaves.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Push a finger 2 cm into the soil and water only when it comes out dry. In a February afternoon on a south balcony that is every 2 days; in a foggy January week it can be 4 or 5.",
+   "why": "Verbena roots rot fast in soggy soil, and powdery mildew follows a plant kept damp.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Lower leaves go yellow-brown and stems blacken where they meet the soil.",
+   "underSigns": "Leaf tips curl and crisp, and the flower heads droop by midday."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part sand and 1 part vermicompost. Pour a mug of water on the filled pot: it should vanish in under a minute; if it sits as a puddle, add another handful of sand.",
+   "why": "Verbena comes from dry, open ground and sulks in heavy nursery clay.",
+   "mix": "2 garden soil : 1 sand : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Once a fortnight scratch the top 1 cm with a fork, keeping clear of the creeping stems. A pale crust that water beads on means it is time.",
+   "why": "A sealed crust keeps water sitting on top and starves the fine roots of air."
+  },
+  "fertiliser": {
+   "text": "Give diluted seaweed liquid or a tablespoon of vermicompost every 3 weeks from December to March. If you see lots of leaf and few flowers, skip a feed.",
+   "why": "Too much nitrogen gives verbena leafy mats with hardly any flower heads.",
+   "everyWeeks": 3,
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "pruning": {
+   "text": "Cut off each flower head once it browns, down to the next pair of leaves. In mid-February trim straggly stems by a third.",
+   "why": "Each cut makes two new shoots, and every shoot ends in a fresh cluster.",
+   "months": [
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: move nursery seedlings into a 20 to 25 cm gamla or a long trough in November and leave them there. Plants that survive the summer in a shaded corner can be cut back and moved up one size in October.",
+   "why": "One move into a wide pot carries a winter verbena through its whole season.",
+   "everyMonths": 6
+  },
+  "propagation": {
+   "text": "Sow seed in late September or October in moist cocopeat, barely covered, and keep the tray in shade until it sprouts in 10 to 20 days. Or take 8 cm tip cuttings in February: strip the lower leaves, push 3 cm into wet sand and keep in shade for 3 weeks.",
+   "why": "Verbena seed is slow and patchy, while cuttings from a good colour come true.",
+   "methods": [
+    "seed",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed for verbena; let the creeping stems spill over the pot rim or a hanging basket.",
+   "why": "Bedding verbena spreads sideways and stays under 30 cm tall in a pot."
+  },
+  "pests": {
+   "text": "Powdery mildew shows as white dust on leaves in damp February spells; pick off the worst leaves and spray soap water, then neem oil, every 5 days. Aphids on buds wash off with a jet of water.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: verbena is not on the common lists either way, and chewing large amounts may upset a stomach.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": "Grown as a winter seasonal in the plains: it flowers from January and usually gives up in the May heat, which is its natural end."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow late September to October, plant out in November; flowers January to April.",
+   "west-arid": "Sow in October; give afternoon shade from March to stretch the season.",
+   "deccan": "Sow in October or November; in Bengaluru it can flower most of the year in a sunny spot.",
+   "coastal-humid": "Sow in November; mildew is the main enemy in the humid months.",
+   "hills": "Sow in March under cover and plant out in April for summer flowers."
+  }
+ },
+ {
+  "id": "salvia",
+  "botanical": "Salvia splendens",
+  "english": "Scarlet sage (Salvia)",
+  "hindi": "साल्विया",
+  "hinglish": [
+   "salvia",
+   "scarlet sage"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Salvia is happiest with 5 to 6 hours of direct sun, and it is one of the few red flowers that still blooms on an east balcony with only morning sun. Behind a grille on a north balcony the spikes come thin and few.",
+   "why": "Red spikes form from sunlight, though salvia tolerates a few hours less than most.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm feels dry to your fingertip. In March that is every 2 days; in December every 3 or 4.",
+   "why": "Salvia wilts quickly when dry, but its soft stems rot if the pot never drains.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Lower leaves yellow and drop, and the base of the stem turns soft and dark.",
+   "underSigns": "The whole plant flops like wet paper by noon and the lower leaves brown at the edges."
+  },
+  "soil": {
+   "text": "Use 2 parts garden soil, 1 part cocopeat and 1 part compost. Squeeze a wet fistful: it should crumble when you poke it; if it stays a hard ball, add more cocopeat.",
+   "why": "Salvia needs a soil that holds a little water and still lets air in.",
+   "mix": "2 garden soil : 1 cocopeat : 1 compost"
+  },
+  "aeration": {
+   "text": "Loosen the top 1 to 2 cm with a stick every 2 weeks and make sure the drainage hole is clear of roots. If water takes over a minute to soak in, the surface has packed down.",
+   "why": "Hard tap water leaves a crust on top that stops water reaching the roots."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from November to March with a tablespoon of vermicompost around the stem or diluted seaweed liquid. Pale, yellow-green new leaves are the sign it is hungry.",
+   "why": "A pot of salvia flowers for four months and uses up a small pot's food.",
+   "everyWeeks": 3,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "pruning": {
+   "text": "When a red spike fades, cut it off just above the first pair of leaves below it. Pinch the growing tip once when the seedling has 3 pairs of leaves.",
+   "why": "Pinching and deadheading turn one tall spike into a bushy plant with many.",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: one seedling to a 20 cm pot or three to a 30 cm trough in October, and it stays there until the plant fades in April or May.",
+   "why": "Salvia in the plains lives one winter, so a single move is enough.",
+   "everyMonths": 7
+  },
+  "propagation": {
+   "text": "Sow seed in September or October, pressing it onto moist cocopeat and covering very lightly; it sprouts in 10 to 15 days. Soft 8 cm tip cuttings root in 2 to 3 weeks in moist sand in shade.",
+   "why": "Fresh seed sprouts reliably, and cuttings let you keep a colour you liked.",
+   "methods": [
+    "seed",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed; a pinched salvia stays a sturdy 30 to 45 cm bush.",
+   "why": "Scarlet sage has stiff stems that hold their spikes up in a balcony breeze."
+  },
+  "pests": {
+   "text": "Whitefly and red spider mite turn up in March on dry plants; look under the leaves for tiny white flies or fine webbing. Spray water on the undersides, then neem oil every 5 days for 3 rounds.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; scarlet sage is on the common non-toxic lists for cats and dogs.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": "A one-season plant in the plains: red spikes from December, and it fades with the April heat, which is the end of its run."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow September to October; flowers December to April.",
+   "deccan": "Sow June or October; in Bengaluru and Pune it can flower through most of the year.",
+   "coastal-humid": "Sow in October; give it the sunniest spot you have.",
+   "east-humid": "Sow in October; flowers through the short winter.",
+   "hills": "Sow in March to April for flowers from June to October."
+  }
+ },
+ {
+  "id": "calendula",
+  "botanical": "Calendula officinalis",
+  "english": "Calendula (Pot marigold)",
+  "hindi": "कैलेंडुला",
+  "hinglish": [
+   "calendula",
+   "pot marigold",
+   "galgota"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give it the brightest spot you have, with at least 5 hours of direct winter sun. Watch the flowers: if they open late, stay half shut and lean hard towards the railing, move the pot closer to the light.",
+   "why": "Calendula flowers open and close with the sun and only bloom well in it.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger, at the base of the plant. In March it is every 2 days; in a foggy December week every 4 or 5.",
+   "why": "Calendula tolerates a dry day better than wet leaves, which invite mildew.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Leaves turn yellow from the bottom and the stem base feels soft.",
+   "underSigns": "Leaves go limp and the flower stalks bend over."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part cocopeat and 1 part vermicompost. A good mix lets a mug of water drain from the hole within a minute and stays crumbly when squeezed wet.",
+   "why": "Calendula grows almost anywhere, though heavy clay stunts its roots in a small pot.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Scratch the top 1 cm with a fork every 2 weeks, keeping a hand's width from the stem. Clear the drainage hole if water starts standing in the saucer for hours.",
+   "why": "Air in the top layer keeps the roots active through the cold months."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from November to February with a handful of vermicompost or diluted seaweed liquid. Stop feeding by March, once the plant is in full flower.",
+   "why": "Overfed calendula grows big leaves and fewer, smaller flowers.",
+   "everyWeeks": 3,
+   "months": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "pruning": {
+   "text": "Pull off spent flowers before they turn into curled brown seed heads. Pinch the tip when the plant is 15 cm tall.",
+   "why": "A plant left to set seed stops making new flowers within weeks.",
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: plant one seedling per 20 cm pot in October or November, and it lives out its single season in that pot.",
+   "why": "Calendula is an annual that dies after seeding, so it needs only one pot.",
+   "everyMonths": 6
+  },
+  "propagation": {
+   "text": "Sow the curved seeds 1 cm deep straight into the pot from late September to November; they sprout in a week. Save a few dry seed heads in March for next year.",
+   "why": "Calendula grows quickly from seed and resents its roots being disturbed.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed for a pinched plant; an unpinched one in a windy corner can be tied loosely to a thin bamboo stick.",
+   "why": "Calendula stays bushy and low when pinched early in its life."
+  },
+  "pests": {
+   "text": "Aphids crowd the buds in February; rub them off with your fingers or spray soap water. White powder on leaves is mildew: remove those leaves and spray neem oil weekly.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; pot marigold is on the common non-toxic lists, and its petals are eaten in salads.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "note": "Flowers about 8 weeks after sowing and ends when it sets seed and the heat arrives in April; the plant has simply finished its life."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow late September to November; flowers December to March.",
+   "west-arid": "Sow in October; it fades earlier, by mid-March.",
+   "deccan": "Sow October to November.",
+   "coastal-humid": "Sow November; the season is short, December to February.",
+   "hills": "Sow March to April for summer flowers, or September in the lower hills."
+  }
+ },
+ {
+  "id": "nasturtium",
+  "botanical": "Tropaeolum majus",
+  "english": "Nasturtium",
+  "hindi": "नस्टर्शियम",
+  "hinglish": [
+   "nasturtium",
+   "nasturshium"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Nasturtium wants 4 to 6 hours of sun and still flowers on an east balcony with only the morning sun. On a north balcony you get leaves the size of saucers and hardly a flower.",
+   "why": "It flowers from sun, but it needs less of it than most winter seasonals.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 to 3 cm of soil is dry to your finger, and let it get a little dry in between. In February that means every 2 to 3 days.",
+   "why": "A slightly thirsty nasturtium flowers more and makes fewer giant leaves.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 3,
+    "autumn": 3,
+    "winter": 5
+   },
+   "overSigns": "Leaves yellow and the stems turn mushy near the soil.",
+   "underSigns": "The round leaves go limp and fold down in the afternoon."
+  },
+  "soil": {
+   "text": "Use a lean mix: 2 parts garden soil and 1 part sand, with just a handful of compost per pot. Wet a fistful and squeeze it: it should fall apart, which tells you water will drain freely.",
+   "why": "Rich soil gives nasturtium huge leaves and very few flowers.",
+   "mix": "2 garden soil : 1 sand : a handful of compost"
+  },
+  "aeration": {
+   "text": "Poke a few holes with a chopstick around the pot edge every 2 weeks. Check that water runs out of the hole within a minute after watering.",
+   "why": "Lean, open soil dries evenly and keeps the thick stems from rotting."
+  },
+  "fertiliser": {
+   "text": "Hardly any: one spoon of vermicompost a month from December to February is plenty. If leaves cover the flowers, stop feeding altogether.",
+   "why": "Nasturtium is the classic plant that flowers best when it is a bit hungry.",
+   "everyWeeks": 4,
+   "months": [
+    12,
+    1,
+    2
+   ]
+  },
+  "pruning": {
+   "text": "Pick flowers and leaves freely; both are edible and peppery. Trim stems that run too long over the railing.",
+   "why": "Picking keeps it tidy and pushes new flowering shoots from the base.",
+   "months": [
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: sow directly where it will grow, in a 20 cm pot or hanging basket, and let it finish there.",
+   "why": "Nasturtium roots dislike being moved and the plant lasts one season.",
+   "everyMonths": 6
+  },
+  "propagation": {
+   "text": "Soak the chickpea-sized seeds overnight, then sow them 2 cm deep in October or November; they come up in 7 to 10 days. Three seeds to a 20 cm pot is enough.",
+   "why": "The hard seed coat softens in water, so sprouting is faster and more even.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Bush types need nothing. Trailing types can hang from a basket, or you can tie them loosely with jute to a railing so they climb about a metre.",
+   "why": "Climbing nasturtiums hold on by twisting their leaf stalks and need help to start."
+  },
+  "pests": {
+   "text": "Black aphids cluster under leaves and on stems; snip off the worst shoots and spray soap water. Cabbage caterpillars like it too: check under leaves and pick them off.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; nasturtium is on the common non-toxic lists, and its leaves and flowers are eaten.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    1,
+    2,
+    3
+   ],
+   "note": "Flowers 6 to 8 weeks after sowing and dies with the first hot weeks of April, by design."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow October to November; flowers January to March.",
+   "deccan": "Sow October; in Bengaluru it can be sown again in June.",
+   "coastal-humid": "Sow November; give some afternoon shade.",
+   "hills": "Sow April to May for flowers all summer."
+  }
+ },
+ {
+  "id": "snapdragon",
+  "botanical": "Antirrhinum majus",
+  "english": "Snapdragon (Dog flower)",
+  "hindi": "डॉग फ्लावर",
+  "hinglish": [
+   "snapdragon",
+   "dog flower"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give 5 to 6 hours of direct winter sun, ideally on a south or west balcony. If the spikes lean sharply sideways and open only a few flowers at the top, it needs more sun.",
+   "why": "Snapdragon spikes grow straight and full only in strong, even light.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger, at the soil line and away from the flowers. In a December week that is every 3 to 4 days; by March every 2.",
+   "why": "Wet foliage in cold weather brings rust and grey mould to snapdragons.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Leaves turn yellow from the bottom and the stem darkens at the soil line.",
+   "underSigns": "Flower spikes droop at the tip and the lower leaves dry."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part cocopeat and 1 part vermicompost. After watering, the surface should be dry to the touch the next day; if it is still glistening wet, add sand.",
+   "why": "Snapdragon roots want a moist, airy soil that never turns into mud.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Loosen the surface 1 cm deep with a fork every 2 weeks and keep the drainage hole open. White crust on top is lime from hard water: scrape it off.",
+   "why": "Lime crust and packed soil hold cold water against the stems in winter."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks from November to February with diluted seaweed liquid, or every 3 weeks with a spoon of vermicompost. Stop once the main spikes are fully open.",
+   "why": "Steady food builds the tall spikes that snapdragons are grown for.",
+   "everyWeeks": 2,
+   "months": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "pruning": {
+   "text": "Pinch the tip when the seedling has 4 pairs of leaves. After the main spike finishes, cut it down to the first side shoot.",
+   "why": "Side shoots then carry a second, smaller round of spikes.",
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: plant each seedling into a 20 cm pot in October or November, and it lives the season out there.",
+   "why": "Snapdragon is grown as a one-winter plant in Indian cities.",
+   "everyMonths": 6
+  },
+  "propagation": {
+   "text": "Sow the very fine seed on the surface of moist cocopeat in September or October and do not cover it; it needs light to sprout in 1 to 2 weeks. Move seedlings to pots when they have 4 true leaves.",
+   "why": "Seed buried even half a centimetre deep often never comes up.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Tall types over 45 cm need a thin bamboo stick pushed in beside the stem at planting and tied with jute every 15 cm. Dwarf types need nothing.",
+   "why": "A heavy wet spike snaps in balcony wind without a stake."
+  },
+  "pests": {
+   "text": "Orange powdery spots under the leaves are rust: pick off those leaves and keep water off the foliage. Aphids on the tips wash off with soap water.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; snapdragon is on the common non-toxic lists for cats and dogs.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    1,
+    2,
+    3
+   ],
+   "note": "Spikes open about 12 weeks after sowing; the plant ends its season in April, so pull it out then without guilt."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow September to October; flowers January to March.",
+   "west-arid": "Sow in October.",
+   "deccan": "Sow in October to November.",
+   "east-humid": "Sow in October; short season.",
+   "hills": "Sow March to April; flowers through summer."
+  }
+ },
+ {
+  "id": "phlox",
+  "botanical": "Phlox drummondii",
+  "english": "Phlox",
+  "hindi": "फ्लॉक्स",
+  "hinglish": [
+   "phlox"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Phlox needs 6 hours of sun to cover itself in colour. On a north or deeply shaded balcony it grows long and floppy with a handful of flowers; choose another plant there.",
+   "why": "Annual phlox is a low sun lover that thins out in shade.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Feel the top 2 cm and water when it is dry, in the morning. In February that is every 2 days; in January every 3 to 4.",
+   "why": "Morning watering lets the leaves dry before cold nights, which limits mildew.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Leaves turn pale and the plant collapses at the soil line.",
+   "underSigns": "Leaves curl and the flower heads wilt in the afternoon."
+  },
+  "soil": {
+   "text": "Use 2 parts garden soil, 1 part cocopeat and 1 part vermicompost, with a handful of sand if your garden soil is sticky clay. Test: water should vanish from the surface within seconds.",
+   "why": "Phlox roots are shallow and suffer first when the top layer stays wet.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost, plus sand for clay"
+  },
+  "aeration": {
+   "text": "Phlox spreads low, so loosen only the gaps you can reach with a thin stick, 1 cm deep, every 2 weeks. A raised drainage hole on pot feet helps more than digging.",
+   "why": "Pot feet let water escape freely from shallow roots spread across the pot."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from November to February with diluted seaweed liquid. Cut back if you see lush leaves and no buds.",
+   "why": "Moderate feeding keeps the flower heads coming without soft, mildew-prone growth.",
+   "everyWeeks": 3,
+   "months": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "pruning": {
+   "text": "Pinch tips once when plants are 10 cm tall. Shear off faded flower clusters every week.",
+   "why": "Deadheading stops seed setting and keeps the plant flowering into March.",
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: three seedlings to a 25 cm wide pot in October or November, and they finish there in April.",
+   "why": "Annual phlox completes its life in one winter in the plains.",
+   "everyMonths": 6
+  },
+  "propagation": {
+   "text": "Sow seed 0.5 cm deep in moist cocopeat in October; it sprouts in 7 to 14 days. Transplant at 4 leaves with a ball of soil around the roots.",
+   "why": "Phlox seed needs darkness and cool weather to sprout well.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed for phlox; it stays 20 to 30 cm and fills the pot edge.",
+   "why": "Annual phlox is a low bedding plant with self-supporting stems."
+  },
+  "pests": {
+   "text": "Powdery mildew is the main problem in February. Space plants so air moves, pull off dusty leaves and spray neem oil weekly.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; phlox is on the common non-toxic lists for cats and dogs.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    1,
+    2,
+    3
+   ],
+   "note": "Flowers from January and fades in April; it is an annual and is meant to go."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow October; flowers January to March.",
+   "deccan": "Sow October to November.",
+   "coastal-humid": "Sow November; a short season to February.",
+   "hills": "Sow March; flowers May to August."
+  }
+ },
+ {
+  "id": "sweet-alyssum",
+  "botanical": "Lobularia maritima",
+  "english": "Sweet alyssum",
+  "hindi": "एलिसम",
+  "hinglish": [
+   "alyssum",
+   "sweet alyssum"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Alyssum flowers well with 4 to 6 hours of sun and still gives a good white carpet on an east balcony. In full shade the mat turns thin and green.",
+   "why": "Alyssum is forgiving about light, which makes it useful on a half-sunny balcony.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 1 to 2 cm is dry to your fingertip; a shallow pot dries quickly. In March expect every day or two; in December every 3 days.",
+   "why": "Alyssum has a shallow root mat that dries out faster than most seasonals.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 2,
+    "autumn": 2,
+    "winter": 3
+   },
+   "overSigns": "The centre of the mat goes brown and mushy.",
+   "underSigns": "Whole patches turn grey-green and limp, and flowers brown overnight."
+  },
+  "soil": {
+   "text": "Mix 1 part garden soil, 1 part cocopeat and 1 part compost. Fill the pot, water it, and lift it: a good mix feels light and drains through within a minute.",
+   "why": "A light mix suits alyssum's fine roots and dries out evenly.",
+   "mix": "1 garden soil : 1 cocopeat : 1 compost"
+  },
+  "aeration": {
+   "text": "Alyssum covers the surface, so leave the top alone and just keep the drainage hole open. If water stands on top, poke a few holes with a chopstick at the pot edge.",
+   "why": "Digging around the dense mat damages roots more than the air helps."
+  },
+  "fertiliser": {
+   "text": "One light feed of diluted seaweed liquid every 4 weeks from November to February is enough.",
+   "why": "Alyssum flowers freely on modest food and gets leggy if overfed.",
+   "everyWeeks": 4,
+   "months": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "pruning": {
+   "text": "When flowering slows in February, give the whole mat a haircut with scissors, taking off a third. New flowers follow in 2 weeks.",
+   "why": "Shearing removes seed heads all at once and triggers a fresh flush.",
+   "months": [
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: sow or plant straight into the pot edge, basket or window box in October, and let it finish in April.",
+   "why": "Alyssum is a one-season filler that lives out its life in one pot.",
+   "everyMonths": 6
+  },
+  "propagation": {
+   "text": "Scatter seed on moist cocopeat in October and press it in without covering; it sprouts in 5 to 10 days. Thin to a seedling every 10 cm.",
+   "why": "The tiny seeds need light to sprout and grow fast in cool weather.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed; alyssum forms a 10 cm high mat that drapes over the pot rim.",
+   "why": "It is a low carpeting plant that never grows tall enough to fall."
+  },
+  "pests": {
+   "text": "Rarely troubled. Aphids sometimes appear in March; spray soap water. If a patch rots in rain, cut it out and let the rest dry.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: alyssum has no reported harm that we know of, but it is missing from the main lists.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "note": "White and honey-scented from 6 weeks after sowing; it melts away in the April heat, as it does in every plains garden."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow October; flowers December to March.",
+   "deccan": "Sow October to November; in Bengaluru it can be grown most of the year.",
+   "hills": "Sow March to April; flowers all summer."
+  }
+ },
+ {
+  "id": "china-aster",
+  "botanical": "Callistephus chinensis",
+  "english": "China aster",
+  "hindi": "एस्टर",
+  "hinglish": [
+   "aster",
+   "china aster"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "China aster needs 6 hours of direct sun; a south or west balcony is ideal. If stems grow thin and the buds stay small and green for weeks, the light is too weak.",
+   "why": "Asters are cut-flower plants that build big heads only in strong sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Check the top 2 cm with your finger and water when it is dry, always at the base. In February that is every 2 days; in December every 3 to 4.",
+   "why": "Aster stems wilt and rot at the base when the soil stays wet.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "The plant wilts even in wet soil and the stem base turns brown.",
+   "underSigns": "Leaves droop and the lower ones dry to brown paper."
+  },
+  "soil": {
+   "text": "Use 2 parts garden soil, 1 part cocopeat and 1 part well-rotted compost. Squeeze a wet handful: if it holds a hard ball, add sand until it crumbles.",
+   "why": "Asters suffer from root rot in heavy, airless soil.",
+   "mix": "2 garden soil : 1 cocopeat : 1 compost"
+  },
+  "aeration": {
+   "text": "Loosen the top 1 cm every 2 weeks and keep the pot on feet so the hole is never blocked by the floor. Check the saucer an hour after watering and empty it.",
+   "why": "Standing water in a saucer is the quickest way to lose an aster."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from November to February with vermicompost or diluted seaweed liquid. Add a pinch of wood ash once when buds appear.",
+   "why": "Steady feeding gives full flowers; the potash in ash helps colour.",
+   "everyWeeks": 3,
+   "months": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  "pruning": {
+   "text": "Pinch the tip at 15 cm for a bushier plant, or leave it if you want fewer, bigger flowers. Cut flowers with long stems for a vase.",
+   "why": "Each pinch trades flower size for more flowers on side shoots.",
+   "months": [
+    12,
+    1,
+    2
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: one plant to a 20 cm pot in October or November, where it finishes by March.",
+   "why": "China aster is an annual that flowers once and then is done.",
+   "everyMonths": 5
+  },
+  "propagation": {
+   "text": "Sow seed 0.5 cm deep in September to October in moist cocopeat; it sprouts in about a week. Move to pots at 4 to 5 leaves.",
+   "why": "Early sowing gives strong plants before the coldest weeks slow growth.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Tall varieties need a bamboo stick and two jute ties once buds form. Dwarf types stand on their own.",
+   "why": "A full head of flowers is heavy and bends the stem in wind or rain."
+  },
+  "pests": {
+   "text": "Wilt disease makes healthy plants collapse suddenly; remove them and use fresh soil next year. Aphids and leaf miners show as clusters or white trails: pick off affected leaves and spray neem oil.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; China aster is on the common non-toxic lists for cats and dogs.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    1,
+    2,
+    3
+   ],
+   "note": "Flowers about 3 months after sowing, in one big flush, and then the plant is finished."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow September to October; flowers January to March.",
+   "deccan": "Sown both in June and October around Pune and Bengaluru, where asters are a market crop.",
+   "east-humid": "Sow October.",
+   "hills": "Sow March to April."
+  }
+ },
+ {
+  "id": "hollyhock",
+  "botanical": "Alcea rosea",
+  "english": "Hollyhock",
+  "hindi": "गुलखैरा",
+  "hinglish": [
+   "gulkhaira",
+   "hollyhock"
+  ],
+  "aliases": [
+   "holly hock"
+  ],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 2,
+  "where": [
+   "terrace",
+   "balcony"
+  ],
+  "light": {
+   "text": "Hollyhock needs a full-sun spot with 6 hours or more, the kind a terrace gives. On a balcony with a roof overhead it grows tall and leans out, with flowers only near the top.",
+   "why": "Hollyhock is a tall sun plant that needs open sky to stand straight.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Water deeply when the top 3 cm is dry to your finger, until water runs from the hole. In March that is every 2 days in a big pot; in January every 4 to 5.",
+   "why": "Deep, less frequent watering grows the long root hollyhock needs to hold itself up.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 3,
+    "autumn": 3,
+    "winter": 5
+   },
+   "overSigns": "Lower leaves yellow and rust spots spread fast.",
+   "underSigns": "The big leaves hang down and flowers drop as buds."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part compost and 1 part sand, in a pot at least 30 cm deep. When you push a finger in after watering it should go in easily to the knuckle.",
+   "why": "A deep, well-drained mix gives the long taproot room and anchorage.",
+   "mix": "2 garden soil : 1 compost : 1 sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm every 2 to 3 weeks and keep the pot raised on bricks or feet. A sour smell from the soil means it is staying too wet.",
+   "why": "Hollyhock roots go deep and need air all the way down."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from December to March with vermicompost or neem khali mixed into the top soil, a tablespoon per pot.",
+   "why": "A plant that grows 1.5 metres in one season needs regular food.",
+   "everyWeeks": 3,
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "pruning": {
+   "text": "Pick off leaves with orange rust spots as soon as you see them. After flowering, cut the spike down unless you want seed.",
+   "why": "Removing rusty leaves early slows the disease that ruins most hollyhocks.",
+   "months": [
+    2,
+    3,
+    4
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: sow or plant in the final 30 cm deep pot in October, because the taproot hates being moved. Most plants are pulled out after flowering in April.",
+   "why": "Hollyhock is grown as an annual here, and moving it breaks the taproot.",
+   "everyMonths": 7
+  },
+  "propagation": {
+   "text": "Sow two seeds 1 cm deep straight in the final pot in October, then keep the stronger seedling. Seed saved from dry pods in April comes up next autumn.",
+   "why": "Direct sowing avoids transplant shock to the long taproot.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Push a 1.5 metre bamboo stake in at sowing time and tie the stem to it with jute every 30 cm as it grows. On a balcony, tie the stake to the railing too.",
+   "why": "A 1.5 metre stem with heavy flowers falls over in the first windy day."
+  },
+  "pests": {
+   "text": "Rust is the usual trouble: orange bumps under the leaves. Remove those leaves, keep water off the foliage and spray neem oil weekly. Leaf-eating beetles can be hand-picked.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: the hairy leaves and stems can irritate skin, and the plant is not on the main lists either way.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 5,
+   "bloomMonths": [
+    3,
+    4,
+    5
+   ],
+   "note": "Sown in October it flowers in March and April and is usually done by May; it takes most of the winter to grow tall first."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow October; flowers March to May. Gulkhaira grows wild in Punjab and Haryana.",
+   "west-arid": "Sow October; flowers by March.",
+   "hills": "Sow April; can live as a perennial for 2 to 3 years."
+  }
+ },
+ {
+  "id": "sweet-pea",
+  "botanical": "Lathyrus odoratus",
+  "english": "Sweet pea",
+  "hindi": "स्वीट पी",
+  "hinglish": [
+   "sweet pea",
+   "matar phool"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 3,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Sweet pea needs 6 hours of direct winter sun on its leaves. A north balcony gives pale stems and no flowers; an east one gives a few.",
+   "why": "Sweet peas are cool-season climbers that flower only with full winter sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Keep the soil evenly moist: water when the top 2 cm is dry to your finger. In February that is every 2 days in a 30 cm pot; in December every 3 to 4.",
+   "why": "Sweet peas drop buds when the soil swings between bone dry and soaked.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Lower leaves yellow and the stem goes dark at the base.",
+   "underSigns": "Tendrils and buds wither first, then the leaves go limp."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part compost and 1 part cocopeat, with a handful of neem khali, in a pot at least 30 cm deep. A wet fistful should crumble when you poke it.",
+   "why": "Sweet peas grow long roots and need rich soil that still drains.",
+   "mix": "2 garden soil : 1 compost : 1 cocopeat, plus neem khali"
+  },
+  "aeration": {
+   "text": "Loosen the top 1 to 2 cm every 2 weeks, staying 5 cm from the stems. Check that the drainage hole is not blocked.",
+   "why": "Pea roots fix their own nitrogen and need air in the soil to do it."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks from December to February with a potash-rich liquid, such as banana peel water or seaweed liquid. Avoid high-nitrogen feeds.",
+   "why": "Peas make their own nitrogen; extra gives leaves and fewer flowers.",
+   "everyWeeks": 2,
+   "months": [
+    12,
+    1,
+    2
+   ]
+  },
+  "pruning": {
+   "text": "Pick flowers every two days, or snip off pods as soon as they form. Pinch the tip once when the seedling has 3 pairs of leaves.",
+   "why": "Once a sweet pea sets pods it stops flowering within a week.",
+   "months": [
+    1,
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: sow in the final deep pot in October and pull the vine out when it yellows in March or April.",
+   "why": "Sweet pea lives one season and dislikes having its roots moved.",
+   "everyMonths": 6
+  },
+  "propagation": {
+   "text": "Soak seeds overnight, sow 2 cm deep in mid-October to November, three to a 30 cm pot. They sprout in 10 to 15 days.",
+   "why": "Soaking softens the hard seed coat so it sprouts before it rots.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Put up support at sowing: a bamboo frame or a 1.5 metre jute net tied to the railing. Guide the first tendrils on by hand, and tie stems loosely with jute if they fall away.",
+   "why": "Sweet peas climb by tendrils and collapse into a tangle with nothing to grip."
+  },
+  "pests": {
+   "text": "Aphids gather on growing tips in February; pinch off the tips and spray soap water. White powder is mildew: remove those leaves and spray neem oil weekly.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic: the seeds and pods are poisonous if eaten in quantity. They look like edible peas, so keep children and pets away from them.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    1,
+    2,
+    3
+   ],
+   "note": "Scented flowers from January, finished by early April: one season and the vine is done."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow mid-October to November; flowers January to March.",
+   "west-arid": "Sow late October; the season ends in March.",
+   "deccan": "Possible in Bengaluru and Pune, sown in October.",
+   "coastal-humid": "Hard to flower; the winter is too warm.",
+   "hills": "Sow February to March for flowers in May to July."
+  }
+ }
+]

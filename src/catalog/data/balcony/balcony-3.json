@@ -1,0 +1,1162 @@
+[
+ {
+  "id": "krishna-kamal",
+  "botanical": "Passiflora incarnata",
+  "english": "Krishna kamal (Passion flower)",
+  "hindi": "कृष्ण कमल",
+  "hinglish": [
+   "krishna kamal",
+   "passion flower",
+   "rakhi phool"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "climber",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Krishna kamal flowers with 5 to 6 hours of sun on its leaves, and a vine reaching the top of a south or west railing does best. On an east balcony with 3 to 4 hours it flowers in smaller numbers; on a north balcony it climbs and makes leaves only.",
+   "why": "The passion flower forms buds only on stems that grow in strong light.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger, soaking the pot until water runs out below. In May that is every day for a 35 cm pot; in January every 5 to 7 days.",
+   "why": "Deep watering grows deep roots, which carry the vine through hot afternoons.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 7
+   },
+   "overSigns": "Leaves yellow evenly all over and the tendrils turn brown and dry.",
+   "underSigns": "Leaves fold in and hang, and buds turn yellow and drop before opening."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part compost and 1 part sand in a pot at least 35 cm wide. A mug of water should disappear from the surface in under a minute; if it pools, add more sand.",
+   "why": "Passion vines root deep and rot in heavy clay that stays wet in winter.",
+   "mix": "2 garden soil : 1 compost : 1 sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm every 3 weeks with a fork, keeping 10 cm from the main stem. Underground suckers sometimes pop up: pull them or pot them up as new plants.",
+   "why": "A vine this size needs air in a big pot, and a crust starves the feeder roots."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to September with vermicompost and a pinch of wood ash or a banana-peel soak. Hold back on nitrogen-rich cow dung if the vine is all leaves.",
+   "why": "Potash favours flowers, while heavy nitrogen gives metres of vine and few buds.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "In February cut side shoots back to 2 or 3 nodes (the bumps where leaves grow) and remove dead or tangled stems. Thin it again in August if it smothers the railing.",
+   "why": "Flowers come on fresh side shoots, so a spring cut gives more of them.",
+   "months": [
+    2,
+    3,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "Every 2 years in February, move it into a pot 5 to 10 cm wider. Untie the stems from the railing first, then tie them back the same day.",
+   "why": "A root-bound passion vine wilts every afternoon and stops flowering.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "In the monsoon take 15 cm stem cuttings with 3 nodes, remove the lower leaves and plant them in moist sand in shade; roots in 4 to 6 weeks. Layering works too: pin a low stem into a nearby pot of soil and cut it free after 6 weeks.",
+   "why": "Cuttings and layers flower a year sooner than plants grown from seed.",
+   "methods": [
+    "cutting",
+    "layering",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Tie jute or nylon strings from the pot to the top railing, or fix a 1.5 metre bamboo trellis. The curly tendrils grip strings on their own; guide the first 30 cm by hand.",
+   "why": "The vine climbs by tendrils that need something thin to wrap around."
+  },
+  "pests": {
+   "text": "Caterpillars can strip leaves overnight in the monsoon; check under leaves in the morning and pick them off. Mealybugs at the stem joints wash off with soap water, then neem oil.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: the leaves and unripe parts of some passion flowers carry compounds that can upset a stomach.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 8,
+   "firstFruitMonths": 10,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "note": "A nursery plant usually flowers in its first summer; one from seed can take two years. Each flower lasts only a day, and that is normal."
+  },
+  "zoneNotes": {
+   "north-plains": "Flowers April to September; may drop leaves in a cold January.",
+   "coastal-humid": "Flowers through most of the year.",
+   "deccan": "Flowers March to October."
+  }
+ },
+ {
+  "id": "juhi",
+  "botanical": "Jasminum auriculatum",
+  "english": "Juhi",
+  "hindi": "जूही",
+  "hinglish": [
+   "juhi",
+   "jui"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "climber",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Juhi wants 4 to 6 hours of sun to flower in the monsoon. An east balcony with morning sun works; on a north balcony it grows leaves and only a handful of buds.",
+   "why": "Jasmine buds form on stems that ripen in sunlight.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 to 3 cm is dry to your finger. In the May and June bud season that is every day; in winter, when the vine rests, every 5 to 6 days.",
+   "why": "Dry soil during budding makes the small buds drop before they open.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 3,
+    "winter": 6
+   },
+   "overSigns": "Leaves yellow and drop from inside the plant while the soil feels wet.",
+   "underSigns": "Buds go brown at the tips and leaves curl inwards."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part cocopeat and 1 part vermicompost, with a handful of neem khali. Push a finger in a day after watering: it should go down easily and come out damp but clean.",
+   "why": "Jasmines want a soil rich in food that still drains in the monsoon.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost, plus neem khali"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm every 3 weeks from February to October. In the monsoon lift the pot onto bricks so rain drains away.",
+   "why": "Waterlogged jasmine roots turn black and the vine dies back from the tips."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from February to August with vermicompost or seaweed liquid. Add a spoon of bone meal in February, when new shoots start.",
+   "why": "Phosphorus from bone meal helps juhi set its monsoon buds.",
+   "everyWeeks": 3,
+   "months": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "pruning": {
+   "text": "In late January or February cut the stems back by a third to just above a node (the bump where a leaf grows). Remove dry, twiggy growth from the centre.",
+   "why": "Juhi flowers on the new shoots that follow a winter cut.",
+   "months": [
+    1,
+    2
+   ]
+  },
+  "repotting": {
+   "text": "Move it up one size, to a pot 5 cm wider, every 2 years in February, right after pruning.",
+   "why": "Pruned plants recover fastest from root disturbance before the growing season.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Layering is the surest way: in the monsoon bend a long stem into a small pot of soil, scrape the bark lightly where it touches, pin it down and cut it free after 6 to 8 weeks. Semi-hard 15 cm cuttings also root in moist sand.",
+   "why": "A layered stem keeps feeding from the mother plant while it grows roots.",
+   "methods": [
+    "layering",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "Juhi is a scrambler: tie the main stems to the railing or a bamboo trellis with soft jute every 30 cm, and weave new shoots through the bars.",
+   "why": "It has no tendrils and falls into a heap unless tied up."
+  },
+  "pests": {
+   "text": "Bud worm bores into buds in the monsoon and leaves a small hole; pick off and destroy those buds. Mealybugs and whitefly: soap water, then neem oil every 5 days.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; true jasmines are on the common non-toxic lists for cats and dogs.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 6,
+   "bloomMonths": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "note": "A nursery juhi flowers in its first monsoon; the white, scented flowers open in the evening."
+  },
+  "zoneNotes": {
+   "north-plains": "Flowers May to September; rests December to February.",
+   "coastal-humid": "Flowers through the monsoon and again after it.",
+   "deccan": "Flowers through the monsoon."
+  }
+ },
+ {
+  "id": "kamini",
+  "botanical": "Murraya paniculata",
+  "english": "Kamini (Orange jasmine)",
+  "hindi": "कामिनी",
+  "hinglish": [
+   "kamini",
+   "madhukamini",
+   "orange jasmine"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "flowering-shrub",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Kamini flowers with 4 to 6 hours of sun and also on an east balcony with morning sun only. In deep shade it keeps its glossy leaves but flowers rarely.",
+   "why": "Orange jasmine tolerates part shade but flowers more in sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger. In May that is daily; in winter every 5 to 7 days. A good soak after a dry spell often brings a flush of flowers within a week.",
+   "why": "Kamini flowers in waves that follow rain or a deep watering.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 7
+   },
+   "overSigns": "Leaves turn yellow and drop and the soil smells stale.",
+   "underSigns": "Glossy leaves turn dull and curl at the edges."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part compost and 1 part sand. Poke a finger in after watering: if it meets sticky clay at 3 cm, mix in more sand at the next repot.",
+   "why": "Murraya roots need a well-drained mix to stay healthy for years in a pot.",
+   "mix": "2 garden soil : 1 compost : 1 sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm every month and check the drainage hole for roots. A green film of moss on the soil means it stays too wet.",
+   "why": "Air at the root zone keeps this slow shrub growing steadily."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to September with vermicompost or neem khali, a tablespoon per 30 cm pot. Yellow leaves with green veins mean it needs iron: a spoon of compost tea helps.",
+   "why": "Kamini is a citrus relative and shows hunger first in pale new leaves.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Trim lightly after each flush of flowers to keep the shape, and cut back by a third in February if it has grown leggy.",
+   "why": "Kamini takes trimming well, which is why it is grown as a hedge.",
+   "months": [
+    2,
+    3,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "Move up one pot size every 2 to 3 years in February, trimming circling roots.",
+   "why": "A slow-growing shrub takes years to fill a pot.",
+   "everyMonths": 30
+  },
+  "propagation": {
+   "text": "Seed from the red berries sprouts in 3 to 4 weeks. Semi-hard cuttings of 15 cm root slowly, in 6 to 8 weeks, in moist sand under a plastic bag.",
+   "why": "Kamini seed is easy and reliable, while cuttings root slowly.",
+   "methods": [
+    "seed",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed; kamini grows as a dense bush of 1 to 2 metres.",
+   "why": "Its woody stems hold its shape without stakes or ties."
+  },
+  "pests": {
+   "text": "Scale insects look like brown bumps on stems; scrape them off with a fingernail and wipe with soap water. Sooty black film on leaves comes from their honeydew and washes off.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: the red berries are not on the main lists, and the effect of eating them is unclear.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 12,
+   "firstFruitMonths": 14,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "note": "Flowers in waves from spring to the end of the monsoon; each flush lasts only a few days but scents the whole balcony."
+  },
+  "zoneNotes": {
+   "north-plains": "Flowers April to September.",
+   "coastal-humid": "Flowers several times a year."
+  }
+ },
+ {
+  "id": "bignonia",
+  "botanical": "Pyrostegia venusta",
+  "english": "Bignonia (Flame vine)",
+  "hindi": "बिग्नोनिया",
+  "hinglish": [
+   "bignonia",
+   "flame vine",
+   "orange trumpet"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "climber",
+  "easy": 2,
+  "where": [
+   "terrace",
+   "balcony"
+  ],
+  "light": {
+   "text": "Bignonia flowers only with 6 hours or more of full sun, so it suits a terrace or a south or west balcony. It will not flower on a north or shady east balcony.",
+   "why": "The flame vine needs strong winter sun to set its orange flower clusters.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "Push a finger 3 cm into the soil and water when it is dry, soaking until water runs out below. In May that is every day for a 40 cm pot; in December and January, while it flowers, every 5 to 7 days.",
+   "why": "Bignonia is drought-tolerant but needs steady water while it grows in summer.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 7
+   },
+   "overSigns": "Leaves yellow and stems soften at the base.",
+   "underSigns": "Leaves hang and buds fall during flowering."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part compost and 1 part sand in a pot at least 40 cm wide and deep, or a cement planter. Pour in a mug of water: it should drain out within a minute; slower than that, add sand.",
+   "why": "A vigorous vine needs a large, well-drained root space.",
+   "mix": "2 garden soil : 1 compost : 1 sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 to 3 cm every month and pull away roots plugging the drainage hole. A pot that stays heavy two days after watering needs looser soil at the next repot.",
+   "why": "A big vine in a pot uses air and water fast."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to October with 2 tablespoons of vermicompost and a pinch of wood ash. Stop in November so the vine puts its energy into buds.",
+   "why": "Spring and summer feeding builds the vine that flowers the next winter.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Right after flowering ends in March, cut back up to half the growth and remove any stems that have died back. Trim stray shoots off neighbours' railings in the monsoon.",
+   "why": "Bignonia flowers on new shoots made through summer and autumn.",
+   "months": [
+    3,
+    4
+   ]
+  },
+  "repotting": {
+   "text": "Every 2 years in March, after pruning, move it into a container 10 cm wider. On a balcony, a 40 to 50 cm cement or plastic planter is about the limit, so after that just refresh the top 5 cm of soil.",
+   "why": "A big vine runs out of root room quickly.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Layering is easiest: in July bend a low stem into a small pot of soil, scrape the bark where it touches, pin it down and cut it free when rooted in 6 to 8 weeks. 20 cm cuttings with 3 nodes (leaf bumps) also root in moist sand.",
+   "why": "Layered stems flower sooner and root more reliably.",
+   "methods": [
+    "layering",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "Bignonia climbs by tendrils and gets very heavy. Give it a sturdy frame: a metal railing, a grille or a pergola, and tie the main stems with jute every 40 cm until the tendrils grip.",
+   "why": "Bignonia grows several metres a year and needs a strong frame."
+  },
+  "pests": {
+   "text": "Usually trouble-free. Aphids on new tips in spring wash off with a jet of water; mealybugs on older stems get soap water, then neem oil.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: bignonia is not on the main lists, and the effect of eating it is unclear.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 12,
+   "bloomMonths": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "note": "Orange cascades from December to March in the north. A young plant may take one or two winters to flower well, so patience is part of growing it."
+  },
+  "zoneNotes": {
+   "north-plains": "Flowers December to March.",
+   "deccan": "Flowers January to March."
+  }
+ },
+ {
+  "id": "thunbergia",
+  "botanical": "Thunbergia alata",
+  "english": "Black-eyed Susan vine",
+  "hindi": "थनबर्जिया",
+  "hinglish": [
+   "thunbergia",
+   "black eyed susan"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "climber",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Black-eyed Susan vine flowers with 4 to 6 hours of sun, and an east balcony with full morning sun suits it well. In May and June give it afternoon shade; on a north balcony it climbs but flowers very little.",
+   "why": "Thunbergia alata loves sun but its thin leaves scorch in the plains' peak heat.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger. From October to March that is every 2 to 4 days; in the April heat, every day in the evening.",
+   "why": "The thin leaves lose water fast and the vine wilts quickly in a dry pot.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Leaves turn yellow from the base of the vine upwards and the stem blackens at soil level.",
+   "underSigns": "Arrow-shaped leaves go limp and the orange flowers close and drop."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part cocopeat and 1 part vermicompost in a 25 cm pot. Squeeze a wet fistful and poke it: it should break up, which tells you there is air in the mix.",
+   "why": "A moist but airy mix suits this fast vine's fine roots.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Scratch the top 1 cm loose every 2 weeks, staying clear of the single main stem. Empty the saucer half an hour after watering.",
+   "why": "The whole vine hangs on one thin stem, and rot at its base kills everything above."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from September to March with diluted seaweed liquid. Hold back if the leaves get large and dark with few flowers.",
+   "why": "Light, steady feeding keeps it flowering for months without running to leaf.",
+   "everyWeeks": 3,
+   "months": [
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "pruning": {
+   "text": "Pinch the tip once at 20 cm so it sends up two or three vines. Snip runaway stems that wander off the support.",
+   "why": "More vines from the base means a fuller screen with more flowers.",
+   "months": [
+    10,
+    11,
+    2
+   ]
+  },
+  "repotting": {
+   "text": "Usually no repotting: most plants are grown for one long season and replaced. A plant that comes through the summer can be cut back to 30 cm and moved to a pot 5 cm wider in September.",
+   "why": "In the plains it often weakens after a year, so fresh plants flower better.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Sow seed 1 cm deep in August to September in the plains, or March in the hills; it sprouts in 10 to 15 days. Soft 10 cm tip cuttings root in moist cocopeat in 3 weeks.",
+   "why": "Seed sown before the cool season gives a vine in flower by November.",
+   "methods": [
+    "seed",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "Tie jute strings from the pot to the railing top, 1.5 to 2 metres. The stems twine round string and thin bars on their own; wind them gently in the right direction for the first week.",
+   "why": "A twining vine needs thin supports it can wrap around to climb."
+  },
+  "pests": {
+   "text": "Red spider mite in dry weather leaves speckled leaves and fine webbing; spray water under the leaves every 2 days, then neem oil. Whitefly gets the same treatment.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: black-eyed Susan vine is often called harmless, but we could not confirm it on the main lists.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": "Flowers about 3 months after sowing, from autumn into spring in the north; in May heat many plants give up, which is how it usually goes in the plains."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow August to September; flowers October to April.",
+   "coastal-humid": "Flowers most of the year with some shade.",
+   "deccan": "Grows as a perennial in Bengaluru and Pune.",
+   "hills": "Sow March; flowers May to October."
+  }
+ },
+ {
+  "id": "mussaenda",
+  "botanical": "Mussaenda erythrophylla",
+  "english": "Mussaenda",
+  "hindi": "मुसेंडा",
+  "hinglish": [
+   "mussaenda"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "flowering-shrub",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Mussaenda colours up best with 5 to 6 hours of sun, though an east balcony with 4 hours of morning sun also works. With less light the red bracts (the coloured leaves around the tiny flowers) come pale and few.",
+   "why": "The bright bracts colour only on shoots that ripen in strong light.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 to 3 cm is dry to your finger. In May that is daily; in December and January let it go 6 or 7 days, because the shrub rests and may drop leaves.",
+   "why": "Mussaenda needs lots of water in heat and very little while it rests in winter.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 3,
+    "winter": 7
+   },
+   "overSigns": "In winter, leaves turn yellow and the stem tips go black.",
+   "underSigns": "Large leaves droop and the bracts dry at the edges."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part compost and 1 part cocopeat in a 30 cm pot. A good mix drains a mug of water within a minute and stays crumbly when squeezed.",
+   "why": "Mussaenda likes rich, moist soil but dies back in winter if waterlogged.",
+   "mix": "2 garden soil : 1 compost : 1 cocopeat"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm every 3 weeks in the growing months, and stop in winter. Keep the pot on feet so the drainage hole stays clear.",
+   "why": "Air around the roots helps the shrub recover quickly after its winter rest."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from March to September with vermicompost or seaweed liquid. Add a spoon of bone meal in March.",
+   "why": "A shrub that grows new stems every year needs steady food through summer.",
+   "everyWeeks": 3,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "In February cut every stem back hard, to 30 cm from the soil. It looks harsh but it is how mussaenda is grown.",
+   "why": "Bracts form only at the tips of the current year's new growth.",
+   "months": [
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "Move into a pot 5 cm wider every 2 years in March, right after the hard prune.",
+   "why": "A freshly pruned shrub puts its energy into new roots without leaves to feed.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Air layering is common at nurseries: scrape a ring of bark on a stem in the monsoon, wrap it in wet cocopeat and plastic, and cut off once roots show in 6 to 8 weeks. Cuttings root poorly at home.",
+   "why": "Air layering roots the stem while it still draws water from the parent.",
+   "methods": [
+    "layering",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed for pruned plants. Unpruned ones grow long arching stems that can be tied to a railing with jute.",
+   "why": "Mussaenda is a bushy shrub that turns into a scrambler only when left unpruned."
+  },
+  "pests": {
+   "text": "Mealybugs gather in the leaf joints; dab them with a cotton bud in soap water, then spray neem oil every 5 days. Black stem tips in winter are cold damage: trim them in February.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: mussaenda is not on the main lists, and the effect of eating it is unclear.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 5,
+   "bloomMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Colours from May to October; expect a bare-looking shrub in winter in the north."
+  },
+  "zoneNotes": {
+   "north-plains": "Shelter from January cold; colours May to October.",
+   "coastal-humid": "Colours almost all year.",
+   "east-humid": "Thrives in Kolkata humidity."
+  }
+ },
+ {
+  "id": "hamelia",
+  "botanical": "Hamelia patens",
+  "english": "Hamelia (Firebush)",
+  "hindi": "हमेलिया",
+  "hinglish": [
+   "hamelia",
+   "firebush"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "flowering-shrub",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Hamelia flowers non-stop with 6 hours of sun, and it is one of the few shrubs that likes a west balcony in May. With 3 to 4 hours it still flowers; leaves turn redder in more sun.",
+   "why": "Firebush comes from hot, sunny scrubland and flowers hardest in heat.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger. In May and June that is daily; in winter every 6 to 7 days.",
+   "why": "Hamelia tolerates drought once rooted but flowers best with regular water.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 7
+   },
+   "overSigns": "Leaves yellow and drop in winter while the soil is still damp.",
+   "underSigns": "Leaves droop and fold, and flower clusters stop forming."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part compost and 1 part sand. Pour a mug of water on the pot: it should be gone within a minute.",
+   "why": "Hamelia grows in almost any soil but dislikes staying waterlogged.",
+   "mix": "2 garden soil : 1 compost : 1 sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm every 3 to 4 weeks and pull out roots blocking the drainage hole. If water sits on top for more than a minute after watering, the surface has packed with hard-water salts.",
+   "why": "Regular loosening stops hard water from sealing the surface of a large pot."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to September with a tablespoon of neem khali or two of vermicompost mixed into the top soil. More leaves than flower clusters means skip a feed.",
+   "why": "Moderate feeding supports a shrub that flowers for eight months.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "In February cut every stem back by half, just above a node (the bump where a leaf grows). Trim lightly in August to keep it bushy for the autumn flush.",
+   "why": "Hamelia flowers on new shoots, and a hard cut gives a denser bush.",
+   "months": [
+    2,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "Every 2 years in February, after pruning, move it into a pot 5 to 10 cm wider and trim circling roots by 2 cm.",
+   "why": "Hamelia grows fast and fills its pot with roots in two seasons.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "In July cut 15 cm pieces of stem that are firm but still green, strip all but the top 2 leaves and push them 5 cm into moist sand in shade. Roots form in about 4 weeks. Seed from ripe black berries also sprouts.",
+   "why": "Hamelia roots easily from cuttings in warm, humid weather.",
+   "methods": [
+    "cutting",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed; hamelia grows into a sturdy 1 to 1.5 metre bush in a pot.",
+   "why": "Its woody stems are strong enough to carry the flower clusters."
+  },
+  "pests": {
+   "text": "Mostly pest-free. Mealybugs occasionally cluster on stem tips; wipe them off with a cotton bud in soap water. Leaf-cutting caterpillars can be picked off by hand.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: hamelia is not on the main lists, and the effect of eating its berries is unclear.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 4,
+   "firstFruitMonths": 6,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "note": "Flowers from April to November and draws sunbirds and butterflies; winter cold turns its leaves red and thin."
+  },
+  "zoneNotes": {
+   "north-plains": "Flowers April to November.",
+   "west-arid": "One of the toughest flowering shrubs for desert heat.",
+   "coastal-humid": "Flowers most of the year."
+  }
+ },
+ {
+  "id": "cuphea",
+  "botanical": "Cuphea hyssopifolia",
+  "english": "Cuphea (False heather)",
+  "hindi": "क्यूफिया",
+  "hinglish": [
+   "cuphea",
+   "false heather"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "flowering-shrub",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Cuphea flowers with 4 to 6 hours of sun and still does well on an east balcony with morning sun. In deep shade it stays small and sparse.",
+   "why": "False heather is forgiving, but its tiny flowers come from good light.",
+   "need": "part-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your fingertip. In a 20 cm pot that is daily in May and every 4 to 5 days in winter.",
+   "why": "Its small leaves dry out quickly, and the plant drops them when thirsty.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 5
+   },
+   "overSigns": "Tiny leaves yellow and fall from the base of the stems.",
+   "underSigns": "Leaves curl and drop, and the plant looks thin and twiggy."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part cocopeat and 1 part vermicompost. A finger should slide into the moist soil easily a day after watering.",
+   "why": "Cuphea needs a moist mix that drains freely.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Loosen the top 1 cm around the pot edge every 2 to 3 weeks with a fork, and check monthly that roots are not blocking the drainage hole.",
+   "why": "Air in the topsoil keeps its fine, shallow roots active."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to October with diluted seaweed liquid or a spoon of vermicompost. If the plant gets lush and soft with few flowers, cut the feeds in half.",
+   "why": "Light, regular feeding keeps the tiny flowers coming almost all year.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Shear the whole mound lightly with scissors in February and again in August, taking off the top 3 to 5 cm.",
+   "why": "Shearing keeps the bush compact and full of flowering tips.",
+   "months": [
+    2,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "Every 18 months in February, move it into a pot 5 cm wider with fresh mix; it rarely needs more than a 25 cm pot.",
+   "why": "Cuphea is a small shrub that takes a long time to fill a pot.",
+   "everyMonths": 18
+  },
+  "propagation": {
+   "text": "In the monsoon take 8 cm soft tip cuttings, remove the lower leaves and push them into moist cocopeat. Keep them in shade; roots form in 2 to 3 weeks.",
+   "why": "Soft cuttings of cuphea root quickly in warm, humid monsoon air.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed; cuphea forms a low, dense mound of 30 to 45 cm.",
+   "why": "Its fine, twiggy stems hold their own low shape without any help."
+  },
+  "pests": {
+   "text": "Mostly pest-free. Whitefly in dry heat: shake the plant, and if tiny white insects fly up, spray water under the leaves, then neem oil every 5 days.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: cuphea is not on the main lists, and the effect of eating it is unclear.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "note": "Small purple flowers almost all year, fewest in the coldest weeks."
+  },
+  "zoneNotes": {
+   "north-plains": "Flowers March to November.",
+   "deccan": "Flowers all year."
+  }
+ },
+ {
+  "id": "asiatic-lily",
+  "botanical": "Lilium asiatic hybrids",
+  "english": "Asiatic lily",
+  "hindi": "लिली",
+  "hinglish": [
+   "lily",
+   "asiatic lily"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "bulb",
+  "easy": 3,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give lilies 5 to 6 hours of morning or winter sun, with the pot itself shaded so the bulb stays cool; an east balcony is ideal. A north balcony gives tall, weak stems and buds that never open.",
+   "why": "Lilies want their heads in the sun and their bulbs in cool soil.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "After planting, water once and then only when the top 3 cm is dry to your finger, until shoots appear. Once in leaf, water when the top 2 cm is dry: every 2 to 3 days in February and March.",
+   "why": "A bulb sitting in wet soil before it has roots rots within weeks.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 5,
+    "autumn": 3,
+    "winter": 4
+   },
+   "overSigns": "Lower leaves yellow early and the bulb feels soft when you press the soil beside it.",
+   "underSigns": "Buds dry up and leaves curl down from the tips."
+  },
+  "soil": {
+   "text": "Mix 1 part garden soil, 1 part cocopeat, 1 part compost and 1 part sand, in a pot at least 25 cm deep. Test it: a mug of water should run out of the hole within a minute.",
+   "why": "Lily bulbs are fleshy scales that rot in heavy, slow-draining soil.",
+   "mix": "1 garden soil : 1 cocopeat : 1 compost : 1 sand"
+  },
+  "aeration": {
+   "text": "Do not dig near the stem, which carries roots just above the bulb. Instead, poke a few holes at the pot edge with a chopstick every 3 weeks and keep the drainage hole clear.",
+   "why": "Lilies root from the stem above the bulb too, and digging tears those roots."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks with diluted seaweed liquid from the time shoots are 10 cm tall until buds colour, roughly December to February. After flowering, feed twice more while the leaves are green.",
+   "why": "Feeding after flowering rebuilds the bulb for any chance of a second year.",
+   "everyWeeks": 2,
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "pruning": {
+   "text": "Snip off faded flowers and the swelling seed pod behind them. Leave the stem and leaves until they turn yellow and dry on their own.",
+   "why": "Green leaves after flowering are what feed the bulb for next year.",
+   "months": [
+    3,
+    4
+   ]
+  },
+  "repotting": {
+   "text": "Each October, tip the pot out, check bulbs for soft or mouldy scales, and replant the firm ones 15 cm deep in fresh mix, three to a 30 cm pot.",
+   "why": "Fresh soil each year avoids rot and gives the bulbs a clean start.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Buy firm, heavy bulbs in October or November. Healthy bulbs grow small offsets beside them, which you can separate at replanting; they take 2 years to flower.",
+   "why": "Offsets are clones that need two seasons to reach flowering size.",
+   "methods": [
+    "bulb",
+    "offsets"
+   ]
+  },
+  "support": {
+   "text": "Push a thin bamboo stick in beside the bulb at planting, so you do not spear it later, and tie the stem loosely with jute when buds form.",
+   "why": "A stem with four or five open lilies is top-heavy in balcony wind."
+  },
+  "pests": {
+   "text": "Aphids gather on buds in February; wash them off with soap water. Brown spots on leaves are botrytis, a grey mould: remove those leaves and keep water off the foliage.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Toxic: lilies are highly poisonous to cats, and even pollen licked from fur can cause kidney failure. Keep out of reach of children too.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    2,
+    3,
+    4
+   ],
+   "note": "Bulbs planted in October flower in about 12 weeks. In the plains they often do not flower a second year because winters are not cold enough, so many growers treat them as a one-year treat."
+  },
+  "zoneNotes": {
+   "north-plains": "Plant October to November; flowers February to April.",
+   "deccan": "Plant November; best results in Bengaluru and Pune.",
+   "coastal-humid": "Hard to flower; the winter is too warm.",
+   "hills": "Plant March to April for summer flowers; bulbs come back for years."
+  }
+ },
+ {
+  "id": "gladiolus",
+  "botanical": "Gladiolus hortulanus",
+  "english": "Gladiolus",
+  "hindi": "ग्लैडियोलस",
+  "hinglish": [
+   "gladiolus",
+   "gladiola"
+  ],
+  "aliases": [
+   "gladiolas"
+  ],
+  "group": "balcony",
+  "kind": "bulb",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Gladiolus needs 6 hours of direct sun; a south or west balcony or terrace in winter is right. On a north or shady east balcony the spikes come thin and lean towards the light.",
+   "why": "Gladiolus spikes grow straight and full only in strong winter sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun"
+   ]
+  },
+  "water": {
+   "text": "After planting, water once and wait for shoots in 2 to 3 weeks. Then water when the top 3 cm is dry to your finger, every 2 to 3 days in February, and more often once the spike shows.",
+   "why": "The corm (a solid bulb) rots in constantly wet soil before it has rooted.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 5,
+    "autumn": 3,
+    "winter": 4
+   },
+   "overSigns": "Leaves yellow from the tip and the corm rots.",
+   "underSigns": "Spike buds dry and fail to open."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part compost and 1 part sand in a pot 25 to 30 cm deep. A wet handful should break apart when poked.",
+   "why": "Gladiolus corms need loose, deep, well-drained soil to anchor tall spikes.",
+   "mix": "2 garden soil : 1 compost : 1 sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm every 3 weeks, staying 5 cm from the stems. Keep the drainage hole open.",
+   "why": "A crusted surface keeps water at the corm and starves roots of air."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from December to February with vermicompost and a pinch of wood ash once the spike appears. Feed once more after flowering while leaves are green.",
+   "why": "After-flowering food goes into building next year's corm.",
+   "everyWeeks": 3,
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "pruning": {
+   "text": "Cut spikes for the vase when the lowest two buds open, leaving at least 4 leaves on the plant. Leave the leaves until they yellow.",
+   "why": "Leaves left behind feed the new corm forming below.",
+   "months": [
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "Lift the corms when the leaves have dried in April or May, dry them in shade for 2 weeks, store in a paper bag in a cool cupboard, and replant in October.",
+   "why": "Corms left in a pot through the monsoon usually rot.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Each corm grows a new corm and many small cormels (baby corms) around its base. Plant cormels in October; they need 2 years to flower.",
+   "why": "Cormels are clones that grow to flowering size over two seasons.",
+   "methods": [
+    "bulb",
+    "offsets"
+   ]
+  },
+  "support": {
+   "text": "Plant corms 10 to 12 cm deep, then push a thin bamboo stick in beside each one and tie the spike with jute when it shows colour.",
+   "why": "A full spike catches the wind and topples or snaps without a tie."
+  },
+  "pests": {
+   "text": "Thrips cause silver streaks on leaves and spoiled flowers; spray neem oil every 5 days from the time spikes appear. Rotting corms at planting time should be thrown away.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Toxic to cats and dogs; gladiolus is on the toxic lists, with the corms most harmful. Keep stored corms out of children's reach.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    1,
+    2,
+    3
+   ],
+   "note": "Corms planted in October flower in about 90 days; each corm gives one main spike per season."
+  },
+  "zoneNotes": {
+   "north-plains": "Plant October to November; flowers January to March.",
+   "deccan": "Plant October; a commercial crop around Pune.",
+   "hills": "Plant March to April; flowers July to September."
+  }
+ }
+]

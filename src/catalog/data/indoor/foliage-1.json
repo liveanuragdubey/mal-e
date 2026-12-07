@@ -1,0 +1,1140 @@
+[
+  {
+    "id": "parlour-palm",
+    "botanical": "Chamaedorea elegans",
+    "english": "Parlour palm",
+    "hindi": "पार्लर पाम",
+    "hinglish": [
+      "parlour palm",
+      "parlor palm",
+      "chamaedorea"
+    ],
+    "aliases": [
+      "parlor plam",
+      "neanthe bella",
+      "table palm"
+    ],
+    "group": "indoor",
+    "kind": "palm",
+    "easy": 1,
+    "where": [
+      "indoor"
+    ],
+    "light": {
+      "text": "Keep it 1 to 2 metres from an east or north window, or in a living room that is bright enough to read in at noon without a lamp. Direct afternoon sun through glass bleaches the fronds (frond: the whole feather-shaped leaf) yellow in a week.",
+      "why": "It grows wild under a forest canopy, so soft light keeps it deep green and steady.",
+      "need": "bright-indirect",
+      "ok": [
+        "bright-indirect",
+        "low"
+      ]
+    },
+    "water": {
+      "text": "Push a finger 3 cm into the soil and water only when that depth feels dry. In a Delhi May that is every 3 to 4 days; in January it can be 12 days or more. Pour until water runs out of the hole, then empty the saucer after 15 minutes.",
+      "why": "The roots like steady moisture but drown within weeks in a pot that never drains.",
+      "everyDays": {
+        "summer": 4,
+        "monsoon": 7,
+        "autumn": 7,
+        "winter": 12
+      },
+      "overSigns": "Lower fronds turn yellow all over, the stems near the soil go dark and mushy, and the soil smells sour.",
+      "underSigns": "Frond tips turn brown and crisp and the leaflets fold inwards along the middle."
+    },
+    "soil": {
+      "text": "Mix 2 parts cocopeat, 1 part garden soil and 1 part compost, with a handful of perlite or coarse sand. Fill a mug with water and pour it on: it should sink in within a minute. If it puddles on top, the nursery clay is still in there.",
+      "why": "Palm roots rot in heavy clay that stays wet for days after watering.",
+      "mix": "2 cocopeat : 1 garden soil : 1 compost, plus a handful of perlite"
+    },
+    "aeration": {
+      "text": "Use a pot with at least one hole the size of your thumb. Once a month loosen the top 2 cm of soil with a fork, staying clear of the stems. If water sits on the surface for a minute before sinking, the soil has caked.",
+      "why": "Caked soil keeps air from the roots and holds water at the base of the stems."
+    },
+    "fertiliser": {
+      "text": "From March to September give a liquid feed at half the strength on the label every 4 weeks, or a tablespoon of vermicompost scratched into the top. Skip October to February, when it barely grows indoors.",
+      "why": "It is a slow grower, and too much feed burns the tips of the fronds brown.",
+      "everyWeeks": 4,
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "pruning": {
+      "text": "Cut off fronds that have gone fully yellow or brown at their base with clean scissors. Leave a frond that is only brown at the tips; trim just the brown edge following the leaf's shape.",
+      "why": "A palm grows from a single bud at the top, so cutting a stem never makes it bushier.",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "repotting": {
+      "text": "Move it to a pot 3 to 5 cm wider every 2 years in March, when roots poke out of the hole. Nursery pots hold several seedlings together; keep the clump whole and set it at the same depth it sat before.",
+      "why": "The roots are fragile, and burying the stems deeper rots them at the soil line.",
+      "everyMonths": 24
+    },
+    "propagation": {
+      "text": "Home propagation is mostly by division: in March, ease the clump out of the pot, gently pull it into two or three groups of stems with roots attached, and pot each one. Seed is how nurseries grow it, and it takes months to sprout, so most people skip it.",
+      "why": "Each nursery pot is several plants grown together, so splitting it is simple.",
+      "methods": [
+        "division",
+        "seed"
+      ]
+    },
+    "support": {
+      "text": "No support needed. If the clump leans towards the window, turn the pot a quarter every week.",
+      "why": "The stems are stiff enough to stand, and turning keeps growth even on every side."
+    },
+    "pests": {
+      "text": "Spider mites show up in dry winter rooms as fine webbing and pale speckles under the fronds. Wipe the leaves with a damp cloth and spray neem oil (5 ml in a litre of water with a drop of soap) once a week for three weeks.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "no-known",
+      "children": "no-known",
+      "text": "No known toxicity: parlour palm appears on the common lists of plants that are not poisonous to cats, dogs or people. A pet that chews a lot of any leaf may still vomit.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": true,
+      "fruits": false,
+      "firstFlowerMonths": 36,
+      "bloomMonths": [
+        3,
+        4
+      ],
+      "note": "Grown for its fronds; an older plant may push up small yellow bead-like flower sprays in spring, which you can snip off to save its energy."
+    }
+  },
+  {
+    "id": "birds-nest-fern",
+    "botanical": "Asplenium nidus",
+    "english": "Bird's nest fern",
+    "hindi": "बर्ड्स नेस्ट फर्न",
+    "hinglish": [
+      "birds nest fern",
+      "asplenium"
+    ],
+    "aliases": [
+      "bird nest fern",
+      "nest fern",
+      "asplenium nidus"
+    ],
+    "group": "indoor",
+    "kind": "fern",
+    "easy": 2,
+    "where": [
+      "indoor",
+      "balcony"
+    ],
+    "light": {
+      "text": "A metre from an east window or in a bathroom with a frosted window suits it well. In a room where you need a light on at noon, the new fronds come up small and pale.",
+      "why": "Its wide fronds scorch in direct sun yet stall completely in a dark corner.",
+      "need": "bright-indirect",
+      "ok": [
+        "bright-indirect",
+        "low"
+      ]
+    },
+    "water": {
+      "text": "Water the soil around the edge of the pot when the top 2 cm feels dry to your finger, about every 3 days in May and every 10 days in winter. Keep water out of the central cup where new fronds unroll.",
+      "why": "Water that sits in the centre rots the growing point, and the plant cannot replace it.",
+      "everyDays": {
+        "summer": 3,
+        "monsoon": 6,
+        "autumn": 6,
+        "winter": 10
+      },
+      "overSigns": "The centre turns brown and slimy and new fronds stop appearing.",
+      "underSigns": "Frond edges go brown and papery and the fronds droop outwards."
+    },
+    "soil": {
+      "text": "Use 2 parts cocopeat, 1 part bark chips or coarse orchid bark and 1 part compost, with no garden clay. Squeeze a damp handful: it should feel springy like a sponge and fall apart when you open your hand.",
+      "why": "In the wild it grows in tree forks on rotting leaves, so it wants an airy, crumbly mix.",
+      "mix": "2 cocopeat : 1 bark chips : 1 compost"
+    },
+    "aeration": {
+      "text": "A shallow pot with two or three holes suits its short roots better than a deep one. If the cocopeat shrinks from the pot's sides into a hard cake, soak the whole pot in a bucket for 10 minutes to rewet it.",
+      "why": "Shallow roots sit in stale wet soil at the bottom of a deep pot."
+    },
+    "fertiliser": {
+      "text": "Every 4 weeks from March to September, water with liquid seaweed or a balanced feed at quarter strength, poured on the soil and away from the centre.",
+      "why": "Ferns take up little food and strong feed leaves brown burn marks on the fronds.",
+      "everyWeeks": 4,
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "pruning": {
+      "text": "Cut old outer fronds that have yellowed or browned right down at the base. Do not wipe the brown spore lines on the back of the fronds: those are normal.",
+      "why": "Removing tired fronds sends its energy to the new ones rising from the centre.",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "repotting": {
+      "text": "Repot every 2 to 3 years in March, only when roots fill the pot, into a pot 3 cm wider. Keep the rosette sitting exactly at the old soil level.",
+      "why": "Burying the crown, the point where fronds meet, invites rot in the centre.",
+      "everyMonths": 30
+    },
+    "propagation": {
+      "text": "It does not grow from cuttings or division. Nurseries raise it from spores, the brown dust on the back of fronds, sown on sterile damp soil under glass; this takes a year and is a hobby project. For most people, buy a new plant.",
+      "why": "A single rosette has one growing point and cannot be split into two plants.",
+      "methods": [
+        "seed"
+      ]
+    },
+    "support": {
+      "text": "No support needed. A wide, heavy pot stops a big plant from tipping over.",
+      "why": "Its fronds spread wide and make a light plastic pot top-heavy."
+    },
+    "pests": {
+      "text": "Scale insects look like small brown bumps stuck along the midrib. Scrape them off with a fingernail or a cotton bud dipped in surgical spirit, then wipe with soap water weekly for a month.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "no-known",
+      "children": "no-known",
+      "text": "No known toxicity: bird's nest fern is on the common lists of plants that do not poison cats, dogs or people. Chewed fronds may still upset a pet's stomach.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": false,
+      "fruits": false,
+      "note": "A fern never flowers; a happy plant adds one or two new fronds a month in the warm season and sits still in winter."
+    },
+    "zoneNotes": {
+      "north-plains": "Winter fog and heaters dry the air: keep it in a bathroom or group it with other plants from December to February.",
+      "coastal-humid": "It thrives in Mumbai or Chennai humidity and can live on a shaded balcony all year."
+    }
+  },
+  {
+    "id": "maidenhair-fern",
+    "botanical": "Adiantum raddianum",
+    "english": "Maidenhair fern (Hansraj)",
+    "hindi": "हंसराज",
+    "hinglish": [
+      "hansraj",
+      "maidenhair",
+      "adiantum"
+    ],
+    "aliases": [
+      "hans raj",
+      "maiden hair fern",
+      "adiantum fern"
+    ],
+    "group": "indoor",
+    "kind": "fern",
+    "easy": 3,
+    "where": [
+      "indoor",
+      "balcony"
+    ],
+    "light": {
+      "text": "Give it a spot near a north or east window, or a shaded balcony corner, where it never gets direct sun after 9 am. Hold your hand above the plant at noon: you want a soft shadow with blurred edges.",
+      "why": "The leaflets are paper-thin and crisp up in direct sun within a day.",
+      "need": "bright-indirect",
+      "ok": [
+        "bright-indirect",
+        "low"
+      ]
+    },
+    "water": {
+      "text": "Never let it dry out: touch the surface every day in summer and water as soon as it feels only slightly damp. That is often daily in May and every 5 to 6 days in winter. Hard tap water leaves white crust on the soil; use RO reject water mixed half and half with stored rain water if you can.",
+      "why": "Its fine roots die within hours of drying, and the fronds shrivel and do not recover.",
+      "everyDays": {
+        "summer": 1,
+        "monsoon": 3,
+        "autumn": 3,
+        "winter": 6
+      },
+      "overSigns": "Stems go black at the base and fronds collapse while the soil is still wet.",
+      "underSigns": "Whole fronds turn crisp and grey-brown in a day and break when touched."
+    },
+    "soil": {
+      "text": "Mix 2 parts cocopeat, 1 part leaf mould or compost and 1 part garden soil with a pinch of crushed charcoal. A wet fistful should hold its shape loosely and crumble at a poke; if it sets hard like a ball, add cocopeat.",
+      "why": "It needs soil that stays damp yet lets air reach the fine roots.",
+      "mix": "2 cocopeat : 1 leaf mould : 1 garden soil, pinch of charcoal"
+    },
+    "aeration": {
+      "text": "Use a pot with good holes and a pebble tray underneath, with water below the top of the pebbles so the pot never sits in it. Do not dig into the top soil: the rhizomes (creeping underground stems) run just below it.",
+      "why": "Raking the surface tears the shallow rhizomes that send up all the new fronds."
+    },
+    "fertiliser": {
+      "text": "From March to September water in liquid seaweed at quarter strength every 3 weeks. Never put dry fertiliser or neem khali on the surface of this pot.",
+      "why": "Its roots are thin and burn easily, so weak food often is better than strong food rarely.",
+      "everyWeeks": 3,
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "pruning": {
+      "text": "If the plant dries out and fronds go crisp, cut every frond down to soil level and keep the soil moist. New fiddleheads (coiled young fronds) usually appear within 3 to 4 weeks.",
+      "why": "The rhizome below ground often survives when the fronds above it have died.",
+      "months": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        9
+      ]
+    },
+    "repotting": {
+      "text": "Repot in February or March every 1 to 2 years, when the fronds crowd the rim. Choose a pot only 2 to 3 cm wider and keep the rhizome at the same depth.",
+      "why": "Too much extra soil stays soggy around a fern that has few roots.",
+      "everyMonths": 18
+    },
+    "propagation": {
+      "text": "Divide it when you repot: cut the clump of rhizomes into two or three pieces with a clean knife, each with fronds and roots, and pot them in damp mix. Keep them in shade and humid, under an upturned plastic bag for 2 weeks if the room is dry.",
+      "why": "Each section of rhizome with roots grows into a full new plant.",
+      "methods": [
+        "division"
+      ]
+    },
+    "support": {
+      "text": "No support needed. Keep it away from doorways and fans, where moving air dries the fronds.",
+      "why": "Wire-thin stems hold the fronds up, and drying air is the real threat."
+    },
+    "pests": {
+      "text": "Mealybugs hide where the black stems meet the soil, looking like specks of cotton. Pick them off with a cotton bud dipped in surgical spirit. Avoid spraying oil on the fronds: it marks the fine leaflets.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "no-known",
+      "children": "no-known",
+      "text": "No known toxicity: maidenhair fern is on the common lists of plants that are not poisonous to cats, dogs or people. It is used in some home remedies; ask a doctor before giving any to a child.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": false,
+      "fruits": false,
+      "note": "It never flowers. Even a well-cared-for one may lose half its fronds in May's dry heat and come back with the monsoon."
+    },
+    "zoneNotes": {
+      "north-plains": "During the loo in May and June move it to the most humid room in the flat and mist the air around it twice a day.",
+      "west-arid": "The dry air of Jaipur or Ahmedabad is hard on it: grow it in a terrarium or a bathroom with a window."
+    }
+  },
+  {
+    "id": "philodendron-selloum",
+    "botanical": "Thaumatophyllum bipinnatifidum",
+    "english": "Split-leaf philodendron (Selloum)",
+    "hindi": "सेलोम",
+    "hinglish": [
+      "selloum",
+      "philodendron selloum"
+    ],
+    "aliases": [
+      "selloum plant",
+      "split leaf philodendron",
+      "tree philodendron",
+      "philodendron xanadu"
+    ],
+    "group": "indoor",
+    "kind": "foliage",
+    "easy": 1,
+    "where": [
+      "indoor",
+      "balcony"
+    ],
+    "light": {
+      "text": "Place it within 2 metres of a large window or on a covered balcony with morning sun only. If new leaves come out with fewer cuts and long thin stalks, it wants more light.",
+      "why": "The deep splits in the leaves only form when the plant gets plenty of light.",
+      "need": "bright-indirect",
+      "ok": [
+        "part-sun",
+        "bright-indirect",
+        "low"
+      ]
+    },
+    "water": {
+      "text": "Water when the top 4 to 5 cm is dry to your finger, about every 4 days in summer and every 2 weeks in winter. Give enough for water to run out the bottom each time.",
+      "why": "Its thick roots store water, and a plant that sits wet goes yellow from the bottom up.",
+      "everyDays": {
+        "summer": 4,
+        "monsoon": 8,
+        "autumn": 7,
+        "winter": 14
+      },
+      "overSigns": "Older leaves turn bright yellow one after another and the base of the stalks feels soft.",
+      "underSigns": "Leaves droop flat and the edges go brown and dry."
+    },
+    "soil": {
+      "text": "Use 2 parts garden soil, 1 part cocopeat, 1 part compost and a handful of bark chips. After watering, water should start dripping from the hole within a minute; if it takes longer, mix in more bark.",
+      "why": "Its thick roots need air pockets, and sticky clay stays waterlogged for days.",
+      "mix": "2 garden soil : 1 cocopeat : 1 compost, plus a handful of bark"
+    },
+    "aeration": {
+      "text": "Use a heavy pot with a big drainage hole, at least 30 cm wide for an adult plant. Loosen the top 3 cm with a fork every month, working around the aerial roots (roots that grow out of the stem into the air).",
+      "why": "A big plant drinks a lot, and compacted soil sheds water down the sides unused."
+    },
+    "fertiliser": {
+      "text": "Feed every 3 weeks from March to September: a handful of vermicompost on top, or a balanced liquid feed at half strength. Pause in the cold months.",
+      "why": "Big leaves are hungry, and pale new leaves are the first sign of a starved plant.",
+      "everyWeeks": 3,
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "pruning": {
+      "text": "Cut yellow or damaged old leaves at the base of their stalk. Wear gloves, as the sap irritates skin. Do not cut the top of the trunk: that is where every new leaf comes from.",
+      "why": "Removing old leaves tidies it without stopping growth, which only comes from the tip.",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "repotting": {
+      "text": "Move it up one size every 2 years in March, when roots circle the pot or come out the hole. A plant over a metre wide can stay in a 40 cm pot and get a fresh 5 cm of soil on top each spring.",
+      "why": "Fresh soil feeds it and stops roots from strangling each other in a tight pot.",
+      "everyMonths": 24
+    },
+    "propagation": {
+      "text": "Separate any side shoots that come up from the base, with roots attached, and pot them on their own. You can also root a section of trunk with a leaf and an aerial root in damp cocopeat; seed is how nurseries grow it.",
+      "why": "Side shoots already have their own roots, so they settle in quickly.",
+      "methods": [
+        "division",
+        "cutting",
+        "seed"
+      ]
+    },
+    "support": {
+      "text": "Mostly free-standing. An old plant can lean as the trunk lengthens: push a thick bamboo stake into the pot and tie the trunk loosely with soft cloth.",
+      "why": "The heavy leaves pull a tall trunk sideways towards the light over time."
+    },
+    "pests": {
+      "text": "Mealybugs and scale gather in the leaf joints. Wipe them off with soap water and spray neem oil every 7 days for three weeks.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "toxic",
+      "children": "toxic",
+      "text": "Toxic: the leaves and sap contain calcium oxalate crystals that burn the mouth and throat of cats, dogs and children. Keep it out of reach and wash your hands after pruning.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": true,
+      "fruits": false,
+      "firstFlowerMonths": 120,
+      "note": "Indoors it is grown for its leaves; only very old plants outdoors in the south sometimes flower."
+    }
+  },
+  {
+    "id": "pilea",
+    "botanical": "Pilea peperomioides",
+    "english": "Chinese money plant (Pilea)",
+    "hindi": "पाइलिया",
+    "hinglish": [
+      "pilea",
+      "chinese money plant",
+      "coin plant"
+    ],
+    "aliases": [
+      "pancake plant",
+      "ufo plant",
+      "pilia"
+    ],
+    "group": "indoor",
+    "kind": "foliage",
+    "easy": 2,
+    "where": [
+      "indoor"
+    ],
+    "light": {
+      "text": "Set it on a sill that gets 1 to 2 hours of gentle morning sun, or right next to a bright north window. Turn it a quarter each week; if the stalks stretch and the leaves shrink, move it closer to the glass.",
+      "why": "The round leaves face the light, so turning keeps the plant upright and even.",
+      "need": "bright-indirect",
+      "ok": [
+        "bright-indirect",
+        "part-sun"
+      ]
+    },
+    "water": {
+      "text": "Wait until the top 3 cm is dry and the leaves feel a little soft, then water well. In summer that is about every 4 days, in winter every 12 or so.",
+      "why": "Its fleshy stems store water, and roots kept wet rot quickly.",
+      "everyDays": {
+        "summer": 4,
+        "monsoon": 8,
+        "autumn": 7,
+        "winter": 12
+      },
+      "overSigns": "Leaves curl downwards, turn yellow, and the stem softens at the soil.",
+      "underSigns": "Leaves droop like a closed umbrella and go limp, then perk up within hours of watering."
+    },
+    "soil": {
+      "text": "Mix 2 parts cocopeat, 1 part garden soil and 1 part perlite or coarse sand. Water should drain within 30 seconds; if the soil stays dark and wet for more than three days, add more perlite.",
+      "why": "It likes moisture only for a short time, so the mix must dry out quickly.",
+      "mix": "2 cocopeat : 1 garden soil : 1 perlite"
+    },
+    "aeration": {
+      "text": "Use a terracotta or plastic pot with a hole, and lift it on feet or pebbles so the hole is never blocked. Gently stir the top centimetre of soil every 2 weeks.",
+      "why": "Pilea roots are shallow and suffocate quickly in soggy, caked soil."
+    },
+    "fertiliser": {
+      "text": "Feed with a balanced liquid feed at half strength every 3 weeks from February to October. If you see white crust on the soil, water heavily once to flush it out.",
+      "why": "It grows quickly in warmth, but tap-water salts and extra feed build up in small pots.",
+      "everyWeeks": 3,
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "pruning": {
+      "text": "Remove lower leaves that turn yellow by pulling them sideways. If the stem gets tall and bare, cut the top 10 cm and root it in water; the old stem will sprout new shoots.",
+      "why": "Cutting a tall stem gives you a new plant and a bushier old one.",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "repotting": {
+      "text": "Repot every year in spring into a pot only 2 cm wider. This is also when you separate the pups (baby plants that pop up from the soil around the main stem).",
+      "why": "Pups crowd the pot quickly and compete with the main plant for water.",
+      "everyMonths": 12
+    },
+    "propagation": {
+      "text": "Wait until a pup is 5 cm tall, then dig around it and cut its root 2 cm below the soil with a clean knife. Pot it in damp mix in a small cup, and keep it out of direct sun. It roots in 2 to 3 weeks.",
+      "why": "Pups that already have roots take hold faster than cuttings without roots.",
+      "methods": [
+        "offsets",
+        "cutting"
+      ]
+    },
+    "support": {
+      "text": "No support needed while it is under 30 cm. An older, leaning plant can be held up with a thin bamboo stick and a twist tie.",
+      "why": "A tall stem with heavy round leaves can lean over in time."
+    },
+    "pests": {
+      "text": "Fungus gnats hover over damp soil. Let the top 3 cm dry fully between waterings and cover the soil with a layer of sand; yellow sticky cards catch the adults.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "no-known",
+      "children": "no-known",
+      "text": "No known toxicity: pilea is on the common lists of plants that are not poisonous to cats, dogs or people. Eating a lot of leaves may still upset a stomach.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": true,
+      "fruits": false,
+      "firstFlowerMonths": 24,
+      "bloomMonths": [
+        2,
+        3
+      ],
+      "note": "Small pink-white flower sprays sometimes appear in late winter; grow it for the round leaves and the steady supply of pups to give away."
+    }
+  },
+  {
+    "id": "string-of-pearls",
+    "botanical": "Curio rowleyanus",
+    "english": "String of pearls",
+    "hindi": "स्ट्रिंग ऑफ पर्ल्स",
+    "hinglish": [
+      "string of pearls",
+      "pearl plant"
+    ],
+    "aliases": [
+      "senecio rowleyanus",
+      "pearl string",
+      "string of beads"
+    ],
+    "group": "indoor",
+    "kind": "succulent",
+    "easy": 3,
+    "where": [
+      "indoor",
+      "balcony"
+    ],
+    "light": {
+      "text": "Hang it 30 cm from an east or west window where it gets 2 to 3 hours of direct morning sun. In a dim room the pearls shrink and spread out along bare string in about a month.",
+      "why": "Each pearl is a tiny leaf, and it needs strong light to stay round.",
+      "need": "part-sun",
+      "ok": [
+        "part-sun",
+        "bright-indirect"
+      ]
+    },
+    "water": {
+      "text": "Squeeze a pearl gently: when it feels soft or has a slight wrinkle, water well and let it drain. That is about every 5 days in May and every 3 weeks in winter.",
+      "why": "The pearls store water, and the thin stems at soil level rot if they stay wet.",
+      "everyDays": {
+        "summer": 5,
+        "monsoon": 14,
+        "autumn": 10,
+        "winter": 20
+      },
+      "overSigns": "Pearls turn soft, see-through and yellow, and the strings go brown where they meet the soil.",
+      "underSigns": "Pearls look shrivelled like raisins and develop a pointed tip."
+    },
+    "soil": {
+      "text": "Use 1 part garden soil, 1 part cocopeat and 2 parts coarse river sand or perlite. Squeeze a wet handful: it should not hold together at all.",
+      "why": "Gritty soil dries quickly, which is the best way to keep the stems from rotting.",
+      "mix": "1 garden soil : 1 cocopeat : 2 coarse sand or perlite"
+    },
+    "aeration": {
+      "text": "Grow it in a shallow terracotta pot or hanging basket with a drainage hole. Do not cover the soil with pebbles: lay the strands over the soil so they can root.",
+      "why": "Terracotta lets moisture escape, and strands that touch the soil grow new roots."
+    },
+    "fertiliser": {
+      "text": "Feed at quarter strength with a liquid cactus or balanced feed every 6 weeks from March to September. No feed in winter or monsoon.",
+      "why": "Succulents need very little food and overfeeding makes the strings weak.",
+      "everyWeeks": 6,
+      "months": [
+        3,
+        4,
+        5,
+        8,
+        9
+      ]
+    },
+    "pruning": {
+      "text": "Snip off strands that have gone bare or brown. Coil the cut ends back over the soil to fill in a thin crown.",
+      "why": "A plant with a thin top often has rotted strands, and cuttings thicken it.",
+      "months": [
+        3,
+        4,
+        9,
+        10
+      ]
+    },
+    "repotting": {
+      "text": "Repot every 2 years in March into a shallow pot just 2 cm wider. Handle it by the soil ball and let the strands hang; they snap easily.",
+      "why": "Shallow pots dry quicker and suit its short roots better than deep ones.",
+      "everyMonths": 24
+    },
+    "propagation": {
+      "text": "Cut a 10 cm strand, remove the pearls from the bottom 2 cm, and lay it on dry sandy soil with the bare section pressed in. Mist every few days; roots form in 2 to 3 weeks.",
+      "why": "Each node along the strand, the spot where a pearl joins, can grow roots.",
+      "methods": [
+        "cutting"
+      ]
+    },
+    "support": {
+      "text": "No support needed: hang it at head height or let it spill over a shelf edge. Keep it out of the path of doors and fans.",
+      "why": "Hanging stops the strands from rotting on damp floors and from being torn."
+    },
+    "pests": {
+      "text": "Mealybugs hide in the crown where strands meet the soil. Remove them with a cotton bud dipped in surgical spirit; repeat weekly.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "toxic",
+      "children": "toxic",
+      "text": "Toxic: the plant contains compounds that can cause vomiting and, if eaten in quantity, liver damage in cats, dogs and people. Hang it where children and pets cannot reach the trailing strands.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": true,
+      "fruits": false,
+      "firstFlowerMonths": 24,
+      "bloomMonths": [
+        12,
+        1,
+        2
+      ],
+      "note": "Small white flowers smelling of cinnamon may appear in winter on a plant kept cool and fairly dry; many indoor plants never bloom."
+    },
+    "zoneNotes": {
+      "coastal-humid": "During the monsoon, water only every 3 weeks and keep it inside, away from rain on the balcony.",
+      "east-humid": "Damp Kolkata monsoons rot the strands: move it inside from June to September."
+    }
+  },
+  {
+    "id": "burros-tail",
+    "botanical": "Sedum morganianum",
+    "english": "Burro's tail",
+    "hindi": "सेडम",
+    "hinglish": [
+      "sedum",
+      "burros tail",
+      "donkey tail"
+    ],
+    "aliases": [
+      "burro tail",
+      "donkeys tail",
+      "sedum morganianum",
+      "lamb tail"
+    ],
+    "group": "indoor",
+    "kind": "succulent",
+    "easy": 2,
+    "where": [
+      "indoor",
+      "balcony"
+    ],
+    "light": {
+      "text": "It needs 3 to 4 hours of morning sun, on an east-facing sill or a covered balcony. If the tails grow long and pale with gaps between leaves, it needs more light.",
+      "why": "Strong light keeps the leaves packed together and blue-green in colour.",
+      "need": "part-sun",
+      "ok": [
+        "part-sun",
+        "full-sun",
+        "bright-indirect"
+      ]
+    },
+    "water": {
+      "text": "Water only when the soil is dry right through: push a wooden chopstick to the bottom of the pot and if it comes out clean, water. About every 6 days in May and every 3 weeks in winter.",
+      "why": "The plump leaves store water, and wet roots rot before you notice anything on top.",
+      "everyDays": {
+        "summer": 6,
+        "monsoon": 14,
+        "autumn": 10,
+        "winter": 21
+      },
+      "overSigns": "Leaves turn yellow and see-through and fall off at a touch; stems turn black near the soil.",
+      "underSigns": "Leaves look flat and wrinkled and lose their shine."
+    },
+    "soil": {
+      "text": "Mix 1 part garden soil, 1 part cocopeat and 2 parts coarse sand or crushed brick. Pour a mug of water in: it should run out of the hole almost at once.",
+      "why": "Fast drainage is what keeps a succulent from rotting during the humid months.",
+      "mix": "1 garden soil : 1 cocopeat : 2 coarse sand"
+    },
+    "aeration": {
+      "text": "Use a terracotta hanging pot with a hole. Do not dig into the soil, as the roots are shallow; move the pot instead of the plant.",
+      "why": "The tails drop leaves at the slightest knock, so leave the soil alone."
+    },
+    "fertiliser": {
+      "text": "Feed once a month in March, April, August and September with a quarter-strength liquid feed. Skip the hot dry months and winter.",
+      "why": "Too much nitrogen makes soft leaves that fall off easily.",
+      "everyWeeks": 4,
+      "months": [
+        3,
+        4,
+        8,
+        9
+      ]
+    },
+    "pruning": {
+      "text": "Pruning is rarely needed. Cut off a tail that has gone bare at the top and use it as a cutting.",
+      "why": "Old tails lose their top leaves and can be replaced with new growth.",
+      "months": [
+        3,
+        4,
+        9
+      ]
+    },
+    "repotting": {
+      "text": "Repot as rarely as possible, every 2 to 3 years in March, into a shallow pot. Support the tails across your forearm as you tip the pot.",
+      "why": "Each move knocks off leaves, and the plant is happy in a tight pot.",
+      "everyMonths": 30
+    },
+    "propagation": {
+      "text": "Lay fallen leaves on dry sandy soil in shade; after 2 to 3 weeks tiny roots and a pink bud appear at the broken end. Or cut a 10 cm tail, let the cut end dry for 3 days, then plant it. Water lightly once roots form.",
+      "why": "Each fallen leaf can grow into a new plant with time and patience.",
+      "methods": [
+        "cutting"
+      ]
+    },
+    "support": {
+      "text": "No support needed: hang it where nobody brushes past. The tails can grow to 60 cm.",
+      "why": "Leaves drop at a touch, so a quiet spot keeps the tails full."
+    },
+    "pests": {
+      "text": "Mealybugs hide between the tightly packed leaves. Dab them with surgical spirit on a cotton bud, and check every week for a month.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "no-known",
+      "children": "no-known",
+      "text": "No known toxicity: burro's tail is on the common lists of plants that are not poisonous to cats, dogs or people.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": true,
+      "fruits": false,
+      "firstFlowerMonths": 36,
+      "bloomMonths": [
+        3,
+        4
+      ],
+      "note": "Small pink flowers may appear at the tips of old tails in spring; most indoor plants never flower and that is fine."
+    }
+  },
+  {
+    "id": "panda-plant",
+    "botanical": "Kalanchoe tomentosa",
+    "english": "Panda plant",
+    "hindi": "पांडा प्लांट",
+    "hinglish": [
+      "panda plant",
+      "kalanchoe tomentosa"
+    ],
+    "aliases": [
+      "pussy ears",
+      "chocolate soldier",
+      "panda kalanchoe"
+    ],
+    "group": "indoor",
+    "kind": "succulent",
+    "easy": 1,
+    "where": [
+      "indoor",
+      "balcony"
+    ],
+    "light": {
+      "text": "Give it a sunny sill or a balcony with 3 to 5 hours of sun, preferably morning sun. In low light the brown spots on the leaf tips fade and the stem leans.",
+      "why": "Bright light keeps the fuzzy leaves thick, silver and tipped with brown.",
+      "need": "part-sun",
+      "ok": [
+        "full-sun",
+        "part-sun",
+        "bright-indirect"
+      ]
+    },
+    "water": {
+      "text": "Water when the soil is dry down to the second joint of your finger, about every 5 days in summer and every 3 weeks in winter. Water the soil; the fuzzy leaves hold drops that cause spots.",
+      "why": "The hairy leaves store water, and wet soil for long periods rots the stem.",
+      "everyDays": {
+        "summer": 5,
+        "monsoon": 12,
+        "autumn": 10,
+        "winter": 20
+      },
+      "overSigns": "Lower leaves go soft and dark and the stem feels squishy at the base.",
+      "underSigns": "Leaves look thin, curl inwards and feel soft when pressed."
+    },
+    "soil": {
+      "text": "Use 1 part garden soil, 1 part cocopeat and 1 part coarse sand. Press a wet pinch between your fingers: it should feel gritty and fall apart.",
+      "why": "A gritty mix dries within days, which suits its hairy leaves and thick stem.",
+      "mix": "1 garden soil : 1 cocopeat : 1 coarse sand"
+    },
+    "aeration": {
+      "text": "A terracotta pot with a hole works best. Leave a gap of 2 cm between the soil and rim so water does not run off the top.",
+      "why": "Clay pots let air move through and stop the soil from staying wet."
+    },
+    "fertiliser": {
+      "text": "Feed every 6 weeks from March to September with a quarter-strength liquid feed, or a spoon of vermicompost twice a year.",
+      "why": "It grows slowly, and excess feed makes long weak stems.",
+      "everyWeeks": 6,
+      "months": [
+        3,
+        4,
+        5,
+        8,
+        9
+      ]
+    },
+    "pruning": {
+      "text": "Pinch off the top 5 cm of a stem that has grown tall and bare to make the plant branch. Use the tip as a cutting.",
+      "why": "Pinching the tip makes it bushy and gives you a new plant.",
+      "months": [
+        3,
+        4,
+        8,
+        9
+      ]
+    },
+    "repotting": {
+      "text": "Repot every 2 years in spring into a pot 2 to 3 cm wider. Let the roots dry for a day before watering the new pot.",
+      "why": "Roots damaged during repotting need to heal before water reaches them.",
+      "everyMonths": 24
+    },
+    "propagation": {
+      "text": "Pull off a healthy leaf, let it dry for 2 days, then lay it on gritty soil. Or cut a 7 cm tip, dry it for 3 days and plant it. Mist lightly until new leaves appear in 3 to 4 weeks.",
+      "why": "Letting the cut end dry forms a seal that keeps rot out.",
+      "methods": [
+        "cutting"
+      ]
+    },
+    "support": {
+      "text": "No support needed. Turn the pot every week to keep the stem straight.",
+      "why": "The plant leans towards the window and becomes lopsided if it is never turned."
+    },
+    "pests": {
+      "text": "Mealybugs hide in the hairs where the leaves meet the stem. Pick them out with a cotton bud dipped in surgical spirit; avoid spraying the fuzzy leaves.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "toxic",
+      "children": "caution",
+      "text": "Toxic to cats and dogs: kalanchoes contain compounds that can cause vomiting and affect the heart. Keep it out of reach of children too.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": true,
+      "fruits": false,
+      "firstFlowerMonths": 48,
+      "note": "Indoor panda plants rarely flower; you grow it for the soft silver leaves."
+    }
+  },
+  {
+    "id": "golden-barrel-cactus",
+    "botanical": "Kroenleinia grusonii",
+    "english": "Golden barrel cactus",
+    "hindi": "गोल्डन बैरल कैक्टस",
+    "hinglish": [
+      "barrel cactus",
+      "golden barrel"
+    ],
+    "aliases": [
+      "echinocactus grusonii",
+      "golden ball cactus",
+      "mother in law cushion"
+    ],
+    "group": "indoor",
+    "kind": "succulent",
+    "easy": 1,
+    "where": [
+      "balcony",
+      "terrace",
+      "indoor"
+    ],
+    "light": {
+      "text": "It needs at least 4 hours of direct sun: a south or west sill, or a balcony. Indoors away from the glass it slowly turns pale green and grows taller than wide.",
+      "why": "Sun keeps the spines a deep gold and the body round and firm.",
+      "need": "full-sun",
+      "ok": [
+        "full-sun",
+        "part-sun"
+      ]
+    },
+    "water": {
+      "text": "Water deeply when the soil is bone dry: a wooden skewer pushed to the bottom comes out clean and dry. About every 7 days in May, every 2 weeks in autumn and once a month in winter.",
+      "why": "It stores months of water in its body and rots from the base if kept damp.",
+      "everyDays": {
+        "summer": 7,
+        "monsoon": 20,
+        "autumn": 14,
+        "winter": 30
+      },
+      "overSigns": "The base turns brown or yellow and feels soft when pressed with a stick.",
+      "underSigns": "The ribs pull closer together and the body looks shrunken."
+    },
+    "soil": {
+      "text": "Mix 1 part garden soil with 2 parts coarse river sand and 1 part crushed brick or pumice. A wet handful should fall through your fingers like damp sugar.",
+      "why": "The roots need air and dry out quickly in a mix with plenty of grit.",
+      "mix": "1 garden soil : 2 coarse sand : 1 crushed brick"
+    },
+    "aeration": {
+      "text": "Use a terracotta pot with a big hole and a layer of gravel on the soil around the body. Keep the gravel clear of the cactus by a finger's width.",
+      "why": "Gravel stops water splashing on the base, where rot starts."
+    },
+    "fertiliser": {
+      "text": "Feed with a low-nitrogen cactus feed at half strength once a month from March to May and in September. Skip it altogether if the plant is not in sun.",
+      "why": "A cactus fed in low light grows soft and pale.",
+      "everyWeeks": 4,
+      "months": [
+        3,
+        4,
+        5,
+        9
+      ]
+    },
+    "pruning": {
+      "text": "It needs no cutting at all. Pull out weeds that sprout in the gravel with kitchen tongs whenever you see them, and brush off dead flower bits from the woolly top.",
+      "why": "A barrel cactus grows from one top point, and a cut there never heals into new growth.",
+      "months": []
+    },
+    "repotting": {
+      "text": "Repot every 3 years in March into a pot 3 cm wider than the body. Hold it with a folded newspaper strip around the body or thick gloves, and do not water for a week afterwards.",
+      "why": "Broken roots need a dry week to heal or they rot in damp soil.",
+      "everyMonths": 36
+    },
+    "propagation": {
+      "text": "Grown from seed. Sow on gritty soil in March, press in lightly, cover with a clear lid and keep in bright shade; it sprouts in 2 to 4 weeks. Seedlings take years to reach the size of a fist.",
+      "why": "Most barrel cacti never make offsets, so seed is the only way.",
+      "methods": [
+        "seed"
+      ]
+    },
+    "support": {
+      "text": "No support needed. Keep it away from walkways and where children play.",
+      "why": "The hard spines can hurt anyone who brushes past."
+    },
+    "pests": {
+      "text": "Mealybugs hide in the wool at the crown and between the ribs. Brush them out with an old toothbrush dipped in surgical spirit.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "caution",
+      "children": "caution",
+      "text": "Keep out of reach: the cactus is not on the common lists of toxic plants, but its stiff spines can injure a curious pet's mouth or a child's hands.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": true,
+      "fruits": false,
+      "firstFlowerMonths": 180,
+      "bloomMonths": [
+        4,
+        5,
+        6
+      ],
+      "note": "It flowers only when it is about the size of a football, often 15 years or more; enjoy it for its shape."
+    },
+    "zoneNotes": {
+      "coastal-humid": "Give it a roof in the monsoon: rain blown in each day will rot it.",
+      "north-plains": "It handles the loo well in a sunny spot but needs shade after 2 pm in May and June to avoid scorch."
+    }
+  },
+  {
+    "id": "moon-cactus",
+    "botanical": "Gymnocalycium mihanovichii",
+    "english": "Moon cactus (grafted)",
+    "hindi": "मून कैक्टस",
+    "hinglish": [
+      "moon cactus",
+      "grafted cactus"
+    ],
+    "aliases": [
+      "ruby ball cactus",
+      "hibotan",
+      "colour cactus",
+      "color cactus"
+    ],
+    "group": "indoor",
+    "kind": "succulent",
+    "easy": 3,
+    "where": [
+      "indoor",
+      "balcony"
+    ],
+    "light": {
+      "text": "Keep it on a bright sill with an hour or two of gentle morning sun. Full afternoon sun scorches the coloured top, which leaves brown patches; a dark shelf makes the green base stretch.",
+      "why": "The coloured top cannot make food and burns easily, while the green base needs light.",
+      "need": "bright-indirect",
+      "ok": [
+        "bright-indirect",
+        "part-sun"
+      ]
+    },
+    "water": {
+      "text": "Water when the soil is fully dry; check by lifting the pot: a dry pot feels light. About every 7 days in summer and every 3 to 4 weeks in winter.",
+      "why": "Too much water rots the green base, killing both parts of the plant.",
+      "everyDays": {
+        "summer": 7,
+        "monsoon": 15,
+        "autumn": 12,
+        "winter": 25
+      },
+      "overSigns": "The green base turns yellow or soft, and the top wobbles or comes off.",
+      "underSigns": "The coloured top wrinkles and the base looks thinner."
+    },
+    "soil": {
+      "text": "Use 1 part garden soil, 1 part cocopeat and 2 parts coarse sand. Water should run out of the hole within seconds.",
+      "why": "A fast-draining mix keeps the stock (the green base) healthy for longer.",
+      "mix": "1 garden soil : 1 cocopeat : 2 coarse sand"
+    },
+    "aeration": {
+      "text": "Most are sold in tiny pots without holes or with glued gravel. Move it into a 7 to 8 cm pot with a hole and loose soil within a week of buying.",
+      "why": "Glued gravel and no hole trap water, which kills it within months."
+    },
+    "fertiliser": {
+      "text": "Feed with a quarter-strength cactus feed once a month from March to September. The coloured top gets its food from the green base.",
+      "why": "A healthy, well-fed base is what keeps the top alive.",
+      "everyWeeks": 4,
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "pruning": {
+      "text": "Rub off small green shoots that come out of the base below the graft. They take food from the coloured top.",
+      "why": "Shoots from the base grow quickly and starve the coloured top.",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "repotting": {
+      "text": "Repot from the shop pot once; after that, move it to a pot 2 cm bigger every 2 years. Hold it by the green base and keep your fingers off the coloured ball.",
+      "why": "The graft is a weak point and can break if pressure is applied to the top.",
+      "everyMonths": 24
+    },
+    "propagation": {
+      "text": "The coloured top has no green colour, so it cannot feed itself; it is grafted (joined) onto a green cactus, the stock. To regraft: cut the top of a healthy green cactus flat, slice a pup off the coloured top, press the two cut faces together so the rings inside line up, and hold with a rubber band for 2 weeks. Pups that pop up on the coloured ball are the material.",
+      "why": "Grafting lets a cactus with no green survive by borrowing food from another.",
+      "methods": [
+        "grafting",
+        "offsets"
+      ]
+    },
+    "support": {
+      "text": "No support needed. If the base grows tall and leans, set it in a narrower pot.",
+      "why": "A narrow pot holds the base upright and dries faster."
+    },
+    "pests": {
+      "text": "Mealybugs hide where the top meets the base. Remove them with a cotton bud dipped in surgical spirit.",
+      "chemical": false
+    },
+    "toxicity": {
+      "pets": "caution",
+      "children": "caution",
+      "text": "Keep out of reach: the plant is not on the common toxic lists, but the spines can hurt a pet or a child who grabs it.",
+      "checked": false
+    },
+    "maturity": {
+      "flowers": true,
+      "fruits": false,
+      "firstFlowerMonths": 24,
+      "bloomMonths": [
+        4,
+        5,
+        6
+      ],
+      "note": "The coloured top is short-lived: most last 1 to 3 years before the top or the base fails. That is how it is made. Buy it as a cheerful guest; grafting a new top gives you another round."
+    }
+  }
+]

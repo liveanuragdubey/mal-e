@@ -1,0 +1,1173 @@
+[
+ {
+  "id": "torenia",
+  "botanical": "Torenia fournieri",
+  "english": "Torenia (Wishbone flower)",
+  "hindi": "टोरेनिया",
+  "hinglish": [
+   "torenia",
+   "wishbone flower"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Torenia is one of the few summer flowers for a north or east balcony: 2 to 4 hours of morning sun or bright open shade is enough. Under direct afternoon sun from May the leaves scorch white at the edges.",
+   "why": "Torenia grows wild on shaded forest floors and burns in hard summer sun.",
+   "need": "part-sun",
+   "ok": [
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Keep it moist: touch the surface and water as soon as the top 1 cm feels dry. In June that can be daily; in a rainy August week, every 3 days.",
+   "why": "Torenia has soft stems and fine roots that collapse within hours of drying out.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 3
+   },
+   "overSigns": "Stems go translucent and slimy at the soil line.",
+   "underSigns": "The whole plant flops flat, then the lower leaves crisp."
+  },
+  "soil": {
+   "text": "Mix 1 part garden soil, 1 part cocopeat and 1 part vermicompost. After watering, a finger pushed 2 cm in should come out damp and clean, with no sticky clay on it.",
+   "why": "A moisture-holding but open mix keeps torenia from drying or rotting.",
+   "mix": "1 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Leave the surface undisturbed since torenia spreads across it; check monthly that the drainage hole is clear. In the monsoon, lift the pot off its saucer.",
+   "why": "Torenia's shallow roots are easily torn by forking, but a blocked hole drowns them."
+  },
+  "fertiliser": {
+   "text": "Give diluted seaweed liquid every 3 weeks from April to September. If leaves pale between the veins, add a spoon of vermicompost.",
+   "why": "Torenia flowers non-stop for five months and needs light, regular meals.",
+   "everyWeeks": 3,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Pinch tips at 10 cm, and trim back by a third if it gets leggy in August.",
+   "why": "A trim pushes a fresh round of branching and flowering in the second half of the season.",
+   "months": [
+    6,
+    7,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: plant into a 20 cm pot or hanging basket in March or April, and it finishes there when the cold arrives in November.",
+   "why": "Torenia is grown as a one-season summer plant.",
+   "everyMonths": 8
+  },
+  "propagation": {
+   "text": "Sow the dust-fine seed on moist cocopeat in February to March, pressing it in without covering, and keep it in shade; it sprouts in 1 to 2 weeks. Tip cuttings 6 cm long root in water in 10 days.",
+   "why": "Fine seed needs light to sprout, and torenia stems root very easily.",
+   "methods": [
+    "seed",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed; torenia stays 20 to 30 cm and trails over a basket edge.",
+   "why": "Its low, branching habit holds its own small flowers up."
+  },
+  "pests": {
+   "text": "Mostly trouble-free. Whitefly in dry spells: spray water under the leaves, then neem oil. Stem rot in waterlogged pots: cut out mushy stems and let the pot dry for a day.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: torenia has no reported harm that we know of, but it is absent from the main lists.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "A summer and monsoon seasonal: flowers from May and fades as nights cool in November, which is its natural end."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow February to March; flowers May to October.",
+   "coastal-humid": "Sow June for monsoon flowers, or October in Mumbai and Chennai.",
+   "deccan": "Can be sown almost any month in Bengaluru.",
+   "east-humid": "Sow March; flowers through the monsoon.",
+   "hills": "Sow April; flowers June to September."
+  }
+ },
+ {
+  "id": "celosia",
+  "botanical": "Celosia argentea",
+  "english": "Celosia (Cockscomb)",
+  "hindi": "मुर्गकेश",
+  "hinglish": [
+   "murgkesh",
+   "kalgaa",
+   "cockscomb",
+   "celosia"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Celosia wants 6 hours of hot sun, and the summer terrace and west balcony that kill most flowers suit it fine. In under 4 hours of sun the plumes come small and pale.",
+   "why": "Murgkesh is a tropical sun plant that thrives in Indian summer heat.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger, at the base. In May that is daily in the evening; in a rainy monsoon week, often not at all.",
+   "why": "Celosia handles heat but drops flowers if the soil dries out completely.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 2,
+    "winter": 3
+   },
+   "overSigns": "Leaves yellow from the bottom and the stem darkens at the base.",
+   "underSigns": "Leaves hang down and the plume tips brown."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part cocopeat and 1 part compost. Before planting, pour a mug of water into the filled pot: all of it should drain out within a minute.",
+   "why": "Celosia roots rot in monsoon pots that hold water.",
+   "mix": "2 garden soil : 1 cocopeat : 1 compost"
+  },
+  "aeration": {
+   "text": "Loosen the top 1 to 2 cm every 2 weeks, especially after heavy rain packs it down. Raise the pot on bricks during the monsoon.",
+   "why": "Rain-packed soil holds water around the stem base and starts rot."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from April to September with vermicompost or diluted seaweed liquid. Stop once plumes are fully coloured.",
+   "why": "Moderate feeding builds big plumes; too much nitrogen gives leaves instead.",
+   "everyWeeks": 3,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Pinch the tip of plume types at 15 cm for more side plumes; leave crested cockscomb unpinched for one big head. Cut faded plumes off.",
+   "why": "The way you pinch decides between many small plumes or one large one.",
+   "months": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: plant one seedling per 20 cm pot in March or June, and pull it out when it browns in November.",
+   "why": "Celosia is a one-season annual in Indian cities.",
+   "everyMonths": 6
+  },
+  "propagation": {
+   "text": "Sow seed thinly 0.5 cm deep in March or June; it sprouts in 5 to 7 days in warm weather. Dried plumes shaken over paper give next year's seed.",
+   "why": "Celosia seed needs warmth and sprouts fast once the soil is warm.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Usually none. Tall plume types over 60 cm on a windy terrace can be tied to a thin bamboo stick with jute.",
+   "why": "A tall plume soaked by monsoon rain gets top-heavy and leans."
+  },
+  "pests": {
+   "text": "Leaf spots in long wet spells: remove spotted leaves and improve airflow. Mealybugs at the stem base look like cotton; wipe them off with soap water.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; cockscomb is on the common non-toxic lists, and its young leaves are eaten as a green in parts of India.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Colours up about 8 weeks after sowing and lasts until the first cool nights; it is an annual and ends there."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow March or June; flowers June to October.",
+   "west-arid": "Sow March or July; takes desert heat well with daily water.",
+   "coastal-humid": "Sow February or after the heaviest rains in August.",
+   "deccan": "Sow February to March or June."
+  }
+ },
+ {
+  "id": "gomphrena",
+  "botanical": "Gomphrena globosa",
+  "english": "Globe amaranth",
+  "hindi": "गुलमखमल",
+  "hinglish": [
+   "gul makhmal",
+   "gomphrena",
+   "button flower"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Give gomphrena the hottest, sunniest spot, 6 hours or more; it is one of the few flowers that likes a May terrace. On an east balcony with 3 hours of sun it flowers lightly.",
+   "why": "Gul makhmal is a heat lover that flowers best when other plants struggle.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger. In a 42 degree week that is every day; after September, every 3 days.",
+   "why": "Gomphrena tolerates dry soil and dislikes staying wet.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 5
+   },
+   "overSigns": "Leaves yellow and stems rot at the base after rain.",
+   "underSigns": "Leaves droop in the afternoon and the button flowers stop forming."
+  },
+  "soil": {
+   "text": "Use a lean mix of 2 parts garden soil and 1 part sand, with a handful of compost. A wet fistful should fall apart when you open your hand.",
+   "why": "Too rich a soil makes gomphrena floppy with fewer flower heads.",
+   "mix": "2 garden soil : 1 sand : a handful of compost"
+  },
+  "aeration": {
+   "text": "Loosen the surface 1 cm deep after every heavy rain and once a fortnight otherwise. Make sure water leaves the hole within a minute.",
+   "why": "Gomphrena likes dry-ish roots and rots in compacted, wet soil."
+  },
+  "fertiliser": {
+   "text": "Feed once a month from April to September with a spoon of vermicompost. Skip feeding if the plant already looks lush.",
+   "why": "Gomphrena flowers well on little food and gets soft when overfed.",
+   "everyWeeks": 4,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Pinch the tip once at 15 cm. Cut flowers often; the round heads dry well for a vase.",
+   "why": "Cutting flowers makes the plant push more side stems with buds.",
+   "months": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: sow or plant in the final 20 cm pot in March, and pull it out when it dries in November.",
+   "why": "Gomphrena is an annual that lives one warm season.",
+   "everyMonths": 8
+  },
+  "propagation": {
+   "text": "Soak the woolly seeds for a few hours, then sow 0.5 cm deep in March to April or June. They sprout in 7 to 14 days in warm soil.",
+   "why": "The fluffy seed coat slows water uptake, so soaking helps even sprouting.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed; gomphrena stays a stiff 30 to 45 cm bush.",
+   "why": "Its wiry stems are strong enough to hold the light flower buttons."
+  },
+  "pests": {
+   "text": "Rarely bothered. Leaf spots in a long monsoon can be cut away; aphids are washed off with soap water.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: globe amaranth has no harm we know of, but it is absent from the common lists.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Flowers from about 8 weeks after sowing through the whole summer and monsoon, then ends in November as an annual."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow March to April; flowers May to October.",
+   "west-arid": "Sow March; one of the best summer flowers for Rajasthan terraces.",
+   "deccan": "Sow February or June.",
+   "coastal-humid": "Sow February to March; flowers before the heaviest rain."
+  }
+ },
+ {
+  "id": "impatiens",
+  "botanical": "Impatiens walleriana",
+  "english": "Impatiens (Busy Lizzie)",
+  "hindi": "इम्पेशियंस",
+  "hinglish": [
+   "impatiens",
+   "busy lizzie"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "indoor"
+  ],
+  "light": {
+   "text": "Impatiens flowers well on a north or east balcony, with bright open sky and at most 2 to 3 hours of morning sun. In afternoon sun its leaves droop by 1 pm even in wet soil.",
+   "why": "Busy Lizzie is a shade flower that loses water faster than its roots can drink in sun.",
+   "need": "part-sun",
+   "ok": [
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Check daily: water when the surface feels dry to your fingertip. In March that is daily; in December every 2 to 3 days.",
+   "why": "Impatiens stems are mostly water and collapse within hours of drying.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 2,
+    "autumn": 2,
+    "winter": 3
+   },
+   "overSigns": "Stems go soft and see-through at the base and the plant tips over.",
+   "underSigns": "The whole plant wilts flat, then recovers within an hour of watering."
+  },
+  "soil": {
+   "text": "Mix 1 part garden soil, 1 part cocopeat and 1 part vermicompost. The surface should look dark and damp a day after watering, with no water standing.",
+   "why": "Impatiens needs moisture always available and air for its soft roots.",
+   "mix": "1 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Leave the surface alone; check the drainage hole once a month and empty the saucer after each watering.",
+   "why": "Soft impatiens roots rot quickly in water collected under the pot."
+  },
+  "fertiliser": {
+   "text": "Feed every 2 weeks with diluted seaweed liquid while it flowers, from November to March in the plains.",
+   "why": "Constant flowering in a small pot uses up nutrients quickly.",
+   "everyWeeks": 2,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "pruning": {
+   "text": "No deadheading needed; old flowers drop on their own. Trim leggy stems by half in January for a fresh flush.",
+   "why": "Busy Lizzie cleans itself, and a mid-season trim restores a compact shape.",
+   "months": [
+    1,
+    2
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: plant into a 15 to 20 cm pot or basket in October, and let it finish when the heat comes in April.",
+   "why": "In the plains, impatiens lives only one cool season.",
+   "everyMonths": 6
+  },
+  "propagation": {
+   "text": "Tip cuttings 8 cm long root in a glass of water within a week; move them to pots once roots are 2 cm long. Seed is tiny and slow, so most people buy seedlings in October.",
+   "why": "Impatiens roots so easily from cuttings that one plant can fill a balcony.",
+   "methods": [
+    "cutting",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed; impatiens forms a soft 20 to 30 cm mound.",
+   "why": "Its fleshy stems branch low and stand on their own."
+  },
+  "pests": {
+   "text": "Red spider mite in dry warm spells: look for fine webs and speckled leaves, and spray water under the leaves every 2 days, then neem oil. Rotting stems mean too much water.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "no-known",
+   "children": "no-known",
+   "text": "No known toxicity; impatiens is on the common non-toxic lists for cats and dogs.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 1,
+   "bloomMonths": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "note": "Nursery plants flower within weeks and stay in flower all winter, then wilt for good when April heat arrives."
+  },
+  "zoneNotes": {
+   "north-plains": "Plant October; flowers November to March.",
+   "deccan": "In Bengaluru it flowers most of the year in shade.",
+   "coastal-humid": "Plant October; the monsoon rots it.",
+   "hills": "Plant April; flowers May to October."
+  }
+ },
+ {
+  "id": "wax-begonia",
+  "botanical": "Begonia cucullata",
+  "english": "Wax begonia",
+  "hindi": "बेगोनिया",
+  "hinglish": [
+   "begonia",
+   "wax begonia"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "seasonal",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "indoor"
+  ],
+  "light": {
+   "text": "Wax begonia flowers with 2 to 4 hours of morning sun or bright shade, which makes it good for an east or north balcony. Bronze-leaved types take more sun than green ones.",
+   "why": "Wax begonia tolerates less light than most flowering balcony plants.",
+   "need": "part-sun",
+   "ok": [
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger and keep water off the waxy leaves. In March that is every 2 days; in winter every 4.",
+   "why": "Begonia stems rot fast when soil stays wet or water sits on them.",
+   "everyDays": {
+    "summer": 2,
+    "monsoon": 3,
+    "autumn": 3,
+    "winter": 4
+   },
+   "overSigns": "Leaves go yellow and stems turn soft and dark at the base.",
+   "underSigns": "Leaves curl and the flower clusters drop."
+  },
+  "soil": {
+   "text": "Mix 1 part garden soil, 2 parts cocopeat and 1 part vermicompost. A finger pushed in should meet no resistance, and the pot should feel clearly lighter a day after watering.",
+   "why": "Begonias need a light, airy mix to avoid root rot.",
+   "mix": "1 garden soil : 2 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Loosen the top 1 cm gently once a month and keep the pot on feet. Never let it stand in a saucer of water.",
+   "why": "Fine begonia roots need air and suffocate in compacted soil."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from October to March with half-strength seaweed liquid.",
+   "why": "Light, regular feeding keeps flowers coming without soft growth.",
+   "everyWeeks": 3,
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "pruning": {
+   "text": "Pinch tips to keep it bushy and cut back leggy stems by half in February.",
+   "why": "Pinching makes it branch and flower more evenly.",
+   "months": [
+    2,
+    3,
+    10
+   ]
+  },
+  "repotting": {
+   "text": "Plant in a 15 to 20 cm pot in October. If it survives summer in shade, cut it back and move it into fresh mix one size larger the next October.",
+   "why": "Wax begonia can live for years where summers are mild.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Take 8 cm stem cuttings, strip the lower leaves and root them in moist cocopeat or a glass of water in 2 to 3 weeks. Seed is very fine and slow.",
+   "why": "Cuttings flower within 2 months and keep the colour you have.",
+   "methods": [
+    "cutting",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed for wax begonia; it forms a neat 20 to 30 cm mound.",
+   "why": "Its fleshy stems hold the small flower clusters up without help."
+  },
+  "pests": {
+   "text": "Mealybugs show as white cotton at leaf joints: wipe off with a cotton bud dipped in soap water. Grey mould on old flowers: remove them and let air circulate.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "caution",
+   "text": "Toxic to cats and dogs; begonias are on the toxic lists, with the roots most harmful. Keep it out of children's reach too.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 1,
+   "bloomMonths": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": "Flowers from the nursery all winter; in a hot plains summer most plants die, and the few that survive in shade flower again next winter."
+  },
+  "zoneNotes": {
+   "north-plains": "Plant October; flowers November to April.",
+   "deccan": "In Bengaluru and Pune it can be a perennial that flowers most of the year.",
+   "hills": "Plant April; flowers all summer."
+  }
+ },
+ {
+  "id": "ruellia",
+  "botanical": "Ruellia simplex",
+  "english": "Ruellia (Mexican petunia)",
+  "hindi": "रुएलिया",
+  "hinglish": [
+   "ruellia",
+   "mexican petunia"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "flowering-shrub",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Ruellia flowers best with 5 to 6 hours of sun, but it also gives some purple bells on an east balcony with 3 hours. On a north balcony it stays mostly leaves.",
+   "why": "Mexican petunia is tough and forgiving, but flowers come from sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 to 3 cm is dry to your finger. In May that is daily in a 25 cm pot; in December every 4 to 5 days.",
+   "why": "Ruellia is drought-tolerant but flowers only when it is regularly watered.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 3,
+    "winter": 5
+   },
+   "overSigns": "Lower leaves yellow and fall, and the soil smells sour.",
+   "underSigns": "Leaves hang limp and flowers drop by noon."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part cocopeat and 1 part compost. Pour a mug of water on the pot: it should drain out within a minute.",
+   "why": "Ruellia grows in almost any soil, but a draining mix keeps roots healthy.",
+   "mix": "2 garden soil : 1 cocopeat : 1 compost"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm every 3 weeks and pull out stray shoots coming up from the roots. Check the drainage hole for roots blocking it.",
+   "why": "Ruellia spreads by roots and quickly packs a pot tight."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to September with vermicompost or neem khali mixed into the top soil.",
+   "why": "Moderate feeding supports summer flowering without making it invasive.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut all stems back to 15 cm in February before new growth starts. Pull out shoots that pop up outside the main clump or in neighbouring pots.",
+   "why": "Pruning keeps the plant compact and flowering on new stems.",
+   "months": [
+    2,
+    3
+   ]
+  },
+  "repotting": {
+   "text": "Divide and repot every year in February, keeping a fist-sized clump in fresh soil.",
+   "why": "Ruellia fills a pot with roots within a year and then flowers less.",
+   "everyMonths": 12
+  },
+  "propagation": {
+   "text": "Split a clump into pieces with roots in February, or root 10 cm stem cuttings in moist soil in the monsoon.",
+   "why": "Ruellia roots so readily that division and cuttings both work.",
+   "methods": [
+    "division",
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "No support needed; ruellia stands up as a 60 to 90 cm clump of stiff stems.",
+   "why": "Its upright stems hold the light flowers easily."
+  },
+  "pests": {
+   "text": "Usually trouble-free. Aphids in March wash off with a jet of water; snails chew leaves in the monsoon, so go out with a torch at night and pick them off.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: ruellia is not on the main lists, and it is unclear whether eating it harms.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Each purple bell lasts one day, but new ones open every morning from April to October."
+  },
+  "zoneNotes": {
+   "north-plains": "Flowers April to October; looks tired in January cold.",
+   "coastal-humid": "Flowers almost all year.",
+   "deccan": "Flowers most of the year."
+  }
+ },
+ {
+  "id": "plumbago",
+  "botanical": "Plumbago auriculata",
+  "english": "Blue plumbago",
+  "hindi": "नीला चित्रक",
+  "hinglish": [
+   "plumbago",
+   "nila chitrak"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "flowering-shrub",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Plumbago flowers best with 6 hours of sun on a south or west balcony. On an east balcony with 3 to 4 hours it still flowers, but less. On a north balcony it grows leaves only.",
+   "why": "Plumbago needs plenty of sun to cover itself in pale blue flowers.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 3 cm is dry to your finger. In May that is daily; in winter every 5 to 6 days.",
+   "why": "Plumbago is drought-tolerant once established but flowers best with steady moisture.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 6
+   },
+   "overSigns": "Leaves yellow and fall from inside the bush.",
+   "underSigns": "Leaves hang limp and flower clusters drop."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part compost and 1 part sand. A wet fistful should crumble when poked; if it stays solid, add sand.",
+   "why": "Plumbago likes good drainage and suffers in waterlogged clay.",
+   "mix": "2 garden soil : 1 compost : 1 sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm every 3 weeks and check the drainage hole for roots. If water stands on top for more than a minute, poke holes 5 cm deep with a chopstick.",
+   "why": "Air reaching the roots keeps a pot-grown shrub vigorous."
+  },
+  "fertiliser": {
+   "text": "Feed every 4 weeks from March to October with vermicompost or neem khali, a tablespoon per pot.",
+   "why": "A shrub flowering for nine months empties a pot of food by midsummer.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pruning": {
+   "text": "Cut every stem back by a third in February, just above a node (the bump where a leaf grows). Through summer, snip off flower heads that have gone brown and sticky.",
+   "why": "Plumbago flowers on new growth, so pruning gives more flowers.",
+   "months": [
+    2,
+    3,
+    7
+   ]
+  },
+  "repotting": {
+   "text": "Move up one pot size, from 30 to 40 cm, every 2 years in February. Trim a few long roots and refresh the soil.",
+   "why": "A root-bound plumbago flowers poorly and dries out quickly.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "Take 10 to 15 cm semi-hard cuttings in July, root them in moist sand in shade; roots form in 4 weeks.",
+   "why": "Cuttings are the easiest and quickest way to get new plants.",
+   "methods": [
+    "cutting"
+   ]
+  },
+  "support": {
+   "text": "Free-standing as a shrub, or tie its long arching stems to a railing with soft jute to train it as a climber up to 2 metres.",
+   "why": "Plumbago is a scrambling shrub that leans on whatever it finds."
+  },
+  "pests": {
+   "text": "Usually trouble-free. Whitefly and mealybugs come in dry spells: look under the leaves, spray water there, then neem oil every 5 days for 3 rounds.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: plumbago sap can irritate skin, and eating it may upset a stomach.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 3,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "note": "A long-lived shrub that flowers in flushes from March to November."
+  },
+  "zoneNotes": {
+   "north-plains": "Flowers March to November; light frost can damage it in January.",
+   "coastal-humid": "Flowers almost all year.",
+   "deccan": "Flowers most of the year."
+  }
+ },
+ {
+  "id": "duranta",
+  "botanical": "Duranta erecta",
+  "english": "Duranta (Golden dewdrop)",
+  "hindi": "डुरंटा",
+  "hinglish": [
+   "duranta",
+   "golden dewdrop",
+   "nilkanthi"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "flowering-shrub",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Duranta needs 5 to 6 hours of sun on a south or west balcony to hang out its violet flower sprays and orange berries. On an east balcony with 3 hours it stays a green or golden bush with few flowers, which is fine if you grow the golden-leaf hedge type for its colour.",
+   "why": "Duranta flowers at the tips of shoots that grow in full sun.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Push a finger 3 cm into the soil and water when it comes out dry. In a Delhi May that is every day for a 30 cm pot; in January every 5 or 6 days.",
+   "why": "Duranta shrugs off a dry day but drops its leaves after a dry week.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 4,
+    "autumn": 3,
+    "winter": 6
+   },
+   "overSigns": "Leaves inside the bush turn yellow and fall while the soil smells sour.",
+   "underSigns": "New tips droop, leaves curl lengthways and flowers fall unopened."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part compost and 1 part coarse sand. Squeeze a wet handful: it should crack apart when poked, and a mug of water poured on the pot should be gone in under a minute.",
+   "why": "Duranta grows in almost anything, yet in sticky nursery clay a pot stays waterlogged through the monsoon.",
+   "mix": "2 garden soil : 1 compost : 1 coarse sand"
+  },
+  "aeration": {
+   "text": "Loosen the top 2 cm with a fork every 3 weeks and pull away roots poking out of the drainage hole. If water pools on top for more than a minute, the surface has packed.",
+   "why": "A pot shrub with packed soil gets less air and water to its roots."
+  },
+  "fertiliser": {
+   "text": "Mix a tablespoon of neem khali or two of vermicompost into the top soil every 4 weeks from March to September. Too many leaves and no buds means feed less.",
+   "why": "Regular light feeding keeps a pot-grown duranta flowering and leafy.",
+   "everyWeeks": 4,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Cut the whole bush back by a third in February, and lightly trim tips after each flush of flowers. Wear gloves: older stems carry small thorns.",
+   "why": "Every cut tip branches into two, and each new shoot ends in flowers.",
+   "months": [
+    2,
+    3,
+    7
+   ]
+  },
+  "repotting": {
+   "text": "Every 2 years in February, ease the plant out, trim the outer 2 cm of circling roots and put it in a pot 5 cm wider with fresh mix.",
+   "why": "Roots that wind round and round the pot dry out quickly and the bush stops growing.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "In July cut 15 cm pieces of stem that are firm but still green, strip all but the top 2 leaves and push them 5 cm into moist sand in shade. Roots form in 4 to 6 weeks. Seed from ripe berries also sprouts but is slow.",
+   "why": "Cuttings root easily in monsoon humidity and copy the parent's leaf colour.",
+   "methods": [
+    "cutting",
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "No support needed as a bush. To grow it as a small tree on a terrace, tie the main stem to a bamboo stake with jute and rub off side shoots below 60 cm.",
+   "why": "Duranta is a dense, woody shrub that holds its own weight."
+  },
+  "pests": {
+   "text": "Mealybugs show as white cotton in the leaf joints and whitefly rise in a cloud when you shake it. Wash both off with a strong spray of soap water, then spray neem oil every 5 days for 3 rounds.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic: the orange berries and the leaves are poisonous to children, cats and dogs. Pick off berry clusters if small children or pets reach the pot.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": true,
+   "firstFlowerMonths": 4,
+   "firstFruitMonths": 6,
+   "bloomMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "A rooted cutting flowers in its first summer; a well-pruned pot plant flowers in flushes from April to October for many years."
+  },
+  "zoneNotes": {
+   "north-plains": "Flowers April to October; a cold January browns some leaves.",
+   "coastal-humid": "Flowers almost all year.",
+   "deccan": "Flowers most of the year."
+  }
+ },
+ {
+  "id": "bleeding-heart-vine",
+  "botanical": "Clerodendrum thomsoniae",
+  "english": "Bleeding heart vine",
+  "hindi": "क्लेरोडेंड्रम",
+  "hinglish": [
+   "clerodendrum",
+   "bleeding heart"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "climber",
+  "easy": 2,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Bleeding heart vine is happy on an east balcony: 3 to 4 hours of morning sun and bright shade after. It also flowers on a bright north balcony that looks onto open sky. On a west balcony in May the leaves scorch brown at the edges.",
+   "why": "Clerodendrum grows at forest edges and wants light that is bright but gentle.",
+   "need": "part-sun",
+   "ok": [
+    "part-sun",
+    "bright-indirect"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm feels dry to your finger. In May and June that is daily; in December and January let it go 5 or 6 days, because the vine rests and drinks little.",
+   "why": "The vine needs plenty of water in heat and very little while resting in winter.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 3,
+    "winter": 6
+   },
+   "overSigns": "In winter, leaves yellow all over and fall while the soil is still wet.",
+   "underSigns": "Big leaves hang limp in the afternoon and the white flower cups drop."
+  },
+  "soil": {
+   "text": "Mix 2 parts garden soil, 1 part cocopeat and 1 part vermicompost. A finger should slide into the soil easily a day after watering and come out damp with no clay sticking to it.",
+   "why": "This vine wants soil rich and moist like a forest floor, with air between the crumbs.",
+   "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
+  },
+  "aeration": {
+   "text": "Scratch the top 2 cm loose every 3 weeks from March to October, and skip it in winter. Check that water flows freely out of the drainage hole.",
+   "why": "Its fine feeder roots sit near the surface and suffocate under a hard crust."
+  },
+  "fertiliser": {
+   "text": "Feed every 3 weeks from March to September with diluted seaweed liquid or a tablespoon of vermicompost. Stop from November; feeding a resting vine burns its roots.",
+   "why": "A vine making flowers all summer uses up the food in its pot quickly.",
+   "everyWeeks": 3,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "In late February cut every stem back by half, to just above a node (the bump where a leaf pair grows). Trim runaway shoots in October.",
+   "why": "It flowers on the new growth that comes after a spring cut.",
+   "months": [
+    2,
+    3,
+    10
+   ]
+  },
+  "repotting": {
+   "text": "Every 2 years in March, move it into a pot 5 cm wider with fresh mix. Untie it from the railing first and lay the stems over your arm.",
+   "why": "A cramped root ball makes the vine wilt daily and flower sparsely.",
+   "everyMonths": 24
+  },
+  "propagation": {
+   "text": "In July take 10 cm stem pieces with 2 nodes, dip the cut end in honey or rooting powder and push them into moist cocopeat. Cover with a clear plastic bag; roots form in 4 to 6 weeks.",
+   "why": "Cuttings need monsoon warmth and steady humidity to root.",
+   "methods": [
+    "cutting",
+    "layering"
+   ]
+  },
+  "support": {
+   "text": "It twines, so give it something thin to wrap around: string or jute lines tied from the pot to the railing, or a bamboo trellis 1.5 metres tall. Guide new shoots round the string once a week.",
+   "why": "The twining stems wrap themselves round thin supports and slide off flat walls."
+  },
+  "pests": {
+   "text": "Mealybugs hide in leaf joints and whitefly under the leaves; wipe or spray them with soap water, then neem oil every 5 days. Leaf drop in winter is normal rest.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "caution",
+   "children": "caution",
+   "text": "Keep out of reach: clerodendrum is not on the main lists, and the harm from eating it is unknown.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 6,
+   "bloomMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "note": "A nursery vine flowers in its first spring and summer; expect it to look bare and sulky in December, then shoot again in March."
+  },
+  "zoneNotes": {
+   "north-plains": "Protect from January cold; flowers March to September.",
+   "coastal-humid": "Can flower almost all year in a sheltered spot.",
+   "deccan": "Flowers through spring and the monsoon."
+  }
+ },
+ {
+  "id": "morning-glory",
+  "botanical": "Ipomoea purpurea",
+  "english": "Morning glory",
+  "hindi": "मॉर्निंग ग्लोरी",
+  "hinglish": [
+   "morning glory",
+   "ipomoea"
+  ],
+  "aliases": [],
+  "group": "balcony",
+  "kind": "climber",
+  "easy": 1,
+  "where": [
+   "balcony",
+   "terrace"
+  ],
+  "light": {
+   "text": "Morning glory needs 5 to 6 hours of direct sun to open its trumpets each morning. On an east balcony it climbs well and flowers less; on a north balcony it makes vines and leaves only.",
+   "why": "Each flower opens with morning sun, and the vine flowers only when well lit.",
+   "need": "full-sun",
+   "ok": [
+    "full-sun",
+    "part-sun"
+   ]
+  },
+  "water": {
+   "text": "Water when the top 2 cm is dry to your finger. In June before the rains that is daily; in the monsoon, only on dry days.",
+   "why": "A vine growing a metre a month in summer drinks a lot of water.",
+   "everyDays": {
+    "summer": 1,
+    "monsoon": 3,
+    "autumn": 2,
+    "winter": 4
+   },
+   "overSigns": "Lower leaves yellow and the stem base softens.",
+   "underSigns": "The heart-shaped leaves hang down and flowers stay closed."
+  },
+  "soil": {
+   "text": "Use a lean mix of 2 parts garden soil and 1 part sand, with a handful of compost. If a wet fistful holds a hard ball, add sand until it falls apart.",
+   "why": "Rich soil gives morning glory huge leaves and very few flowers.",
+   "mix": "2 garden soil : 1 sand : a handful of compost"
+  },
+  "aeration": {
+   "text": "Loosen the top 1 cm every 2 weeks before the rains and after any heavy downpour. Raise the pot on bricks in the monsoon.",
+   "why": "A lean, open soil dries evenly and helps the vine flower."
+  },
+  "fertiliser": {
+   "text": "Feed only once a month from June to September with a spoon of vermicompost. If you see a mass of leaves and no buds, stop.",
+   "why": "Morning glory flowers best when slightly hungry, as many fast vines do.",
+   "everyWeeks": 4,
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "pruning": {
+   "text": "Pinch the tip once at 30 cm to get two main vines. Pull off dry seed capsules if you want to stop it seeding everywhere.",
+   "why": "Pinching doubles the vines, and removing seed keeps it flowering longer.",
+   "months": [
+    7,
+    8,
+    9
+   ]
+  },
+  "repotting": {
+   "text": "No repotting: sow in the final 25 cm pot in May or June, and pull the vine out when it dries in November.",
+   "why": "Morning glory is an annual that finishes in one season.",
+   "everyMonths": 6
+  },
+  "propagation": {
+   "text": "Nick each seed with a nail cutter or soak overnight, then sow 1 cm deep from April to June; they sprout in 5 to 7 days. Save dry seed in November.",
+   "why": "The hard seed coat slows sprouting unless water can get in.",
+   "methods": [
+    "seed"
+   ]
+  },
+  "support": {
+   "text": "Tie jute strings from the pot to the top of the railing or a grille 1.5 to 2 metres up. The vine twines anticlockwise round strings and bars on its own within days.",
+   "why": "A twining vine with nothing to climb sprawls on the floor and hardly flowers."
+  },
+  "pests": {
+   "text": "Aphids gather on tips in spring and red spider mite in dry heat; spray water under the leaves, then neem oil every 5 days.",
+   "chemical": false
+  },
+  "toxicity": {
+   "pets": "toxic",
+   "children": "toxic",
+   "text": "Toxic: the seeds are poisonous to children and pets, and the plant is on the toxic lists for cats and dogs.",
+   "checked": false
+  },
+  "maturity": {
+   "flowers": true,
+   "fruits": false,
+   "firstFlowerMonths": 2,
+   "bloomMonths": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "note": "Flowers about 8 weeks after sowing; each flower lasts a morning, and the vine dies with the first cool nights."
+  },
+  "zoneNotes": {
+   "north-plains": "Sow April to June; flowers July to November.",
+   "coastal-humid": "Sow February or after the monsoon in September.",
+   "deccan": "Sow March or June."
+  }
+ }
+]

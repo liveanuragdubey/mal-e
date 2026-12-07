@@ -3,4 +3,5 @@
 // The integrator adds one line per slice at wave end, for example:
 //   import '../onboarding';
 import '../analytics/core';
+import '../care';
 export {};

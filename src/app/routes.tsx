@@ -3,6 +3,7 @@
 import type { ComponentType } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
 import { EmptyState, Screen, TopBar } from '../ui';
+import { TodayScreen } from '../care';
 
 export type RouteName =
   | 'today'
@@ -56,7 +57,9 @@ export const ROUTE_TITLES: Record<RouteName, string> = Object.fromEntries(DEFS.m
 /** The screens built so far. The integrator adds one entry per route as slices land, for example:
  *    today: TodayScreen,
  */
-export const SCREENS: Partial<Record<RouteName, ComponentType>> = {};
+export const SCREENS: Partial<Record<RouteName, ComponentType>> = {
+  today: TodayScreen,
+};
 
 /** A path that keeps `?demo=1` while the demo is on, so a reload stays in the demo. */
 export function withDemo(path: string, demo: boolean): string {
