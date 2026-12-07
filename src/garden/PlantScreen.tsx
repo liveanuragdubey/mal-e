@@ -1,16 +1,20 @@
 // A plant's page at `/garden/plant/:id` (R-5, R-6): names, photo, space, then expectation, guide, log
-// and photo help through slots. Edit, Move to another space, I bought it and Didn't make it.
+// and photo help through slots. Edit, Move to another space, I bought it, Didn't make it and Remove.
+// The back arrow returns to the screen it was opened from (the list keeps its view in the address).
+// A custom plant whose request shipped offers "Use it" to take the catalogue guide (Flow D step 3).
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { hasSlot, Slot } from '../app/slots';
 import { carePlantFor, isGeneral } from '../care/engine';
 import { paths } from '../data/core/paths';
 import { useCol, useDoc, useServices } from '../data/core/services';
-import type { PlantEntry, Space } from '../domain/types';
+import { APP_NAME } from '../config/app';
+import type { PlantEntry, PlantRequest, Space } from '../domain/types';
 import {
   Button,
   Card,
   Chip,
+  ConfirmDialog,
   EmptyState,
   Field,
   Form,
@@ -24,9 +28,9 @@ import {
   photoErrorText,
   useToast,
 } from '../ui';
-import { archiveEntry, GONE_REASONS, moveToHave, updateEntry } from './actions';
+import { adoptCatalogPlant, archiveEntry, GONE_REASONS, moveToHave, removeEntry, removeEntryPhoto, shippedRequestFor, updateEntry } from './actions';
 import { BOUGHT_TOAST, demoPath, GONE_KIND, namesOf } from './shared';
-import { checkEdit, editFormOf, type EditErrors, type EditForm } from './text';
+import { checkEdit, editFormOf, type EditErrors, type EditFields, type EditForm } from './text';
 import './garden.css';
 
 const SAVE_FAILED = 'That did not save. Try again.';
@@ -49,7 +53,10 @@ function SpaceChooser({ value, spaces, onChange }: { value: string | null; space
 function EditSheet({ entry, open, onClose }: { entry: PlantEntry; open: boolean; onClose: () => void }) {
   const services = useServices();
   const toast = useToast();
-  const [form, setForm] = useState<EditForm>(() => editFormOf(entry));
+  // The form as it opened: a save sends only the entries the person changed since then, so a value
+  // another phone wrote while the sheet was open (the entry below is live) is never cleared.
+  const [opened] = useState<EditForm>(() => editFormOf(entry));
+  const [form, setForm] = useState<EditForm>(opened);
   const [errors, setErrors] = useState<EditErrors>({});
   const [busy, setBusy] = useState(false);
   const set = (k: keyof EditForm) => (e: { currentTarget: { value: string } }) => {
@@ -62,9 +69,16 @@ function EditSheet({ entry, open, onClose }: { entry: PlantEntry; open: boolean;
     const r = checkEdit(form, services.clock.now());
     setErrors(r.errors);
     if (!r.ok) return;
+    // Only what the person changed in this form goes out, so a field set on another phone stays.
+    const change: Partial<PlantEntry> = {};
+    for (const k of Object.keys(r.fields) as (keyof EditFields)[]) if (form[k] !== opened[k]) Object.assign(change, { [k]: r.fields[k] });
+    if (!Object.keys(change).length) {
+      onClose();
+      return;
+    }
     setBusy(true);
     try {
-      await updateEntry(services, entry.id, r.fields);
+      await updateEntry(services, entry.id, change);
       toast.show('Saved.');
       onClose();
     } catch {
@@ -144,14 +158,24 @@ export function PlantScreen() {
   const services = useServices();
   const toast = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
   const { id = '' } = useParams();
   const { uid, demo, photos } = services;
   const { doc: entry, loading } = useDoc<PlantEntry>(uid && id ? `${paths.plants(uid)}/${id}` : null);
   const { rows: spaces } = useCol<Space>(uid ? paths.spaces(uid) : null);
+  // Only a custom plant asks for the person's own requests (the rules allow `by == uid`).
+  const custom = !!entry && !entry.catalogId;
+  const { rows: requests } = useCol<PlantRequest>(uid && custom ? paths.plantRequests : null, { where: [['by', '==', uid]] });
   const [sheet, setSheet] = useState<'edit' | 'move' | 'gone' | 'photo' | null>(null);
+  const [confirm, setConfirm] = useState<'remove' | 'remove-photo' | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const back = () => navigate(demoPath('/garden', demo));
+  // Back to where the page was opened from: the list with its view, a space, the plan or Today.
+  // A page opened straight from a link (no earlier screen in this app) goes to My garden.
+  const back = () => {
+    if (location.key !== 'default') navigate(-1);
+    else navigate(demoPath('/garden', demo), { replace: true });
+  };
 
   if (loading) {
     return (
@@ -196,6 +220,28 @@ export function PlantScreen() {
     } finally {
       setBusy(false);
     }
+  };
+
+  const shipped = shippedRequestFor(entry, requests);
+
+  const remove = async () => {
+    setConfirm(null);
+    if (busy) return;
+    setBusy(true);
+    try {
+      await removeEntry(services, entry.id);
+      toast.show(`Removed ${name}.`);
+      back();
+    } catch {
+      toast.show(SAVE_FAILED, { tone: 'error' });
+      setBusy(false);
+    }
+  };
+
+  const removePhoto = () => {
+    setConfirm(null);
+    setSheet(null);
+    void run(() => removeEntryPhoto(services, entry), 'Photo removed.');
   };
 
   const setSpace = (spaceId: string | null) => {
@@ -252,7 +298,7 @@ export function PlantScreen() {
               <Chip tone="pink">Didn't make it</Chip> {entry.goneReason ?? ''}
             </p>
           ) : null}
-          {isGeneral(care) ? (
+          {isGeneral(care) && !shipped ? (
             <p className="garden-note" data-testid="plant-general">
               This plant is not in our list yet, so general care for a {care.english.toLowerCase()} applies.
             </p>
@@ -262,6 +308,24 @@ export function PlantScreen() {
             {entry.thumb ? 'Change photo' : 'Add a photo'}
           </Button>
         </Card>
+
+        {shipped?.catalogId ? (
+          <Card data-testid="plant-guide-ready">
+            <p className="garden-kind">
+              <b>{APP_NAME} now has a guide for this plant</b>
+            </p>
+            <p className="garden-note">Its care then comes from the guide. The name, space, photo and log stay as they are.</p>
+            <Button
+              variant="main"
+              block
+              busy={busy}
+              onClick={() => void run(() => adoptCatalogPlant(services, entry.id, shipped.catalogId!), 'Done. Its guide is on this page.')}
+              data-testid="act-use-guide"
+            >
+              Use it
+            </Button>
+          </Card>
+        ) : null}
 
         {entry.status === 'planned' ? (
           <Card>
@@ -285,9 +349,14 @@ export function PlantScreen() {
             <Button onClick={() => setSheet('move')} data-testid="act-move-plant">
               Move to another space
             </Button>
-            {entry.status !== 'gone' ? (
+            {entry.status === 'have' ? (
               <Button onClick={() => setSheet('gone')} data-testid="act-gone-plant">
                 Didn't make it
+              </Button>
+            ) : null}
+            {entry.status !== 'gone' ? (
+              <Button onClick={() => setConfirm('remove')} disabled={busy} data-testid="act-remove-plant">
+                Remove
               </Button>
             ) : null}
           </div>
@@ -301,7 +370,30 @@ export function PlantScreen() {
       </Sheet>
       <Sheet open={sheet === 'photo'} onClose={() => setSheet(null)} title="Plant photo" testId="sheet-photo">
         <PhotoPicker onPick={(f) => void setPhoto(f)} disabled={busy} testId="plant-photo" />
+        {entry.photoId ? (
+          <Button block onClick={() => setConfirm('remove-photo')} disabled={busy} data-testid="act-remove-plant-photo">
+            Remove this photo
+          </Button>
+        ) : null}
       </Sheet>
+      <ConfirmDialog
+        open={confirm === 'remove'}
+        title={`Remove ${name}?`}
+        body={entry.status === 'have' ? "Its care log and photo go too. Use Didn't make it if the plant died." : 'Its notes and photo go too.'}
+        confirmLabel="Remove"
+        danger
+        onConfirm={() => void remove()}
+        onCancel={() => setConfirm(null)}
+      />
+      <ConfirmDialog
+        open={confirm === 'remove-photo'}
+        title="Remove this photo?"
+        body="The plant stays. You can add a new photo any time."
+        confirmLabel="Remove"
+        danger
+        onConfirm={removePhoto}
+        onCancel={() => setConfirm(null)}
+      />
     </Screen>
   );
 }
