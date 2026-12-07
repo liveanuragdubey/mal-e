@@ -1,15 +1,19 @@
 import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { analyticsState, setAnalyticsAllowed, track } from '../analytics/core';
 import { hasSlot } from '../app/slots';
 import { ensureDemoSeed } from '../data/core/demo';
-import { LOCAL_USER } from '../data/core/localAuth';
+import { createLocalAuth, LOCAL_USER } from '../data/core/localAuth';
+import { createLocalStore } from '../data/core/localStore';
 import { createLocalServices } from '../data/core/services';
 import { PRIVACY_ROWS } from '../domain/privacy';
+import { StoreError } from '../data/core/store';
 import type { Profile } from '../domain/types';
+import { __resetDeleteForTest, deleteEverything, FINISH_TITLE, markPendingDelete, readPendingDelete, REAUTH_TEXT } from '../settings/deleteAll';
 import { CITIES } from '../catalog/core';
 import { signOut } from './actions';
 import './index';
+import { DELETED_LINE } from './Gate';
 import { CODE_REFUSED, LOCATION_REFUSED, USAGE_NOTE } from './Steps';
 import { freshAnalytics, GOOD_CODE, makeCore, profile, renderGate, setUserAgent, UA, USER, type Sent } from './testkit';
 
@@ -19,10 +23,12 @@ const names = (sent: Sent[]) => sent.map((s) => s.name);
 beforeEach(() => {
   sink = freshAnalytics();
   setUserAgent(UA.desktop);
+  __resetDeleteForTest();
 });
 
 afterEach(() => {
   cleanup();
+  __resetDeleteForTest();
   sessionStorage.clear();
   Reflect.deleteProperty(window.navigator, 'geolocation');
 });
@@ -264,5 +270,108 @@ describe('sign-out', () => {
     track('welcome_shown');
     await new Promise((r) => setTimeout(r, 10));
     expect(names(sink.sent)).toEqual(['invite_ok']);
+  });
+});
+
+describe('Finish deleting your account (s38, data-1)', () => {
+  /** A member who is all set up, with a garden of one plant, and an auth that knows its sign-in time. */
+  async function member(signedIn: number | null) {
+    // A store with no stand-in rules: the testkit's refuses every members/ write without the code, deletes included.
+    const auth = createLocalAuth({ user: USER, persistKey: null });
+    const core = createLocalServices({ store: createLocalStore({ persist: false }), auth }) as ReturnType<typeof makeCore>;
+    Object.assign(core.auth, { signedInAt: async () => signedIn });
+    await core.store.set(`members/${USER.uid}`, { code: GOOD_CODE, joinedAt: 1 });
+    const city = CITIES.find((c) => c.id === 'gurugram')!;
+    await core.store.set(`users/${USER.uid}`, profile({ consentAt: 1, analyticsOn: true, city }));
+    await core.store.put(`users/${USER.uid}/plants`, { id: 'pl1', catalogId: 'tulsi', status: 'have', spaceId: null, waterAdjDays: 0, createdAt: 1, updatedAt: 1 });
+    return core;
+  }
+
+  it('when the account step fails after the data is gone, the gate shows Finish in place of the invite step, and its retry completes', async () => {
+    const core = await member(Date.now());
+    let calls = 0;
+    const del = vi.spyOn(core.auth, 'deleteAccount').mockImplementation(async () => {
+      calls++;
+      if (calls === 1) throw Object.assign(new Error('offline'), { code: 'auth/network-request-failed' });
+      core.auth.setUser(null);
+    });
+    renderGate(core);
+    await screen.findByTestId('app-inside');
+
+    let first: Awaited<ReturnType<typeof deleteEverything>> | null = null;
+    await act(async () => {
+      first = await deleteEverything({ ...core, uid: USER.uid });
+    });
+    expect(first).toMatchObject({ ok: false, failedAt: 'account' });
+    expect(await core.store.get(`members/${USER.uid}`)).toBeNull();
+    expect(await core.store.get(`users/${USER.uid}`)).toBeNull();
+    expect(readPendingDelete()?.uid).toBe(USER.uid);
+
+    await screen.findByTestId('screen-finish-delete');
+    expect(screen.queryByTestId('screen-invite')).toBeNull();
+    expect(screen.getByTestId('act-finish-delete').textContent).toBe('Try again');
+    expect(document.body.textContent).toContain(FINISH_TITLE);
+
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('act-finish-delete'));
+    });
+    await screen.findByTestId('screen-deleted');
+    expect(del).toHaveBeenCalledTimes(2);
+    expect(core.auth.user()).toBeNull();
+    expect(readPendingDelete()).toBeNull();
+    expect(screen.getByTestId('deleted-done').textContent).toBe(DELETED_LINE);
+    fireEvent.click(screen.getByTestId('act-open-welcome'));
+    await screen.findByTestId('screen-welcome');
+  });
+
+  it('the account step needs a sign-in and the redirect is away: the gate shows the sign-in note, never the invite step', async () => {
+    const core = await member(Date.now());
+    vi.spyOn(core.auth, 'deleteAccount').mockRejectedValue(new StoreError('requires-recent-login'));
+    vi.spyOn(core.auth, 'signIn').mockImplementation(() => new Promise<void>(() => undefined));
+    renderGate(core);
+    await screen.findByTestId('app-inside');
+    await act(async () => {
+      void deleteEverything({ ...core, uid: USER.uid });
+    });
+    await waitFor(async () => expect(await core.store.get(`members/${USER.uid}`)).toBeNull());
+    expect((await screen.findByTestId('finish-status')).textContent).toBe(REAUTH_TEXT);
+    expect(screen.queryByTestId('screen-invite')).toBeNull();
+    expect(readPendingDelete()?.uid).toBe(USER.uid);
+  });
+
+  it('back from the redirect with the marker and a fresh sign-in: the gate finishes at once', async () => {
+    const core = makeCore(USER);
+    Object.assign(core.auth, { signedInAt: async () => Date.now() - 5_000 });
+    markPendingDelete(USER.uid, Date.now() - 60_000);
+    const del = vi.spyOn(core.auth, 'deleteAccount');
+    renderGate(core);
+    await screen.findByTestId('screen-deleted');
+    expect(del).toHaveBeenCalledTimes(1);
+    expect(readPendingDelete()).toBeNull();
+  });
+
+  it('a marker with an old sign-in waits for the button, which signs in again and finishes', async () => {
+    const core = makeCore(USER);
+    markPendingDelete(USER.uid, Date.now() - 60_000);
+    const signIn = vi.spyOn(core.auth, 'signIn');
+    const del = vi.spyOn(core.auth, 'deleteAccount');
+    renderGate(core);
+    const btn = await screen.findByTestId('act-finish-delete');
+    expect(btn.textContent).toBe(FINISH_TITLE);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(del).not.toHaveBeenCalled();
+    await act(async () => {
+      fireEvent.click(btn);
+    });
+    await screen.findByTestId('screen-deleted');
+    expect(signIn).toHaveBeenCalledTimes(1);
+    expect(del).toHaveBeenCalledTimes(1);
+  });
+
+  it("another person's marker does not change this person's invite step", async () => {
+    const core = makeCore(USER);
+    markPendingDelete('u-someone-else', Date.now());
+    renderGate(core);
+    await screen.findByTestId('screen-invite');
   });
 });

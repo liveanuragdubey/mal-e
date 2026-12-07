@@ -8,7 +8,7 @@ import type { Photos } from '../data/core/store';
 import type { Ms, PlantEntry, Profile, Space } from '../domain/types';
 import { ToastProvider } from '../ui';
 import { placePlant, placeSpace, setPlanPhoto } from './actions';
-import { DEMO_PLAN_POS } from './demoPlan';
+import { DEMO_NAME_BOXES, DEMO_PLAN_POS, DEMO_PLAN_SIZE, demoPlanSvg } from './demoPlan';
 import { layoutPlan, markerNudges, pinLetters, PLAN_EMPTY_TEXT, PlanScreen } from './PlanScreen';
 
 const UID = 'u-plan-1';
@@ -284,7 +284,7 @@ describe('the tray and the links (R-23)', () => {
     const spaces = [space('living-balcony', { name: 'Living balcony' }), space('guest-balcony', { name: 'Guest room balcony' }), space('master-balcony', { name: 'Master balcony' })];
     const plants = [plant('m1', { spaceId: 'living-balcony' }), plant('m2', { spaceId: 'living-balcony' }), plant('m3', { spaceId: 'guest-balcony' }), plant('m4', { planPos: DEMO_PLAN_POS['living-balcony'] })];
     const l = layoutPlan(spaces, plants, (s) => DEMO_PLAN_POS[s.id]);
-    const size = { width: 328, height: 267 };
+    const size = { width: 328, height: Math.round((328 * DEMO_PLAN_SIZE.height) / DEMO_PLAN_SIZE.width) };
     const n = markerNudges(l, size);
     const centres = [
       ...l.pins.map((p, i) => ({ x: p.pos.x * size.width + n.pins[i]!.dx, y: p.pos.y * size.height + n.pins[i]!.dy })),
@@ -327,5 +327,89 @@ describe('the demo', () => {
     expect(pin.getAttribute('style')).toContain(`left: ${DEMO_PLAN_POS['living-balcony']!.x * 100}%`);
     expect(pin.getAttribute('href')).toBe('/space/living-balcony?demo=1');
     expect(screen.getByTestId('plan-plant-demo-1')).toBeTruthy();
+  });
+});
+
+describe('the demo drawing: names and pins (R-23)', () => {
+  const demoSpaces = [space('living-balcony', { name: 'Living balcony' }), space('guest-balcony', { name: 'Guest room balcony' }), space('master-balcony', { name: 'Master balcony' })];
+  // The demo seed's plants at home: three on the living balcony, two on each of the others.
+  const demoPlants = [
+    ...['a', 'b', 'c'].map((k) => plant(`l${k}`, { spaceId: 'living-balcony' })),
+    ...['a', 'b'].map((k) => plant(`g${k}`, { spaceId: 'guest-balcony' })),
+    ...['a', 'b'].map((k) => plant(`m${k}`, { spaceId: 'master-balcony' })),
+  ];
+
+  it('names the middle balcony "Guest room balcony", as the demo space is called', () => {
+    expect(DEMO_NAME_BOXES.map((b) => b.name)).toEqual(expect.arrayContaining(['Living balcony', 'Guest room balcony', 'Master balcony']));
+    expect(DEMO_NAME_BOXES.map((b) => b.name)).not.toContain('Guest balcony');
+    // Too long for one line in its room, so it is drawn on two.
+    expect(demoPlanSvg()).toMatch(/>Guest room<\/tspan><tspan[^>]*>balcony<\/tspan>/);
+    // Every name box sits inside the drawing.
+    for (const b of DEMO_NAME_BOXES) {
+      expect(b.x).toBeGreaterThanOrEqual(0);
+      expect(b.y).toBeGreaterThanOrEqual(0);
+      expect(b.x + b.w).toBeLessThanOrEqual(1);
+      expect(b.y + b.h).toBeLessThanOrEqual(1);
+    }
+  });
+
+  // The demo seed's own plant ids, in both orders a list can come in: the order decides which plant
+  // of a crowded space the nudges push to a second row (integrator, wave 13).
+  const seedPlants = [
+    ...['demo-money-plant', 'demo-snake-plant', 'demo-areca-palm'].map((id) => plant(id, { spaceId: 'living-balcony' })),
+    ...['demo-peace-lily', 'demo-boston-fern'].map((id) => plant(id, { spaceId: 'guest-balcony' })),
+    ...['demo-syngonium', 'demo-hibiscus'].map((id) => plant(id, { spaceId: 'master-balcony' })),
+  ];
+  const fixtures = [
+    ['test ids', demoPlants],
+    ['seed ids', seedPlants],
+    ['seed ids sorted', [...seedPlants].sort((a, b) => a.id.localeCompare(b.id))],
+  ] as const;
+
+  // Board widths: 360 and 390 px phones (16 px padding, 1 px border each side), and the 430 px column.
+  for (const width of [326, 356, 396]) for (const [label, fixturePlants] of fixtures) {
+    it(`at ${width} px (${label}) no pin or plant box touches a drawn name box, and the pins sit under their balcony names`, () => {
+      const size = { width, height: (width * DEMO_PLAN_SIZE.height) / DEMO_PLAN_SIZE.width };
+      const l = layoutPlan(demoSpaces, fixturePlants, (s) => DEMO_PLAN_POS[s.id]);
+      const n = markerNudges(l, size);
+      const boxes = [
+        ...l.pins.map((p, i) => ({ kind: `pin ${p.space.id}`, x: p.pos.x * size.width + n.pins[i]!.dx, y: p.pos.y * size.height + n.pins[i]!.dy })),
+        ...l.marks.map((m, i) => ({ kind: `plant ${m.entry.id}`, x: m.pos.x * size.width + n.marks[i]!.dx, y: m.pos.y * size.height + n.marks[i]!.dy })),
+      ].map((c) => ({ kind: c.kind, left: c.x - 22, right: c.x + 22, top: c.y - 22, bottom: c.y + 22 }));
+      const names = DEMO_NAME_BOXES.map((b) => ({ name: b.name, left: b.x * size.width, right: (b.x + b.w) * size.width, top: b.y * size.height, bottom: (b.y + b.h) * size.height }));
+      for (const m of boxes) {
+        for (const t of names) {
+          const overlap = m.left < t.right && t.left < m.right && m.top < t.bottom && t.top < m.bottom;
+          expect(overlap, `${m.kind} over "${t.name}"`).toBe(false);
+        }
+      }
+      for (const [id, name] of [['living-balcony', 'Living balcony'], ['guest-balcony', 'Guest room balcony'], ['master-balcony', 'Master balcony']] as const) {
+        const pin = boxes.find((b) => b.kind === `pin ${id}`)!;
+        const label = names.find((t) => t.name === name)!;
+        expect(pin.top - label.bottom).toBeGreaterThanOrEqual(4);
+        expect((pin.left + pin.right) / 2).toBeGreaterThan(label.left);
+        expect((pin.left + pin.right) / 2).toBeLessThan(label.right);
+      }
+    });
+  }
+
+  it('the demo screen lays an invisible box over each drawn name', async () => {
+    const core = await makeServices({ demo: true });
+    await core.store.put(paths.spaces(UID), space('guest-balcony', { name: 'Guest room balcony' }));
+    show(core);
+    await screen.findByTestId('plan-space-guest-balcony');
+    const named = screen.getAllByTestId('plan-name-box');
+    expect(named).toHaveLength(DEMO_NAME_BOXES.length);
+    const guest = named.find((el) => el.getAttribute('data-name') === 'Guest room balcony')!;
+    expect(guest.getAttribute('aria-hidden')).toBe('true');
+    expect(guest.className).toBe('plan-namebox');
+  });
+
+  it('a person\'s own plan picture has no name boxes', async () => {
+    const core = await makeServices({ planPhotoId: 'p0' });
+    await core.store.put(paths.spaces(UID), space('s1', { planPos: { x: 0.3, y: 0.3 } }));
+    show(core);
+    await screen.findByTestId('plan-space-s1');
+    expect(screen.queryAllByTestId('plan-name-box')).toHaveLength(0);
   });
 });

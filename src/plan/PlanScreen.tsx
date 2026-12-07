@@ -9,7 +9,7 @@ import type { PlantEntry, Space } from '../domain/types';
 import { demoPath, namesOf } from '../garden/shared';
 import { Button, Card, EmptyState, PhotoPicker, PlantThumb, Screen, Sheet, Spinner, TopBar, photoErrorText, useToast } from '../ui';
 import { placeItem, setPlanPhoto, type PlanItem } from './actions';
-import { DEMO_PLAN_POS, DEMO_PLAN_URL } from './demoPlan';
+import { DEMO_NAME_BOXES, DEMO_PLAN_POS, DEMO_PLAN_URL } from './demoPlan';
 import { clusterOffsets, inside, isPos, spreadMarkers, toFraction, type PlanPos, type Size } from './geometry';
 import './plan.css';
 
@@ -322,6 +322,19 @@ function PlanView({ planUrl, sample }: { planUrl: string; sample: boolean }) {
           data-testid="plan-board"
         >
           <img className="plan-board__img" src={planUrl} alt="Your floor plan" draggable={false} data-testid="plan-image" />
+          {sample
+            ? DEMO_NAME_BOXES.map((b, i) => (
+                // Invisible boxes over the drawn names, so a layout check can measure pins against them.
+                <span
+                  key={i}
+                  className="plan-namebox"
+                  aria-hidden="true"
+                  style={{ left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${b.w * 100}%`, height: `${b.h * 100}%` }}
+                  data-name={b.name}
+                  data-testid="plan-name-box"
+                />
+              ))
+            : null}
           {layout.pins.map(({ space, pos }, i) => {
             const item: PlanItem = { type: 'space', id: space.id };
             const cls = ['plan-mark', 'plan-pin', dragging(item) && 'plan-mark--dragging'].filter(Boolean).join(' ');

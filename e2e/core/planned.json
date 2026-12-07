@@ -78,7 +78,7 @@
       "note": "light needed against light available"
     },
     {
-      "expect": "wants 5 or more hours",
+      "expect": "wants 6 or more hours",
       "in": "[data-testid=\"garden-row\"]:has-text(\"Curry leaf\")"
     },
     {

@@ -5,7 +5,7 @@
 import { LIMITS } from '../../config/app';
 import type { Ms, Photo } from '../../domain/types';
 import { paths } from './paths';
-import { hasCode, StoreError, type Photos, type Store } from './store';
+import { hasCode, StoreError, type PhotoInput, type Photos, type ReadOptions, type Store } from './store';
 
 // ---- Errors. `name` and `code` carry the error's name so photoErrorText (src/ui) can match either.
 
@@ -27,9 +27,34 @@ export class PhotoUnreadable extends Error {
 
 export class PhotoCapReached extends Error {
   readonly code = 'PhotoCapReached';
-  constructor(message = 'You have reached 60 photos. Remove a few to add more.') {
+  constructor(message = CAP_MESSAGE) {
     super(message);
     this.name = 'PhotoCapReached';
+  }
+}
+
+/** The cap message names the places in the app where a photo can be removed (s36, data-6). */
+export const CAP_MESSAGE =
+  "You have reached 60 photos. To free one, remove a plant's photo, a light photo, a saved photo check or a plant request.";
+
+/** s36: photo slots come from the server only, so a save with no connection is refused before any write. */
+export class PhotoNeedsConnection extends Error {
+  readonly code = 'PhotoNeedsConnection';
+  constructor(message = 'Photos need a connection. Try again when you are online.') {
+    super(message);
+    this.name = 'PhotoNeedsConnection';
+  }
+}
+
+/** s36: a replace at the cap removed the old photo to free its slot, then the new one did not save. */
+export class PhotoOldGone extends Error {
+  readonly code = 'PhotoOldGone';
+  constructor(
+    readonly cause?: unknown,
+    message = 'The old photo was removed to make room, and the new one did not save. Try adding it again.',
+  ) {
+    super(message);
+    this.name = 'PhotoOldGone';
   }
 }
 
@@ -209,11 +234,14 @@ export type SlotPlan = { free: number[]; held: number };
 export async function findFreeSlots(store: Store, uid: string, want = SLOT_TRIES): Promise<SlotPlan> {
   const cap = LIMITS.photosPerUser;
   const owner: [string, '==', string] = ['owner', '==', uid];
+  // s36: the server's counts only. This phone's cache rarely holds every photo, so a count from it
+  // would offer a slot another photo already holds.
+  const server: ReadOptions = { source: 'server' };
   const countIds = (ns: number[]) =>
-    store.count(paths.photos, { where: [owner, ['id', 'in', ns.map((n) => paths.photoSlot(uid, n))]] });
+    store.count(paths.photos, { where: [owner, ['id', 'in', ns.map((n) => paths.photoSlot(uid, n))]] }, server);
 
   // Round 1: how many photos the person holds.
-  const held = await store.count(paths.photos, { where: [owner] });
+  const held = await store.count(paths.photos, { where: [owner] }, server);
   if (held >= cap) return { free: [], held };
 
   // Round 2: blocks over slots 0 to held-1. When all `held` photos sit there, there is no gap below held.
@@ -255,7 +283,15 @@ function range(from: number, to: number): number[] {
   return out;
 }
 
-export function createPhotos(opts: PhotosOptions): Photos {
+/** A shrunk photo and its thumbnail, ready to store. */
+type Prepared = { shrunk: Shrunk; thumb: string };
+
+/** True for the errors that mean the server could not be reached. */
+function offline(e: unknown): boolean {
+  return hasCode(e, 'unavailable') || (typeof e === 'object' && e !== null && (e as { code?: unknown }).code === 'unavailable');
+}
+
+export function createPhotos(opts: PhotosOptions): Photos & { replace: NonNullable<Photos['replace']> } {
   const { store } = opts;
   const codec = opts.codec ?? browserCodec;
   const urls = new Map<string, string>();
@@ -266,42 +302,100 @@ export function createPhotos(opts: PhotosOptions): Photos {
     return uid;
   }
 
-  return {
-    async save(file, kind, visibility) {
-      const uid = needUid();
-      // Counts only: listing the person's photos would download every one of them (up to 60 x 300 KB).
-      const plan = await findFreeSlots(store, uid);
-      if (plan.held >= LIMITS.photosPerUser) throw new PhotoCapReached();
-      if (plan.free.length === 0) {
-        // Only when the photos changed between the counts (another phone saving or removing).
-        throw new StoreError('permission-denied', 'Your photos changed while saving. Try again.');
-      }
-      const free = plan.free.map((n) => paths.photoSlot(uid, n));
-      const freeTotal = LIMITS.photosPerUser - plan.held;
+  /** The slot search on the server; no connection becomes PhotoNeedsConnection. */
+  async function plan(uid: string): Promise<SlotPlan> {
+    try {
+      return await findFreeSlots(store, uid);
+    } catch (e) {
+      if (offline(e)) throw new PhotoNeedsConnection();
+      throw e;
+    }
+  }
 
-      const src = await decodeOrThrow(file, codec);
-      let shrunk: Shrunk;
-      let thumb: string;
+  async function prepare(file: Blob): Promise<Prepared> {
+    const src = await decodeOrThrow(file, codec);
+    try {
+      const shrunk = await shrinkDecoded(src, { maxEdge: LIMITS.photoMaxEdge, maxBytes: LIMITS.photoMaxBytes }, codec);
+      const thumb = await makeThumb(src, codec);
+      return { shrunk, thumb };
+    } finally {
+      src.close?.();
+    }
+  }
+
+  /** Writes the photo into the first free slot the server accepts. Resolves once the server holds it. */
+  async function store1(uid: string, p: SlotPlan, ready: Prepared, kind: Photo['kind'], visibility: Photo['visibility']) {
+    if (p.held >= LIMITS.photosPerUser) throw new PhotoCapReached();
+    if (p.free.length === 0) {
+      // Only when the photos changed between the counts (another phone saving or removing).
+      throw new StoreError('permission-denied', 'Your photos changed while saving. Try again.');
+    }
+    const free = p.free.map((n) => paths.photoSlot(uid, n));
+    const freeTotal = LIMITS.photosPerUser - p.held;
+    let lastError: unknown = null;
+    for (const id of free.slice(0, SLOT_TRIES)) {
+      const doc: Photo = { id, owner: uid, kind, visibility, bytes: ready.shrunk.bytes, w: ready.shrunk.w, h: ready.shrunk.h, createdAt: opts.now() };
       try {
-        shrunk = await shrinkDecoded(src, { maxEdge: LIMITS.photoMaxEdge, maxBytes: LIMITS.photoMaxBytes }, codec);
-        thumb = await makeThumb(src, codec);
-      } finally {
-        src.close?.();
+        // Confirmed by the server: a queued create could land in a slot another photo holds.
+        await store.put(paths.photos, doc, { confirm: 'server' });
+        return { photoId: id, thumb: ready.thumb };
+      } catch (e) {
+        if (offline(e)) throw new PhotoNeedsConnection();
+        if (!hasCode(e, 'permission-denied')) throw e;
+        lastError = e; // another phone took this slot first: try the next one
       }
+    }
+    if (freeTotal <= free.length) throw new PhotoCapReached();
+    throw lastError;
+  }
 
-      let lastError: unknown = null;
-      for (const id of free.slice(0, SLOT_TRIES)) {
-        const doc: Photo = { id, owner: uid, kind, visibility, bytes: shrunk.bytes, w: shrunk.w, h: shrunk.h, createdAt: opts.now() };
-        try {
-          await store.put(paths.photos, doc);
-          return { photoId: id, thumb };
-        } catch (e) {
-          if (!hasCode(e, 'permission-denied')) throw e;
-          lastError = e; // another phone took this slot first: try the next one
+  function forget(photoId: string): void {
+    const url = urls.get(photoId);
+    urls.delete(photoId);
+    if (url?.startsWith('blob:')) URL.revokeObjectURL(url);
+  }
+
+  async function save(file: Blob, kind: Photo['kind'], visibility: Photo['visibility']) {
+    const uid = needUid();
+    // Counts only: listing the person's photos would download every one of them (up to 60 x 300 KB).
+    const p = await plan(uid);
+    if (p.held >= LIMITS.photosPerUser) throw new PhotoCapReached();
+    const ready = await prepare(file);
+    return store1(uid, p, ready, kind, visibility);
+  }
+
+  return {
+    save,
+
+    async replace(oldId, input: PhotoInput) {
+      if (!oldId) return save(input.file, input.kind, input.visibility);
+      const uid = needUid();
+      const first = await plan(uid);
+      // Read the image before anything is removed, so an unreadable file never costs the old photo.
+      const ready = await prepare(input.file);
+      if (first.held < LIMITS.photosPerUser) {
+        // Below the cap: the new photo is on the server before the old one goes.
+        const saved = await store1(uid, first, ready, input.kind, input.visibility);
+        if (saved.photoId !== oldId) {
+          // A failed removal leaves an orphan photo; the new one is already in place.
+          await store.remove(paths.photo(oldId)).catch(() => undefined);
+          forget(oldId);
         }
+        return saved;
       }
-      if (freeTotal <= free.length) throw new PhotoCapReached();
-      throw lastError;
+      // At the cap: free the old slot on the server first, then save into it.
+      try {
+        await store.remove(paths.photo(oldId), { confirm: 'server' });
+      } catch (e) {
+        if (offline(e)) throw new PhotoNeedsConnection();
+        throw e;
+      }
+      forget(oldId);
+      try {
+        return await store1(uid, await plan(uid), ready, input.kind, input.visibility);
+      } catch (e) {
+        throw new PhotoOldGone(e);
+      }
     },
 
     async url(photoId) {
@@ -322,9 +416,7 @@ export function createPhotos(opts: PhotosOptions): Photos {
 
     async remove(photoId) {
       await store.remove(paths.photo(photoId));
-      const url = urls.get(photoId);
-      urls.delete(photoId);
-      if (url?.startsWith('blob:')) URL.revokeObjectURL(url);
+      forget(photoId);
     },
 
     async forVision(file) {
@@ -342,4 +434,24 @@ export function createPhotos(opts: PhotosOptions): Photos {
       }
     },
   };
+}
+
+/**
+ * Swaps a photo through `Photos.replace` (s36). Photos without it (test stand-ins) save the new photo
+ * and then remove the old one, the order replace uses below the cap.
+ */
+export async function replacePhoto(
+  photos: Pick<Photos, 'save' | 'remove' | 'replace'>,
+  oldId: string | null | undefined,
+  input: PhotoInput,
+): Promise<{ photoId: string; thumb: string }> {
+  if (photos.replace) return photos.replace(oldId, input);
+  const saved = await photos.save(input.file, input.kind, input.visibility);
+  if (oldId && oldId !== saved.photoId) await photos.remove(oldId).catch(() => undefined);
+  return saved;
+}
+
+/** True when a replace lost the old photo and the caller should stop pointing at it. */
+export function oldPhotoGone(e: unknown): boolean {
+  return typeof e === 'object' && e !== null && ((e as { name?: unknown }).name === 'PhotoOldGone' || (e as { code?: unknown }).code === 'PhotoOldGone');
 }

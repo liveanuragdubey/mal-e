@@ -26,6 +26,8 @@
 }
 .plan-board--arrange { touch-action: none; outline: 2px dashed var(--green); outline-offset: 2px; }
 .plan-board--placing { outline: 2px dashed var(--coral); outline-offset: 2px; cursor: crosshair; }
+/* The demo drawing's name boxes: never seen, never tapped, there to be measured. */
+.plan-namebox { position: absolute; visibility: hidden; pointer-events: none; }
 .plan-board__img { display: block; width: 100%; height: auto; border-radius: var(--r-sm); pointer-events: none; }
 
 .plan-mark {

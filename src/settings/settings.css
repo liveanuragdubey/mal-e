@@ -42,3 +42,6 @@
 .st-credits li { padding-bottom: var(--sp-2); border-bottom: 1px solid var(--line); }
 .st-credits__name { font-weight: 650; color: var(--ink); }
 .st-credits__meta { color: var(--soft); overflow-wrap: anywhere; }
+
+/* About: the guidance line, then Report a mistake on its own line so its 44 px tap area leaves the text alone. */
+.st-about { display: grid; gap: 0; justify-items: start; }

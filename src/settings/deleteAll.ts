@@ -2,15 +2,30 @@
 // the profile and `members/{uid}` last of the documents (the rules need membership for every other
 // delete), then the sign-in record. Every step lists what is still there, so running it again after a
 // failure picks up where it stopped.
+//
+// Firebase deletes a sign-in record only for a recent sign-in. So before anything is removed the run
+// checks the sign-in is fresh; if it is not, it leaves a pending-delete marker on this phone (the uid
+// and the time, nothing else) and signs in again. On the live site that is a redirect: the page leaves,
+// and on return Settings (or the gate, once the membership is gone) offers "Finish deleting your
+// account" and runs every step while the sign-in is fresh.
 import { setAnalyticsAllowed } from '../analytics/core';
-import { signOut } from '../onboarding';
+import { signOut } from '../onboarding/actions';
 import { epochDay } from '../domain/dates';
 import { paths } from '../data/core/paths';
 import type { Services } from '../data/core/services';
-import { hasCode, type Query } from '../data/core/store';
-import type { Comment, Enquiry, Like, Listing, Photo, PlantRequest, Post, Report, Tap } from '../domain/types';
+import { hasCode, type Auth, type Query } from '../data/core/store';
+import type { Comment, Enquiry, Like, Listing, Ms, Photo, PlantRequest, Post, Report, Tap } from '../domain/types';
 
 export type DeleteServices = Pick<Services, 'store' | 'auth' | 'clock'> & { uid?: string | null };
+
+/**
+ * What an Auth may add for Delete (the Firebase adapter has both): when the current sign-in happened,
+ * and a sign-in again that keeps the same account. Without `signedInAt` the sign-in counts as old.
+ */
+export type ReauthAuth = Auth & {
+  signedInAt?(): Promise<Ms | null>;
+  reauthenticate?(): Promise<void>;
+};
 
 /** The steps, in order. Labels are what the screen shows as done or still left. */
 export const DELETE_STEPS = [
@@ -34,16 +49,123 @@ export type DeleteProgress =
   | { kind: 'step'; key: DeleteStepKey; label: string; index: number; total: number }
   | { kind: 'reauth'; text: string };
 
+/** reason: 'sign-in' when signing in again did not finish, 'other-account' when a different account came back. */
 export type DeleteOutcome =
   | { ok: true }
-  | { ok: false; failedAt: DeleteStepKey; left: string[]; error: string };
+  | { ok: false; failedAt: DeleteStepKey; left: string[]; error: string; reason?: 'sign-in' | 'other-account' };
 
 export const REAUTH_TEXT = 'For your safety, sign in once more to finish';
+export const FINISH_TITLE = 'Finish deleting your account';
 
-/** How far back past meter days are removed; older ones go with the admin's 60-day cleanup. */
-const METER_DAYS_BACK = 70;
+/** Firebase wants a sign-in from the last 5 minutes; 3 leaves room for the steps themselves. */
+export const FRESH_MS = 3 * 60_000;
+/** A marker this young, with a fresh sign-in, means the person just came back from signing in: finish at once. */
+export const AUTO_FINISH_MS = 10 * 60_000;
+/** No meter day is older than this: 1 Sep 2026 (UTC), before the app existed. Same floor as the admin's cleanup. */
+export const METER_FLOOR_DAY = epochDay(Date.UTC(2026, 8, 1));
 
 const by = (field: string, uid: string): Query => ({ where: [[field, '==', uid]] });
+
+// ---------- the pending-delete marker (localStorage: the uid and the time only) ----------
+
+export const PENDING_DELETE_KEY = 'mal-e-pending-delete';
+export type PendingDelete = { uid: string; at: Ms };
+
+function local(): Storage | null {
+  try {
+    return typeof localStorage !== 'undefined' ? localStorage : null;
+  } catch {
+    return null;
+  }
+}
+
+export function readPendingDelete(): PendingDelete | null {
+  try {
+    const raw = local()?.getItem(PENDING_DELETE_KEY);
+    if (!raw) return null;
+    const v = JSON.parse(raw) as Partial<PendingDelete>;
+    return typeof v.uid === 'string' && v.uid && typeof v.at === 'number' ? { uid: v.uid, at: v.at } : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The marker, when it belongs to this person. */
+export function pendingDeleteFor(uid: string | null | undefined): PendingDelete | null {
+  const m = readPendingDelete();
+  return m && uid && m.uid === uid ? m : null;
+}
+
+export function markPendingDelete(uid: string, at: Ms): void {
+  try {
+    local()?.setItem(PENDING_DELETE_KEY, JSON.stringify({ uid, at } satisfies PendingDelete));
+  } catch {
+    // storage blocked: the run still works on this page, only the return trip loses its reminder
+  }
+}
+
+export function clearPendingDelete(): void {
+  try {
+    local()?.removeItem(PENDING_DELETE_KEY);
+  } catch {
+    // nothing to do
+  }
+}
+
+// ---------- the run, shared by Settings and the gate ----------
+
+export type DeleteRunState = { running: boolean; progress: DeleteProgress | null; outcome: DeleteOutcome | null };
+const IDLE: DeleteRunState = { running: false, progress: null, outcome: null };
+let runState: DeleteRunState = IDLE;
+let active: Promise<DeleteOutcome> | null = null;
+const subscribers = new Set<() => void>();
+
+function setRun(next: Partial<DeleteRunState>): void {
+  runState = { ...runState, ...next };
+  for (const fn of [...subscribers]) fn();
+}
+
+/** For useSyncExternalStore: the current run, and a way to hear about changes. */
+export function deleteRunState(): DeleteRunState {
+  return runState;
+}
+export function subscribeDeleteRun(cb: () => void): () => void {
+  subscribers.add(cb);
+  return () => {
+    subscribers.delete(cb);
+  };
+}
+/** Clears a finished run's outcome (the gate's "deleted" screen is done with it). */
+export function forgetDeleteOutcome(): void {
+  if (!runState.running) setRun(IDLE);
+}
+export function __resetDeleteForTest(): void {
+  active = null;
+  runState = IDLE;
+  clearPendingDelete();
+  for (const fn of [...subscribers]) fn();
+}
+
+/** True when the adapter says the sign-in is recent enough for Firebase to delete the account. */
+export async function signInIsFresh(s: DeleteServices): Promise<boolean> {
+  const auth = s.auth as ReauthAuth;
+  if (typeof auth.signedInAt !== 'function') return false;
+  try {
+    const t = await auth.signedInAt();
+    return t !== null && s.clock.now() - t < FRESH_MS;
+  } catch {
+    return false;
+  }
+}
+
+/** True when this person came back from signing in to delete: a young marker and a fresh sign-in. */
+export async function shouldFinishNow(s: DeleteServices, uid: string | null): Promise<boolean> {
+  const m = pendingDeleteFor(uid);
+  if (!m || s.clock.now() - m.at >= AUTO_FINISH_MS) return false;
+  return signInIsFresh(s);
+}
+
+// ---------- the steps ----------
 
 /** Removes every one of the paths, a few at a time. */
 async function removeAll(s: DeleteServices, docPaths: string[]): Promise<void> {
@@ -56,6 +178,30 @@ async function removeAll(s: DeleteServices, docPaths: string[]): Promise<void> {
 function message(e: unknown): string {
   if (e && typeof e === 'object' && 'code' in e) return String((e as { code: unknown }).code);
   return e instanceof Error ? e.message : String(e);
+}
+
+/**
+ * Every past meter day of the person. A day holds only `{count}` and the store lists documents without
+ * their ids, so the list gives how many there are and the days are found by probing back from
+ * yesterday to the floor, stopping once all of them are found.
+ */
+async function pastMeterDays(s: DeleteServices, uid: string): Promise<string[]> {
+  const today = epochDay(s.clock.now());
+  const total = (await s.store.list<{ count?: number }>(paths.meterDays(uid))).length;
+  if (!total) return [];
+  const todayHas = (await s.store.get(paths.meterDay(uid, today))) !== null;
+  const want = total - (todayHas ? 1 : 0);
+  const found: string[] = [];
+  const CHUNK = 10;
+  for (let d = today - 1; d >= METER_FLOOR_DAY && found.length < want; d -= CHUNK) {
+    const days: number[] = [];
+    for (let x = d; x > d - CHUNK && x >= METER_FLOOR_DAY; x--) days.push(x);
+    const hits = await Promise.all(days.map((x) => s.store.get(paths.meterDay(uid, x))));
+    days.forEach((x, i) => {
+      if (hits[i] !== null) found.push(paths.meterDay(uid, x));
+    });
+  }
+  return found;
 }
 
 async function runStep(s: DeleteServices, uid: string, key: DeleteStepKey): Promise<void> {
@@ -122,12 +268,9 @@ async function runStep(s: DeleteServices, uid: string, key: DeleteStepKey): Prom
       return;
     }
     case 'meters': {
-      // Meter days carry no id field, so the past days are removed by number; a missing one is a no-op.
-      // Today's count stays: the rules refuse it, and the admin's cleanup removes it.
-      const today = epochDay(s.clock.now());
-      const days: string[] = [];
-      for (let d = today - METER_DAYS_BACK; d < today; d++) days.push(paths.meterDay(uid, d));
-      await removeAll(s, days);
+      // Every past day, however old. Today's count stays: the rules refuse it (deleting it would
+      // reset the day's ceiling), and the admin's cleanup removes it.
+      await removeAll(s, await pastMeterDays(s, uid));
       return;
     }
     case 'profile': {
@@ -158,37 +301,115 @@ class ReauthNeeded extends Error {
   }
 }
 
+class SignInFailed extends Error {
+  constructor(readonly reason: 'sign-in' | 'other-account', readonly cause?: unknown) {
+    super(reason === 'other-account' ? 'other-account' : message(cause));
+  }
+}
+
 /**
- * Deletes everything the person owns, then the sign-in record, then signs out. Analytics goes off
- * on this phone before the first delete. On a failure it stops and says what is left; running it
- * again is safe.
+ * Signs in again as the same person. With a redirect the page leaves here and this never resolves;
+ * the marker set first brings the person back to finish.
  */
-export async function deleteEverything(s: DeleteServices, onProgress?: (p: DeleteProgress) => void): Promise<DeleteOutcome> {
+async function signInAgain(s: DeleteServices, uid: string, onProgress?: (p: DeleteProgress) => void): Promise<void> {
+  markPendingDelete(uid, s.clock.now());
+  const p: DeleteProgress = { kind: 'reauth', text: REAUTH_TEXT };
+  setRun({ progress: p });
+  onProgress?.(p);
+  const auth = s.auth as ReauthAuth;
+  try {
+    if (typeof auth.reauthenticate === 'function') await auth.reauthenticate();
+    else await auth.signIn();
+  } catch (e) {
+    const code = (e as { code?: unknown })?.code;
+    throw new SignInFailed(code === 'auth/user-mismatch' ? 'other-account' : 'sign-in', e);
+  }
+  if (s.auth.user()?.uid !== uid) throw new SignInFailed('other-account');
+}
+
+/** True when the documents are gone already (the membership goes last of them), so only the sign-in record is left. */
+async function onlyAccountLeft(s: DeleteServices, uid: string): Promise<boolean> {
+  try {
+    if ((await s.store.get(paths.member(uid))) !== null) return false;
+  } catch {
+    return false;
+  }
+  try {
+    // An admin counts as a member without a members document, so an admin runs every step.
+    if ((await s.store.get(paths.admin(uid))) !== null) return false;
+  } catch {
+    // refused: not an admin
+  }
+  return true;
+}
+
+async function run(s: DeleteServices, onProgress?: (p: DeleteProgress) => void): Promise<DeleteOutcome> {
   setAnalyticsAllowed(false);
   const uid = s.uid ?? s.auth.user()?.uid ?? null;
   if (!uid) return { ok: false, failedAt: DELETE_STEPS[0].key, left: DELETE_STEPS.map((x) => x.label), error: 'Not signed in' };
   const total = DELETE_STEPS.length;
-  for (let i = 0; i < total; i++) {
+  const start = (await onlyAccountLeft(s, uid)) ? total - 1 : 0;
+  const failAt = (i: number, e: unknown): DeleteOutcome => {
+    const out: DeleteOutcome = { ok: false, failedAt: DELETE_STEPS[i]!.key, left: DELETE_STEPS.slice(i).map((x) => x.label), error: message(e) };
+    if (e instanceof SignInFailed) out.reason = e.reason;
+    return out;
+  };
+
+  // Sign in again before anything is removed, unless the sign-in is fresh already.
+  if (!(await signInIsFresh(s))) {
+    try {
+      await signInAgain(s, uid, onProgress);
+    } catch (e) {
+      // Nothing was removed yet, so nothing waits to be finished.
+      if (start === 0) clearPendingDelete();
+      return failAt(start, e);
+    }
+  }
+  markPendingDelete(uid, s.clock.now());
+
+  for (let i = start; i < total; i++) {
     const step = DELETE_STEPS[i]!;
-    onProgress?.({ kind: 'step', key: step.key, label: step.label, index: i, total });
+    const p: DeleteProgress = { kind: 'step', key: step.key, label: step.label, index: i, total };
+    setRun({ progress: p });
+    onProgress?.(p);
     try {
       try {
         await runStep(s, uid, step.key);
       } catch (e) {
         if (!(e instanceof ReauthNeeded)) throw e;
-        // An old session: sign in once more, then try the last step again.
-        onProgress?.({ kind: 'reauth', text: REAUTH_TEXT });
-        await s.auth.signIn();
+        // The steps took longer than Firebase allows: sign in once more, then try the last step again.
+        await signInAgain(s, uid, onProgress);
         await s.auth.deleteAccount();
       }
     } catch (e) {
-      return { ok: false, failedAt: step.key, left: DELETE_STEPS.slice(i).map((x) => x.label), error: message(e) };
+      return failAt(i, e);
     }
   }
+  clearPendingDelete();
   try {
     await signOut(s.auth);
   } catch {
     // The sign-in record is gone already; the session ends on its own.
   }
   return { ok: true };
+}
+
+/**
+ * Deletes everything the person owns, then the sign-in record, then signs out. Analytics goes off
+ * on this phone before the first delete. On a failure it stops and says what is left; running it
+ * again is safe. A second call while one runs gets the same run.
+ */
+export function deleteEverything(s: DeleteServices, onProgress?: (p: DeleteProgress) => void): Promise<DeleteOutcome> {
+  if (active) return active;
+  setRun({ running: true, progress: null, outcome: null });
+  const p = run(s, onProgress).then(
+    (outcome) => outcome,
+    (e: unknown): DeleteOutcome => ({ ok: false, failedAt: DELETE_STEPS[0].key, left: DELETE_STEPS.map((x) => x.label), error: message(e) }),
+  );
+  active = p;
+  void p.then((outcome) => {
+    if (active === p) active = null;
+    setRun({ running: false, progress: null, outcome });
+  });
+  return p;
 }

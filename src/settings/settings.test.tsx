@@ -17,10 +17,21 @@ import type { Enquiry, Profile, Report } from '../domain/types';
 import { freshAnalytics } from '../onboarding/testkit';
 import { CreditsList } from './Credits';
 import { PACKAGES } from './creditList';
-import { DELETE_STEPS, deleteEverything, REAUTH_TEXT } from './deleteAll';
+import {
+  __resetDeleteForTest,
+  DELETE_STEPS,
+  deleteEverything,
+  FINISH_TITLE,
+  METER_FLOOR_DAY,
+  readPendingDelete,
+  markPendingDelete,
+  REAUTH_TEXT,
+  type DeleteProgress,
+} from './deleteAll';
 import { buildExport, exportFileName } from './export';
 import { PrivacyScreen } from './PrivacyScreen';
 import { GUIDANCE_LINE, SettingsScreen } from './SettingsScreen';
+import { APP_VERSION } from './version';
 
 const NOW = Date.UTC(2026, 11, 7, 6, 0, 0);
 const TODAY = epochDay(NOW);
@@ -100,12 +111,19 @@ function renderAt(core: CoreServices, ui: React.ReactNode) {
 
 beforeEach(() => {
   freshAnalytics();
+  __resetDeleteForTest();
 });
 
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  __resetDeleteForTest();
 });
+
+/** Gives a local auth the Firebase adapter's sign-in time, as a fresh (or old) sign-in. */
+function signedInAt<A extends object>(auth: A, at: number | null): A {
+  return Object.assign(auth, { signedInAt: async () => at });
+}
 
 describe('Export', () => {
   it("holds every part of the person's own data and nothing of another person's", async () => {
@@ -294,8 +312,11 @@ describe('Delete my account', () => {
     expect(screen.getByTestId('act-confirm-delete').textContent).toContain('Try again');
   });
 
+  // Changed in s38: the auth now says its sign-in is fresh, so Delete does not sign in again before the
+  // steps; the old version passed only because the local signIn resolves in place (finding data-1).
   it('an old session: says to sign in once more, signs in and finishes', async () => {
     const { core, store, auth } = makeCore();
+    signedInAt(auth, NOW - 10_000);
     await seed(store);
     let calls = 0;
     vi.spyOn(auth, 'deleteAccount').mockImplementation(async () => {
@@ -311,6 +332,184 @@ describe('Delete my account', () => {
     expect(REAUTH_TEXT).toBe('For your safety, sign in once more to finish');
     expect(signIn).toHaveBeenCalledTimes(1);
     expect(calls).toBe(2);
+  });
+});
+
+describe('Delete signs in again first (s38, data-1)', () => {
+  const U1: AuthUser = { uid: 'u1', displayName: 'Tara Test' };
+
+  function makeU1() {
+    const store = createLocalStore({ persist: false });
+    const auth = createLocalAuth({ user: U1, persistKey: null });
+    const core = createLocalServices({ store, auth, clock });
+    return { core, store, auth };
+  }
+
+  async function seedU1(store: LocalStore) {
+    await store.set(paths.user('u1'), { ...profileOf(), uid: 'u1', displayName: U1.displayName });
+    await store.set(paths.member('u1'), { code: 'MINT42', joinedAt: NOW - 5000 });
+    await store.put(paths.plants('u1'), { id: 'pl1', catalogId: 'money-plant', status: 'have', spaceId: null, waterAdjDays: 0, createdAt: NOW, updatedAt: NOW });
+  }
+
+  it('an old sign-in (deleteAccount refuses, signIn never resolves, as a redirect): nothing is removed and the marker is set', async () => {
+    const { core, store, auth } = makeU1();
+    await seedU1(store);
+    const del = vi.spyOn(auth, 'deleteAccount').mockRejectedValue(new StoreError('requires-recent-login'));
+    const signIn = vi.spyOn(auth, 'signIn').mockImplementation(() => new Promise<void>(() => undefined));
+    const seen: DeleteProgress[] = [];
+    void deleteEverything({ ...core, uid: 'u1' }, (p) => seen.push(p));
+
+    await waitFor(() => expect(signIn).toHaveBeenCalledTimes(1));
+    expect(seen).toEqual([{ kind: 'reauth', text: REAUTH_TEXT }]);
+    expect(await store.get(paths.member('u1'))).not.toBeNull();
+    expect(await store.get(paths.user('u1'))).not.toBeNull();
+    expect(await store.list(paths.plants('u1'))).toHaveLength(1);
+    expect(del).not.toHaveBeenCalled();
+    expect(readPendingDelete()).toEqual({ uid: 'u1', at: NOW });
+    // The marker holds the uid and the time, nothing else.
+    expect(Object.keys(JSON.parse(localStorage.getItem('mal-e-pending-delete')!))).toEqual(['uid', 'at']);
+  });
+
+  it('the screen says to sign in once more and removes nothing while the sign-in is away', async () => {
+    const { core, store, auth } = makeU1();
+    await seedU1(store);
+    vi.spyOn(auth, 'signIn').mockImplementation(() => new Promise<void>(() => undefined));
+    renderAt(core, <SettingsScreen />);
+    fireEvent.click(await screen.findByTestId('act-delete-account'));
+    fireEvent.change(screen.getByTestId('delete-word'), { target: { value: 'DELETE' } });
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('act-confirm-delete'));
+    });
+    expect((await screen.findByTestId('delete-reauth')).textContent).toBe(REAUTH_TEXT);
+    expect(await store.get(paths.member('u1'))).not.toBeNull();
+    expect(readPendingDelete()?.uid).toBe('u1');
+  });
+
+  it('a fresh sign-in goes straight to the steps without signing in again', async () => {
+    const { core, store, auth } = makeCore();
+    signedInAt(auth, NOW - 30_000);
+    await seed(store);
+    const signIn = vi.spyOn(auth, 'signIn');
+    expect(await deleteEverything({ ...core, uid: ME.uid })).toEqual({ ok: true });
+    expect(signIn).not.toHaveBeenCalled();
+    expect(await remaining(store)).toEqual(ALL_GONE);
+    expect(readPendingDelete()).toBeNull();
+  });
+
+  it('on return with the marker and a fresh sign-in, Settings opens "Finish deleting your account" and runs every step', async () => {
+    const { core, store, auth } = makeCore();
+    signedInAt(auth, NOW - 20_000);
+    await seed(store);
+    markPendingDelete(ME.uid, NOW - 60_000);
+    const del = vi.spyOn(auth, 'deleteAccount');
+    renderAt(core, <SettingsScreen />);
+    const sheet = await screen.findByTestId('delete-sheet');
+    expect(sheet.textContent).toContain(FINISH_TITLE);
+    expect(within(sheet).queryByTestId('delete-word')).toBeNull();
+    await waitFor(() => expect(del).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(auth.user()).toBeNull());
+    expect(await remaining(store)).toEqual(ALL_GONE);
+    await othersIntact(store);
+    expect(readPendingDelete()).toBeNull();
+  });
+
+  it('an old marker waits for a tap, and "Keep my account" drops it', async () => {
+    const { core, store, auth } = makeCore();
+    signedInAt(auth, NOW - 20_000);
+    await seed(store);
+    markPendingDelete(ME.uid, NOW - 2 * 3600_000);
+    const del = vi.spyOn(auth, 'deleteAccount');
+    renderAt(core, <SettingsScreen />);
+    await screen.findByTestId('delete-finish-note');
+    await new Promise((r) => setTimeout(r, 20));
+    expect(del).not.toHaveBeenCalled();
+    expect(screen.getByTestId('act-finish-delete').textContent).toContain(FINISH_TITLE);
+    fireEvent.click(screen.getByTestId('act-keep-account'));
+    expect(readPendingDelete()).toBeNull();
+    expect(await store.get(paths.member(ME.uid))).not.toBeNull();
+  });
+
+  it('an old marker and an old sign-in: the Finish button signs in again, then finishes', async () => {
+    const { core, store, auth } = makeCore();
+    await seed(store);
+    markPendingDelete(ME.uid, NOW - 2 * 3600_000);
+    const signIn = vi.spyOn(auth, 'signIn');
+    renderAt(core, <SettingsScreen />);
+    const finish = await screen.findByTestId('act-finish-delete');
+    await act(async () => {
+      fireEvent.click(finish);
+    });
+    await waitFor(() => expect(auth.user()).toBeNull());
+    expect(signIn).toHaveBeenCalledTimes(1);
+    expect(await remaining(store)).toEqual(ALL_GONE);
+  });
+
+  it("uses the adapter's reauthenticate when it has one; a wrong account there (auth/user-mismatch) deletes nothing", async () => {
+    const { core, store, auth } = makeCore();
+    await seed(store);
+    const signIn = vi.spyOn(auth, 'signIn');
+    const reauthenticate = vi.fn(async () => undefined);
+    Object.assign(auth, { reauthenticate });
+    expect(await deleteEverything({ ...core, uid: ME.uid })).toEqual({ ok: true });
+    expect(reauthenticate).toHaveBeenCalledTimes(1);
+    expect(signIn).not.toHaveBeenCalled();
+
+    const again = makeCore();
+    await seed(again.store);
+    Object.assign(again.auth, { reauthenticate: vi.fn(async () => Promise.reject(Object.assign(new Error('mismatch'), { code: 'auth/user-mismatch' }))) });
+    expect(await deleteEverything({ ...again.core, uid: ME.uid })).toMatchObject({ ok: false, reason: 'other-account' });
+    expect(await again.store.get(paths.member(ME.uid))).not.toBeNull();
+  });
+
+  it('a different account coming back deletes nothing', async () => {
+    const { core, store, auth } = makeCore();
+    await seed(store);
+    vi.spyOn(auth, 'signIn').mockImplementation(async () => auth.setUser({ uid: 'u-someone-else', displayName: 'Dev Test' }));
+    const out = await deleteEverything({ ...core, uid: ME.uid });
+    expect(out).toMatchObject({ ok: false, reason: 'other-account', failedAt: 'posts' });
+    expect(await store.get(paths.member(ME.uid))).not.toBeNull();
+    expect((await remaining(store)).garden).toBe(5);
+  });
+
+  it('a sign-in that does not finish deletes nothing and says so', async () => {
+    const { core, store, auth } = makeCore();
+    await seed(store);
+    vi.spyOn(auth, 'signIn').mockRejectedValue(Object.assign(new Error('closed'), { code: 'auth/popup-closed-by-user' }));
+    renderAt(core, <SettingsScreen />);
+    fireEvent.click(await screen.findByTestId('act-delete-account'));
+    fireEvent.change(screen.getByTestId('delete-word'), { target: { value: 'DELETE' } });
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('act-confirm-delete'));
+    });
+    expect((await screen.findByTestId('delete-failed')).textContent).toMatch(/nothing was deleted/);
+    expect(await store.get(paths.member(ME.uid))).not.toBeNull();
+    expect(readPendingDelete()).toBeNull();
+  });
+});
+
+describe('Delete removes every past meter day (s38, data-3, harm-1)', () => {
+  it('days older than 70, back to the floor, go; today stays for the rules', async () => {
+    const { core, store, auth } = makeCore();
+    signedInAt(auth, NOW - 10_000);
+    await seed(store);
+    const old = [TODAY - 90, TODAY - 85, TODAY - 71, TODAY - 70, METER_FLOOR_DAY];
+    for (const d of old) await store.set(paths.meterDay(ME.uid, d), { count: 4 });
+    expect(await deleteEverything({ ...core, uid: ME.uid })).toEqual({ ok: true });
+    for (const d of [...old, TODAY - 3, TODAY - 1]) expect(await store.get(paths.meterDay(ME.uid, d))).toBeNull();
+    expect(await store.list(paths.meterDays(ME.uid))).toEqual([{ count: 1 }]);
+    expect(await store.get(paths.meterDay(ME.uid, TODAY))).not.toBeNull();
+    expect(await store.get(paths.meterDay(OTHER, TODAY - 1))).not.toBeNull();
+  });
+});
+
+describe('About', () => {
+  it('shows the version once', async () => {
+    const { core, store } = makeCore();
+    await seed(store);
+    renderAt(core, <SettingsScreen />);
+    await screen.findByTestId('settings-version');
+    const text = document.body.textContent ?? '';
+    expect(text.split(APP_VERSION).length - 1).toBe(1);
   });
 });
 

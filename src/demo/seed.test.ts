@@ -109,7 +109,7 @@ describe('the Solace 2BHK demo seed (check 2)', () => {
     const light = spaceLight(space, obs, profile!.city!, seasonFor('north-plains', now), now)!;
     const f = fit(getPlant('hibiscus') as Parameters<typeof fit>[0], light);
     expect(f.level).not.toBe('good');
-    expect(f.text).toMatch(/wants 5 or more hours/);
+    expect(f.text).toMatch(/wants 6 or more hours/);
   });
 
   it.each(Object.entries(NOWS))('has thirty days of care ending yesterday, and work on Today, in %s', async (_season, now) => {

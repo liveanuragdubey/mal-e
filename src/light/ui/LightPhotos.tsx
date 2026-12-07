@@ -6,9 +6,10 @@ import { paths } from '../../data/core/paths';
 import { useServices } from '../../data/core/services';
 import { newId } from '../../domain/ids';
 import type { City, LightObs, Ms } from '../../domain/types';
-import { Button, Card, Chip, Field, Form, PhotoPicker, Sheet, TextInput, photoErrorText, useToast } from '../../ui';
-import { blockOf, istHour, type BlockName } from '../engine';
-import { MARK_WORDS, MARKS, SEASON_NAME, clockText, fromLocalInput, listText, toLocalInput } from './text';
+import { Button, Card, Chip, ConfirmDialog, Field, Form, PhotoPicker, Sheet, TextInput, photoErrorText, useToast } from '../../ui';
+import { MIN_OBS, blockOf, istHour, type BlockName } from '../engine';
+import { removeLightPhoto } from './actions';
+import { MARK_WORDS, MARKS, SEASON_NAME, clockText, fromLocalInput, listText, photosLeftText, seasonObs, seasonWhen, toLocalInput } from './text';
 
 const BLOCKS: BlockName[] = ['morning', 'midday', 'afternoon'];
 
@@ -23,6 +24,21 @@ export async function addLightPhoto(
   await services.store.put(paths.observations(services.uid), obs);
   track('light_photo_added', { mark: input.mark });
   return obs;
+}
+
+/**
+ * The toast after a light photo: how many more this season before the hours follow the person's photos
+ * (the engine needs MIN_OBS in one season), or that they follow them now.
+ */
+async function savedText(services: ReturnType<typeof useServices>, spaceId: string, at: Ms): Promise<string> {
+  const city = services.profile?.city;
+  if (!city || !services.uid) return 'Light photo saved.';
+  const now = services.clock.now();
+  const all = await services.store.list<LightObs>(paths.observations(services.uid), { where: [['spaceId', '==', spaceId]] }).catch(() => null);
+  if (!all) return 'Light photo saved.';
+  const season = seasonFor(city.zone, at);
+  const have = seasonObs(all, spaceId, city, season, now).length;
+  return `Light photo saved. ${photosLeftText(have, MIN_OBS, seasonWhen(season, seasonFor(city.zone, now)))}`;
 }
 
 export function LightPhotoSheet({ open, onClose, spaceId }: { open: boolean; onClose: () => void; spaceId: string }) {
@@ -54,7 +70,7 @@ export function LightPhotoSheet({ open, onClose, spaceId }: { open: boolean; onC
     setBusy(true);
     try {
       await addLightPhoto(services, { spaceId, file, at, mark });
-      toast.show('Light photo saved. The figures use it from now on.');
+      toast.show(await savedText(services, spaceId, at));
       onClose();
     } catch (e) {
       setError(photoErrorText(e));
@@ -96,21 +112,47 @@ export function LightPhotoSheet({ open, onClose, spaceId }: { open: boolean; onC
   );
 }
 
+function ObsItem({ o, label, onRemove }: { o: LightObs; label: string; onRemove: (o: LightObs) => void }) {
+  return (
+    <li className="light-strip__item" data-testid="light-obs">
+      {o.thumb ? <img src={o.thumb} alt="" width={72} height={72} className="light-strip__img" /> : <span className="light-strip__img" />}
+      <span className="light-strip__time">{label}</span>
+      <span className="light-strip__mark">{MARK_WORDS[o.mark]}</span>
+      <button type="button" className="light-strip__remove" onClick={() => onRemove(o)} aria-label={`Remove the ${label} light photo`} data-testid="act-remove-light-photo">
+        Remove
+      </button>
+    </li>
+  );
+}
+
 export function LightStrip({ obs, city, now }: { obs: LightObs[]; city: City; now: Ms }) {
+  const services = useServices();
+  const toast = useToast();
+  const [doomed, setDoomed] = useState<LightObs | null>(null);
   const season = seasonFor(city.zone, now);
   const rows = obs.filter((o) => seasonFor(city.zone, o.at) === season).sort((a, b) => istHour(a.at) - istHour(b.at));
+  const earlier = obs.filter((o) => seasonFor(city.zone, o.at) !== season).sort((a, b) => b.at - a.at);
   const missing = BLOCKS.filter((b) => !rows.some((o) => blockOf(istHour(o.at)) === b));
+
+  const remove = async () => {
+    const o = doomed;
+    setDoomed(null);
+    if (!o) return;
+    try {
+      await removeLightPhoto(services, o);
+      toast.show('Light photo removed.');
+    } catch {
+      toast.show('That did not delete. Try again.', { tone: 'error' });
+    }
+  };
+
   return (
     <Card className="light-strip" data-testid="light-strip">
       <h2 className="light-card__title">Light photos this {SEASON_NAME[season].toLowerCase()}</h2>
       {rows.length ? (
         <ul className="light-strip__list">
           {rows.map((o) => (
-            <li key={o.id} className="light-strip__item" data-testid="light-obs">
-              {o.thumb ? <img src={o.thumb} alt="" width={72} height={72} className="light-strip__img" /> : <span className="light-strip__img" />}
-              <span className="light-strip__time">{clockText(istHour(o.at))}</span>
-              <span className="light-strip__mark">{MARK_WORDS[o.mark]}</span>
-            </li>
+            <ObsItem key={o.id} o={o} label={clockText(istHour(o.at))} onRemove={setDoomed} />
           ))}
         </ul>
       ) : (
@@ -119,6 +161,25 @@ export function LightStrip({ obs, city, now }: { obs: LightObs[]; city: City; no
       <p className="light-strip__missing" data-testid="light-missing">
         {missing.length ? `Still missing: ${listText(missing)}.` : 'Morning, midday and afternoon are all covered this season.'}
       </p>
+      {earlier.length ? (
+        <>
+          <h3 className="light-strip__sub">Other seasons</h3>
+          <ul className="light-strip__list" data-testid="light-earlier">
+            {earlier.map((o) => (
+              <ObsItem key={o.id} o={o} label={`${SEASON_NAME[seasonFor(city.zone, o.at)]} ${clockText(istHour(o.at))}`} onRemove={setDoomed} />
+            ))}
+          </ul>
+        </>
+      ) : null}
+      <ConfirmDialog
+        open={doomed !== null}
+        title="Remove this light photo?"
+        body="The photo and its mark are deleted. The hours for its season go back to the estimate if fewer than three photos are left."
+        confirmLabel="Remove"
+        danger
+        onConfirm={() => void remove()}
+        onCancel={() => setDoomed(null)}
+      />
     </Card>
   );
 }

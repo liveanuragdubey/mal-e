@@ -4,11 +4,16 @@ import type { LightClass } from '../../domain/types';
 export type FitPlant = { light: { need: LightClass; ok: LightClass[] } };
 export type Fit = { level: 'good' | 'stretch' | 'poor'; text: string };
 
-const WANTS: Record<LightClass, string> = {
-  'full-sun': 'wants 5 or more hours',
-  'part-sun': 'wants 3 to 5 hours',
-  'bright-indirect': 'wants bright light with little direct sun',
-  low: 'wants shade from afternoon sun',
+/** The class bounds from `lightClass` (light.ts): 6 or more hours is full sun, 3 to under 6 part sun. */
+const FULL_SUN_HOURS = 6;
+const PART_SUN_HOURS = 3;
+
+/** What each class wants, in the same hours as the class bounds. */
+export const WANTS: Record<LightClass, string> = {
+  'full-sun': `wants ${FULL_SUN_HOURS} or more hours`,
+  'part-sun': `wants ${PART_SUN_HOURS} to ${FULL_SUN_HOURS} hours`,
+  'bright-indirect': `wants bright light, under ${PART_SUN_HOURS} hours of direct sun`,
+  low: `wants shade, under ${PART_SUN_HOURS} hours of direct sun`,
 };
 
 function gets(hours: number, cls: LightClass): string {
@@ -24,8 +29,8 @@ const hrs = (h: number) => `${h} ${h === 1 ? 'hour' : 'hours'}`;
 
 /**
  * good when the space's class is the plant's need, stretch when it is in the plant's ok list, else poor.
- * The text names the gap: too little sun reads "wants 5 or more hours, gets about 2"; too much reads
- * "wants shade from afternoon sun, gets about 7 hours".
+ * The text names the gap: too little sun reads "wants 6 or more hours, gets about 2"; too much reads
+ * "wants shade, under 3 hours of direct sun, gets about 7 hours".
  */
 export function fit(plant: FitPlant, light: { hours: number; cls: LightClass }): Fit {
   const need = plant.light.need;

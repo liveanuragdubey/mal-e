@@ -1,6 +1,7 @@
 // Words and small helpers the space screens share.
-import type { Facing, LightClass, LightObs, Season, Space } from '../../domain/types';
-import type { SunWhere } from '../engine';
+import { seasonFor } from '../../catalog/core';
+import type { City, Facing, LightClass, LightObs, Ms, Season, Space } from '../../domain/types';
+import { OBS_WINDOW_DAYS, type SunWhere } from '../engine';
 
 export const SEASONS: Season[] = ['summer', 'monsoon', 'autumn', 'winter'];
 
@@ -21,7 +22,21 @@ export const CLASS_WORDS: Record<LightClass, string> = {
 
 export const SOURCE_WORDS = { estimate: "Estimated from the sun's path", photos: 'From your photos' } as const;
 
-export const HONESTY = 'An estimate from the sun\'s path. It does not know about the building next door. Add light photos to correct it.';
+export const HONESTY = 'An estimate from the sun\'s path. It does not know about the building next door. Three light photos in a season correct it.';
+
+const COUNT_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five'];
+
+/**
+ * What the next light photos change, given how many a space has in one season (`have`, counted the way
+ * `spaceLight` counts them) and how many the engine needs (`need`, its MIN_OBS). `when` is "this season"
+ * for the current season, or "in winter" for another.
+ */
+export function photosLeftText(have: number, need: number, when: string): string {
+  const left = need - have;
+  if (left <= 0) return `The hours ${when === 'this season' ? 'now follow' : `for ${when.replace(/^in /, '')} follow`} your photos.`;
+  if (have === 0) return `${COUNT_WORDS[need] ?? need} light photos ${when} and the hours will follow your photos.`;
+  return `${COUNT_WORDS[left] ?? left} more ${when} and the hours will follow your photos.`;
+}
 
 /** Hours of direct sun in words, to the nearest half hour. */
 export function hoursText(hours: number): string {
@@ -92,4 +107,15 @@ export function clockText(hour: number): string {
 export function listText(items: string[]): string {
   if (items.length <= 1) return items.join('');
   return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
+
+/** A space's light photos that count for a season, the way `spaceLight` counts them: same season, last 13 months up to now. */
+export function seasonObs(obs: LightObs[], spaceId: string, city: City, season: Season, now: Ms): LightObs[] {
+  const from = now - OBS_WINDOW_DAYS * 86_400_000;
+  return obs.filter((o) => o.spaceId === spaceId && o.at <= now && o.at >= from && seasonFor(city.zone, o.at) === season);
+}
+
+/** "this season" for the current season, else "in winter". */
+export function seasonWhen(season: Season, current: Season): string {
+  return season === current ? 'this season' : `in ${season}`;
 }

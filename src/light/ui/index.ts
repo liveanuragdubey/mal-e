@@ -7,5 +7,5 @@ registerSlot('space.picker', SpacePicker);
 
 export { SpaceScreen } from './SpaceScreen';
 export { FitBadge, SpacePicker } from './slots';
-export { saveNewSpace, patchSpace, deleteSpace } from './actions';
+export { saveNewSpace, patchSpace, deleteSpace, removeLightPhoto } from './actions';
 export { addLightPhoto } from './LightPhotos';

@@ -15,6 +15,7 @@
 .light-season__now { color: var(--soft); font-weight: 500; }
 .light-season__hours { font-size: var(--fs-md); }
 .light-season__src { color: var(--soft); font-size: var(--fs-sm); }
+.light-season__need { color: var(--ink); font-size: var(--fs-sm); }
 .light-season__ask { color: var(--ink); font-size: var(--fs-sm); font-weight: 650; }
 
 .light-compass {
@@ -52,6 +53,11 @@
 .light-strip__img { width: 72px; height: 72px; border-radius: var(--r-sm); object-fit: cover; background: var(--leaf); display: block; }
 .light-strip__time { font-weight: 700; color: var(--ink); }
 .light-strip__mark { color: var(--soft); }
+.light-strip__remove {
+  min-height: var(--tap); min-width: var(--tap); padding: 0 var(--sp-2); margin-top: 2px; border-radius: var(--r-pill);
+  background: var(--surface); color: var(--ink); border: 1.5px solid var(--leaf2); font: inherit; font-size: var(--fs-xs); font-weight: 700; cursor: pointer;
+}
+.light-strip__sub { font-size: var(--fs-sm); font-weight: 750; color: var(--ink); margin: var(--sp-2) 0 var(--sp-1); }
 .light-strip__none, .light-strip__missing { color: var(--soft); font-size: var(--fs-sm); }
 
 .light-sheet { display: flex; flex-direction: column; gap: var(--sp-3); }

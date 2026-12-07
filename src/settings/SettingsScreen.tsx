@@ -1,6 +1,6 @@
 // Settings at /settings (R-11, R-17, R-18, R-32, R-33, R-54): profile, city, usage counts, privacy,
 // export, delete (Reset demo in the demo), credits and licences, About, sign out and the version.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { searchCities, type CatalogCity } from '../catalog/core';
 import { APP_NAME } from '../config/app';
@@ -11,8 +11,8 @@ import { signOut } from '../onboarding';
 import { Avatar, Button, Card, Field, Form, Screen, Sheet, TextArea, TextInput, TopBar, useToast } from '../ui';
 import { changeCity, cityChangedText, reportAbout, setUsageCounts } from './actions';
 import { CreditsList } from './Credits';
-import { deleteEverything, type DeleteOutcome } from './deleteAll';
-import { buildExport, downloadExport } from './export';
+import { clearPendingDelete, DELETE_STEPS, deleteEverything, FINISH_TITLE, pendingDeleteFor, shouldFinishNow, type DeleteOutcome } from './deleteAll';
+import { buildExport, downloadExport, ExportNeedsConnection } from './export';
 import { APP_VERSION } from './version';
 import './settings.css';
 
@@ -32,8 +32,10 @@ export function SettingsScreen() {
   const user = auth.user();
   const toast = useToast();
   const name = profile?.displayName || user?.displayName || 'You';
+  // Back from signing in again to delete: the delete sheet opens in its finish mode.
+  const [finishing, setFinishing] = useState(() => !demo && pendingDeleteFor(services.uid ?? user?.uid) !== null);
 
-  const [sheet, setSheet] = useState<null | 'city' | 'delete' | 'credits' | 'report' | 'reset'>(null);
+  const [sheet, setSheet] = useState<null | 'city' | 'delete' | 'credits' | 'report' | 'reset'>(finishing ? 'delete' : null);
   const [cityMsg, setCityMsg] = useState<string | null>(null);
   const [usage, setUsage] = useState<boolean | null>(null);
   const [usageBusy, setUsageBusy] = useState(false);
@@ -65,11 +67,13 @@ export function SettingsScreen() {
       downloadExport(data, now);
       setExportMsg(
         data.skipped.length
-          ? `Downloaded. Some parts could not be read this time (${data.skipped.join(', ')}); try again later for those.`
+          ? `Saved a partial file. These parts could not be read: ${data.skipped.join(', ')}. Try again later for a full file.`
           : 'Downloaded. The file holds everything that is yours, photos included.',
       );
-    } catch {
-      setExportMsg('Could not build the file. Check the connection and try again.');
+    } catch (e) {
+      setExportMsg(
+        e instanceof ExportNeedsConnection ? e.message : 'Could not build the file. Check the connection and try again.',
+      );
     } finally {
       setExporting(false);
     }
@@ -169,15 +173,12 @@ export function SettingsScreen() {
 
         <Card className="st-section" data-testid="settings-about">
           <h2 className="st-section__title">About</h2>
-          <p className="st-note">
-            {APP_NAME} {APP_VERSION}
-          </p>
-          <p className="st-note" data-testid="about-guidance">
-            {GUIDANCE_LINE}{' '}
+          <div className="st-about" data-testid="about-guidance">
+            <p className="st-note">{GUIDANCE_LINE}</p>
             <button type="button" className="st-link" onClick={() => setSheet('report')} data-testid="act-report-mistake">
               Report a mistake
             </button>
-          </p>
+          </div>
           <button type="button" className="st-link" onClick={() => setSheet('credits')} data-testid="act-open-credits">
             Credits and licences
           </button>
@@ -217,7 +218,16 @@ export function SettingsScreen() {
       {demo ? (
         <ResetDemoSheet open={sheet === 'reset'} onClose={() => setSheet(null)} onDone={() => toast.show('Demo reset. Fresh soil, same plants.')} />
       ) : (
-        <DeleteSheet open={sheet === 'delete'} onClose={() => setSheet(null)} />
+        <DeleteSheet
+          open={sheet === 'delete'}
+          finish={finishing}
+          onClose={() => setSheet(null)}
+          onKeep={() => {
+            clearPendingDelete();
+            setFinishing(false);
+            setSheet(null);
+          }}
+        />
       )}
     </Screen>
   );
@@ -349,64 +359,99 @@ function ResetDemoSheet({ open, onClose, onDone }: { open: boolean; onClose: () 
   );
 }
 
-function DeleteSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+function DeleteSheet({ open, finish, onClose, onKeep }: { open: boolean; finish: boolean; onClose: () => void; onKeep: () => void }) {
   const services = useServices();
   const [word, setWord] = useState('');
   const [running, setRunning] = useState(false);
   const [step, setStep] = useState<string | null>(null);
   const [reauth, setReauth] = useState<string | null>(null);
   const [outcome, setOutcome] = useState<DeleteOutcome | null>(null);
-  const ready = word.trim() === 'DELETE';
+  const started = useRef(false);
+  const ready = finish || word.trim() === 'DELETE';
 
   async function run() {
     if (!ready || running) return;
+    started.current = true;
     setRunning(true);
     setOutcome(null);
     setReauth(null);
     const result = await deleteEverything(services, (p) => {
-      if (p.kind === 'step') setStep(p.label);
-      else setReauth(p.text);
+      if (p.kind === 'step') {
+        setStep(p.label);
+        setReauth(null);
+      } else setReauth(p.text);
     });
     setOutcome(result);
     setRunning(false);
   }
 
+  // Back from signing in again: finish at once while the sign-in is fresh.
+  useEffect(() => {
+    if (!finish) return;
+    let live = true;
+    void shouldFinishNow(services, services.uid ?? services.auth.user()?.uid ?? null).then((now) => {
+      if (live && now && !started.current) void run();
+    });
+    return () => {
+      live = false;
+    };
+  }, [finish]); // once per finish mode
+
   const failed = outcome && !outcome.ok ? outcome : null;
+  const nothingDeleted = failed?.reason !== undefined && failed.left.length === DELETE_STEPS.length;
 
   return (
-    <Sheet open={open} onClose={running ? () => undefined : onClose} title="Delete my account" testId="delete-sheet">
+    <Sheet open={open} onClose={running ? () => undefined : onClose} title={finish ? FINISH_TITLE : 'Delete my account'} testId="delete-sheet">
       {outcome?.ok ? (
         <p className="st-ok" role="status" data-testid="delete-done">
           Everything is deleted and you are signed out. Thanks for looking after your plants with us.
         </p>
       ) : (
         <Form onSubmit={() => void run()} data-testid="delete-form">
-          <p className="st-note">
-            This deletes your garden, photos, posts with their comments and likes, comments, likes, listings, seller profile, enquiries,
-            requests, reports and counts, then your sign-in record. It cannot be undone. Export your data first if you want a copy.
-          </p>
-          <Field label="Type DELETE to confirm">
-            <TextInput
-              value={word}
-              onChange={(e) => setWord(e.target.value)}
-              autoComplete="off"
-              autoCapitalize="characters"
-              enterKeyHint="go"
-              disabled={running}
-              data-testid="delete-word"
-            />
-          </Field>
-          {running && step ? (
+          {finish ? (
+            <p className="st-note" data-testid="delete-finish-note">
+              You asked to delete your account and signed in again. Finish now to delete your garden, photos, requests, reports and
+              counts, then your sign-in record. It cannot be undone.
+            </p>
+          ) : (
+            <>
+              <p className="st-note">
+                This deletes your garden, photos, posts with their comments and likes, comments, likes, listings, seller profile,
+                enquiries, requests, reports and counts, then your sign-in record. It cannot be undone. Export your data first if you
+                want a copy. You will be asked to sign in once more first.
+              </p>
+              <Field label="Type DELETE to confirm">
+                <TextInput
+                  value={word}
+                  onChange={(e) => setWord(e.target.value)}
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  enterKeyHint="go"
+                  disabled={running}
+                  data-testid="delete-word"
+                />
+              </Field>
+            </>
+          )}
+          {running && step && !reauth ? (
             <p className="st-fine" role="status" data-testid="delete-step">
               Deleting: {step}
             </p>
           ) : null}
-          {reauth ? (
+          {running && reauth ? (
             <p className="st-note" role="status" data-testid="delete-reauth">
               {reauth}
             </p>
           ) : null}
-          {failed ? (
+          {failed && failed.reason === 'other-account' ? (
+            <p className="st-error" role="alert" data-testid="delete-failed">
+              That was a different account. Sign in with the account you are deleting.
+            </p>
+          ) : failed && nothingDeleted ? (
+            <p className="st-error" role="alert" data-testid="delete-failed">
+              The sign-in did not finish, so nothing was deleted. Try again when you are ready.
+            </p>
+          ) : failed ? (
             <div className="st-section" role="alert" data-testid="delete-failed">
               <p className="st-error">It stopped part-way. Nothing is lost by trying again; it picks up where it stopped. Still left:</p>
               <ul className="st-steps" data-testid="delete-left">
@@ -416,9 +461,14 @@ function DeleteSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
               </ul>
             </div>
           ) : null}
-          <Button type="submit" variant="danger" block busy={running} disabled={!ready || running} data-testid="act-confirm-delete">
-            {failed ? 'Try again' : 'Delete everything'}
+          <Button type="submit" variant="danger" block busy={running} disabled={!ready || running} data-testid={finish ? 'act-finish-delete' : 'act-confirm-delete'}>
+            {failed ? 'Try again' : finish ? FINISH_TITLE : 'Delete everything'}
           </Button>
+          {finish && !running ? (
+            <Button variant="outline" block onClick={onKeep} data-testid="act-keep-account">
+              Keep my account
+            </Button>
+          ) : null}
         </Form>
       )}
     </Sheet>

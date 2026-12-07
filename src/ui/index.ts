@@ -30,5 +30,5 @@ export {
   Spinner,
 } from './components';
 export { Toast, ToastProvider, useToast } from './toast';
-export { formatDay, relDay, dayDiff, formatRs, photoErrorText } from './format';
+export { formatDay, relDay, dayDiff, formatRs, photoErrorText, SAVED_ON_PHONE, savedText } from './format';
 export { IconToday, IconGarden, IconSearch, IconCamera, IconImage, IconMenu, IconBack, IconClose, IconLeaf } from './icons';

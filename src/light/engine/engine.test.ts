@@ -137,7 +137,7 @@ describe('fit', () => {
   it('calls a full-sun plant in a 2-hour space poor and names the gap', () => {
     const r = fit(plant('full-sun'), { hours: 2, cls: 'bright-indirect' });
     expect(r.level).toBe('poor');
-    expect(r.text).toBe('wants 5 or more hours, gets about 2');
+    expect(r.text).toBe('wants 6 or more hours, gets about 2');
   });
   it('calls a low-light plant indoors good', () => {
     expect(fit(plant('low', ['bright-indirect']), { hours: 0, cls: 'low' }).level).toBe('good');
@@ -148,7 +148,7 @@ describe('fit', () => {
   it('names too much sun in hours', () => {
     const r = fit(plant('low'), { hours: 7, cls: 'full-sun' });
     expect(r.level).toBe('poor');
-    expect(r.text).toBe('wants shade from afternoon sun, gets about 7 hours');
+    expect(r.text).toBe('wants shade, under 3 hours of direct sun, gets about 7 hours');
   });
 });
 

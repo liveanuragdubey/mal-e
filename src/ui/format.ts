@@ -42,8 +42,22 @@ export function formatRs(paise: number): string {
 const PHOTO_TEXT: Record<string, string> = {
   PhotoTooLarge: 'This photo is too big even after shrinking. Try another.',
   PhotoUnreadable: 'This photo format could not be read. Take a new photo with the camera button.',
-  PhotoCapReached: 'You have reached 60 photos. Remove a few to add more.',
+  // s36: names the places where a photo can be removed.
+  PhotoCapReached: "You have reached 60 photos. To free one, remove a plant's photo, a light photo, a saved photo check or a plant request.",
+  PhotoNeedsConnection: 'Photos need a connection. Try again when you are online.',
+  PhotoOldGone: 'The old photo was removed to make room, and the new one did not save. Try adding it again.',
 };
+
+/** s36: a write the server has not confirmed yet. It stays queued on the phone and syncs later. */
+export const SAVED_ON_PHONE = 'Saved on this phone. It will sync when the connection improves.';
+
+/**
+ * The toast after a save: `done` when the server has every write, SAVED_ON_PHONE while some are queued
+ * (offline, or a weak connection that did not answer within 10 seconds).
+ */
+export function savedText(store: { pendingWrites?(): number }, done = 'Saved.'): string {
+  return (store.pendingWrites?.() ?? 0) > 0 ? SAVED_ON_PHONE : done;
+}
 
 /**
  * The message for a photo error from src/data/core/photos.ts.

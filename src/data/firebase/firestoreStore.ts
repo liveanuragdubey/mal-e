@@ -12,7 +12,7 @@
 
 import type * as FS from 'firebase/firestore';
 import { compare } from '../core/query';
-import { isColPath, isDocPath, StoreError, type Query, type Store, type WhereOp } from '../core/store';
+import { isColPath, isDocPath, StoreError, type Query, type ReadOptions, type Store, type WhereOp, type WriteOptions } from '../core/store';
 
 export type FirestoreApi = Pick<
   typeof FS,
@@ -27,6 +27,8 @@ export type FirestoreApi = Pick<
   | 'documentId'
   | 'getDoc'
   | 'getDocs'
+  | 'getDocFromServer'
+  | 'getDocsFromServer'
   | 'getDocsFromCache'
   | 'getCountFromServer'
   | 'setDoc'
@@ -42,7 +44,15 @@ export type FirestoreStoreOptions = {
   uid?: () => string | null;
   /** False when the phone is offline: writes then resolve once queued locally instead of waiting for the server. */
   online?: () => boolean;
+  /**
+   * How long a write waits for the server while the phone says it is online (default 10 s). After that it
+   * resolves as queued: the write stays in Firestore's queue and lands when the connection improves.
+   */
+  confirmWaitMs?: number;
 };
+
+/** How long a write waits for the server before it resolves as queued (phone-4). */
+export const CONFIRM_WAIT_MS = 10_000;
 
 /** One step of a Firestore query, before it is turned into a Firestore constraint. */
 export type Step =
@@ -125,13 +135,13 @@ export function decodeValue(fs: Pick<FirestoreApi, 'Bytes'>, v: unknown): unknow
   return out;
 }
 
-const MAPPED = new Set(['permission-denied', 'not-found', 'invalid-argument']);
+const MAPPED = new Set(['permission-denied', 'not-found', 'invalid-argument', 'unavailable']);
 
 /** Firestore errors with a code the app checks become StoreErrors with the same code. */
 export function mapError(e: unknown): unknown {
   const code = typeof e === 'object' && e !== null ? (e as { code?: unknown }).code : undefined;
   if (typeof code === 'string' && MAPPED.has(code)) {
-    return new StoreError(code as 'permission-denied' | 'not-found' | 'invalid-argument', (e as { message?: string }).message);
+    return new StoreError(code as 'permission-denied' | 'not-found' | 'invalid-argument' | 'unavailable', (e as { message?: string }).message);
   }
   return e;
 }
@@ -154,8 +164,12 @@ function defaultOnline(): boolean {
 
 export function createFirestoreStore(fs: FirestoreApi, db: FS.Firestore, opts: FirestoreStoreOptions = {}): Store & {
   watchDoc<T>(docPath: string, cb: (doc: T | null) => void): () => void;
+  pendingWrites(): number;
 } {
   const online = opts.online ?? defaultOnline;
+  const waitMs = opts.confirmWaitMs ?? CONFIRM_WAIT_MS;
+  /** Writes the server has not confirmed yet (queued offline, or still waiting on a weak connection). */
+  let pending = 0;
 
   function build(base: FS.Query, plan: Plan): FS.Query {
     const cs: FS.QueryConstraint[] = plan.steps.map((s) => {
@@ -177,17 +191,65 @@ export function createFirestoreStore(fs: FirestoreApi, db: FS.Firestore, opts: F
     return snap.docs.map((d) => ({ id: d.id, path: d.ref.path, doc: decodeValue(fs, d.data()) as Record<string, unknown> }));
   }
 
-  /** Waits for the server unless the phone is offline, where the write is queued and resolves at once. */
-  async function settle(p: Promise<void>, path: string): Promise<void> {
-    if (!online()) {
-      p.catch((e: unknown) => console.warn(`Firestore write at ${path} failed later:`, codeOf(e) ?? e));
-      return;
-    }
+  /**
+   * Waits for the server, at most `waitMs` while online. Offline the write is queued and resolves at once;
+   * on a weak connection it resolves as queued after `waitMs`. Either way the write stays in Firestore's
+   * queue, counts in `pendingWrites()` until the server answers, and a later refusal is logged.
+   */
+  async function settle(write: () => Promise<void>, path: string): Promise<void> {
+    const offline = !online();
+    let settled = false;
+    let late = offline;
+    pending++;
+    const p = attempt(write).finally(() => {
+      settled = true;
+      pending--;
+    });
+    p.catch((e: unknown) => {
+      if (late) console.warn(`Firestore write at ${path} failed later:`, codeOf(e) ?? e);
+    });
+    if (offline) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const waited = new Promise<'queued'>((resolve) => {
+      timer = setTimeout(() => resolve('queued'), waitMs);
+    });
     try {
-      await p;
+      const r = await Promise.race([p.then(() => 'done' as const), waited]);
+      if (r === 'queued' && !settled) late = true;
     } catch (e) {
       throw mapError(e);
+    } finally {
+      clearTimeout(timer);
     }
+  }
+
+  /** Runs a write; one that throws at once becomes a rejected promise. */
+  function attempt(write: () => Promise<void>): Promise<void> {
+    try {
+      return write();
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+
+  /**
+   * A write that must reach the server before it counts (photos). Offline it is refused before anything
+   * is queued; online it waits for the server's answer with no time limit.
+   */
+  async function confirmed(write: () => Promise<void>): Promise<void> {
+    if (!online()) throw new StoreError('unavailable', 'This needs a connection');
+    pending++;
+    try {
+      await write();
+    } catch (e) {
+      throw mapError(e);
+    } finally {
+      pending--;
+    }
+  }
+
+  function writeWith(o: WriteOptions | undefined, write: () => Promise<void>, path: string): Promise<void> {
+    return o?.confirm === 'server' ? confirmed(write) : settle(write, path);
   }
 
   async function read<T>(f: () => Promise<T>): Promise<T> {
@@ -198,6 +260,19 @@ export function createFirestoreStore(fs: FirestoreApi, db: FS.Firestore, opts: F
     }
   }
 
+  /** A server read that answered from the cache all the same is treated as unreachable. */
+  function fromServer<S>(snap: S): S {
+    const meta = (snap as { metadata?: { fromCache?: boolean } }).metadata;
+    if (meta?.fromCache) throw new StoreError('unavailable', 'The server could not be reached');
+    return snap;
+  }
+
+  const server = (o: ReadOptions | undefined) => o?.source === 'server';
+
+  function getDocs(q: FS.Query, o: ReadOptions | undefined): Promise<FS.QuerySnapshot> {
+    return read(async () => (server(o) ? fromServer(await fs.getDocsFromServer(q)) : fs.getDocs(q)));
+  }
+
   function groupQuery(q: Query | undefined): Query | undefined {
     const uid = opts.uid?.() ?? null;
     if (!uid || (q?.where ?? []).some(([f]) => f === 'by')) return q;
@@ -205,16 +280,17 @@ export function createFirestoreStore(fs: FirestoreApi, db: FS.Firestore, opts: F
   }
 
   const store = {
-    async get<T>(docPath: string): Promise<T | null> {
+    async get<T>(docPath: string, o?: ReadOptions): Promise<T | null> {
       checkDoc(docPath);
-      const snap = await read(() => fs.getDoc(fs.doc(db, docPath)));
+      const ref = fs.doc(db, docPath);
+      const snap = await read(async () => (server(o) ? fromServer(await fs.getDocFromServer(ref)) : fs.getDoc(ref)));
       return snap.exists() ? (decodeValue(fs, snap.data()) as T) : null;
     },
 
-    async list<T>(colPath: string, q?: Query): Promise<T[]> {
+    async list<T>(colPath: string, q?: Query, o?: ReadOptions): Promise<T[]> {
       checkCol(colPath);
       const plan = planQuery(q);
-      const snap = await read(() => fs.getDocs(build(fs.collection(db, colPath), plan)));
+      const snap = await getDocs(build(fs.collection(db, colPath), plan), o);
       return finishRows(rowsOf(snap), plan).map((r) => r.doc as T);
     },
 
@@ -261,51 +337,57 @@ export function createFirestoreStore(fs: FirestoreApi, db: FS.Firestore, opts: F
       };
     },
 
-    async put<T extends { id: string }>(colPath: string, doc: T): Promise<void> {
+    async put<T extends { id: string }>(colPath: string, doc: T, o?: WriteOptions): Promise<void> {
       checkCol(colPath);
       if (typeof doc.id !== 'string' || doc.id === '' || doc.id.includes('/')) {
         throw new StoreError('invalid-argument', 'put needs a document with an id');
       }
       const path = `${colPath}/${doc.id}`;
-      await settle(fs.setDoc(fs.doc(db, path), encodeValue(fs, doc) as FS.DocumentData), path);
+      const data = encodeValue(fs, doc) as FS.DocumentData;
+      await writeWith(o, () => fs.setDoc(fs.doc(db, path), data), path);
     },
 
     async set(docPath: string, doc: object): Promise<void> {
       checkDoc(docPath);
-      await settle(fs.setDoc(fs.doc(db, docPath), encodeValue(fs, doc) as FS.DocumentData), docPath);
+      const data = encodeValue(fs, doc) as FS.DocumentData;
+      await settle(() => fs.setDoc(fs.doc(db, docPath), data), docPath);
     },
 
     async patch(docPath: string, fields: Record<string, unknown>): Promise<void> {
       checkDoc(docPath);
       const data: Record<string, unknown> = {};
       for (const [k, v] of Object.entries(fields)) data[k] = v === undefined ? fs.deleteField() : encodeValue(fs, v);
-      await settle(fs.updateDoc(fs.doc(db, docPath), data as FS.UpdateData<FS.DocumentData>), docPath);
+      await settle(() => fs.updateDoc(fs.doc(db, docPath), data as FS.UpdateData<FS.DocumentData>), docPath);
     },
 
-    async remove(docPath: string): Promise<void> {
+    async remove(docPath: string, o?: WriteOptions): Promise<void> {
       checkDoc(docPath);
-      await settle(fs.deleteDoc(fs.doc(db, docPath)), docPath);
+      await writeWith(o, () => fs.deleteDoc(fs.doc(db, docPath)), docPath);
     },
 
-    async count(colPath: string, q?: Query): Promise<number> {
+    async count(colPath: string, q?: Query, o?: ReadOptions): Promise<number> {
       checkCol(colPath);
       const plan = planQuery(q);
-      if (plan.client) return (await store.list(colPath, q)).length;
+      if (plan.client) return (await store.list(colPath, q, o)).length;
       const fq = build(fs.collection(db, colPath), plan);
       try {
         const snap = await fs.getCountFromServer(fq);
         return snap.data().count;
       } catch (e) {
-        // Offline: count what this phone has cached.
-        if (codeOf(e) === 'unavailable') return read(async () => (await fs.getDocsFromCache(fq)).size);
+        // Offline: count what this phone has cached, unless the caller needs the server's answer.
+        if (codeOf(e) === 'unavailable' && !server(o)) return read(async () => (await fs.getDocsFromCache(fq)).size);
         throw mapError(e);
       }
     },
 
-    async listGroup<T>(group: 'likes' | 'comments', q?: Query): Promise<(T & { _path: string })[]> {
+    async listGroup<T>(group: 'likes' | 'comments', q?: Query, o?: ReadOptions): Promise<(T & { _path: string })[]> {
       const plan = planQuery(groupQuery(q), true);
-      const snap = await read(() => fs.getDocs(build(fs.collectionGroup(db, group), plan)));
+      const snap = await getDocs(build(fs.collectionGroup(db, group), plan), o);
       return finishRows(rowsOf(snap), plan).map((r) => ({ ...(r.doc as T), _path: r.path }));
+    },
+
+    pendingWrites(): number {
+      return pending;
     },
   };
 

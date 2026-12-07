@@ -1,8 +1,22 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { createElement as h } from 'react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { registerExtra } from '../../catalog/core';
+import { at, fixtureEntry, fixturePlant } from '../../care/fixtures';
+import type { PlantEntry, Profile } from '../../domain/types';
+import { PlantScreen } from '../../garden/PlantScreen';
+import { setPlanPhoto } from '../../plan/actions';
+import { ToastProvider } from '../../ui';
+import { photoErrorText, SAVED_ON_PHONE } from '../../ui/format';
+import { paths } from '../core/paths';
+import { createPhotos, PhotoNeedsConnection, type Decoded, type PhotoCodec } from '../core/photos';
+import { createLocalServices, ServicesProvider, type CoreServices } from '../core/services';
+
 import type * as FS from 'firebase/firestore';
 import { runStoreContract } from '../core/store.contract';
 import { createFakeFirestore, DOC_ID, FakeBytes, type FakeQuery } from './fakeFirestore';
-import { createFirestoreStore, planQuery, type FirestoreApi, type FirestoreStoreOptions } from './firestoreStore';
+import { CONFIRM_WAIT_MS, createFirestoreStore, planQuery, type FirestoreApi, type FirestoreStoreOptions } from './firestoreStore';
 
 function make(fakeOpts: Parameters<typeof createFakeFirestore>[0] = {}, opts: FirestoreStoreOptions = {}) {
   const fake = createFakeFirestore(fakeOpts);
@@ -211,3 +225,332 @@ describe('watch refused by the rules (integrator, wave 9, s18 request)', () => {
     expect(cols).toEqual([[]]);
   });
 });
+
+describe('weak connection (s36, phone-4)', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it('online with a server that never answers, a write resolves as queued within 10 seconds and still lands', async () => {
+    vi.useFakeTimers();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const { fake, store } = make({}, { online: () => true });
+    expect(CONFIRM_WAIT_MS).toBe(10_000);
+    fake.state.holdWrites = true;
+    let done = false;
+    const put = store.put('users/u1/plants', { id: 'p1', heightCm: 40 }).then(() => (done = true));
+    await vi.advanceTimersByTimeAsync(9_900);
+    expect(done).toBe(false);
+    expect(store.pendingWrites()).toBe(1);
+    await vi.advanceTimersByTimeAsync(100);
+    await put;
+    expect(done).toBe(true);
+    // Still queued: the phone has it, the server has not answered.
+    expect(store.pendingWrites()).toBe(1);
+    expect(fake.docs.get('users/u1/plants/p1')).toEqual({ id: 'p1', heightCm: 40 });
+    // The server answers later: nothing is pending any more and nothing was logged.
+    fake.release();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(store.pendingWrites()).toBe(0);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('a write the server answers quickly resolves at once and leaves nothing pending', async () => {
+    const { store } = make({}, { online: () => true });
+    await store.set('users/u1', { n: 1 });
+    await store.patch('users/u1', { n: 2 });
+    expect(store.pendingWrites()).toBe(0);
+  });
+
+  it('a refusal that comes after the 10 seconds is logged', async () => {
+    vi.useFakeTimers();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const { fake, store } = make({}, { online: () => true });
+    fake.state.holdWrites = true;
+    const put = store.put('photos-like', { id: 'x1' });
+    await vi.advanceTimersByTimeAsync(CONFIRM_WAIT_MS);
+    await put;
+    fake.fail('permission-denied');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(warn).toHaveBeenCalledWith('Firestore write at photos-like/x1 failed later:', 'permission-denied');
+    expect(store.pendingWrites()).toBe(0);
+  });
+
+  it('a refusal within the 10 seconds rejects the write as before', async () => {
+    const { store } = make({ refuse: (op) => op === 'write' }, { online: () => true });
+    await expect(store.put('things', { id: 'a' })).rejects.toMatchObject({ code: 'permission-denied' });
+    expect(store.pendingWrites()).toBe(0);
+  });
+
+  it('offline writes count as pending until the server answers', async () => {
+    let online = false;
+    const { fake, store } = make({}, { online: () => online });
+    fake.state.holdWrites = true;
+    await store.put('events', { id: 'e1' });
+    expect(store.pendingWrites()).toBe(1);
+    online = true;
+    fake.release();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(store.pendingWrites()).toBe(0);
+  });
+});
+
+describe('server-only reads and confirmed writes (s36, data-2 and data-4)', () => {
+  it("confirm 'server' offline refuses with unavailable before anything is written", async () => {
+    const { fake, store } = make({}, { online: () => false });
+    await expect(store.put('photos', { id: 'u_0', owner: 'u' }, { confirm: 'server' })).rejects.toMatchObject({ name: 'StoreError', code: 'unavailable' });
+    await expect(store.remove('photos/u_0', { confirm: 'server' })).rejects.toMatchObject({ code: 'unavailable' });
+    expect(fake.calls.some((c) => c.fn === 'write')).toBe(false);
+    expect(store.pendingWrites()).toBe(0);
+  });
+
+  it("confirm 'server' online waits for the server, past the 10 seconds", async () => {
+    vi.useFakeTimers();
+    try {
+      const { fake, store } = make({}, { online: () => true });
+      fake.state.holdWrites = true;
+      let done = false;
+      const put = store.put('photos', { id: 'u_0', owner: 'u' }, { confirm: 'server' }).then(() => (done = true));
+      await vi.advanceTimersByTimeAsync(CONFIRM_WAIT_MS * 3);
+      expect(done).toBe(false);
+      fake.release();
+      await put;
+      expect(done).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("source 'server' reads refuse with unavailable offline; plain reads still answer from the cache", async () => {
+    const { fake, store } = make();
+    await store.set('users/u1', { n: 1 });
+    await store.put('users/u1/plants', { id: 'p1' });
+    fake.state.offline = true;
+    expect(await store.get('users/u1')).toEqual({ n: 1 });
+    expect(await store.list('users/u1/plants')).toEqual([{ id: 'p1' }]);
+    await expect(store.get('users/u1', { source: 'server' })).rejects.toMatchObject({ code: 'unavailable' });
+    await expect(store.list('users/u1/plants', undefined, { source: 'server' })).rejects.toMatchObject({ code: 'unavailable' });
+    await expect(store.listGroup('likes', undefined, { source: 'server' })).rejects.toMatchObject({ code: 'unavailable' });
+  });
+
+  it("source 'server' online reads the server", async () => {
+    const { fake, store } = make();
+    await store.set('users/u1', { n: 1 });
+    await store.put('users/u1/plants', { id: 'p1' });
+    expect(await store.get('users/u1', { source: 'server' })).toEqual({ n: 1 });
+    expect(await store.list('users/u1/plants', undefined, { source: 'server' })).toEqual([{ id: 'p1' }]);
+    expect(fake.calls.map((c) => c.fn)).toEqual(expect.arrayContaining(['getDocFromServer', 'getDocsFromServer']));
+  });
+
+  it('a server read that answers from the cache all the same is treated as unreachable', async () => {
+    const fake = createFakeFirestore();
+    const api = {
+      ...fake.api,
+      getDocFromServer: async (ref: Parameters<typeof fake.api.getDoc>[0]) => ({ ...(await fake.api.getDoc(ref)), metadata: { fromCache: true } }),
+      getDocsFromServer: async (q: FakeQuery) => ({ ...(await fake.api.getDocs(q)), metadata: { fromCache: true } }),
+    };
+    const store = createFirestoreStore(api as unknown as FirestoreApi, fake.db as unknown as FS.Firestore);
+    await expect(store.get('users/u1', { source: 'server' })).rejects.toMatchObject({ code: 'unavailable' });
+    await expect(store.list('users', undefined, { source: 'server' })).rejects.toMatchObject({ code: 'unavailable' });
+  });
+
+  it("count with source 'server' offline refuses instead of counting the cache", async () => {
+    const { fake, store } = make();
+    await store.put('c', { id: 'a', k: 1 });
+    fake.state.offline = true;
+    await expect(store.count('c', undefined, { source: 'server' })).rejects.toMatchObject({ code: 'unavailable' });
+    expect(fake.calls.some((c) => c.fn === 'getDocsFromCache')).toBe(false);
+  });
+});
+
+// ---- s36: Photos and a plant page over the adapter (data-2, phone-4). These live here because
+// src/data/core must not import src/data/firebase (services.test.tsx checks that).
+
+afterEach(() => cleanup());
+
+const U = 'u';
+const NOW = at(2026, 12, 7);
+const image = (w: number, h: number) => new Blob([`${w}x${h}`], { type: 'image/jpeg' });
+const CONNECTION = 'Photos need a connection. Try again when you are online.';
+
+const codec: PhotoCodec = {
+  async decode(blob) {
+    const m = /^(\d+)x(\d+)$/.exec(await blob.text());
+    if (!m) throw new Error('cannot decode');
+    return { width: Number(m[1]), height: Number(m[2]), source: null } satisfies Decoded;
+  },
+  async encode(_src, w, h, q) {
+    return new Blob([new Uint8Array(Math.round(w * h * q * 0.1))], { type: 'image/jpeg' });
+  },
+};
+
+/** The adapter over the stand-in. `emptyCache`: this phone's cache holds nothing. */
+function firestore(opts: FirestoreStoreOptions = {}, emptyCache = false) {
+  const fake = createFakeFirestore();
+  const api = emptyCache
+    ? { ...fake.api, getDocsFromCache: async (_q: FakeQuery) => ({ metadata: { fromCache: true }, size: 0, docs: [] }) }
+    : fake.api;
+  const store = createFirestoreStore(api as unknown as FirestoreApi, fake.db as unknown as FS.Firestore, { uid: () => U, ...opts });
+  return { fake, store };
+}
+
+const photoDoc = (n: number, kind: 'plan' | 'plant' = 'plant') => ({
+  id: `${U}_${n}`, owner: U, kind, visibility: 'private' as const, bytes: new Uint8Array([n + 1]), w: 1, h: 1, createdAt: 1,
+});
+
+const writes = (fake: ReturnType<typeof createFakeFirestore>) => fake.calls.filter((c) => c.fn === 'write').map((c) => c.arg);
+
+
+describe('Photos with no connection (data-2)', () => {
+  async function offlineWithPlan() {
+    let online = true;
+    const { fake, store } = firestore({ online: () => online }, true);
+    // The server already holds the floor plan in slot 0 and a plant photo in slot 3.
+    await store.put(paths.photos, photoDoc(0, 'plan'));
+    await store.put(paths.photos, photoDoc(3));
+    await store.set(paths.user(U), { uid: U, planPhotoId: `${U}_0` });
+    online = false;
+    fake.state.offline = true; // getCountFromServer rejects as unavailable
+    fake.calls.length = 0;
+    const photos = createPhotos({ store, uid: () => U, now: () => NOW, codec });
+    return { fake, store, photos };
+  }
+
+  it('save refuses with the connection message, returns no id and writes nothing', async () => {
+    const { fake, photos } = await offlineWithPlan();
+    const err = await photos.save(image(800, 600), 'plant', 'private').then(
+      (r) => r,
+      (e: unknown) => e,
+    );
+    expect(err).toBeInstanceOf(PhotoNeedsConnection);
+    expect((err as Error).message).toBe(CONNECTION);
+    expect(photoErrorText(err)).toBe(CONNECTION);
+    expect(writes(fake)).toEqual([]);
+    expect(fake.calls.some((c) => c.fn === 'getDocsFromCache')).toBe(false);
+    expect(fake.docs.has(`photos/${U}_0`)).toBe(true);
+  });
+
+  it('replace refuses the same way and no old photo is removed', async () => {
+    const { fake, photos } = await offlineWithPlan();
+    await expect(photos.replace(`${U}_3`, { file: image(800, 600), kind: 'plant', visibility: 'private' })).rejects.toBeInstanceOf(PhotoNeedsConnection);
+    expect(writes(fake)).toEqual([]);
+    expect(fake.docs.has(`photos/${U}_0`)).toBe(true);
+    expect(fake.docs.has(`photos/${U}_3`)).toBe(true);
+  });
+
+  it('a floor-plan change offline leaves the plan and the profile as they were', async () => {
+    const { fake, store, photos } = await offlineWithPlan();
+    await expect(setPlanPhoto({ store, uid: U, clock: { now: () => NOW }, photos }, image(800, 600))).rejects.toBeInstanceOf(PhotoNeedsConnection);
+    expect(writes(fake)).toEqual([]);
+    expect(fake.docs.get(paths.user(U))).toMatchObject({ planPhotoId: `${U}_0` });
+    expect(fake.docs.has(`photos/${U}_0`)).toBe(true);
+  });
+
+  it('a photo write that goes offline after the count is refused before it is queued', async () => {
+    let online = true;
+    const { fake, store } = firestore({ online: () => online });
+    const photos = createPhotos({
+      store: {
+        ...store,
+        count: async (c, q, o) => {
+          const n = await store.count(c, q, o);
+          online = false; // the signal drops between the count and the write
+          return n;
+        },
+      },
+      uid: () => U,
+      now: () => NOW,
+      codec,
+    });
+    await expect(photos.save(image(800, 600), 'plant', 'private')).rejects.toBeInstanceOf(PhotoNeedsConnection);
+    expect(writes(fake)).toEqual([]);
+  });
+});
+
+describe('Replace waits for the server (data-2)', () => {
+  it('below the cap the old photo is removed only after the server holds the new one', async () => {
+    const { fake, store } = firestore({ online: () => true });
+    await store.put(paths.photos, photoDoc(0));
+    const photos = createPhotos({ store, uid: () => U, now: () => NOW, codec });
+    fake.calls.length = 0;
+    fake.state.holdWrites = true;
+    let done = false;
+    const swap = photos.replace(`${U}_0`, { file: image(800, 600), kind: 'plant', visibility: 'private' }).then((r) => ((done = true), r));
+    await waitFor(() => expect(fake.held.length).toBe(1));
+    // Well past the 10 seconds a sheet waits: a photo keeps waiting, and the old one stays.
+    await new Promise((r) => setTimeout(r, 30));
+    expect(done).toBe(false);
+    expect(writes(fake)).toEqual([`photos/${U}_1`]);
+    expect(fake.docs.has(`photos/${U}_0`)).toBe(true);
+    fake.state.holdWrites = false;
+    fake.release();
+    const { photoId } = await swap;
+    expect(photoId).toBe(`${U}_1`);
+    expect(writes(fake)).toEqual([`photos/${U}_1`, `photos/${U}_0`]);
+    expect(fake.docs.has(`photos/${U}_0`)).toBe(false);
+  });
+});
+
+// ---- The screen: a plant page over the Firestore adapter.
+
+beforeAll(() => registerExtra([fixturePlant()]));
+
+async function plantPage(opts: FirestoreStoreOptions, entry: Partial<PlantEntry> = {}) {
+  let online = true;
+  const { fake, store } = firestore({ ...opts, online: () => online && (opts.online?.() ?? true) });
+  const profile: Profile = { uid: U, displayName: 'Ravi Test', city: null, consentAt: NOW, analyticsOn: false, isSeller: false, createdAt: NOW };
+  await store.set(paths.user(U), profile);
+  await store.set(paths.member(U), { code: 'TEST01', joinedAt: NOW });
+  await store.put(paths.plants(U), fixtureEntry({ id: 'p1', createdAt: NOW, updatedAt: NOW, heightCm: 30, ...entry }));
+  const core: CoreServices = createLocalServices({ store, user: { uid: U, displayName: 'Ravi Test' }, clock: { now: () => NOW }, codec });
+  render(
+    h(MemoryRouter, { initialEntries: ['/garden/plant/p1'] },
+      h(ServicesProvider, { core },
+        h(ToastProvider, null,
+          h(Routes, null, h(Route, { path: '/garden/plant/:id', element: h(PlantScreen) }))))),
+  );
+  await screen.findByTestId('plant-head');
+  return { fake, store, core, goOffline: () => ((online = false), (fake.state.offline = true)) };
+}
+
+describe('A sheet on a weak connection (phone-4)', () => {
+  it('with the server not answering, Save settles with the saved-on-this-phone message and the write lands later', async () => {
+    const page = await plantPage({ confirmWaitMs: 40 });
+    const { fake } = page;
+    fake.state.holdWrites = true;
+    fireEvent.click(screen.getByTestId('act-edit-plant'));
+    fireEvent.change(screen.getByTestId('input-height'), { target: { value: '45' } });
+    fireEvent.click(screen.getByTestId('act-save-plant'));
+    expect(await screen.findByText(SAVED_ON_PHONE)).toBeTruthy();
+    await waitFor(() => expect(screen.queryByTestId('sheet-edit-plant')).toBeNull());
+    // The edit is on the phone and still waiting for the server.
+    expect(fake.held.length).toBeGreaterThan(0);
+    expect(fake.docs.get(`${paths.plants(U)}/p1`)).toMatchObject({ heightCm: 45 });
+    fake.state.holdWrites = false;
+    fake.release();
+    await waitFor(() => expect(page.store.pendingWrites()).toBe(0));
+    expect(fake.docs.get(`${paths.plants(U)}/p1`)).toMatchObject({ heightCm: 45 });
+  });
+
+  it('with the server answering, Save says Saved.', async () => {
+    await plantPage({});
+    fireEvent.click(screen.getByTestId('act-edit-plant'));
+    fireEvent.change(screen.getByTestId('input-height'), { target: { value: '50' } });
+    fireEvent.click(screen.getByTestId('act-save-plant'));
+    expect(await screen.findByText('Saved.')).toBeTruthy();
+    expect(screen.queryByText(SAVED_ON_PHONE)).toBeNull();
+  });
+
+  it('a plant photo picked offline shows the connection message and keeps the old photo', async () => {
+    const page = await plantPage({}, { photoId: `${U}_0`, thumb: 'data:image/jpeg;base64,AA' });
+    await page.store.put(paths.photos, photoDoc(0));
+    page.goOffline();
+    fireEvent.click(screen.getByTestId('act-set-photo'));
+    fireEvent.change(await screen.findByTestId('input-library-plant-photo'), { target: { files: [new File(['800x600'], 'leaf.jpg', { type: 'image/jpeg' })] } });
+    expect(await screen.findByText(CONNECTION)).toBeTruthy();
+    expect(page.fake.docs.has(`photos/${U}_0`)).toBe(true);
+    expect(page.fake.docs.get(`${paths.plants(U)}/p1`)).toMatchObject({ photoId: `${U}_0` });
+  });
+});
+

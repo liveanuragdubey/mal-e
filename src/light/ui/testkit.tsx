@@ -52,6 +52,32 @@ export function fakePhotos(): Photos & { saved: string[]; removed: string[] } {
   };
 }
 
+/** A photo store that writes a Photo document per save, so tests can count a person's photos in the store. */
+export function storePhotos(core: CoreServices): Photos & { saved: string[]; removed: string[] } {
+  const saved: string[] = [];
+  const removed: string[] = [];
+  return {
+    saved,
+    removed,
+    async save(_file, kind, visibility) {
+      const photoId = `${UID}_${saved.length}`;
+      await core.store.put(paths.photos, { id: photoId, owner: UID, kind, visibility, bytes: new Uint8Array([1]), w: 10, h: 10, createdAt: 0 });
+      saved.push(photoId);
+      return { photoId, thumb: 'data:image/jpeg;base64,AAAA' };
+    },
+    async url() {
+      return '';
+    },
+    async remove(id: string) {
+      removed.push(id);
+      await core.store.remove(paths.photo(id));
+    },
+    async forVision() {
+      return { mediaType: 'image/jpeg' as const, data: '' };
+    },
+  };
+}
+
 export type Clock = { t: Ms };
 
 export async function makeServices(clock: Clock, city: City | null = DELHI): Promise<CoreServices & { photos: ReturnType<typeof fakePhotos> }> {

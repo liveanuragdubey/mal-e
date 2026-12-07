@@ -4,6 +4,9 @@
 // - with no orderBy, an inequality filter orders by the inequality field first;
 // - a collection group orders by full document path.
 // It also refuses what Firestore refuses: `undefined` values and raw Uint8Array values.
+// s36: `state.offline` makes reads answer from "the cache" (metadata.fromCache true, *FromServer and the
+// count reject as unavailable); `state.holdWrites` applies writes locally at once and answers them only
+// when `release()` (or `fail(code)`) is called, as a server on a weak connection would.
 
 import { compare, readField } from '../core/query';
 
@@ -73,7 +76,9 @@ export function createFakeFirestore(opts: FakeOptions = {}) {
   const calls: { fn: string; arg?: unknown }[] = [];
   const listeners = new Set<() => void>();
   const db = { fake: true };
-  const state = { offline: false, hangWrites: false };
+  const state = { offline: false, hangWrites: false, holdWrites: false };
+  /** Writes waiting for the server's answer while holdWrites is on. */
+  const held: { resolve: () => void; reject: (e: unknown) => void }[] = [];
 
   const parentOf = (p: string) => p.split('/').slice(0, -1).join('/');
   const idOf = (p: string) => p.split('/').pop() ?? '';
@@ -136,9 +141,12 @@ export function createFakeFirestore(opts: FakeOptions = {}) {
     return rows.map((r) => ({ ...r, data: clone(r.data) as Data }));
   }
 
+  const metadata = () => ({ fromCache: state.offline, hasPendingWrites: held.length > 0 });
+
   function snapOf(q: FakeQuery) {
     const rows = run(q);
     return {
+      metadata: metadata(),
       size: rows.length,
       docs: rows.map((r) => ({ id: r.id, ref: { path: r.path }, data: () => clone(r.data) })),
     };
@@ -146,7 +154,7 @@ export function createFakeFirestore(opts: FakeOptions = {}) {
 
   function docSnap(path: string) {
     const d = docs.get(path);
-    return { id: idOf(path), exists: () => d !== undefined, data: () => (d ? clone(d) : undefined) };
+    return { id: idOf(path), metadata: metadata(), exists: () => d !== undefined, data: () => (d ? clone(d) : undefined) };
   }
 
   function changed(): void {
@@ -159,6 +167,21 @@ export function createFakeFirestore(opts: FakeOptions = {}) {
     f();
     changed();
     if (state.hangWrites) await new Promise(() => undefined); // offline: the server never answers
+    if (state.holdWrites) await new Promise<void>((resolve, reject) => held.push({ resolve, reject }));
+  }
+
+  /** The server answers every held write. */
+  function release(): void {
+    for (const h of held.splice(0)) h.resolve();
+  }
+
+  /** The server refuses every held write with this code. */
+  function fail(code: string): void {
+    for (const h of held.splice(0)) h.reject(new FakeError(code, `refused by the server (${code})`));
+  }
+
+  function needServer(): void {
+    if (state.offline) throw new FakeError('unavailable', 'Failed to get document from server: the client is offline');
   }
 
   const api = {
@@ -181,6 +204,18 @@ export function createFakeFirestore(opts: FakeOptions = {}) {
     },
     async getDocs(q: FakeQuery) {
       calls.push({ fn: 'getDocs', arg: q });
+      refuse('read', q.path);
+      return snapOf(q);
+    },
+    async getDocFromServer(ref: FakeDocRef) {
+      calls.push({ fn: 'getDocFromServer', arg: ref.path });
+      needServer();
+      refuse('read', ref.path);
+      return docSnap(ref.path);
+    },
+    async getDocsFromServer(q: FakeQuery) {
+      calls.push({ fn: 'getDocsFromServer', arg: q });
+      needServer();
       refuse('read', q.path);
       return snapOf(q);
     },
@@ -245,5 +280,5 @@ export function createFakeFirestore(opts: FakeOptions = {}) {
     },
   };
 
-  return { api, db, docs, calls, state };
+  return { api, db, docs, calls, state, held, release, fail };
 }

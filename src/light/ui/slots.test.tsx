@@ -64,7 +64,7 @@ describe('fit.badge slot', () => {
     const badge = await screen.findByTestId('fit-badge');
     expect(badge.getAttribute('data-level')).toBe('poor');
     expect(badge.textContent).toContain(warn.text);
-    expect(warn.text).toBe('wants 5 or more hours, gets about 2');
+    expect(warn.text).toBe('wants 6 or more hours, gets about 2');
     expect(screen.getByTestId('dim').contains(badge)).toBe(true);
     expect(screen.getByTestId('bright').textContent).toBe('');
     expect(screen.getByTestId('none').textContent).toBe('');

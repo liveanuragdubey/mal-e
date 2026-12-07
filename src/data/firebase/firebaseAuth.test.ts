@@ -9,6 +9,8 @@ type FakeUser = {
   email: string | null;
   photoURL: string | null;
   getIdToken: ReturnType<typeof vi.fn>;
+  getIdTokenResult: ReturnType<typeof vi.fn>;
+  metadata: { lastSignInTime?: string };
 };
 
 function fakeUser(over: Partial<FakeUser> = {}): FakeUser {
@@ -18,6 +20,8 @@ function fakeUser(over: Partial<FakeUser> = {}): FakeUser {
     email: null,
     photoURL: null,
     getIdToken: vi.fn(async (force?: boolean) => (force ? 'token-fresh' : 'token-1')),
+    getIdTokenResult: vi.fn(async () => ({ authTime: 'Mon, 07 Dec 2026 06:00:00 GMT' })),
+    metadata: { lastSignInTime: 'Sun, 01 Nov 2026 06:00:00 GMT' },
     ...over,
   };
 }
@@ -42,6 +46,8 @@ function setup(hostname: string, user: FakeUser | null = null) {
     }),
     signInWithRedirect: vi.fn(async (_a: unknown, _p: unknown) => undefined),
     signInWithPopup: vi.fn(async () => ({ user: auth.currentUser })),
+    reauthenticateWithRedirect: vi.fn(async (_u: unknown, _p: unknown) => undefined),
+    reauthenticateWithPopup: vi.fn(async (u: unknown, _p: unknown) => ({ user: u })),
     signInWithEmailAndPassword: vi.fn(async (_a: unknown, email: string) => {
       auth.currentUser = fakeUser({ uid: 'u-email', displayName: 'Already Named', email });
       return { user: auth.currentUser };
@@ -189,5 +195,44 @@ describe('Firebase auth adapter', () => {
     const { adapter, api } = setup('mal-e.example.app', null);
     await adapter.deleteAccount();
     expect(api.deleteUser).not.toHaveBeenCalled();
+  });
+
+  it('signedInAt reads the token auth_time, falls back to the last sign-in, and is null when signed out', async () => {
+    const user = fakeUser();
+    const { adapter, auth } = setup('mal-e.example.app', user);
+    expect(await adapter.signedInAt()).toBe(Date.UTC(2026, 11, 7, 6, 0, 0));
+    user.getIdTokenResult.mockRejectedValueOnce(Object.assign(new Error('offline'), { code: 'auth/network-request-failed' }));
+    expect(await adapter.signedInAt()).toBe(Date.UTC(2026, 10, 1, 6, 0, 0));
+    user.getIdTokenResult.mockResolvedValueOnce({ authTime: 'not a date' });
+    user.metadata = {};
+    expect(await adapter.signedInAt()).toBeNull();
+    auth.currentUser = null;
+    expect(await adapter.signedInAt()).toBeNull();
+  });
+
+  it('reauthenticate signs in again as the same user: a redirect off localhost, a popup on localhost', async () => {
+    const user = fakeUser();
+    const off = setup('mal-e.example.app', user);
+    await off.adapter.reauthenticate();
+    expect(off.api.reauthenticateWithRedirect).toHaveBeenCalledTimes(1);
+    expect(off.api.reauthenticateWithRedirect.mock.calls[0]![0]).toBe(user);
+    expect(off.api.reauthenticateWithRedirect.mock.calls[0]![1]).toBeInstanceOf(off.api.GoogleAuthProvider);
+    expect(off.api.signInWithRedirect).not.toHaveBeenCalled();
+
+    const local = setup('localhost', user);
+    await local.adapter.reauthenticate();
+    expect(local.api.reauthenticateWithPopup).toHaveBeenCalledTimes(1);
+    expect(local.api.reauthenticateWithRedirect).not.toHaveBeenCalled();
+  });
+
+  it('reauthenticate passes a wrong account (auth/user-mismatch) through, and signed out it is a plain sign-in', async () => {
+    const { adapter, api } = setup('mal-e.example.app', fakeUser());
+    api.reauthenticateWithRedirect.mockRejectedValueOnce(Object.assign(new Error('mismatch'), { code: 'auth/user-mismatch' }));
+    await expect(adapter.reauthenticate()).rejects.toMatchObject({ code: 'auth/user-mismatch' });
+
+    const out = setup('mal-e.example.app', null);
+    await out.adapter.reauthenticate();
+    expect(out.api.signInWithRedirect).toHaveBeenCalledTimes(1);
+    expect(out.api.reauthenticateWithRedirect).not.toHaveBeenCalled();
   });
 });

@@ -7,6 +7,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { hasSlot, Slot } from '../app/slots';
 import { carePlantFor, isGeneral } from '../care/engine';
 import { paths } from '../data/core/paths';
+import { oldPhotoGone, replacePhoto } from '../data/core/photos';
 import { useCol, useDoc, useServices } from '../data/core/services';
 import { APP_NAME } from '../config/app';
 import type { PlantEntry, PlantRequest, Space } from '../domain/types';
@@ -28,6 +29,7 @@ import {
   photoErrorText,
   useToast,
 } from '../ui';
+import { savedText } from '../ui/format';
 import { adoptCatalogPlant, archiveEntry, GONE_REASONS, moveToHave, removeEntry, removeEntryPhoto, shippedRequestFor, updateEntry } from './actions';
 import { BOUGHT_TOAST, demoPath, GONE_KIND, namesOf } from './shared';
 import { checkEdit, editFormOf, type EditErrors, type EditFields, type EditForm } from './text';
@@ -79,7 +81,7 @@ function EditSheet({ entry, open, onClose }: { entry: PlantEntry; open: boolean;
     setBusy(true);
     try {
       await updateEntry(services, entry.id, change);
-      toast.show('Saved.');
+      toast.show(savedText(services.store));
       onClose();
     } catch {
       toast.show(SAVE_FAILED, { tone: 'error' });
@@ -125,7 +127,7 @@ function GoneSheet({ entry, open, onClose }: { entry: PlantEntry; open: boolean;
     setBusy(true);
     try {
       await archiveEntry(services, entry.id, reason);
-      toast.show('Saved. Its page and log stay here.');
+      toast.show(savedText(services.store, 'Saved. Its page and log stay here.'));
       onClose();
     } catch {
       toast.show(SAVE_FAILED, { tone: 'error' });
@@ -214,7 +216,7 @@ export function PlantScreen() {
     setBusy(true);
     try {
       await fn();
-      toast.show(ok);
+      toast.show(savedText(services.store, ok));
     } catch {
       toast.show(SAVE_FAILED, { tone: 'error' });
     } finally {
@@ -255,12 +257,14 @@ export function PlantScreen() {
     if (busy) return;
     setBusy(true);
     try {
-      const old = entry.photoId;
-      const saved = await photos.save(file, 'plant', 'private');
+      // s36: replace keeps the old photo until the new one is on the server, and at 60 photos frees
+      // the old slot first. Photos with no connection are refused before anything changes.
+      const saved = await replacePhoto(photos, entry.photoId, { file, kind: 'plant', visibility: 'private' });
       await updateEntry(services, entry.id, { photoId: saved.photoId, thumb: saved.thumb });
-      if (old && old !== saved.photoId) await photos.remove(old).catch(() => undefined);
       toast.show('Photo saved.');
     } catch (e) {
+      // The old photo went to free its slot and the new one did not save: stop pointing at it.
+      if (oldPhotoGone(e)) await updateEntry(services, entry.id, { photoId: undefined, thumb: undefined }).catch(() => undefined);
       toast.show(photoErrorText(e), { tone: 'error' });
     } finally {
       setBusy(false);

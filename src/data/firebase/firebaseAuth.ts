@@ -16,6 +16,8 @@ export type AuthApi = Pick<
   | 'onAuthStateChanged'
   | 'signInWithRedirect'
   | 'signInWithPopup'
+  | 'reauthenticateWithRedirect'
+  | 'reauthenticateWithPopup'
   | 'signInWithEmailAndPassword'
   | 'createUserWithEmailAndPassword'
   | 'updateProfile'
@@ -43,6 +45,17 @@ function toUser(u: FA.User | null): AuthUser | null {
 export type FirebaseAuthAdapter = Auth & {
   /** Resolves once the first auth state and any pending redirect result are known. */
   ready: Promise<void>;
+  /**
+   * When the current sign-in happened (the token's auth_time, else the account's last sign-in), or
+   * null when signed out. Firebase deletes an account only for a sign-in from the last few minutes.
+   */
+  signedInAt(): Promise<number | null>;
+  /**
+   * Google sign-in again as the same account (a redirect off localhost, so the page leaves and this
+   * never resolves; a popup on localhost). Another account is refused with auth/user-mismatch.
+   * Signed out, it is a plain sign-in.
+   */
+  reauthenticate(): Promise<void>;
 };
 
 export function createFirebaseAuth(api: AuthApi, auth: FA.Auth, opts: FirebaseAuthOptions = {}): FirebaseAuthAdapter {
@@ -72,6 +85,13 @@ export function createFirebaseAuth(api: AuthApi, auth: FA.Auth, opts: FirebaseAu
     (e: unknown) => console.warn('Google sign-in did not finish:', (e as { code?: string })?.code ?? e),
   );
 
+  async function googleSignIn(): Promise<void> {
+    const provider = new api.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    if (isLocalHost(hostname)) await api.signInWithPopup(auth, provider);
+    else await api.signInWithRedirect(auth, provider);
+  }
+
   return {
     ready: Promise.all([stateKnown, redirect]).then(() => undefined),
 
@@ -84,11 +104,28 @@ export function createFirebaseAuth(api: AuthApi, auth: FA.Auth, opts: FirebaseAu
       };
     },
 
-    async signIn() {
+    signIn: googleSignIn,
+
+    async reauthenticate() {
+      const u = auth.currentUser;
+      if (!u) return googleSignIn();
       const provider = new api.GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
-      if (isLocalHost(hostname)) await api.signInWithPopup(auth, provider);
-      else await api.signInWithRedirect(auth, provider);
+      if (isLocalHost(hostname)) await api.reauthenticateWithPopup(u, provider);
+      else await api.reauthenticateWithRedirect(u, provider);
+    },
+
+    async signedInAt() {
+      const u = auth.currentUser;
+      if (!u) return null;
+      try {
+        const t = Date.parse((await u.getIdTokenResult()).authTime);
+        if (Number.isFinite(t)) return t;
+      } catch {
+        // no token at hand (offline): fall back to the account's record
+      }
+      const t = Date.parse(u.metadata?.lastSignInTime ?? '');
+      return Number.isFinite(t) ? t : null;
     },
 
     async signInWithEmail(email, password, mode) {

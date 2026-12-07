@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { LIMITS } from '../../config/app';
-import type { Photo } from '../../domain/types';
+import type { Photo, Profile } from '../../domain/types';
+import { setPlanPhoto } from '../../plan/actions';
+import { photoErrorText } from '../../ui/format';
 import { createLocalStore } from './localStore';
 import {
   createPhotos,
+  PhotoOldGone,
+  replacePhoto,
   makeThumb,
   planResize,
   PhotoCapReached,
@@ -158,7 +162,10 @@ describe('Photos over a store', () => {
     });
     const err = await strict.save(image(1000, 1000), 'plant', 'private').catch((e: unknown) => e);
     expect(err).toBeInstanceOf(PhotoCapReached);
-    expect((err as Error).message).toBe('You have reached 60 photos. Remove a few to add more.');
+    // s36 (data-6): the old text sent people to a removal the app did not have; this one names the places.
+    expect((err as Error).message).toBe(
+      "You have reached 60 photos. To free one, remove a plant's photo, a light photo, a saved photo check or a plant request.",
+    );
     expect(watched).toEqual([]);
     expect(await store.count('photos')).toBe(before);
     await expect(photos.save(image(10, 10), 'plant', 'private')).rejects.toBeInstanceOf(PhotoCapReached);
@@ -184,5 +191,109 @@ describe('Photos over a store', () => {
     expect(calls[0]).toMatchObject({ w: 1176, h: 1568 });
     expect(await store.size()).toBe(0);
     await expect(photos.forVision(new Blob(['broken']))).rejects.toBeInstanceOf(PhotoUnreadable);
+  });
+});
+
+describe('Photos.replace (s36, data-6)', () => {
+  const uid = 'u-kabir';
+  const CAP = LIMITS.photosPerUser;
+  const doc = (n: number, kind: Photo['kind'] = 'plant'): Photo => ({ id: `${uid}_${n}`, owner: uid, kind, visibility: 'private', bytes: new Uint8Array([7]), w: 1, h: 1, createdAt: 1 });
+
+  /** A local store holding `n` photos (slot 0 the floor plan), with every put and remove recorded in order. */
+  async function setup(n: number, refuse?: (op: 'read' | 'write', path: string) => boolean) {
+    const store = createLocalStore({ refuse });
+    for (let i = 0; i < n; i++) await store.put('photos', doc(i, i === 0 ? 'plan' : 'plant'));
+    await store.set(`users/${uid}`, { uid, displayName: 'Kabir Test', city: null, consentAt: 1, analyticsOn: false, isSeller: false, planPhotoId: `${uid}_0`, createdAt: 1 } satisfies Profile);
+    const log: string[] = [];
+    const spy = {
+      ...store,
+      put: async <T extends { id: string }>(col: string, d: T, o?: { confirm?: 'server' }) => {
+        log.push(`put ${col}/${d.id}`);
+        return store.put(col, d, o);
+      },
+      remove: async (path: string, o?: { confirm?: 'server' }) => {
+        log.push(`remove ${path}`);
+        return store.remove(path, o);
+      },
+    };
+    const photos = createPhotos({ store: spy, uid: () => uid, now: () => 2_000, codec: fakeCodec().codec });
+    return { store, spy, photos, log };
+  }
+
+  it('at 60 photos, replacing a plant photo succeeds: the old slot is freed, then the new photo takes it', async () => {
+    const { store, photos, log } = await setup(CAP);
+    const { photoId, thumb } = await photos.replace(`${uid}_5`, { file: image(800, 600), kind: 'plant', visibility: 'private' });
+    expect(photoId).toBe(`${uid}_5`);
+    expect(thumb.startsWith('data:image/jpeg;base64,')).toBe(true);
+    expect(log).toEqual([`remove photos/${uid}_5`, `put photos/${uid}_5`]);
+    expect(await store.get<Photo>(`photos/${uid}_5`)).toMatchObject({ createdAt: 2_000, w: 800, h: 600 });
+    expect(await store.count('photos', { where: [['owner', '==', uid]] })).toBe(CAP);
+  });
+
+  it('at 60 photos, replacing the floor plan succeeds and the profile points at the new picture', async () => {
+    const { store, spy, photos, log } = await setup(CAP);
+    const id = await setPlanPhoto({ store: spy, uid, clock: { now: () => 2_000 }, photos }, image(1200, 900));
+    expect(id).toBe(`${uid}_0`);
+    expect(log).toEqual([`remove photos/${uid}_0`, `put photos/${uid}_0`]);
+    expect(await store.get<Photo>(`photos/${uid}_0`)).toMatchObject({ kind: 'plan', createdAt: 2_000 });
+    expect(await store.get<Profile>(`users/${uid}`)).toMatchObject({ planPhotoId: `${uid}_0` });
+  });
+
+  it('below the cap the new photo is saved before the old one is removed', async () => {
+    const { store, photos, log } = await setup(10);
+    const { photoId } = await photos.replace(`${uid}_4`, { file: image(800, 600), kind: 'plant', visibility: 'private' });
+    expect(photoId).toBe(`${uid}_10`);
+    expect(log).toEqual([`put photos/${uid}_10`, `remove photos/${uid}_4`]);
+    expect(await store.get(`photos/${uid}_4`)).toBeNull();
+  });
+
+  it('with no old photo, replace is a plain save', async () => {
+    const { photos, log } = await setup(2);
+    expect((await photos.replace(undefined, { file: image(80, 60), kind: 'plant', visibility: 'private' })).photoId).toBe(`${uid}_2`);
+    expect(log).toEqual([`put photos/${uid}_2`]);
+  });
+
+  it('at the cap an unreadable file costs nothing: the old photo stays', async () => {
+    const { store, photos, log } = await setup(CAP);
+    await expect(photos.replace(`${uid}_5`, { file: new Blob(['broken']), kind: 'plant', visibility: 'private' })).rejects.toBeInstanceOf(PhotoUnreadable);
+    expect(log).toEqual([]);
+    expect(await store.get(`photos/${uid}_5`)).not.toBeNull();
+  });
+
+  it('at the cap, a save that fails after the old photo went says so, and the floor plan stops pointing at it', async () => {
+    const { store, spy } = await setup(CAP);
+    let removed = false;
+    const failing = {
+      ...spy,
+      remove: async (path: string, o?: { confirm?: 'server' }) => {
+        await spy.remove(path, o);
+        removed = true;
+      },
+      // Every photo write after the removal fails (the connection drops at the worst moment).
+      put: async <T extends { id: string }>(col: string, d: T, o?: { confirm?: 'server' }) =>
+        removed ? Promise.reject(Object.assign(new Error('lost'), { code: 'deadline-exceeded' })) : spy.put(col, d, o),
+    };
+    const photos = createPhotos({ store: failing, uid: () => uid, now: () => 3_000, codec: fakeCodec().codec });
+    const err = await setPlanPhoto({ store, uid, clock: { now: () => 3_000 }, photos }, image(1200, 900)).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(PhotoOldGone);
+    expect(photoErrorText(err)).toBe('The old photo was removed to make room, and the new one did not save. Try adding it again.');
+    expect(await store.get(`photos/${uid}_0`)).toBeNull();
+    expect((await store.get<Profile>(`users/${uid}`))?.planPhotoId).toBeUndefined();
+  });
+
+  it('replacePhoto falls back to save then remove for Photos without replace', async () => {
+    const order: string[] = [];
+    const bare = {
+      save: async () => (order.push('save'), { photoId: 'new', thumb: 't' }),
+      remove: async (id: string) => void order.push(`remove ${id}`),
+    };
+    expect(await replacePhoto(bare, 'old', { file: image(1, 1), kind: 'plant', visibility: 'private' })).toEqual({ photoId: 'new', thumb: 't' });
+    expect(order).toEqual(['save', 'remove old']);
+  });
+
+  it('the cap message names where a photo can be removed', () => {
+    expect(photoErrorText(new PhotoCapReached())).toBe(
+      "You have reached 60 photos. To free one, remove a plant's photo, a light photo, a saved photo check or a plant request.",
+    );
   });
 });

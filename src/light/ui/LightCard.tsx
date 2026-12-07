@@ -2,8 +2,8 @@
 import type { City, LightObs, Ms, Space } from '../../domain/types';
 import { seasonFor } from '../../catalog/core';
 import { Card, Chip } from '../../ui';
-import { spaceLight } from '../engine';
-import { CLASS_WORDS, HONESTY, SEASON_NAME, SOURCE_WORDS, hoursText, seasonsFrom } from './text';
+import { MIN_OBS, spaceLight } from '../engine';
+import { CLASS_WORDS, HONESTY, SEASON_NAME, SOURCE_WORDS, hoursText, photosLeftText, seasonObs, seasonWhen, seasonsFrom } from './text';
 
 export function LightCard({ space, obs, city, now }: { space: Space; obs: LightObs[]; city: City; now: Ms }) {
   const current = seasonFor(city.zone, now);
@@ -11,7 +11,7 @@ export function LightCard({ space, obs, city, now }: { space: Space; obs: LightO
   const rows = seasonsFrom(current).map((season) => ({
     season,
     light: spaceLight(space, own, city, season, now),
-    count: own.filter((o) => seasonFor(city.zone, o.at) === season).length,
+    count: seasonObs(own, space.id, city, season, now).length,
   }));
   return (
     <Card className="light-card" data-testid="light-card">
@@ -43,6 +43,11 @@ export function LightCard({ space, obs, city, now }: { space: Space; obs: LightO
             ) : (
               <p className="light-season__src">Not known yet</p>
             )}
+            {count > 0 && count < MIN_OBS ? (
+              <p className="light-season__need" data-testid="light-need">
+                {photosLeftText(count, MIN_OBS, seasonWhen(season, current))}
+              </p>
+            ) : null}
             {count === 0 ? (
               <p className="light-season__ask" data-testid="light-ask">
                 Add a light photo for {season}

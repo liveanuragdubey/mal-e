@@ -45,3 +45,10 @@ export async function deleteSpace(services: LightServices, id: string): Promise<
   }
   await services.store.remove(`${paths.spaces(uid)}/${id}`);
 }
+
+/** Deletes one light photo: its picture first, which frees the photo slot, then the observation. */
+export async function removeLightPhoto(services: Pick<LightServices, 'store' | 'uid' | 'photos'>, obs: LightObs): Promise<void> {
+  const uid = needUid(services);
+  if (obs.photoId) await services.photos.remove(obs.photoId);
+  await services.store.remove(`${paths.observations(uid)}/${obs.id}`);
+}
