@@ -49,8 +49,8 @@ h1, h2, h3, p { margin: 0; }
 .ui-topbar {
   position: sticky; top: calc(-1 * var(--demo-gap)); z-index: 5;
   display: grid; grid-template-columns: 52px 1fr 52px; align-items: center;
-  min-height: calc(56px + env(safe-area-inset-top) + var(--demo-gap));
-  padding: calc(env(safe-area-inset-top) + var(--demo-gap)) var(--sp-2) 0;
+  min-height: calc(56px + env(safe-area-inset-top) + var(--update-gap, 0px) + var(--demo-gap));
+  padding: calc(env(safe-area-inset-top) + var(--update-gap, 0px) + var(--demo-gap)) var(--sp-2) 0;
   background: var(--page);
 }
 .ui-topbar__side { display: flex; align-items: center; }
@@ -62,7 +62,7 @@ h1, h2, h3, p { margin: 0; }
   position: relative; overflow: hidden;
   background: var(--header); color: var(--on-header);
   border-radius: 0 0 var(--r-xl) var(--r-xl);
-  padding: calc(env(safe-area-inset-top) + var(--demo-gap) + var(--sp-3)) calc(var(--sp-5) + env(safe-area-inset-right)) 44px calc(var(--sp-5) + env(safe-area-inset-left));
+  padding: calc(env(safe-area-inset-top) + var(--update-gap, 0px) + var(--demo-gap) + var(--sp-3)) calc(var(--sp-5) + env(safe-area-inset-right)) 44px calc(var(--sp-5) + env(safe-area-inset-left));
   min-height: 200px;
 }
 .ui-band__shape { position: absolute; border-radius: 50%; }
@@ -150,10 +150,20 @@ h1, h2, h3, p { margin: 0; }
 .ui-dialog__actions { display: flex; gap: var(--sp-2); }
 .ui-dialog__actions > * { flex: 1; }
 
+/* A toast clears the tab bar and any fixed bottom bar or button on screen, so the next tap lands on
+   that button. --toast-lift is a set lift per bar; --toast-bottom, when ToastProvider has measured
+   the bar's real top edge, wins. catalog.css lifts it over .cat-bar the same way. */
 .ui-toast-host {
   position: fixed; z-index: 45; pointer-events: none; display: flex; justify-content: center;
-  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--sp-3));
+  bottom: var(--toast-bottom, calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--toast-lift, 0px) + var(--sp-3)));
   padding: 0 var(--sp-4);
+}
+body:has(.light-fab) .ui-toast-host,
+body:has(.garden-fab) .ui-toast-host { --toast-lift: calc(52px + var(--sp-4)); }
+body:has(.vis-bar) .ui-toast-host { --toast-lift: 160px; }
+/* On a short screen the photo bar sits in the page flow (vision.css), so there is nothing to clear. */
+@media (max-height: 500px) {
+  body:has(.vis-bar) .ui-toast-host { --toast-lift: 0px; }
 }
 .ui-toast {
   pointer-events: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--line);
@@ -201,7 +211,7 @@ h1, h2, h3, p { margin: 0; }
 .ui-picker { display: flex; flex-direction: column; gap: var(--sp-2); }
 
 .ui-demo {
-  position: absolute; z-index: 6; left: 0; right: 0; top: env(safe-area-inset-top);
+  position: absolute; z-index: 6; left: 0; right: 0; top: calc(env(safe-area-inset-top) + var(--update-gap, 0px));
   height: var(--demo-gap); display: flex; justify-content: center; align-items: center; pointer-events: none;
 }
 /* The button is a full tap target; the white pill inside it reads on the green band and on the page alike. */

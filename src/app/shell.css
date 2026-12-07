@@ -62,3 +62,23 @@
 
 @keyframes app-slide { from { transform: translateX(-24px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .app-drawer { animation: none; } }
+
+/* "A new version is ready" (s47): a light card at the top of the column, under the Demo data label,
+   so it never covers the bottom actions. Above the page, below the scrim and the drawer. */
+.app-update {
+  /* Top of the page, above the Demo data label; it scrolls with the page, and the shell sets
+     --update-gap to its height so the header bars below move down and nothing is covered. */
+  position: absolute; z-index: 30; pointer-events: none; left: 0; right: 0;
+  top: env(safe-area-inset-top);
+  padding: var(--sp-2) calc(var(--sp-3) + env(safe-area-inset-right)) var(--sp-2) calc(var(--sp-3) + env(safe-area-inset-left));
+}
+.app-update__card {
+  pointer-events: auto; display: flex; align-items: center; gap: var(--sp-2);
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+  border-radius: var(--r-md); box-shadow: var(--shadow-2); padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4);
+  animation: app-update-in 0.2s ease-out;
+}
+.app-update__text { flex: 1; min-width: 0; font-size: var(--fs-md); font-weight: 650; }
+.app-update__later, .app-update__reload { flex: none; min-height: var(--tap); }
+@keyframes app-update-in { from { transform: translateY(-12px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .app-update__card { animation: none; } }

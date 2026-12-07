@@ -1,12 +1,14 @@
 // The frame: the four tabs, the drawer, the routes, the gate and tracker slots, the demo label.
 // It takes isAdmin and demo as props so it renders in tests without services; App.tsx feeds it from useServices().
 // While the drawer is open the page behind it is inert; closing it puts focus back on the menu button.
-import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
+// Updates (s47): when public/register-sw.js says a new version waits, a light notice offers Reload;
+// a resume after more than an hour away, with nothing open, reloads by itself.
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { leaveDemo, resetDemo } from '../data/core/demo';
 import { useServices, type Services } from '../data/core/services';
 import type { Store } from '../data/core/store';
-import { DemoLabel, IconButton, IconCamera, IconClose, IconGarden, IconSearch, IconToday, MenuContext, ToastProvider, useToast } from '../ui';
+import { Button, DemoLabel, IconButton, IconCamera, IconClose, IconGarden, IconSearch, IconToday, MenuContext, ToastProvider, useToast } from '../ui';
 import { AppRoutes, withDemo, type RouteName } from './routes';
 import { Slot, SlotOr } from './slots';
 import './shell.css';
@@ -110,7 +112,115 @@ export type ShellProps = {
   demo: boolean;
   /** Tests may pass their own screens; the app uses SCREENS from routes.tsx. */
   screens?: Partial<Record<RouteName, ComponentType>>;
+  /** Loads the page again; tests record it. The app reloads the window. */
+  reload?: () => void;
 };
+
+/** How long the app must have been out of sight before a resume reloads it by itself. */
+export const AWAY_RELOAD_MS = 60 * 60 * 1000;
+
+/** The page API of public/register-sw.js (absent under vitest and where service workers are not supported). */
+type VibeSW = { waiting?: () => boolean; takeUpdate?: () => Promise<boolean> };
+
+function vibeSW(): VibeSW | null {
+  return (window as unknown as { vibeSW?: VibeSW }).vibeSW ?? null;
+}
+
+const reloadWindow = () => window.location.reload();
+
+/** A text field has focus, or a sheet, dialog or the menu is open: a reload could lose what the person is doing. */
+function somethingOpen(): boolean {
+  if (isTextEntry(document.activeElement)) return true;
+  return document.querySelector('.ui-sheet, .ui-dialog, .app-drawer, [role="dialog"], [role="alertdialog"]') !== null;
+}
+
+/** Hands over to a waiting new version when there is one, then reloads. */
+async function takeUpdateAndReload(reload: () => void): Promise<void> {
+  const sw = vibeSW();
+  try {
+    if (sw?.takeUpdate && (sw.waiting?.() ?? true)) await sw.takeUpdate();
+  } catch {
+    // The reload alone still loads the new version on the next open.
+  }
+  reload();
+}
+
+/**
+ * The update notice. register-sw.js emits a `vibe-sw` event {type: 'update-waiting'} when a new
+ * version waits and the page was not freshly opened; the notice offers Reload. Separately, a page
+ * that comes back after more than an hour out of sight (a Home Screen app resumed from memory) reloads
+ * by itself when nothing is open, so a fix shipped overnight reaches it. Hidden time is real elapsed
+ * time (Date.now), unlike the app's day, which comes from the services clock.
+ */
+function UpdateNotice({ reload, blocked }: { reload: () => void; blocked: boolean }) {
+  const [ready, setReady] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const blockedRef = useRef(blocked);
+  blockedRef.current = blocked;
+  const reloadRef = useRef(reload);
+  reloadRef.current = reload;
+  useEffect(() => {
+    const onSw = (e: Event) => {
+      const d = (e as CustomEvent<{ type?: string } | null>).detail;
+      if (d?.type === 'update-waiting') setReady(true);
+    };
+    let hiddenAt: number | null = document.visibilityState === 'hidden' ? Date.now() : null;
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        hiddenAt = Date.now();
+        return;
+      }
+      const away = hiddenAt === null ? 0 : Date.now() - hiddenAt;
+      hiddenAt = null;
+      if (away > AWAY_RELOAD_MS && !blockedRef.current && !somethingOpen()) void takeUpdateAndReload(reloadRef.current);
+    };
+    window.addEventListener('vibe-sw', onSw);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('vibe-sw', onSw);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
+  // Wave 17 integrator: the notice sits at the top of the page and scrolls with it; the header bars
+  // move down by its height (--update-gap in ui.css) while it shows, so it covers no Menu or Back button.
+  const boxRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const box = boxRef.current;
+    const app = box?.closest<HTMLElement>('.app');
+    if (!ready || !box || !app) return;
+    const fit = () => app.style.setProperty('--update-gap', `${box.offsetHeight}px`);
+    fit();
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(fit) : null;
+    ro?.observe(box);
+    return () => {
+      ro?.disconnect();
+      app.style.removeProperty('--update-gap');
+    };
+  }, [ready]);
+  if (!ready) return null;
+  return (
+    <div className="app-update" ref={boxRef} inert={blocked || undefined}>
+      <div className="app-update__card" role="status" data-testid="update-notice">
+        <p className="app-update__text">A new version is ready.</p>
+        <Button variant="plain" className="app-update__later" onClick={() => setReady(false)} data-testid="act-update-later">
+          Later
+        </Button>
+        <Button
+          variant="main"
+          className="app-update__reload"
+          busy={busy}
+          onClick={() => {
+            setBusy(true);
+            void takeUpdateAndReload(reload);
+          }}
+          data-testid="act-reload-update"
+        >
+          Reload
+        </Button>
+      </div>
+    </div>
+  );
+}
 
 /** The services when a ServicesProvider is above (the app); null in shell tests that render without one. */
 function useOptionalServices(): Services | null {
@@ -143,7 +253,7 @@ function ShellDemoLabel({ inert }: { inert: boolean }) {
 }
 
 /** Must sit inside a router. */
-export function Shell({ isAdmin, demo, screens }: ShellProps): ReactNode {
+export function Shell({ isAdmin, demo, screens, reload = reloadWindow }: ShellProps): ReactNode {
   const [menuOpen, setMenuOpen] = useState(false);
   const typing = useTyping();
   const opener = useRef<HTMLElement | null>(null);
@@ -168,6 +278,7 @@ export function Shell({ isAdmin, demo, screens }: ShellProps): ReactNode {
     <ToastProvider>
       <div className="app" data-demo={demo ? '' : undefined}>
         {demo ? <ShellDemoLabel inert={menuOpen} /> : null}
+        <UpdateNotice reload={reload} blocked={menuOpen} />
         <Slot name="app.tracker" />
         <SlotOr name="gate">
           <MenuContext.Provider value={openMenu}>

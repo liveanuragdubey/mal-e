@@ -309,9 +309,11 @@ async function runStep(s: DeleteServices, uid: string, key: DeleteStepKey): Prom
       return;
     }
     case 'member': {
-      // s44: the marker for today's count, written while the person is still a member (the rules allow
-      // only that). It is create-only, so a run that stopped after writing it earlier is refused here:
-      // the marker is there already, and the run goes on.
+      // s44, s48: the marker for today's count, written while the person is still a member (the rules
+      // allow only that). `set` creates it or moves an earlier run's marker to today, so a Delete retried
+      // on a later day marks the day it ends on. The rules take the phone's day within one day of the
+      // server's. A refusal (rules not yet deployed, or a clock further off) skips the marker and the run
+      // goes on.
       const mark: Left = { uid, day: String(epochDay(s.clock.now())) };
       try {
         await store.set(paths.leaver(uid), mark);

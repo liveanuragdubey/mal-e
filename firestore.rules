@@ -247,15 +247,23 @@ service cloud.firestore {
 
     // ---------- the day a person deleted their account (s44) ----------
     // Delete my account writes { uid, day } while the person is still a member, just before members/{uid}
-    // goes; `day` is today's meter day id. The admin's counts cleanup removes that day's meter and the
-    // marker once the day is past. Create-only: no update, so no one moves a marker to another day.
-    match /left/{uid} {
-      allow get, list, delete: if isAdmin();
-      allow create: if mine(uid)
+    // goes; `day` is the phone's meter day id, so it may be one day either side of the server's (s48: a
+    // phone clock near UTC midnight). The owner may move their own marker while still a member, so a
+    // Delete retried on a later day marks that day. The admin's counts cleanup removes every meter day
+    // of the uid and the marker once the marker's day plus one is past.
+    function leftOk(uid) {
+      return mine(uid)
         && incoming().keys().hasOnly(['uid', 'day'])
         && incoming().keys().hasAll(['uid', 'day'])
         && incoming().uid == uid
-        && incoming().day == today();
+        && incoming().day is string
+        && incoming().day.matches('[0-9]{1,7}')
+        && int(incoming().day) >= int(today()) - 1
+        && int(incoming().day) <= int(today()) + 1;
+    }
+    match /left/{uid} {
+      allow get, list, delete: if isAdmin();
+      allow create, update: if leftOk(uid);
     }
 
     // ---------- catalogue requests and reports ----------

@@ -26,6 +26,9 @@ import {
   targetPath,
 } from './index';
 import { clearLeftDays } from './actions';
+import { createLocalAuth } from '../data/core/localAuth';
+import { createLocalStore } from '../data/core/localStore';
+import { __resetDeleteForTest, deleteEverything } from '../settings/deleteAll';
 
 const ADMIN = 'u-admin-1';
 const MEMBER = 'u-member-2';
@@ -497,17 +500,19 @@ describe('Admin: counts', () => {
   it('s44: "Clear counts older than 60 days" also clears past left markers and the toast says how many', async () => {
     const { core } = await make();
     await seed(core);
+    // s48: a marker waits until its day plus one has passed (the phone's clock may be a day out), so
+    // these markers are two days old; at one day old (the s44 version of this test) they wait.
     for (const u of ['u7', 'u10']) {
-      await core.store.set(paths.leaver(u), { uid: u, day: String(TODAY - 1) });
-      await core.store.set(paths.meterDay(u, TODAY - 1), { count: 3 });
+      await core.store.set(paths.leaver(u), { uid: u, day: String(TODAY - 2) });
+      await core.store.set(paths.meterDay(u, TODAY - 2), { count: 3 });
     }
     renderAdmin(core, '/admin?tab=counts');
     const button = await screen.findByTestId('act-clear-counts');
-    expect(document.body.textContent).toContain("clears the last day's count of anyone who deleted their account");
+    expect(document.body.textContent).toContain("clears the counts of anyone who deleted their account");
     fireEvent.click(button);
-    await waitFor(() => expect(document.body.textContent).toContain("Cleared the last day's count of 2 deleted accounts"));
+    await waitFor(() => expect(document.body.textContent).toContain("Cleared the counts of 2 deleted accounts"));
     for (const u of ['u7', 'u10']) {
-      expect(await core.store.get(paths.meterDay(u, TODAY - 1))).toBeNull();
+      expect(await core.store.get(paths.meterDay(u, TODAY - 2))).toBeNull();
       expect(await core.store.get(paths.leaver(u))).toBeNull();
     }
   });
@@ -557,5 +562,129 @@ describe('Admin: counts', () => {
       NOW,
     );
     expect(t).toEqual({ people: 2, active7: 1, have: 1, planned: 0, gone: 0 });
+  });
+});
+
+describe('s48: the left marker on a retried Delete and a phone clock near midnight', () => {
+  const LEAVER = 'u-leaver-48';
+  const OTHER = 'u-member-48';
+  const D = epochDay(NOW);
+  const at = (day: number) => day * DAY + 10 * 3_600_000; // 10:00 UTC on that meter day
+
+  /**
+   * A store that stands in for the rules this test needs: the marker's day must be within one day of
+   * the server's (the clock here), and the members delete can be made to fail once.
+   */
+  function setup() {
+    let now = at(D);
+    const clock = { now: () => now };
+    const gate = { memberFails: false };
+    const store = createLocalStore({
+      persist: false,
+      refuse: (op, path, doc) => {
+        if (op !== 'write') return false;
+        if (path === paths.member(LEAVER) && gate.memberFails) return true;
+        if (path.startsWith('left/') && doc) {
+          const day = Number((doc as { day?: unknown }).day);
+          return !(Math.abs(day - epochDay(now)) <= 1);
+        }
+        return false;
+      },
+    });
+    const auth = Object.assign(createLocalAuth({ user: { uid: LEAVER, displayName: 'Tara Test' }, persistKey: null }), {
+      signedInAt: async () => now - 1000,
+    });
+    return { store, auth, clock, gate, setNow: (ms: number) => (now = ms) };
+  }
+
+  it('check 3: a Delete retried on a later day moves the marker there, and the cleanup two days later leaves no meter day', async () => {
+    __resetDeleteForTest();
+    const { store, auth, clock, gate, setNow } = setup();
+    await store.set(paths.member(LEAVER), { code: 'X', joinedAt: at(D) - 5 * DAY, uid: LEAVER });
+    await store.set(paths.member(OTHER), { code: 'X', joinedAt: at(D) - 5 * DAY, uid: OTHER });
+    await store.set(paths.meterDay(LEAVER, D - 1), { count: 2 });
+    await store.set(paths.meterDay(LEAVER, D), { count: 1 });
+    await store.set(paths.meterDay(OTHER, D), { count: 4 });
+
+    // Run 1 on day D stops once the marker is written: the membership delete fails.
+    gate.memberFails = true;
+    const first = await deleteEverything({ store, auth, clock, uid: LEAVER });
+    expect(first).toMatchObject({ ok: false, failedAt: 'member' });
+    expect(await store.get(paths.leaver(LEAVER))).toEqual({ uid: LEAVER, day: String(D) });
+    expect(await store.get(paths.member(LEAVER))).not.toBeNull();
+
+    // Three days on, still a member, the person used Photo help and then retries Delete.
+    const later = D + 3;
+    setNow(at(later));
+    await store.set(paths.meterDay(LEAVER, later), { count: 3 });
+    gate.memberFails = false;
+    __resetDeleteForTest();
+    expect(await deleteEverything({ store, auth, clock, uid: LEAVER })).toEqual({ ok: true });
+    expect(await store.get(paths.leaver(LEAVER))).toEqual({ uid: LEAVER, day: String(later) });
+    expect(await store.get(paths.member(LEAVER))).toBeNull();
+    expect(await store.get(paths.meterDay(LEAVER, later))).toEqual({ count: 3 });
+
+    // The admin's cleanup the next day waits: the marker's day plus one has not passed.
+    const admin = { store, clock };
+    setNow(at(later + 1));
+    expect(await clearLeftDays(admin)).toBe(0);
+    expect(await store.get(paths.meterDay(LEAVER, later))).toEqual({ count: 3 });
+
+    // Two days later it clears every day of that uid, then the marker.
+    setNow(at(later + 2));
+    expect(await clearLeftDays(admin)).toBe(1);
+    expect(await store.list(paths.meterDays(LEAVER))).toEqual([]);
+    expect(await store.get(paths.leaver(LEAVER))).toBeNull();
+    expect(await store.get(paths.meterDay(OTHER, D))).toEqual({ count: 4 });
+    __resetDeleteForTest();
+  });
+
+  it('a phone clock a day behind the server still marks the run; a clock two days out is refused and the run goes on', async () => {
+    __resetDeleteForTest();
+    const { store, auth, clock } = setup();
+    await store.set(paths.member(LEAVER), { code: 'X', joinedAt: at(D) - 5 * DAY, uid: LEAVER });
+    // The phone reads 23:50 UTC on D - 1; the server (the refuse gate's clock) is on D.
+    const phone = { now: () => (D - 1) * DAY + 23 * 3_600_000 + 50 * 60_000 };
+    expect(await deleteEverything({ store, auth: Object.assign(auth, { signedInAt: async () => phone.now() - 1000 }), clock: phone, uid: LEAVER })).toEqual({ ok: true });
+    expect(await store.get(paths.leaver(LEAVER))).toEqual({ uid: LEAVER, day: String(D - 1) });
+    void clock;
+
+    __resetDeleteForTest();
+    const two = setup();
+    await two.store.set(paths.member(LEAVER), { code: 'X', joinedAt: at(D) - 5 * DAY, uid: LEAVER });
+    const off = { now: () => at(D + 2) };
+    expect(await deleteEverything({ store: two.store, auth: Object.assign(two.auth, { signedInAt: async () => off.now() - 1000 }), clock: off, uid: LEAVER })).toEqual({ ok: true });
+    expect(await two.store.get(paths.leaver(LEAVER))).toBeNull();
+    expect(await two.store.get(paths.member(LEAVER))).toBeNull();
+    __resetDeleteForTest();
+  });
+
+  it('check 4: clearLeftDays removes every meter day of a uid with a past marker, its own day included, and leaves members alone', async () => {
+    // A plain store: the markers are seeded as the rules wrote them on their own days.
+    const store = createLocalStore({ persist: false });
+    const clock = { now: () => at(D) };
+    // u-a: the phone wrote day D - 3 a minute before UTC midnight; the server counted D - 2 as well.
+    await store.set(paths.leaver('u-a'), { uid: 'u-a', day: String(D - 3) });
+    for (const d of [METER_FLOOR_DAY, D - 40, D - 3, D - 2]) await store.set(paths.meterDay('u-a', d), { count: 1 });
+    // u-b: a marker from yesterday waits (its day plus one is today).
+    await store.set(paths.leaver('u-b'), { uid: 'u-b', day: String(D - 1) });
+    await store.set(paths.meterDay('u-b', D - 1), { count: 2 });
+    // u-c: a member again (or a Delete that stopped before the membership went): days and marker stay.
+    await store.set(paths.member('u-c'), { code: 'X', joinedAt: at(D) - 9 * DAY, uid: 'u-c' });
+    await store.set(paths.leaver('u-c'), { uid: 'u-c', day: String(D - 5) });
+    for (const d of [D - 5, D]) await store.set(paths.meterDay('u-c', d), { count: 3 });
+    // u-d: a member with no marker.
+    for (const d of [D - 3, D]) await store.set(paths.meterDay('u-d', d), { count: 5 });
+    await store.set(paths.meterDay('_all', D - 3), { count: 9 });
+
+    expect(await clearLeftDays({ store, clock })).toBe(1);
+    expect(await store.list(paths.meterDays('u-a'))).toEqual([]);
+    expect(await store.get(paths.leaver('u-a'))).toBeNull();
+    expect(await store.get(paths.meterDay('u-b', D - 1))).toEqual({ count: 2 });
+    expect(await store.get(paths.leaver('u-b'))).not.toBeNull();
+    expect(await store.list(paths.meterDays('u-c'))).toHaveLength(2);
+    expect(await store.get(paths.leaver('u-c'))).not.toBeNull();
+    expect(await store.list(paths.meterDays('u-d'))).toHaveLength(2);
+    expect(await store.get(paths.meterDay('_all', D - 3))).toEqual({ count: 9 });
   });
 });

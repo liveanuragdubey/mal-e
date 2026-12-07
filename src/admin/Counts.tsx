@@ -78,7 +78,7 @@ export function CountsPanel() {
         owners.missing === 0
           ? ''
           : `. ${owners.missing === 1 ? '1 member' : `${owners.missing} members`} joined before the app kept their id, so their counts were not checked`;
-      const left = gone === 0 ? '' : `. Cleared the last day's count of ${gone === 1 ? '1 deleted account' : `${gone} deleted accounts`}`;
+      const left = gone === 0 ? '' : `. Cleared the counts of ${gone === 1 ? '1 deleted account' : `${gone} deleted accounts`}`;
       toast.show(`${n === 0 ? `Nothing older than ${METER_KEEP_DAYS} days` : `Cleared ${what}`} for the group total and ${people}${gap}${left}`);
     } catch {
       toast.show('The cleanup stopped part way. Try again.', { tone: 'error' });
@@ -144,7 +144,7 @@ export function CountsPanel() {
         <h2 className="adm-h2">Daily photo counts</h2>
         <p className="adm-text">
           The app promises to keep daily photo counts for 60 days. Clear the older ones once a month. This checks every member, and clears the
-          last day's count of anyone who deleted their account.
+          counts of anyone who deleted their account.
         </p>
         {busy === 'meters' ? <Spinner /> : null}
         <Button variant="outline" disabled={busy !== null} onClick={() => void clearMeters()} data-testid="act-clear-counts">

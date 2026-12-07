@@ -317,7 +317,7 @@ export function PlantScreen() {
         {shipped?.catalogId ? (
           <Card data-testid="plant-guide-ready">
             <p className="garden-kind">
-              <b>{APP_NAME} now has a guide for this plant</b>
+              <b>{APP_NAME} has a guide for this plant</b>
             </p>
             <p className="garden-note">Its care then comes from the guide. The name, space, photo and log stay as they are.</p>
             <Button

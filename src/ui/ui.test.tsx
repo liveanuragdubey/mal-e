@@ -278,3 +278,82 @@ describe('tokens (R-37)', () => {
     expect(bad).toEqual([]);
   });
 });
+
+describe('a toast clears the bottom actions (phone-r2-1)', () => {
+  // jsdom lays nothing out: each bar gets a fixed position and a measured box, as on a 390 x 844 phone.
+  function fixedBar(className: string, top: number, height: number) {
+    const el = document.createElement(className === 'light-fab' || className === 'garden-fab' ? 'button' : 'div');
+    el.className = className;
+    el.style.position = 'fixed';
+    el.getBoundingClientRect = () => ({ top, bottom: top + height, height, left: 0, right: 390, width: 390, x: 0, y: top, toJSON: () => ({}) }) as DOMRect;
+    document.body.appendChild(el);
+    return el;
+  }
+  function Shower({ text }: { text: string }) {
+    const t = useToast();
+    return (
+      <button type="button" onClick={() => t.show(text)}>
+        go
+      </button>
+    );
+  }
+  afterEach(() => {
+    for (const el of document.querySelectorAll('.vis-bar, .light-fab, .garden-fab')) el.remove();
+  });
+
+  it('rises above the photo bar on Photo help ("Photo check removed." over Choose from photos)', () => {
+    const vh = window.innerHeight;
+    fixedBar('vis-bar', vh - 64 - 150, 150);
+    render(
+      <ToastProvider>
+        <Shower text="Photo check removed." />
+      </ToastProvider>,
+    );
+    act(() => fireEvent.click(screen.getByText('go')));
+    const host = screen.getByTestId('toast-host');
+    expect(host.style.getPropertyValue('--toast-bottom')).toBe(`${64 + 150 + 12}px`);
+  });
+
+  it('rises above Add a light photo and Add a plant, and measures a bar that mounts after the toast', async () => {
+    const vh = window.innerHeight;
+    render(
+      <ToastProvider>
+        <Shower text="Removed Goldie." />
+      </ToastProvider>,
+    );
+    act(() => fireEvent.click(screen.getByText('go')));
+    const host = screen.getByTestId('toast-host');
+    expect(host.style.getPropertyValue('--toast-bottom')).toBe('');
+    // Garden mounts after the toast was raised on the plant screen.
+    fixedBar('garden-fab', vh - 64 - 16 - 52, 52);
+    await act(async () => new Promise((r) => setTimeout(r, 350)));
+    expect(host.style.getPropertyValue('--toast-bottom')).toBe(`${64 + 16 + 52 + 12}px`);
+  });
+
+  it('skips a bar that sits in the page flow (a short screen) and one that is not shown', () => {
+    const vh = window.innerHeight;
+    const bar = fixedBar('vis-bar', vh - 300, 150);
+    bar.style.position = 'static';
+    fixedBar('light-fab', 0, 0);
+    render(
+      <ToastProvider>
+        <Shower text="Light photo saved." />
+      </ToastProvider>,
+    );
+    act(() => fireEvent.click(screen.getByText('go')));
+    expect(screen.getByTestId('toast-host').style.getPropertyValue('--toast-bottom')).toBe('');
+  });
+
+  it('ui.css lifts the host over each bar without measuring, keeps the toast tappable, and leaves the plant bar to catalog.css', () => {
+    const css = readFileSync(join(here, 'ui.css'), 'utf8');
+    const host = css.match(/\n\.ui-toast-host \{([^}]*)\}/)?.[1] ?? '';
+    expect(host).toMatch(/bottom: var\(--toast-bottom, calc\(var\(--tabbar-h\) \+ env\(safe-area-inset-bottom\) \+ var\(--toast-lift, 0px\) \+ var\(--sp-3\)\)\)/);
+    expect(host).toMatch(/pointer-events: none/);
+    expect(css).toMatch(/body:has\(\.light-fab\) \.ui-toast-host,\s*body:has\(\.garden-fab\) \.ui-toast-host \{ --toast-lift: calc\(52px \+ var\(--sp-4\)\); \}/);
+    expect(css).toMatch(/body:has\(\.vis-bar\) \.ui-toast-host \{ --toast-lift: 160px; \}/);
+    const toast = css.match(/\n\.ui-toast \{([^}]*)\}/)?.[1] ?? '';
+    expect(toast).toMatch(/pointer-events: auto/);
+    const catalog = readFileSync(join(process.cwd(), 'src', 'catalog', 'ui', 'catalog.css'), 'utf8');
+    expect(catalog).toMatch(/body:has\(\.cat-bar\) \.ui-toast-host \{ bottom:/);
+  });
+});

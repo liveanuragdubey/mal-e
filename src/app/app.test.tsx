@@ -87,3 +87,75 @@ describe('Opening the app marks the day', () => {
     expect(await demo.store.get(paths.stat(demoUid))).toBeNull();
   });
 });
+
+describe('A resumed app marks the new day (requirements-r2-3)', () => {
+  const EVENING = new Date(2027, 0, 13, 21, 0).getTime();
+  const MORNING = new Date(2027, 0, 14, 8, 0).getTime();
+
+  function setVisibility(state: 'visible' | 'hidden') {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => state });
+    document.dispatchEvent(new Event('visibilitychange'));
+  }
+  afterEach(() => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' });
+  });
+
+  it('the clock moves from 13 Jan 21:00 to 14 Jan 08:00 and a visibilitychange marks 2027-01-14', async () => {
+    let now = EVENING;
+    const core = createLocalServices({ user: { uid: UID, displayName: 'Meera Test' }, clock: { now: () => now } });
+    await core.store.set(paths.user(UID), profile);
+    open(core);
+    await waitFor(async () => expect((await core.store.get<Stats>(paths.stat(UID)))?.lastActiveDay).toBe('2027-01-13'));
+    await waitFor(() => expect(localStorage.getItem('male-active-day')).toBe(`${UID}|2027-01-13`));
+    setVisibility('hidden');
+    now = MORNING;
+    setVisibility('visible');
+    await waitFor(async () => expect((await core.store.get<Stats>(paths.stat(UID)))?.lastActiveDay).toBe('2027-01-14'));
+    await waitFor(() => expect(localStorage.getItem('male-active-day')).toBe(`${UID}|2027-01-14`));
+  });
+
+  it('pageshow and focus mark the new day too, and the same day asks nothing again', async () => {
+    let now = EVENING;
+    const core = createLocalServices({ user: { uid: UID, displayName: 'Meera Test' }, clock: { now: () => now } });
+    await core.store.set(paths.user(UID), profile);
+    open(core);
+    await waitFor(() => expect(localStorage.getItem('male-active-day')).toBe(`${UID}|2027-01-13`));
+    now = MORNING;
+    window.dispatchEvent(new Event('pageshow'));
+    await waitFor(async () => expect((await core.store.get<Stats>(paths.stat(UID)))?.lastActiveDay).toBe('2027-01-14'));
+    await waitFor(() => expect(localStorage.getItem('male-active-day')).toBe(`${UID}|2027-01-14`));
+    // Another phone moved the day back: this phone already marked today, so focus asks nothing.
+    await core.store.set(paths.stat(UID), { have: 0, planned: 0, gone: 0, lastActiveDay: '2027-01-13' } satisfies Stats);
+    window.dispatchEvent(new Event('focus'));
+    await flush();
+    expect((await core.store.get<Stats>(paths.stat(UID)))?.lastActiveDay).toBe('2027-01-13');
+    // The next morning, focus alone marks it.
+    now = MORNING + 86_400_000;
+    window.dispatchEvent(new Event('focus'));
+    await waitFor(async () => expect((await core.store.get<Stats>(paths.stat(UID)))?.lastActiveDay).toBe('2027-01-15'));
+  });
+
+  it('a resume in the demo or signed out writes nothing', async () => {
+    let now = EVENING;
+    const demo = createLocalServices({ demo: true, clock: { now: () => now } });
+    const demoUid = demo.auth.user()?.uid ?? '';
+    await demo.store.set(paths.user(demoUid), { ...profile, uid: demoUid });
+    open(demo);
+    await flush();
+    now = MORNING;
+    setVisibility('hidden');
+    setVisibility('visible');
+    window.dispatchEvent(new Event('pageshow'));
+    window.dispatchEvent(new Event('focus'));
+    await flush();
+    expect(await demo.store.get(paths.stat(demoUid))).toBeNull();
+    cleanup();
+
+    const signedOut = createLocalServices({ user: null, clock: { now: () => now } });
+    open(signedOut);
+    setVisibility('hidden');
+    setVisibility('visible');
+    await flush();
+    expect(await signedOut.store.list('stats')).toEqual([]);
+  });
+});

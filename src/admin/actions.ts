@@ -258,21 +258,28 @@ export async function clearOldMeters(s: AdminServices, uids: string[]): Promise<
 }
 
 /**
- * s44: the day a person deleted their account. Delete leaves `left/{uid}` = { uid, day } and keeps that
- * day's meter, since no one but the admin may delete today's count. For each marker whose day is past
- * this deletes `meters/{uid}/days/{day}`, then the marker. A marker for today waits for the next
- * cleanup. Reads come from the server. Returns how many markers it cleared.
+ * s44, s48: the days of a person who deleted their account. Delete leaves `left/{uid}` = { uid, day }
+ * and keeps that day's meter, since no one but the admin may delete today's count. The phone's clock
+ * sets `day`, and the rules accept one day either side of the server's, so a marker waits until its day
+ * plus one has passed. Then this deletes every meter day of that uid (from METER_FLOOR_DAY, found with
+ * server counts, the marker's own day and any day it did not name), then the marker. A uid that is a
+ * member again, or still one because a Delete stopped part way, keeps its days and its marker.
+ * Reads come from the server. Returns how many markers it cleared.
  */
 export async function clearLeftDays(s: AdminServices): Promise<number> {
   const today = epochDay(s.clock.now());
   const rows = await s.store.list<Partial<Left>>(paths.left, undefined, { source: 'server' });
   let cleared = 0;
   for (const m of rows) {
-    // The rules make uid the document id and day today's meter day id when the marker is written.
+    // The rules make uid the document id when the marker is written.
     if (typeof m.uid !== 'string' || !m.uid || m.uid === '_all' || typeof m.day !== 'string') continue;
     const day = Number(m.day);
-    if (!Number.isInteger(day) || day >= today) continue;
-    await s.store.remove(paths.meterDay(m.uid, day));
+    if (!Number.isInteger(day) || day + 1 >= today) continue;
+    if (await s.store.get(paths.member(m.uid), { source: 'server' })) continue;
+    // Up to tomorrow: a day the server may have counted after the marker, wherever the phone's clock was.
+    for (const d of await daysIn(s.store, paths.meterDays(m.uid), METER_FLOOR_DAY, today + 2)) {
+      await s.store.remove(paths.meterDay(m.uid, d));
+    }
     await s.store.remove(paths.leaver(m.uid));
     cleared++;
   }

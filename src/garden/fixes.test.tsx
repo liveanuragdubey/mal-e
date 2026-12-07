@@ -178,7 +178,8 @@ describe('Custom plant to guide (requirements-10 b, Flow D step 3)', () => {
     const core = await seed([custom()], { spaces: [space('s1', 'Living balcony')], events: [ev('c1', 'water', NOW - 1000, 'e1')], requests: [request()] });
     show(core, ['/garden/plant/c1']);
     const card = await screen.findByTestId('plant-guide-ready');
-    expect(card.textContent).toContain('Mal-E now has a guide for this plant');
+    // s48: the wording drops "now": the catalogue may have had the guide all along.
+    expect(card.textContent).toContain('Mal-E has a guide for this plant');
     fireEvent.click(within(card).getByRole('button', { name: 'Use it' }));
     await waitFor(async () => expect((await getEntry(core, 'c1'))!.catalogId).toBe('fixture-fern'));
     expect(await getEntry(core, 'c1')).toMatchObject({ customName: 'Aunt Lila  Cutting', spaceId: 's1', status: 'have' });

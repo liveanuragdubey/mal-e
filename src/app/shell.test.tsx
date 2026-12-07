@@ -1,4 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { ComponentType, ReactNode } from 'react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -312,5 +314,172 @@ describe('routes', () => {
     expect(home.getAttribute('href')).toBe('/');
     fireEvent.click(home);
     expect(screen.getByTestId('screen-today')).toBeTruthy();
+  });
+});
+
+describe('a new version (phone-r2-2)', () => {
+  const HOUR = 60 * 60 * 1000;
+  function renderWithReload(reload: () => void, path = '/') {
+    return render(
+      <MemoryRouter initialEntries={[path]}>
+        <Shell isAdmin={false} demo={false} screens={STUB_SCREENS} reload={reload} />
+      </MemoryRouter>,
+    );
+  }
+  function setVisibility(state: 'visible' | 'hidden') {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => state });
+    document.dispatchEvent(new Event('visibilitychange'));
+  }
+  function fakeSW(waiting = true) {
+    const sw = { waiting: vi.fn(() => waiting), takeUpdate: vi.fn(async () => true) };
+    (window as unknown as { vibeSW?: unknown }).vibeSW = sw;
+    return sw;
+  }
+  let clockNow = 1_800_000_000_000;
+  beforeEach(() => {
+    clockNow = 1_800_000_000_000;
+    vi.spyOn(Date, 'now').mockImplementation(() => clockNow);
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+    delete (window as unknown as { vibeSW?: unknown }).vibeSW;
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' });
+  });
+
+  it('an update-waiting event shows the notice; Reload asks the waiting worker to take over, then reloads', async () => {
+    const sw = fakeSW();
+    const order: string[] = [];
+    sw.takeUpdate.mockImplementation(async () => {
+      order.push('take');
+      return true;
+    });
+    const reload = vi.fn(() => order.push('reload'));
+    renderWithReload(reload);
+    expect(screen.queryByTestId('update-notice')).toBeNull();
+    act(() => {
+      window.dispatchEvent(new CustomEvent('vibe-sw', { detail: { type: 'update-waiting' } }));
+    });
+    const notice = screen.getByTestId('update-notice');
+    expect(notice.textContent).toContain('A new version is ready.');
+    expect(screen.getByTestId('act-reload-update').textContent).toBe('Reload');
+    expect(screen.getByTestId('act-reload-update').className).toContain('ui-btn--main');
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('act-reload-update'));
+    });
+    expect(sw.takeUpdate).toHaveBeenCalledTimes(1);
+    expect(reload).toHaveBeenCalledTimes(1);
+    expect(order).toEqual(['take', 'reload']);
+  });
+
+  it('wave 17 integrator: the notice makes room above the header bars while it shows, so it covers no Menu or Back button', () => {
+    fakeSW();
+    renderWithReload(vi.fn());
+    const app = document.querySelector<HTMLElement>('.app')!;
+    expect(app.style.getPropertyValue('--update-gap')).toBe('');
+    act(() => {
+      window.dispatchEvent(new CustomEvent('vibe-sw', { detail: { type: 'update-waiting' } }));
+    });
+    expect(app.style.getPropertyValue('--update-gap')).toMatch(/^\d+px$/);
+    fireEvent.click(screen.getByTestId('act-update-later'));
+    expect(app.style.getPropertyValue('--update-gap')).toBe('');
+    const shellCss = readFileSync(join(process.cwd(), 'src', 'app', 'shell.css'), 'utf8');
+    const uiCss = readFileSync(join(process.cwd(), 'src', 'ui', 'ui.css'), 'utf8');
+    const rule = (css: string, sel: string) => css.match(new RegExp(`\\n${sel.replace('.', '\\.')} \\{([^}]*)\\}`))?.[1] ?? '';
+    expect(rule(shellCss, '.app-update')).toMatch(/position: absolute/);
+    expect(rule(uiCss, '.ui-band')).toMatch(/padding: calc\(env\(safe-area-inset-top\) \+ var\(--update-gap, 0px\)/);
+    expect(rule(uiCss, '.ui-topbar')).toMatch(/padding: calc\(env\(safe-area-inset-top\) \+ var\(--update-gap, 0px\)/);
+    expect(rule(uiCss, '.ui-demo')).toMatch(/top: calc\(env\(safe-area-inset-top\) \+ var\(--update-gap, 0px\)\)/);
+  });
+
+  it('Later hides the notice; other vibe-sw events show nothing', () => {
+    fakeSW();
+    const reload = vi.fn();
+    renderWithReload(reload);
+    act(() => {
+      window.dispatchEvent(new CustomEvent('vibe-sw', { detail: { type: 'updated', version: 'x' } }));
+    });
+    expect(screen.queryByTestId('update-notice')).toBeNull();
+    act(() => {
+      window.dispatchEvent(new CustomEvent('vibe-sw', { detail: { type: 'update-waiting' } }));
+    });
+    fireEvent.click(screen.getByTestId('act-update-later'));
+    expect(screen.queryByTestId('update-notice')).toBeNull();
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it('a resume after more than an hour hidden, with nothing open, takes the update and reloads by itself', async () => {
+    const sw = fakeSW();
+    const reload = vi.fn();
+    renderWithReload(reload);
+    setVisibility('hidden');
+    clockNow += HOUR + 1000;
+    await act(async () => {
+      setVisibility('visible');
+    });
+    expect(sw.takeUpdate).toHaveBeenCalledTimes(1);
+    expect(reload).toHaveBeenCalledTimes(1);
+  });
+
+  it('with no update waiting, a long resume still reloads (the fresh open then takes any new version)', async () => {
+    const sw = fakeSW(false);
+    const reload = vi.fn();
+    renderWithReload(reload);
+    setVisibility('hidden');
+    clockNow += 2 * HOUR;
+    await act(async () => {
+      setVisibility('visible');
+    });
+    expect(sw.takeUpdate).not.toHaveBeenCalled();
+    expect(reload).toHaveBeenCalledTimes(1);
+  });
+
+  it('a short absence, a focused text field, an open sheet or the open menu keeps the page as it is', async () => {
+    fakeSW();
+    const reload = vi.fn();
+    function Typing() {
+      return <TextInput aria-label="Note" data-testid="note" />;
+    }
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Shell isAdmin={false} demo={false} screens={{ ...STUB_SCREENS, today: Typing }} reload={reload} />
+      </MemoryRouter>,
+    );
+    // Short: 59 minutes.
+    setVisibility('hidden');
+    clockNow += HOUR - 60_000;
+    await act(async () => setVisibility('visible'));
+    expect(reload).not.toHaveBeenCalled();
+    // A focused field.
+    const field = screen.getByTestId('note');
+    field.focus();
+    setVisibility('hidden');
+    clockNow += 2 * HOUR;
+    await act(async () => setVisibility('visible'));
+    expect(reload).not.toHaveBeenCalled();
+    field.blur();
+    // An open sheet.
+    const sheet = document.createElement('div');
+    sheet.className = 'ui-sheet';
+    document.body.appendChild(sheet);
+    setVisibility('hidden');
+    clockNow += 2 * HOUR;
+    await act(async () => setVisibility('visible'));
+    expect(reload).not.toHaveBeenCalled();
+    sheet.remove();
+    cleanup();
+    // The open menu.
+    renderWithReload(reload);
+    fireEvent.click(screen.getByTestId('menu-open'));
+    setVisibility('hidden');
+    clockNow += 2 * HOUR;
+    await act(async () => setVisibility('visible'));
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it('the shell listens for the vibe-sw event and register-sw.js lets it hand over (source check)', () => {
+    const src = readFileSync(join(process.cwd(), 'public', 'register-sw.js'), 'utf8');
+    expect(src).toMatch(/takeUpdate: function/);
+    expect(src).toMatch(/waiting: function/);
+    expect(src).toMatch(/vibe-sw-skip-waiting/);
   });
 });

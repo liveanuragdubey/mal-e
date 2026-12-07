@@ -1,5 +1,5 @@
 // The app: services, the router and the shell. src/main.tsx loads mount.ts first, then renders this.
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import { loadExtra } from '../admin';
 import { ServicesProvider, useServices } from '../data/core/services';
@@ -22,23 +22,47 @@ export function ServicesShell() {
   // Mark today as an active day in stats/{uid} once a day per phone, when a member with a profile
   // opens the app (the privacy rows say the app keeps "the last day they opened the app"). Never in
   // the demo. The guard is written only after the write succeeded. Integrator, wave 12, from s33's request.
+  // A Home Screen app resumed from memory never loads again, so the mark is also tried when the page
+  // comes back into view (visibilitychange, pageshow, focus); the day guard keeps it to one write a day (s47).
+  const busy = useRef(false);
   useEffect(() => {
     if (!uid || !hasProfile || demo) return;
-    const mark = `${uid}|${dayString(clock.now())}`;
-    try {
-      if (localStorage.getItem(ACTIVE_DAY_KEY) === mark) return;
-    } catch {
-      // Storage refused: write anyway; touchActive skips the write when the day is already set.
-    }
-    touchActive({ store, uid, clock })
-      .then(() => {
-        try {
-          localStorage.setItem(ACTIVE_DAY_KEY, mark);
-        } catch {
-          // Storage refused: the next open checks the stats document again.
-        }
-      })
-      .catch(() => undefined);
+    let live = true;
+    const mark = () => {
+      if (!live || busy.current) return;
+      const key = `${uid}|${dayString(clock.now())}`;
+      try {
+        if (localStorage.getItem(ACTIVE_DAY_KEY) === key) return;
+      } catch {
+        // Storage refused: write anyway; touchActive skips the write when the day is already set.
+      }
+      busy.current = true;
+      touchActive({ store, uid, clock })
+        .then(() => {
+          try {
+            localStorage.setItem(ACTIVE_DAY_KEY, key);
+          } catch {
+            // Storage refused: the next open checks the stats document again.
+          }
+        })
+        .catch(() => undefined)
+        .finally(() => {
+          busy.current = false;
+        });
+    };
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') mark();
+    };
+    mark();
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('pageshow', onVisible);
+    window.addEventListener('focus', onVisible);
+    return () => {
+      live = false;
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('pageshow', onVisible);
+      window.removeEventListener('focus', onVisible);
+    };
   }, [store, uid, hasProfile, demo, clock]);
   return <Shell isAdmin={isAdmin} demo={demo} />;
 }

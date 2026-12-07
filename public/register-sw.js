@@ -13,7 +13,9 @@
  *
  * Escape hatch: open any page with ?sw=off to drop the worker and every cache on that phone.
  * Site-wide: <html data-vibe-sw="off"> (with KILL = true in sw.js) stops registering and clears old workers.
- * Page code can call window.vibeSW.version(), .update() and .off().
+ * Page code can call window.vibeSW.version(), .update(), .off(), .waiting() and .takeUpdate().
+ * Mal-E (s47): the shell listens for update-waiting and shows "A new version is ready" with Reload,
+ * which calls takeUpdate() and then reloads; a resume after more than an hour away reloads by itself.
  */
 (function () {
   'use strict';
@@ -179,6 +181,24 @@
     },
     update: function () { lastCheck = 0; check(); },
     off: off,
+    // True while a new version has installed and waits (the app shows "A new version is ready").
+    waiting: function () { return !!(reg && reg.waiting && hadController); },
+    // Reload in the app's notice: ask the waiting worker to take over. Resolves true once it controls
+    // the page (or after 3 s), false when nothing waits. The caller reloads; the reload then shows the
+    // "Updated" note, and the activated message above does not reload a second time.
+    takeUpdate: function () {
+      var w = reg && reg.waiting;
+      if (!w) return Promise.resolve(false);
+      ss(false, 'vibe-sw-reloaded-at', String(Date.now()));
+      ss(false, 'vibe-sw-updated', 'new');
+      return new Promise(function (resolve) {
+        var done = false;
+        function finish() { if (done) return; done = true; navigator.serviceWorker.removeEventListener('controllerchange', finish); resolve(true); }
+        navigator.serviceWorker.addEventListener('controllerchange', finish);
+        setTimeout(finish, 3000);
+        activate(w);
+      });
+    },
   };
 
   if (document.readyState === 'complete') start();
