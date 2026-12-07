@@ -10,3 +10,4 @@ coverage/
 .env.*
 .vibe/snapshots/
 .vibe/private-terms.txt
+.vercel
