@@ -5,6 +5,8 @@ import { Link, Route, Routes } from 'react-router-dom';
 import { EmptyState, Screen, TopBar } from '../ui';
 import { TodayScreen } from '../care';
 import { GardenScreen, PlantScreen } from '../garden';
+import { SpaceScreen } from '../light/ui';
+import { PlantsScreen, PlantPage, RequestsScreen } from '../catalog/ui';
 
 export type RouteName =
   | 'today'
@@ -62,6 +64,10 @@ export const SCREENS: Partial<Record<RouteName, ComponentType>> = {
   today: TodayScreen,
   garden: GardenScreen,
   'garden-plant': PlantScreen,
+  space: SpaceScreen,
+  plants: PlantsScreen,
+  plant: PlantPage,
+  requests: RequestsScreen,
 };
 
 /** A path that keeps `?demo=1` while the demo is on, so a reload stays in the demo. */

@@ -1,0 +1,82 @@
+/* Spaces and their light. Every colour is a var() from tokens.css. */
+
+.light-body { padding-bottom: calc(var(--sp-8) + 64px); }
+.light-kind { color: var(--soft); font-size: var(--fs-sm); font-weight: 650; }
+
+.light-card__title { font-size: var(--fs-lg); font-weight: 750; margin-bottom: var(--sp-2); }
+.light-card__line, .light-card__empty { color: var(--soft); font-size: var(--fs-md); }
+.light-card__honest { margin-top: var(--sp-3); color: var(--soft); font-size: var(--fs-sm); }
+
+.light-seasons { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.light-season { padding: var(--sp-2) 0; border-top: 1px solid var(--line); }
+.light-season:first-child { border-top: 0; }
+.light-season__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.light-season__name { font-weight: 700; }
+.light-season__now { color: var(--soft); font-weight: 500; }
+.light-season__hours { font-size: var(--fs-md); }
+.light-season__src { color: var(--soft); font-size: var(--fs-sm); }
+.light-season__ask { color: var(--ink); font-size: var(--fs-sm); font-weight: 650; }
+
+.light-compass {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2);
+  max-width: 240px; margin: var(--sp-3) auto;
+}
+.light-compass__dir {
+  min-height: var(--tap); border-radius: var(--r-sm); cursor: pointer;
+  background: var(--surface); color: var(--ink); border: 1.5px solid var(--leaf2); font-weight: 700;
+}
+.light-compass__dir--on { background: var(--sun); color: var(--on-sun); border-color: var(--on-sun); }
+.light-compass__mid {
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--r-pill); background: var(--leaf); color: var(--soft); font-size: var(--fs-xs); font-weight: 700;
+}
+
+.light-helper { border-top: 1px solid var(--line); padding-top: var(--sp-3); display: flex; flex-direction: column; gap: var(--sp-2); }
+.light-helper__ask { font-size: var(--fs-md); }
+.light-helper__btns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.light-helper__btns > * { min-height: var(--tap); }
+.light-helper__said { font-size: var(--fs-sm); color: var(--ink); }
+
+.light-open { display: flex; flex-direction: column; gap: var(--sp-2); }
+.light-open__opt {
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px;
+  min-height: var(--tap); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-sm); cursor: pointer;
+  background: var(--surface); color: var(--ink); border: 1.5px solid var(--leaf2);
+}
+.light-open__opt--on { border-color: var(--header); background: var(--leaf); }
+.light-open__label { font-weight: 700; }
+.light-open__hint { font-size: var(--fs-sm); color: var(--soft); }
+
+.light-strip__list { list-style: none; margin: 0; padding: 0 0 var(--sp-2); display: flex; gap: var(--sp-2); overflow-x: auto; }
+.light-strip__item { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 76px; font-size: var(--fs-xs); }
+.light-strip__img { width: 72px; height: 72px; border-radius: var(--r-sm); object-fit: cover; background: var(--leaf); display: block; }
+.light-strip__time { font-weight: 700; color: var(--ink); }
+.light-strip__mark { color: var(--soft); }
+.light-strip__none, .light-strip__missing { color: var(--soft); font-size: var(--fs-sm); }
+
+.light-sheet { display: flex; flex-direction: column; gap: var(--sp-3); }
+.light-sheet__ask { font-weight: 700; }
+.light-sheet__marks { display: grid; grid-template-columns: 1fr; gap: var(--sp-2); }
+.light-sheet__marks > * { min-height: var(--tap); }
+.light-sheet__error { color: var(--danger); font-size: var(--fs-sm); }
+
+.light-plants { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.light-plant { display: flex; flex-direction: column; gap: var(--sp-1); }
+.light-plant__link { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--tap); color: var(--ink); text-decoration: none; }
+.light-plant__name { font-weight: 700; }
+
+.light-fit { display: block; }
+.light-fit .ui-chip { white-space: normal; line-height: 1.3; }
+.light-fit--stretch { color: var(--soft); font-size: var(--fs-sm); }
+
+.light-picker { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+.light-fab {
+  position: fixed; z-index: 20;
+  right: var(--sp-4);
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--sp-4));
+  min-height: 52px; padding: 0 var(--sp-5); border-radius: var(--r-pill); box-shadow: var(--shadow-2);
+}
+@media (min-width: 521px) {
+  .light-fab { right: calc(50% - var(--col) / 2 + var(--sp-4)); }
+}

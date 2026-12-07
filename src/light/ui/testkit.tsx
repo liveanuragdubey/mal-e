@@ -1,0 +1,83 @@
+// Test helpers for the light screens: services on a memory store with a fixed clock, a fake photo store
+// and a recording analytics sink. Only tests import this file.
+import type { ReactNode } from 'react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { __resetForTest, __setEnvForTest, __setSinkForTest, setAnalyticsAllowed } from '../../analytics/core/gate';
+import { paths } from '../../data/core/paths';
+import { createLocalServices, ServicesProvider, type CoreServices } from '../../data/core/services';
+import type { Photos } from '../../data/core/store';
+import type { City, Ms, Profile } from '../../domain/types';
+import { ToastProvider } from '../../ui';
+import { SpaceScreen } from './SpaceScreen';
+
+export const UID = 'u-light-1';
+export const DELHI: City = { id: 'delhi', name: 'Delhi', state: 'Delhi', lat: 28.61, lng: 77.21, zone: 'north-plains' };
+
+export type Sent = { name: string; params: Record<string, unknown> };
+
+/** Turns analytics on with a recording sink; await it before firing events. */
+export async function recordEvents(): Promise<Sent[]> {
+  __resetForTest();
+  const sent: Sent[] = [];
+  __setSinkForTest({ start: async () => true, send: (name, params) => void sent.push({ name, params }), stop: () => {} });
+  __setEnvForTest({ measurementId: 'G-TEST000' });
+  setAnalyticsAllowed(true);
+  await new Promise((r) => setTimeout(r, 0));
+  return sent;
+}
+
+export const resetEvents = () => __resetForTest();
+
+/** A photo store that keeps nothing: each save hands back the next slot and a tiny thumbnail. */
+export function fakePhotos(): Photos & { saved: string[]; removed: string[] } {
+  const saved: string[] = [];
+  const removed: string[] = [];
+  return {
+    saved,
+    removed,
+    async save() {
+      const photoId = `${UID}_${saved.length}`;
+      saved.push(photoId);
+      return { photoId, thumb: 'data:image/jpeg;base64,AAAA' };
+    },
+    async url() {
+      return '';
+    },
+    async remove(id: string) {
+      removed.push(id);
+    },
+    async forVision() {
+      return { mediaType: 'image/jpeg' as const, data: '' };
+    },
+  };
+}
+
+export type Clock = { t: Ms };
+
+export async function makeServices(clock: Clock, city: City | null = DELHI): Promise<CoreServices & { photos: ReturnType<typeof fakePhotos> }> {
+  const core = createLocalServices({ user: { uid: UID, displayName: 'Kavya Test' }, clock: { now: () => clock.t } });
+  const profile: Profile = { uid: UID, displayName: 'Kavya Test', city, consentAt: clock.t, analyticsOn: true, isSeller: false, createdAt: clock.t };
+  await core.store.set(paths.user(UID), profile);
+  return { ...core, photos: fakePhotos() };
+}
+
+export function Wrap({ core, children, path = '/' }: { core: CoreServices; children: ReactNode; path?: string }) {
+  return (
+    <MemoryRouter initialEntries={[path]}>
+      <ServicesProvider core={core}>
+        <ToastProvider>{children}</ToastProvider>
+      </ServicesProvider>
+    </MemoryRouter>
+  );
+}
+
+export function SpaceRoutes({ core, path }: { core: CoreServices; path: string }) {
+  return (
+    <Wrap core={core} path={path}>
+      <Routes>
+        <Route path="/space/:id" element={<SpaceScreen />} />
+        <Route path="/garden" element={<p>Garden</p>} />
+      </Routes>
+    </Wrap>
+  );
+}

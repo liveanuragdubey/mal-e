@@ -6,4 +6,5 @@ import '../analytics/core';
 import '../care';
 import '../onboarding';
 import '../garden';
+import '../light/ui';
 export {};

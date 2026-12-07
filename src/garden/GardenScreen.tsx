@@ -1,6 +1,7 @@
 // My garden at `/garden` (R-1 to R-4): the plants at home, all or by space, the planned list, and Add a plant.
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { track } from '../analytics/core';
 import { Slot } from '../app/slots';
 import { carePlantFor, nextDue, type CarePlant } from '../care/engine';
 import { paths } from '../data/core/paths';
@@ -86,6 +87,7 @@ function NewSpaceSheet({ open, onClose }: { open: boolean; onClose: () => void }
     setBusy(true);
     try {
       await createSpace(services, { name, kind });
+      track('space_created', { kind, facing: 'unknown' });
       toast.show('Space added. Move plants into it from their page.');
       setName('');
       setError(undefined);
