@@ -1,6 +1,10 @@
 /* My garden and the plant page. Colours only from tokens.css. */
 
-.garden-body { padding-bottom: calc(var(--tap) + var(--sp-8)); }
+/* `.ui-screen > .ui-body` sets the padding with a stronger selector, so this one names both. */
+.ui-screen > .ui-body.garden-body { padding-bottom: calc(var(--tap) + var(--sp-8)); }
+/* The end of My garden's list and empty state: room for the floating Add a plant button (52 px tall,
+   var(--sp-4) above the tab bar), so the last row or the empty-state text is never under it. */
+.garden-fab-room { flex: none; height: calc(52px + var(--sp-4)); }
 .garden-sub { display: flex; gap: var(--sp-2); align-items: center; flex-wrap: wrap; }
 .garden-sub__grow { flex: 1; }
 
@@ -11,8 +15,9 @@
 .garden-group__empty { color: var(--soft); font-size: var(--fs-md); margin: 0 var(--sp-1); }
 
 .garden-row { padding: var(--sp-3); display: flex; flex-direction: column; gap: var(--sp-2); }
-.garden-row__main { display: flex; gap: var(--sp-3); align-items: center; }
-.garden-row__link { display: flex; gap: var(--sp-3); align-items: center; flex: 1; min-width: 0; min-height: var(--tap); color: var(--ink); text-decoration: none; }
+/* Wraps so a long fit badge (the fit.badge slot) drops below the name instead of squeezing it. Integrator, wave 12. */
+.garden-row__main { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; }
+.garden-row__link { display: flex; gap: var(--sp-3); align-items: center; flex: 1 1 12rem; min-width: 0; min-height: var(--tap); color: var(--ink); text-decoration: none; }
 .garden-row__who { flex: 1; min-width: 0; }
 .garden-row__name { font-weight: 650; font-size: var(--fs-lg); line-height: 1.25; overflow: hidden; text-overflow: ellipsis; }
 .garden-row__hi { color: var(--soft); font-size: var(--fs-sm); font-weight: 400; }

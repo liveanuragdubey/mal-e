@@ -11,7 +11,7 @@ export { TodayScreen, entryName } from './Today';
 export { Guide, GUIDE_TOPICS, TOX_LABEL, toxicLevel } from './Guide';
 export { PlantLog, PlantExpect } from './PlantSlots';
 export { SAFETY_LINE } from './safety';
-export { addNote, logTask, reportGuide, skipWet, putOffTask, isPutOff } from './actions';
+export { addNote, logTask, reportGuide, skipWet, putOffTask, isPutOff, undoCare, deleteEvent } from './actions';
 export {
   nextDue,
   dueTasks,
@@ -22,6 +22,9 @@ export {
   isTopUp,
   repots,
   monthList,
+  waterCheck,
+  readAdj,
+  seasonAdj,
   type CarePlant,
   type Due,
   type GeneralProfile,

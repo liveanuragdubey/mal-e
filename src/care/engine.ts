@@ -1,5 +1,5 @@
 // The care engine: pure functions with `now` and `zone` passed in. Signatures frozen in CLAUDE.md.
-// Watering gap = everyDays[season] x zone factor x pot factor + the plant's own adjustment, rounded, at least 1.
+// Watering gap = everyDays[season] x zone factor x pot factor + the plant's adjustment for that season, rounded, at least 1.
 import { dayStart, dayString, daysBetween } from '../domain/dates';
 import type { CareEvent, Ms, PlantEntry, Season, Task, TaskKind, Zone } from '../domain/types';
 import { getPlant, isStub, seasonFor, type CatalogPlant, type PlantKind } from '../catalog/core';
@@ -33,7 +33,9 @@ export const ZONE_FACTOR: Record<Zone, number> = {
   hills: 1.3,
 };
 
-export const MAX_WATER_ADJ = 7;
+/** The most "Still wet, skip" can add to one season's gap. */
+export const MAX_WATER_ADJ = 2;
+const MIN_WATER_ADJ = -2;
 /** "Still wet, skip" moves the water task this many days on. */
 export const SKIP_DAYS = 2;
 /** "Later" moves any other task this many days on. */
@@ -99,7 +101,67 @@ export function repots(plant: CarePlant): boolean {
   return plant.repotting.everyMonths > 0;
 }
 
-/** Days between waterings for this plant, here, in this season. */
+/* ---------- the watering adjustment, kept per season ----------
+ * PlantEntry.waterAdjDays is one number (the spine is frozen), so the four seasons are packed into it:
+ * 10000 + 1000 x summer + 100 x monsoon + 10 x autumn + winter, each digit the season's days + 2 (0 to 4).
+ * Any other number is an older flat adjustment: it counts for every season, held to -2 to +2.
+ */
+export type SeasonAdj = Record<Season, number>;
+const SEASON_ORDER: Season[] = ['summer', 'monsoon', 'autumn', 'winter'];
+const PACKED = 10000;
+const clampAdj = (n: number) => Math.max(MIN_WATER_ADJ, Math.min(MAX_WATER_ADJ, Math.round(n)));
+
+export function isPackedAdj(v: number | null | undefined): boolean {
+  return typeof v === 'number' && Number.isInteger(v) && v >= PACKED && v < 2 * PACKED;
+}
+
+/** The adjustment for each season, from the stored number. */
+export function readAdj(v: number | null | undefined): SeasonAdj {
+  if (typeof v !== 'number' || !Number.isFinite(v)) return { summer: 0, monsoon: 0, autumn: 0, winter: 0 };
+  if (!isPackedAdj(v)) {
+    const flat = clampAdj(v);
+    return { summer: flat, monsoon: flat, autumn: flat, winter: flat };
+  }
+  const digits = String(v - PACKED).padStart(4, '0');
+  const out = {} as SeasonAdj;
+  SEASON_ORDER.forEach((season, i) => {
+    out[season] = clampAdj(Number(digits[i]) - 2);
+  });
+  return out;
+}
+
+/** The stored number for a set of season adjustments. */
+export function writeAdj(a: SeasonAdj): number {
+  return SEASON_ORDER.reduce((sum, season, i) => sum + (clampAdj(a[season]) + 2) * 10 ** (3 - i), PACKED);
+}
+
+/** The days "Still wet, skip" has added to this season's gap. */
+export function seasonAdj(v: number | null | undefined, season: Season): number {
+  return readAdj(v)[season];
+}
+
+/** The stored value after a "Still wet, skip" in this season: one day more, at most MAX_WATER_ADJ. */
+export function adjAfterSkip(v: number | null | undefined, season: Season): number {
+  const a = readAdj(v);
+  a[season] = Math.min(MAX_WATER_ADJ, a[season] + 1);
+  return writeAdj(a);
+}
+
+/** The stored value after "Dry, watered" on a task a day or more overdue: one day less, never below 0. */
+export function adjAfterDryLate(v: number | null | undefined, season: Season): number {
+  const a = readAdj(v);
+  if (a[season] > 0) a[season] -= 1;
+  return writeAdj(a);
+}
+
+/** True when two stored values mean the same adjustment. */
+export const sameAdj = (a: number | null | undefined, b: number | null | undefined): boolean => {
+  const x = readAdj(a);
+  const y = readAdj(b);
+  return SEASON_ORDER.every((s) => x[s] === y[s]);
+};
+
+/** Days between waterings for this plant, here, in this season. Only this season's adjustment counts. */
 export function waterGapDays(entry: Pick<PlantEntry, 'potCm' | 'waterAdjDays'> | null, plant: CarePlant, zone: Zone, now: Ms): number {
   const season: Season = seasonFor(zone, now);
   let base = plant.water.everyDays[season] * ZONE_FACTOR[zone];
@@ -108,8 +170,54 @@ export function waterGapDays(entry: Pick<PlantEntry, 'potCm' | 'waterAdjDays'> |
     if (pot < 15) base *= 0.8;
     else if (pot > 30) base *= 1.2;
   }
-  const gap = Math.round(base + (entry?.waterAdjDays ?? 0));
+  const gap = Math.round(base + seasonAdj(entry?.waterAdjDays, season));
   return Math.max(1, gap);
+}
+
+/* ---------- the water check, worded for the plant ---------- */
+
+export type WaterCheck = {
+  /** The line above the step: "Soil check first", or null for a tub. */
+  label: string | null;
+  step: string;
+  done: string;
+  /** The skip button, or null when the plant has none (tubs get Later). */
+  skip: string | null;
+  doneToast: string;
+};
+
+const SOIL_CHECK: WaterCheck = {
+  label: 'Soil check first',
+  step: 'Push a finger 2 cm into the soil. Water only if it feels dry.',
+  done: 'Dry, watered',
+  skip: 'Still wet, skip',
+  doneToast: 'Watered. Nice.',
+};
+
+/** Plants that live without soil get their own check. */
+const OWN_CHECK: Record<string, WaterCheck> = {
+  'air-plant': {
+    label: 'Leaf check first',
+    step: 'Leaves curl or feel stiff: soak it for 20 minutes, then let it dry upside down. Leaves soft and open: leave it.',
+    done: 'Curled, soaked',
+    skip: 'Leaves soft, skip',
+    doneToast: 'Soaked. Let it dry upside down.',
+  },
+  'moth-orchid': {
+    label: 'Root check first',
+    step: 'Look through the clear pot. Roots grey and bark light: water through the bark. Roots green: wait.',
+    done: 'Roots grey, watered',
+    skip: 'Roots green, skip',
+    doneToast: 'Watered. Empty the saucer.',
+  },
+};
+
+/** How the water task reads for this plant. */
+export function waterCheck(plant: CarePlant): WaterCheck {
+  if (isTopUp(plant)) {
+    return { label: null, step: 'Top up the tub to its usual level, with water that has stood for a day.', done: 'Topped up', skip: null, doneToast: 'Topped up.' };
+  }
+  return OWN_CHECK[plant.id] ?? SOIL_CHECK;
 }
 
 const monthOf = (ms: Ms) => new Date(ms).getMonth() + 1;
@@ -265,6 +373,35 @@ function span(months: number): string {
   return `${Number.isInteger(y) ? y : y.toFixed(1)} years`;
 }
 
+/** The zone the catalogue's bloom months were written for (the content briefs: "the months it blooms in the north plains"). */
+export const BLOOM_ZONE: Zone = 'north-plains';
+
+const ZONE_PLACE: Record<Zone, string> = {
+  'north-plains': 'the north plains',
+  'west-arid': 'the dry west',
+  'coastal-humid': 'the humid coast',
+  deccan: 'the Deccan',
+  'east-humid': 'the humid east',
+  hills: 'the hills',
+};
+
+/** How flowering shifts in each zone, against the north plains. */
+export const ZONE_BLOOM_LINE: Record<Zone, string> = {
+  'north-plains': '',
+  hills: 'In the hills it tends to start three to six weeks later, and the season is shorter.',
+  'coastal-humid': 'On the humid coast it usually starts a few weeks earlier and runs longer, with a second flush likely.',
+  deccan: 'On the Deccan it often starts a few weeks earlier and may flower again after the monsoon.',
+  'east-humid': 'In the humid east it usually starts a little earlier and runs a little longer.',
+  'west-arid': 'In the dry west it starts early, and hot dry winds can cut the season short.',
+};
+
+/** The bloom months, worded for the person's zone. */
+export function bloomLineFor(months: number[], zone: Zone): string {
+  if (!months.length) return '';
+  if (zone === BLOOM_ZONE) return `It flowers in ${monthList(months)}.`;
+  return `In ${ZONE_PLACE[BLOOM_ZONE]} it flowers in ${monthList(months)}. ${ZONE_BLOOM_LINE[zone]}`.trim();
+}
+
 /** A plain expectation for flowering or fruiting, or null when there is nothing to say. */
 export function expectation(entry: PlantEntry, plant: CarePlant, now: Ms, zone: Zone): { headline: string; detail: string } | null {
   const m = plant.maturity;
@@ -273,7 +410,7 @@ export function expectation(entry: PlantEntry, plant: CarePlant, now: Ms, zone: 
   const h = entry.heightCm;
   const name = isGeneral(plant) ? 'This plant' : plant.english;
   const bloom = m.bloomMonths?.length ? m.bloomMonths : [];
-  const bloomLine = bloom.length ? `It flowers in ${monthList(bloom)}.` : '';
+  const bloomLine = bloomLineFor(bloom, zone);
   const zoneNote = !isGeneral(plant) ? plant.zoneNotes?.[zone] : undefined;
   const extra = zoneNote && /flower|fruit|bloom/i.test(zoneNote) ? zoneNote : '';
   const young = h ? `At ${age} months and ${h} cm it is still a young plant.` : `At ${age} months it is still a young plant.`;
@@ -301,7 +438,7 @@ export function expectation(entry: PlantEntry, plant: CarePlant, now: Ms, zone: 
 
   if (m.flowers && bloom.length) {
     const nowMonth = monthOf(now);
-    const h2 = bloom.includes(nowMonth) ? 'Flower season is now' : `Flowers come in ${monthList(bloom)}`;
+    const h2 = zone !== BLOOM_ZONE ? 'When it flowers' : bloom.includes(nowMonth) ? 'Flower season is now' : `Flowers come in ${monthList(bloom)}`;
     return { headline: h2, detail: join(bloomLine, h && h < 30 ? `At ${h} cm it may give only a few flowers this year.` : '', extra) || m.note };
   }
 

@@ -9,8 +9,8 @@ import { Button, Card, Chip, EmptyState, Form, HeaderBand, IconSearch, PlantThum
 import { isStub, photoFor, searchPlants, type AnyPlant, type PlantGroup } from '../core';
 import { RequestSheet } from './RequestSheet';
 import {
-  applyBrowse, browseList, demoPath, FILTER_LABELS, FILTER_ORDER, GROUP_LABELS, GROUP_ORDER, groupCounts,
-  LIGHT_LABELS, LIGHT_ORDER, markPlantsOpened, scriptOf, type Browse, type FilterKey, type OpenedFrom,
+  applyBrowse, browseList, demoPath, FILTER_LABELS, FILTER_ORDER, FROM_LIST_STATE, GROUP_LABELS, GROUP_ORDER, groupCounts,
+  LIGHT_LABELS, LIGHT_ORDER, markPlantsOpened, rememberPlantsList, scriptOf, type Browse, type FilterKey, type OpenedFrom,
 } from './shared';
 import './catalog.css';
 
@@ -41,7 +41,7 @@ function PlantRow({ plant, matched, from, demo }: { plant: AnyPlant; matched?: s
   const photo = photoFor(plant.id);
   return (
     <li className="cat-row" data-testid="plant-row" data-plant={plant.id}>
-      <Link className="cat-row__link" to={demoPath(`/plants/${plant.id}?from=${from}`, demo)} onClick={() => track('plant_opened', { from })} data-testid={`open-plant-${plant.id}`}>
+      <Link className="cat-row__link" to={demoPath(`/plants/${plant.id}?from=${from}`, demo)} state={FROM_LIST_STATE} onClick={() => track('plant_opened', { from })} data-testid={`open-plant-${plant.id}`}>
         <PlantThumb thumb={photo?.url} seed={plant.id} alt="" />
         <span className="cat-row__names">
           <Name className="cat-row__en" text={plant.english} matched={matched} />
@@ -84,6 +84,12 @@ export function PlantsScreen() {
   useEffect(() => {
     markPlantsOpened(clock.now());
   }, [clock]);
+
+  // Back from a plant page (or My requests) returns to this address, search and filters included.
+  const searchString = params.toString();
+  useEffect(() => {
+    rememberPlantsList(searchString);
+  }, [searchString]);
 
   const trimmed = query.trim();
   const hits = useMemo(() => (trimmed ? searchPlants(trimmed, 20) : []), [trimmed]);

@@ -281,6 +281,7 @@ export function GardenScreen() {
             {showGone ? gone.map((e) => <PlantRow key={e.id} entry={e} demo={demo} />) : null}
           </section>
         ) : null}
+        <div className="garden-fab-room" aria-hidden="true" data-testid="garden-fab-room" />
       </div>
       <Link className="ui-btn ui-btn--main garden-fab" to={demoPath('/plants', demo)} data-testid="act-add-plant">
         + Add a plant

@@ -5,7 +5,7 @@ import { paths } from '../data/core/paths';
 import { touchActive } from '../data/core/stats';
 import type { CareEvent, PlantEntry, Space, Stats } from '../domain/types';
 import { addNote, logTask, skipWet } from './actions';
-import { nextDue } from './engine';
+import { MAX_WATER_ADJ, nextDue, readAdj, seasonAdj } from './engine';
 import { DAY, at, ev, fixtureEntry, fixturePlant } from './fixtures';
 import { makeServices, recordEvents, resetEvents, UID, Wrap, type Sent } from './testkit';
 import { TodayScreen } from './Today';
@@ -60,7 +60,9 @@ describe('Today: watering starts with a soil check (R-14)', () => {
     expect(screen.getByTestId('screen-today').textContent).not.toMatch(/Asha/);
   });
 
-  it('"Still wet, skip" writes skip-wet, moves the task 2 days on, raises waterAdjDays by 1', async () => {
+  // s35: the adjustment is now kept per season (packed into waterAdjDays), so the old "raises waterAdjDays by 1"
+  // reads the winter value; the old 7-day cap became 2 (review findings requirements-4 and data-5).
+  it('"Still wet, skip" writes skip-wet, moves the task 2 days on, raises this season\'s adjustment by 1', async () => {
     const core = await seed(now, entry, [ev('p1', 'water', watered)]);
     render(
       <Wrap core={core}>
@@ -74,19 +76,25 @@ describe('Today: watering starts with a soil check (R-14)', () => {
     const skip = events.find((e) => e.kind === 'skip-wet')!;
     expect(skip).toMatchObject({ plantId: 'p1', at: now });
     const saved = (await core.store.get<PlantEntry>(`${paths.plants(UID)}/p1`))!;
-    expect(saved.waterAdjDays).toBe(1);
+    expect(readAdj(saved.waterAdjDays)).toEqual({ summer: 0, monsoon: 0, autumn: 0, winter: 1 });
     expect(nextDue(saved, plant, events, now, 'north-plains').find((d) => d.kind === 'water')!.at).toBe(now + 2 * DAY);
     expect(touchActive).toHaveBeenCalled();
     expect(taskDone()).toContainEqual(expect.objectContaining({ kind: 'water', result: 'skipped' }));
   });
 
-  it('waterAdjDays never goes above 7', async () => {
-    const core = await seed(now, { ...entry, waterAdjDays: 7 }, []);
-    await skipWet({ ...core, uid: UID }, { id: 'p1', waterAdjDays: 7 });
-    expect((await core.store.get<PlantEntry>(`${paths.plants(UID)}/p1`))!.waterAdjDays).toBe(7);
-    const core2 = await seed(now, { ...entry, waterAdjDays: 6 }, []);
-    await skipWet({ ...core2, uid: UID }, { id: 'p1', waterAdjDays: 6 });
-    expect((await core2.store.get<PlantEntry>(`${paths.plants(UID)}/p1`))!.waterAdjDays).toBe(7);
+  it('a season\'s adjustment never goes above 2 days', async () => {
+    const core = await seed(now, entry, []);
+    const s = { ...core, uid: UID };
+    for (let i = 0; i < 4; i++) {
+      const cur = (await core.store.get<PlantEntry>(`${paths.plants(UID)}/p1`))!;
+      await skipWet(s, cur, 'north-plains');
+    }
+    expect(seasonAdj((await core.store.get<PlantEntry>(`${paths.plants(UID)}/p1`))!.waterAdjDays, 'winter')).toBe(MAX_WATER_ADJ);
+    expect(MAX_WATER_ADJ).toBe(2);
+    // An older flat value of 7 reads as 2, and a skip keeps it there.
+    const core2 = await seed(now, { ...entry, waterAdjDays: 7 }, []);
+    await skipWet({ ...core2, uid: UID }, { id: 'p1', waterAdjDays: 7 });
+    expect(seasonAdj((await core2.store.get<PlantEntry>(`${paths.plants(UID)}/p1`))!.waterAdjDays, 'winter')).toBe(2);
   });
 
   it('"Dry, watered" logs water, calls touchActive and tracks done', async () => {

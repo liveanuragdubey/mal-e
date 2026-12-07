@@ -136,11 +136,49 @@ export function msSincePlants(now: Ms): number {
   return at === null ? 0 : Math.max(0, Math.round(now - at));
 }
 
-/** Tests: forget the mark. */
+/* ---------- the way back: the Plants list address, search text and filters included ---------- */
+
+const LIST_KEY = 'mal-e-plants-list';
+let listSearch: string | null = null;
+
+/** The Plants tab keeps its search and filters in the address; this remembers that address for Back. */
+export function rememberPlantsList(search: string): void {
+  const p = new URLSearchParams(search);
+  p.delete('demo');
+  listSearch = p.toString();
+  try {
+    if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(LIST_KEY, listSearch);
+  } catch {
+    // private mode: the in-memory value still works for this page
+  }
+}
+
+/** `/plants` with the last search text and filters, so Back and a reload both bring them back. */
+export function plantsListPath(demo: boolean): string {
+  let s = listSearch;
+  if (s === null) {
+    try {
+      s = typeof sessionStorage === 'undefined' ? null : sessionStorage.getItem(LIST_KEY);
+    } catch {
+      s = null;
+    }
+  }
+  return demoPath(s ? `/plants?${s}` : '/plants', demo);
+}
+
+/** The state a Plants list link carries, so the plant page knows the list is one step back. */
+export const FROM_LIST_STATE = { back: 'plants' } as const;
+export function cameFromList(state: unknown): boolean {
+  return typeof state === 'object' && state !== null && (state as { back?: unknown }).back === 'plants';
+}
+
+/** Tests: forget the add timer mark and the remembered list address. */
 export function __resetTimerForTest(): void {
   openedAt = null;
+  listSearch = null;
   try {
     sessionStorage.removeItem(OPENED_KEY);
+    sessionStorage.removeItem(LIST_KEY);
   } catch {
     // nothing to do
   }

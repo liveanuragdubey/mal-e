@@ -37,9 +37,12 @@ export function resetEvents(): void {
   __resetForTest();
 }
 
-export async function makeServices(now: Ms, city: City | null = TEST_CITY): Promise<CoreServices> {
-  const core = createLocalServices({ user: { uid: UID, displayName: 'Asha Test' }, clock: { now: () => now } });
-  const profile: Profile = { uid: UID, displayName: 'Asha Test', city, consentAt: now, analyticsOn: true, isSeller: false, createdAt: now };
+/** Services on a memory store. Pass a function for a clock the test can move. */
+export async function makeServices(now: Ms | (() => Ms), city: City | null = TEST_CITY): Promise<CoreServices> {
+  const read = typeof now === 'function' ? now : () => now;
+  const core = createLocalServices({ user: { uid: UID, displayName: 'Asha Test' }, clock: { now: read } });
+  const t = read();
+  const profile: Profile = { uid: UID, displayName: 'Asha Test', city, consentAt: t, analyticsOn: true, isSeller: false, createdAt: t };
   await core.store.set(paths.user(UID), profile);
   return core;
 }

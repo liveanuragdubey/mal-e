@@ -32,29 +32,36 @@
       "note": "Plan to buy"
     },
     {
-      "expect": "On your plan to buy.",
+      "expect": "Where would it go?",
+      "in": "[data-testid=\"sheet-plan\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"sheet-plan\"] [data-testid=\"input-space\"]"
+    },
+    {
+      "expect": "Pick the spot you have in mind",
+      "in": "[data-testid=\"sheet-plan\"]",
+      "note": "the spaces have loaded"
+    },
+    {
+      "eval": "const s=document.querySelector(\"[data-testid=\\\"sheet-plan\\\"] [data-testid=\\\"input-space\\\"]\");if(!s)throw new Error('no select');const t=[...s.options].map(o=>o.textContent);if(!t.includes('Not sure yet')||!t.includes('Guest room balcony'))throw new Error('options: '+t.join(' | '));const set=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set;set.call(s,\"guest-balcony\");s.dispatchEvent(new Event('change',{bubbles:true}));if(s.value!==\"guest-balcony\")throw new Error('space not chosen');",
+      "note": "Not sure yet and the spaces are listed; choose the guest room balcony"
+    },
+    {
+      "tap": "[data-testid=\"sheet-plan\"] [data-testid=\"act-save-plan\"]",
+      "note": "saved with the space"
+    },
+    {
+      "expect": "Planned.",
       "in": "[data-testid=\"plant-added\"]"
     },
     {
-      "tap": "[data-testid=\"act-open-entry\"]"
+      "expectSelector": "[data-testid=\"act-open-entry\"]"
     },
     {
-      "expectSelector": "[data-testid=\"screen-garden-plant\"]"
-    },
-    {
-      "tap": "[data-testid=\"act-move-plant\"]",
-      "note": "choose the space it would go to"
-    },
-    {
-      "expectSelector": "[data-testid=\"sheet-move\"] [data-testid=\"input-space\"]"
-    },
-    {
-      "eval": "const s=document.querySelector(\"[data-testid=\\\"sheet-move\\\"] [data-testid=\\\"input-space\\\"]\");if(!s)throw new Error('no select '+\"[data-testid=\\\"sheet-move\\\"] [data-testid=\\\"input-space\\\"]\");const set=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set;set.call(s,\"guest-balcony\");s.dispatchEvent(new Event('change',{bubbles:true}));",
-      "note": "the guest room balcony"
-    },
-    {
-      "expect": "Guest room balcony",
-      "in": "[data-testid=\"plant-space\"]"
+      "expectNot": "Plan to buy",
+      "in": "[data-testid=\"plant-actions\"]",
+      "note": "no second add"
     },
     {
       "goto": "/garden?view=planned&demo=1"

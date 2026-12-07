@@ -1,10 +1,11 @@
-// Garden writes: add a plant, edit it, move a planned plant home, archive one that died, quick spaces.
-// Every change ends with writeStats, so stats/{uid} always holds the current counts.
+// Garden writes: add a plant, edit it, move a planned plant home, archive one that died, remove one
+// added by mistake, quick spaces. Every change ends with writeStats, so stats/{uid} holds the current counts.
+// Edits patch only the fields that changed (s33), so a phone with a stale copy never undoes another phone's work.
 import { paths } from '../data/core/paths';
-import type { Store } from '../data/core/store';
+import { hasCode, type Photos, type Store } from '../data/core/store';
 import { dayString } from '../domain/dates';
 import { newId } from '../domain/ids';
-import type { Ms, PlantEntry, Space, Stats } from '../domain/types';
+import type { CareEvent, HealthRecord, Ms, PlantEntry, PlantRequest, Space, Stats } from '../domain/types';
 
 export type GardenServices = { store: Store; uid: string | null; clock: { now(): Ms } };
 
@@ -67,15 +68,20 @@ export async function addEntry(services: GardenServices, input: NewEntry): Promi
 }
 
 /**
- * Changes fields on an entry. A field set to undefined is removed (the whole document is written back),
- * so clearing the height or the date bought works on every adapter.
+ * Changes fields on an entry: one patch with those fields and `updatedAt`, nothing else, so a field
+ * another phone changed in between survives. A field set to undefined is removed from the document.
  */
 export async function updateEntry(services: GardenServices, id: string, fields: Partial<PlantEntry>): Promise<void> {
   const uid = needUid(services);
-  const cur = await services.store.get<PlantEntry>(plantPath(uid, id));
-  if (!cur) throw new Error('That plant is not in your garden');
-  const next = clean({ ...cur, ...fields, id: cur.id, createdAt: cur.createdAt, updatedAt: services.clock.now() });
-  await services.store.put(paths.plants(uid), next);
+  const change: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(fields)) if (k !== 'id' && k !== 'createdAt' && k !== 'updatedAt') change[k] = v;
+  change.updatedAt = services.clock.now();
+  try {
+    await services.store.patch(plantPath(uid, id), change);
+  } catch (e) {
+    if (hasCode(e, 'not-found')) throw new Error('That plant is not in your garden');
+    throw e;
+  }
   await writeStats(services);
 }
 
@@ -88,6 +94,47 @@ export async function moveToHave(services: GardenServices, id: string): Promise<
 export async function archiveEntry(services: GardenServices, id: string, reason: string): Promise<void> {
   const r = reason.trim().slice(0, 80) || 'Not sure';
   await updateEntry(services, id, { status: 'gone', goneReason: r });
+}
+
+/**
+ * "Remove": for a plant added by mistake or a planned one the person decided against. Deletes its care
+ * events and health records, the entry, then its photos. Only have and planned entries; stats.gone stays.
+ */
+export async function removeEntry(services: GardenServices & { photos?: Pick<Photos, 'remove'> }, id: string): Promise<void> {
+  const uid = needUid(services);
+  const { store } = services;
+  const cur = await store.get<PlantEntry>(plantPath(uid, id));
+  if (!cur) return;
+  if (cur.status === 'gone') throw new Error('A plant that did not make it stays in your record');
+  const events = await store.list<CareEvent>(paths.events(uid), { where: [['plantId', '==', id]] });
+  const health = await store.list<HealthRecord>(paths.health(uid), { where: [['plantId', '==', id]] });
+  for (const e of events) await store.remove(`${paths.events(uid)}/${e.id}`);
+  for (const h of health) await store.remove(`${paths.health(uid)}/${h.id}`);
+  await store.remove(plantPath(uid, id));
+  const photoIds = [cur.photoId, ...health.map((h) => h.photoId)].filter((p): p is string => !!p);
+  if (services.photos) for (const p of photoIds) await services.photos.remove(p).catch(() => undefined);
+  await writeStats(services);
+}
+
+/** Takes the plant's own photo off: the entry is patched first, so it never points at a missing photo. */
+export async function removeEntryPhoto(services: GardenServices & { photos: Pick<Photos, 'remove'> }, entry: PlantEntry): Promise<void> {
+  const old = entry.photoId;
+  await updateEntry(services, entry.id, { photoId: undefined, thumb: undefined });
+  if (old) await services.photos.remove(old).catch(() => undefined);
+}
+
+/** A name compared with case and spaces ignored. */
+export const sameName = (a: string, b: string) => a.replace(/\s+/g, '').toLowerCase() === b.replace(/\s+/g, '').toLowerCase();
+
+/** The person's own request that shipped for this custom plant (status 'added' with a catalogId), if any. */
+export function shippedRequestFor(entry: PlantEntry, requests: PlantRequest[]): PlantRequest | null {
+  if (entry.catalogId || !entry.customName) return null;
+  return requests.find((r) => r.status === 'added' && !!r.catalogId && sameName(r.name, entry.customName!)) ?? null;
+}
+
+/** "Use it": the custom plant takes the catalogue guide. Name, space, photo and log stay as they are. */
+export async function adoptCatalogPlant(services: GardenServices, id: string, catalogId: string): Promise<void> {
+  await updateEntry(services, id, { catalogId });
 }
 
 /** The quick "New space": a name and a kind. Facing and openness are set on the space screen later. */

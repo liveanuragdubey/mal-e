@@ -52,3 +52,18 @@
 
 .care-h { font-size: var(--fs-lg); font-weight: 750; margin: 0 0 var(--sp-2); }
 .care-expect p { margin: var(--sp-1) 0 0; font-size: var(--fs-md); line-height: var(--lh); }
+
+/* The Undo offer after a care log: a light toast with one outlined button. */
+.care-undo { display: flex; align-items: center; gap: var(--sp-3); }
+.care-undo__text { flex: 1; min-width: 0; }
+.care-undo__btn {
+  flex: none; min-height: 44px; min-width: 64px; padding: 0 var(--sp-3);
+  background: var(--surface); color: var(--green); border: 1.5px solid var(--leaf2); border-radius: var(--r-sm);
+  font: inherit; font-size: var(--fs-md); font-weight: 750; cursor: pointer;
+}
+.care-log__del {
+  flex: none; min-height: 44px; margin: -10px 0; padding: 0 var(--sp-2);
+  background: transparent; color: var(--soft); border: 0; font: inherit; font-size: var(--fs-sm); font-weight: 650;
+  text-decoration: underline; cursor: pointer;
+}
+.care-log__item { align-items: center; }

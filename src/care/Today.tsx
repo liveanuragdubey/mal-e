@@ -1,5 +1,6 @@
 // Today at `/`: what to do now so nothing dies (R-13, R-14). Watering starts with a soil check.
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { addDays, dayStart, dayString } from '../domain/dates';
 import { Link } from 'react-router-dom';
 import { getPlant, isStub, seasonFor } from '../catalog/core';
 import { paths } from '../data/core/paths';
@@ -7,8 +8,8 @@ import { useCol, useServices } from '../data/core/services';
 import type { CareEvent, LightClass, LightObs, PlantEntry, Space, Task, TaskKind, Zone } from '../domain/types';
 import { fit, spaceLight } from '../light/engine';
 import { Button, Card, Chip, EmptyState, HeaderBand, PlantThumb, Screen, formatDay, relDay, useToast } from '../ui';
-import { isPutOff, laterMap, logTask, putOffTask, skipWet } from './actions';
-import { carePlantFor, dueTasks, isGeneral, isTopUp, nextUpcoming, waterGapDays, type CarePlant } from './engine';
+import { isPutOff, laterMap, logTask, putOffTask, skipWet, undoCare } from './actions';
+import { MAX_WATER_ADJ, carePlantFor, dueTasks, isGeneral, isTopUp, nextUpcoming, seasonAdj, waterCheck, waterGapDays, type CarePlant } from './engine';
 import './care.css';
 
 const DEFAULT_ZONE: Zone = 'north-plains';
@@ -27,6 +28,12 @@ const VERB: Record<TaskKind, string> = { water: 'water check', fertilise: 'feed'
 /** Classes ranked by how much sun they mean, to word a poor fit as too little or too much. */
 const SUN_RANK: Record<LightClass, number> = { low: 0, 'bright-indirect': 1, 'part-sun': 2, 'full-sun': 3 };
 
+/** How long the Undo offer stays after a care log. */
+export const UNDO_MS = 6000;
+
+/** A care log that can still be taken back. */
+type Undoable = { id: number; text: string; event: CareEvent; restoreAdj?: number };
+
 const firstSentence = (t: string) => (t.split(/(?<=[.!?])\s+/)[0] ?? t).trim();
 
 /** The name a person sees: nickname, catalogue name, or the custom name. */
@@ -38,7 +45,7 @@ export function entryName(entry: PlantEntry): { name: string; hindi?: string } {
 }
 
 function stepText(kind: TaskKind, plant: CarePlant): string {
-  if (kind === 'water') return isTopUp(plant) ? 'Top up the tub to its usual level, with water that has stood for a day.' : 'Push a finger 2 cm into the soil. Water only if it feels dry.';
+  if (kind === 'water') return waterCheck(plant).step;
   if (isGeneral(plant)) {
     if (kind === 'fertilise') return 'A spoon of vermicompost on the top soil, then water it in.';
     if (kind === 'prune') return 'Snip dry and leggy stems just above a leaf.';
@@ -58,24 +65,32 @@ function lastWaterLine(entry: PlantEntry, plant: CarePlant, events: CareEvent[],
   return last ? `${verb} ${relDay(last.at, now)}. About ${every} this season.` : `No watering logged yet. About ${every} this season.`;
 }
 
-function TaskCard({ task, entry, plant, events, spaceName, now, zone, onLater }: { task: Task; entry: PlantEntry; plant: CarePlant; events: CareEvent[]; spaceName: string; now: number; zone: Zone; onLater: () => void }) {
+function TaskCard({ task, entry, plant, events, spaceName, now, zone, onLater, onLogged }: { task: Task; entry: PlantEntry; plant: CarePlant; events: CareEvent[]; spaceName: string; now: number; zone: Zone; onLater: () => void; onLogged: (u: Omit<Undoable, 'id'>) => void }) {
   const services = useServices();
   const toast = useToast();
   const [busy, setBusy] = useState<'done' | 'skip' | null>(null);
   const { name, hindi } = entryName(entry);
   const chip = CHIP[task.kind];
   const topUp = task.kind === 'water' && isTopUp(plant);
+  const check = waterCheck(plant);
 
   const run = async (which: 'done' | 'skip') => {
     if (busy) return;
     setBusy(which);
+    const before = entry.waterAdjDays;
     try {
       if (which === 'skip') {
-        await skipWet(services, entry);
-        toast.show('Skipped. Check again in 2 days; the gap is now a day longer.');
+        const season = seasonFor(zone, services.clock.now());
+        const longer = seasonAdj(before, season) < MAX_WATER_ADJ;
+        const event = await skipWet(services, entry, zone);
+        onLogged({ text: longer ? `Skipped. Check again in 2 days; this ${season}'s gap is a day longer.` : 'Skipped. Check again in 2 days.', event, restoreAdj: before });
       } else {
-        await logTask(services, entry.id, task.kind);
-        toast.show(task.kind === 'water' ? (topUp ? 'Topped up.' : 'Watered. Nice.') : 'Done. Logged on the plant.');
+        const event = await logTask(services, entry.id, task.kind, { entry, overdueDays: task.overdueDays, zone });
+        onLogged({
+          text: task.kind === 'water' ? check.doneToast : 'Done. Logged on the plant.',
+          event,
+          restoreAdj: task.kind === 'water' ? before : undefined,
+        });
       }
     } catch {
       toast.show('That did not save. Try again.', { tone: 'error' });
@@ -104,22 +119,22 @@ function TaskCard({ task, entry, plant, events, spaceName, now, zone, onLater }:
         </div>
         <Chip tone={chip.tone}>{topUp ? 'Top up' : chip.label}</Chip>
       </div>
-      {task.kind === 'water' && !topUp ? <p className="care-task__label">Soil check first</p> : null}
+      {task.kind === 'water' && check.label ? <p className="care-task__label">{check.label}</p> : null}
       <p className="care-task__step">{stepText(task.kind, plant)}</p>
       <p className="care-task__when">{when}</p>
       <div className="care-task__btns">
         {task.kind === 'water' ? (
           <>
             <Button variant="main" busy={busy === 'done'} onClick={() => void run('done')} data-testid="act-log-water">
-              {topUp ? 'Topped up' : 'Dry, watered'}
+              {check.done}
             </Button>
-            {topUp ? (
+            {!check.skip ? (
               <Button onClick={onLater} data-testid="act-later-water">
                 Later
               </Button>
             ) : (
               <Button busy={busy === 'skip'} onClick={() => void run('skip')} data-testid="act-skip-wet">
-                Still wet, skip
+                {check.skip}
               </Button>
             )}
           </>
@@ -145,9 +160,55 @@ export function TodayScreen() {
   const { rows: events, loading: loadingEvents } = useCol<CareEvent>(uid ? paths.events(uid) : null);
   const { rows: spaces } = useCol<Space>(uid ? paths.spaces(uid) : null);
   const { rows: observations } = useCol<LightObs>(uid ? paths.observations(uid) : null);
-  const [, bump] = useState(0);
+  const [tick, bump] = useState(0);
+  const refresh = useCallback(() => bump((n) => n + 1), []);
+  const [undo, setUndo] = useState<Undoable | null>(null);
+  const undoSeq = useRef(0);
+  const toast = useToast();
 
   const now = clock.now();
+  const today = dayString(now);
+
+  // A phone resumes the page from memory without a reload: read the date again when the app comes back,
+  // and at local midnight while it stays open.
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refresh();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('pageshow', refresh);
+    window.addEventListener('focus', refresh);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('pageshow', refresh);
+      window.removeEventListener('focus', refresh);
+    };
+  }, [refresh]);
+  useEffect(() => {
+    const wait = Math.max(1000, dayStart(addDays(today, 1)) - clock.now() + 1000);
+    const t = window.setTimeout(refresh, Math.min(wait, 86_400_000 + 1000));
+    return () => window.clearTimeout(t);
+  }, [today, tick, clock, refresh]);
+
+  // The Undo offer fades after UNDO_MS.
+  useEffect(() => {
+    if (!undo) return;
+    const t = window.setTimeout(() => setUndo((cur) => (cur?.id === undo.id ? null : cur)), UNDO_MS);
+    return () => window.clearTimeout(t);
+  }, [undo]);
+
+  const onLogged = useCallback((u: Omit<Undoable, 'id'>) => setUndo({ ...u, id: ++undoSeq.current }), []);
+  const doUndo = async () => {
+    const u = undo;
+    if (!u) return;
+    setUndo(null);
+    try {
+      await undoCare(services, u.event, u.restoreAdj);
+      toast.show('Undone. The task is back.');
+    } catch {
+      toast.show('That did not undo. Try again from the plant\'s log.', { tone: 'error' });
+    }
+  };
   const zone = profile?.city?.zone ?? DEFAULT_ZONE;
   const later = laterMap();
   const have = entries.filter((e) => e.status === 'have');
@@ -256,8 +317,9 @@ export function TodayScreen() {
                     zone={zone}
                     onLater={() => {
                       putOffTask(t.entryId, t.kind, clock.now());
-                      bump((n) => n + 1);
+                      refresh();
                     }}
+                    onLogged={onLogged}
                   />
                 );
               })}
@@ -284,6 +346,16 @@ export function TodayScreen() {
           </p>
         ) : null}
       </div>
+      {undo ? (
+        <div className="ui-toast-host care-undo-host" aria-live="polite">
+          <div className="ui-toast care-undo" role="status" data-testid="toast">
+            <span className="care-undo__text">{undo.text}</span>
+            <button type="button" className="care-undo__btn" onClick={() => void doUndo()} data-testid="act-undo">
+              Undo
+            </button>
+          </div>
+        </div>
+      ) : null}
     </Screen>
   );
 }

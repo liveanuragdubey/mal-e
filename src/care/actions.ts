@@ -4,8 +4,9 @@ import { touchActive } from '../data/core/stats';
 import { paths } from '../data/core/paths';
 import type { Store } from '../data/core/store';
 import { newId } from '../domain/ids';
-import type { CareEvent, Ms, PlantEntry, Report, TaskKind } from '../domain/types';
-import { LATER_DAYS, MAX_WATER_ADJ } from './engine';
+import type { CareEvent, Ms, PlantEntry, Report, TaskKind, Zone } from '../domain/types';
+import { seasonFor } from '../catalog/core';
+import { LATER_DAYS, adjAfterDryLate, adjAfterSkip, sameAdj } from './engine';
 
 export type CareServices = { store: Store; uid: string | null; clock: { now(): Ms } };
 
@@ -22,25 +23,63 @@ async function writeEvent(s: CareServices, plantId: string, kind: CareEvent['kin
   return e;
 }
 
+async function patchAdj(s: CareServices, uid: string, entryId: string, before: number | undefined, after: number): Promise<void> {
+  if (before === after) return;
+  await s.store.patch(`${paths.plants(uid)}/${entryId}`, { waterAdjDays: after, updatedAt: s.clock.now() });
+}
+
+export type LogOpts = {
+  /** The entry as Today saw it; with overdueDays of 1 or more, "Dry, watered" takes a day off this season's gap. */
+  entry?: Pick<PlantEntry, 'id' | 'waterAdjDays'>;
+  overdueDays?: number;
+  zone?: Zone;
+};
+
 /** "Dry, watered" or Done: writes the event, marks the day active, reports task_done "done". */
-export async function logTask(s: CareServices, entryId: string, kind: TaskKind): Promise<CareEvent> {
+export async function logTask(s: CareServices, entryId: string, kind: TaskKind, opts: LogOpts = {}): Promise<CareEvent> {
+  const uid = needUid(s);
   const e = await writeEvent(s, entryId, kind);
+  if (kind === 'water' && opts.entry && (opts.overdueDays ?? 0) >= 1) {
+    const season = seasonFor(opts.zone ?? 'north-plains', e.at);
+    const before = opts.entry.waterAdjDays;
+    const after = adjAfterDryLate(before, season);
+    if (!sameAdj(before, after)) await patchAdj(s, uid, entryId, before, after);
+  }
   await touchActive(s);
   track('task_done', { kind, result: 'done' });
   return e;
 }
 
-/** "Still wet, skip": a skip-wet event, the water task 2 days on, and the plant's gap one day longer (at most 7). */
-export async function skipWet(s: CareServices, entry: Pick<PlantEntry, 'id' | 'waterAdjDays'>): Promise<CareEvent> {
+/**
+ * "Still wet, skip": a skip-wet event, the water task 2 days on, and this season's gap one day longer
+ * (at most +2). Other seasons keep their own adjustment, so a wet monsoon never stretches May.
+ */
+export async function skipWet(s: CareServices, entry: Pick<PlantEntry, 'id' | 'waterAdjDays'>, zone: Zone = 'north-plains'): Promise<CareEvent> {
   const uid = needUid(s);
   const e = await writeEvent(s, entry.id, 'skip-wet');
-  const adj = Math.min(MAX_WATER_ADJ, (entry.waterAdjDays ?? 0) + 1);
-  if (adj !== entry.waterAdjDays) {
-    await s.store.patch(`${paths.plants(uid)}/${entry.id}`, { waterAdjDays: adj, updatedAt: s.clock.now() });
-  }
+  const after = adjAfterSkip(entry.waterAdjDays, seasonFor(zone, e.at));
+  if (after !== entry.waterAdjDays) await patchAdj(s, uid, entry.id, entry.waterAdjDays, after);
   await touchActive(s);
   track('task_done', { kind: 'water', result: 'skipped' });
   return e;
+}
+
+/**
+ * Undo a care log: deletes the event and, when given, puts the plant's adjustment back.
+ * The task it cleared comes back on Today by itself, since Today reads the events live.
+ */
+export async function undoCare(s: CareServices, event: Pick<CareEvent, 'id' | 'plantId'>, restoreAdj?: number): Promise<void> {
+  const uid = needUid(s);
+  await s.store.remove(`${paths.events(uid)}/${event.id}`);
+  if (typeof restoreAdj === 'number') {
+    await s.store.patch(`${paths.plants(uid)}/${event.plantId}`, { waterAdjDays: restoreAdj, updatedAt: s.clock.now() });
+  }
+}
+
+/** Deletes one row of a plant's log. */
+export async function deleteEvent(s: CareServices, event: Pick<CareEvent, 'id'>): Promise<void> {
+  const uid = needUid(s);
+  await s.store.remove(`${paths.events(uid)}/${event.id}`);
 }
 
 /** A note on the plant's log. */

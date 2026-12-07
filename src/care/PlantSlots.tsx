@@ -4,8 +4,8 @@ import { paths } from '../data/core/paths';
 import { useCol, useDoc, useServices } from '../data/core/services';
 import type { Query } from '../data/core/store';
 import type { CareEvent, PlantEntry } from '../domain/types';
-import { Button, Card, Field, Form, TextInput, formatDay, useToast } from '../ui';
-import { addNote } from './actions';
+import { Button, Card, ConfirmDialog, Field, Form, TextInput, formatDay, useToast } from '../ui';
+import { addNote, deleteEvent } from './actions';
 import { carePlantFor, expectation } from './engine';
 import './care.css';
 
@@ -28,6 +28,7 @@ export function PlantLog({ entryId }: { entryId: string }) {
   const { rows, loading } = useCol<CareEvent>(uid ? paths.events(uid) : null, q);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
+  const [toDelete, setToDelete] = useState<CareEvent | null>(null);
   // Newest first, whatever order the store hands back.
   const events = [...rows].sort((a, b) => b.at - a.at);
 
@@ -44,18 +45,36 @@ export function PlantLog({ entryId }: { entryId: string }) {
     }
   };
 
+  const remove = async () => {
+    const e = toDelete;
+    setToDelete(null);
+    if (!e) return;
+    try {
+      await deleteEvent(services, e);
+      toast.show('Removed from the log.');
+    } catch {
+      toast.show('That did not delete. Try again.', { tone: 'error' });
+    }
+  };
+
   return (
     <Card data-testid="plant-log">
       <h2 className="care-h">Log</h2>
       {loading ? null : events.length ? (
         <ul className="care-log">
-          {events.map((e) => (
+          {events.map((e, i) => (
             <li key={e.id} className="care-log__item" data-testid="log-item">
               <span className="care-log__what">
                 {LABEL[e.kind]}
                 {e.note ? <span className="care-log__note">: {e.note}</span> : null}
               </span>
               <span className="care-log__when">{formatDay(e.at)}</span>
+              {/* only the newest row: enough to take back a wrong tap without rewriting history */}
+              {i === 0 ? (
+                <button type="button" className="care-log__del" onClick={() => setToDelete(e)} data-testid="act-delete-log" aria-label={`Delete ${LABEL[e.kind].toLowerCase()}, ${formatDay(e.at)}`}>
+                  Delete
+                </button>
+              ) : null}
             </li>
           ))}
         </ul>
@@ -70,6 +89,15 @@ export function PlantLog({ entryId }: { entryId: string }) {
           Save note
         </Button>
       </Form>
+      <ConfirmDialog
+        open={!!toDelete}
+        title="Delete this log entry?"
+        body={toDelete ? `${LABEL[toDelete.kind]}, ${formatDay(toDelete.at)}. Today works out the next task from what is left.` : undefined}
+        confirmLabel="Delete"
+        danger
+        onConfirm={() => void remove()}
+        onCancel={() => setToDelete(null)}
+      />
     </Card>
   );
 }
