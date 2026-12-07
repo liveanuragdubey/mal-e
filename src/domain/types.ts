@@ -213,7 +213,7 @@ export type TaskKind = 'water' | 'fertilise' | 'prune' | 'repot';
 export type Task = { entryId: string; kind: TaskKind; at: Ms; overdueDays: number };
 
 /** members/{uid} */
-export type Member = { code: string; joinedAt: Ms };
+export type Member = { code: string; joinedAt: Ms; uid?: string };
 /** invites/{code} */
 export type Invite = { active: boolean };
 /** meters/{uid}/days/{epochDay} and meters/_all/days/{epochDay} */
