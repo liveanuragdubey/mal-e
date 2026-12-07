@@ -1,0 +1,456 @@
+// s21 checks 2 to 5: export, delete, city, the usage-counts switch, About's report, privacy and credits.
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { track } from '../analytics/core';
+import { setAnalyticsAllowed } from '../analytics/core';
+import { NAMES, registerPhotos, searchCities } from '../catalog/core';
+import { createLocalAuth } from '../data/core/localAuth';
+import { createLocalStore, type LocalStore } from '../data/core/localStore';
+import { ensureDemoSeed } from '../data/core/demo';
+import { paths } from '../data/core/paths';
+import { createLocalServices, ServicesProvider, type CoreServices } from '../data/core/services';
+import { StoreError, type AuthUser } from '../data/core/store';
+import { epochDay } from '../domain/dates';
+import { PRIVACY_ROWS } from '../domain/privacy';
+import type { Enquiry, Profile, Report } from '../domain/types';
+import { freshAnalytics } from '../onboarding/testkit';
+import { CreditsList } from './Credits';
+import { PACKAGES } from './creditList';
+import { DELETE_STEPS, deleteEverything, REAUTH_TEXT } from './deleteAll';
+import { buildExport, exportFileName } from './export';
+import { PrivacyScreen } from './PrivacyScreen';
+import { GUIDANCE_LINE, SettingsScreen } from './SettingsScreen';
+
+const NOW = Date.UTC(2026, 11, 7, 6, 0, 0);
+const TODAY = epochDay(NOW);
+const ME: AuthUser = { uid: 'u-asha-test', displayName: 'Asha Test' };
+const OTHER = 'u-ravi-test';
+const clock = { now: () => NOW };
+
+function profileOf(p: Partial<Profile> = {}): Profile {
+  return { uid: ME.uid, displayName: ME.displayName, city: null, consentAt: NOW - 1000, analyticsOn: true, isSeller: true, createdAt: NOW - 5000, ...p };
+}
+
+type Refuse = (op: 'read' | 'write', path: string) => boolean;
+
+function makeCore(opts: { refuse?: { fn: Refuse | null } } = {}) {
+  const store = createLocalStore({ persist: false, refuse: (op, path) => opts.refuse?.fn?.(op, path) ?? false });
+  const auth = createLocalAuth({ user: ME, persistKey: null });
+  const core = createLocalServices({ store, auth, clock });
+  return { core, store, auth };
+}
+
+const bytes = new Uint8Array([1, 2, 3, 4]);
+
+/** Everything a person can own, plus another person's records next to it. */
+async function seed(store: LocalStore, profile: Profile = profileOf()) {
+  const u = ME.uid;
+  await store.set(paths.user(u), profile);
+  await store.set(paths.member(u), { code: 'MINT42', joinedAt: NOW - 5000 });
+  await store.put(paths.spaces(u), { id: 'sp1', name: 'Balcony', kind: 'balcony', facing: 'N', openness: 'open', createdAt: NOW, updatedAt: NOW });
+  await store.put(paths.plants(u), { id: 'pl1', catalogId: 'money-plant', status: 'have', spaceId: 'sp1', waterAdjDays: 0, createdAt: NOW, updatedAt: NOW });
+  await store.put(paths.events(u), { id: 'ev1', plantId: 'pl1', kind: 'water', at: NOW });
+  await store.put(paths.observations(u), { id: 'ob1', spaceId: 'sp1', at: NOW, mark: 'shade' });
+  await store.put(paths.health(u), { id: 'he1', plantId: 'pl1', kind: 'diagnose', at: NOW, mode: 'sample', result: { isPlant: true } });
+  await store.put(paths.photos, { id: `${u}_0`, owner: u, kind: 'plant', visibility: 'private', bytes, w: 10, h: 10, createdAt: NOW });
+  await store.put(paths.photos, { id: `${u}_1`, owner: u, kind: 'post', visibility: 'members', bytes, w: 10, h: 10, createdAt: NOW });
+  await store.put(paths.plantRequests, { id: 'rq1', by: u, name: 'Blue ginger', status: 'new', createdAt: NOW, updatedAt: NOW });
+  await store.put(paths.reports, { id: 'rp1', by: u, targetType: 'guide', targetId: 'money-plant', reason: 'Water text', status: 'open', createdAt: NOW });
+  // My post, with a comment and a like from someone else under it.
+  await store.put(paths.posts, { id: 'po1', by: u, byName: ME.displayName, text: 'New leaf', plantIds: [], hidden: false, createdAt: NOW });
+  await store.put(paths.comments('po1'), { id: 'co-other-on-mine', by: OTHER, byName: 'Ravi', text: 'Nice', hidden: false, createdAt: NOW });
+  await store.set(paths.like('po1', OTHER), { by: OTHER, at: NOW });
+  // Another person's post, with my comment and like, and their own comment.
+  await store.put(paths.posts, { id: 'po2', by: OTHER, byName: 'Ravi', text: 'Tulsi', plantIds: [], hidden: false, createdAt: NOW });
+  await store.put(paths.comments('po2'), { id: 'co-mine', by: u, byName: ME.displayName, text: 'Lovely', hidden: false, createdAt: NOW });
+  await store.put(paths.comments('po2'), { id: 'co-theirs', by: OTHER, byName: 'Ravi', text: 'Thanks', hidden: false, createdAt: NOW });
+  await store.set(paths.like('po2', u), { by: u, at: NOW });
+  // Taps and meters.
+  await store.put(paths.taps, { id: `po2_${u}_${TODAY}`, postId: 'po2', author: OTHER, by: u, target: 'link', at: NOW });
+  await store.put(paths.taps, { id: `po1_${OTHER}_${TODAY}`, postId: 'po1', author: u, by: OTHER, target: 'link', at: NOW });
+  await store.set(paths.meterDay(u, TODAY - 3), { count: 2 });
+  await store.set(paths.meterDay(u, TODAY - 1), { count: 1 });
+  await store.set(paths.meterDay(u, TODAY), { count: 1 });
+  await store.set(paths.meterDay(OTHER, TODAY - 1), { count: 4 });
+  // Shop.
+  await store.set(paths.seller(u), { uid: u, name: 'Asha Plants', kind: 'individual', cityId: 'pune', area: 'Aundh', contact: {}, about: '', createdAt: NOW });
+  await store.put(paths.listings, { id: 'li1', seller: u, sellerName: 'Asha Plants', title: 'Pothos cutting', category: 'plant', pricePaise: 5000, unit: 'each', cityId: 'pune', fulfil: 'pickup', note: '', status: 'active', hidden: false, createdAt: NOW, updatedAt: NOW });
+  await store.put(paths.listings, { id: 'li2', seller: OTHER, sellerName: 'Ravi Nursery', title: 'Cocopeat', category: 'soil', pricePaise: 9000, unit: 'bag', cityId: 'pune', fulfil: 'both', note: '', status: 'active', hidden: false, createdAt: NOW, updatedAt: NOW });
+  await store.put(paths.enquiries, { id: 'en-buyer', listingId: 'li2', seller: OTHER, buyer: u, buyerName: ME.displayName, at: NOW });
+  await store.put(paths.enquiries, { id: 'en-seller', listingId: 'li1', seller: u, buyer: OTHER, buyerName: 'Ravi', at: NOW });
+  await store.put(paths.enquiries, { id: 'en-ref', listingId: 'li2', seller: OTHER, buyer: 'u-third', buyerName: 'Kiran', ref: { postId: 'po1', by: u }, at: NOW });
+  await store.set(paths.stat(u), { have: 1, planned: 0, gone: 0, lastActiveDay: '2026-12-07' });
+  // The other person's own records.
+  await store.set(paths.user(OTHER), { ...profileOf(), uid: OTHER, displayName: 'Ravi' });
+  await store.put(paths.plants(OTHER), { id: 'pl-other', catalogId: 'tulsi', status: 'have', spaceId: null, waterAdjDays: 0, createdAt: NOW, updatedAt: NOW });
+  await store.put(paths.photos, { id: `${OTHER}_0`, owner: OTHER, kind: 'post', visibility: 'members', bytes, w: 10, h: 10, createdAt: NOW });
+  await store.put(paths.plantRequests, { id: 'rq-other', by: OTHER, name: 'Ixora', status: 'new', createdAt: NOW, updatedAt: NOW });
+  await store.set(paths.seller(OTHER), { uid: OTHER, name: 'Ravi Nursery', kind: 'nursery', cityId: 'pune', area: 'Baner', contact: { phone: '9000000000' }, about: '', createdAt: NOW });
+  await store.set(paths.stat(OTHER), { have: 3, planned: 0, gone: 0, lastActiveDay: '2026-12-07' });
+}
+
+function renderAt(core: CoreServices, ui: React.ReactNode) {
+  return render(
+    <ServicesProvider core={core}>
+      <MemoryRouter>{ui}</MemoryRouter>
+    </ServicesProvider>,
+  );
+}
+
+beforeEach(() => {
+  freshAnalytics();
+});
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+
+describe('Export', () => {
+  it("holds every part of the person's own data and nothing of another person's", async () => {
+    const { core, store } = makeCore();
+    await seed(store);
+    const data = await buildExport({ ...core, uid: ME.uid });
+
+    expect(data.uid).toBe(ME.uid);
+    expect(data.profile).toMatchObject({ uid: ME.uid, analyticsOn: true });
+    expect(data.spaces.map((x) => x.id)).toEqual(['sp1']);
+    expect(data.plants.map((x) => x.id)).toEqual(['pl1']);
+    expect(data.events.map((x) => x.id)).toEqual(['ev1']);
+    expect(data.observations.map((x) => x.id)).toEqual(['ob1']);
+    expect(data.health.map((x) => x.id)).toEqual(['he1']);
+    expect(data.requests.map((x) => x.id)).toEqual(['rq1']);
+    expect(data.reports.map((x) => x.id)).toEqual(['rp1']);
+    expect(data.posts.map((x) => x.id)).toEqual(['po1']);
+    expect(data.comments.map((x) => [x.id, x.postId])).toEqual([['co-mine', 'po2']]);
+    expect(data.likes.map((x) => [x.by, x.postId])).toEqual([[ME.uid, 'po2']]);
+    expect(data.listings.map((x) => x.id)).toEqual(['li1']);
+    expect(data.seller).toMatchObject({ uid: ME.uid, name: 'Asha Plants' });
+    expect(data.enquiries.map((x) => x.id)).toEqual(['en-buyer']);
+    expect(data.taps.map((x) => x.by)).toEqual([ME.uid]);
+    expect(data.photos.map((p) => p.id).sort()).toEqual([`${ME.uid}_0`, `${ME.uid}_1`]);
+    expect(data.photos[0]!.base64).toBe('AQIDBA==');
+    expect(data.skipped).toEqual([]);
+
+    // Nothing that belongs to another person: none of their records, names or numbers.
+    const json = JSON.stringify(data);
+    for (const s of ['pl-other', 'rq-other', 'co-other-on-mine', 'co-theirs', '"id":"li2"', `${OTHER}_0`, 'Ravi Nursery', '9000000000', 'en-seller', 'Kiran', '"Ravi"']) {
+      expect(json).not.toContain(s);
+    }
+    expect(exportFileName(NOW)).toBe('mal-e-export-2026-12-07.json');
+  });
+
+  it('a refused part is listed in skipped and the rest still comes out', async () => {
+    const gate = { fn: ((op, path) => op === 'read' && path === 'taps') as Refuse | null };
+    const { core, store } = makeCore({ refuse: gate });
+    await seed(store);
+    const data = await buildExport({ ...core, uid: ME.uid });
+    expect(data.skipped).toEqual(['taps']);
+    expect(data.plants).toHaveLength(1);
+  });
+
+  it('the Settings button builds the export and downloads it', async () => {
+    const { core, store } = makeCore();
+    await seed(store);
+    const create = vi.fn(() => 'blob:fake');
+    Object.assign(URL, { createObjectURL: create, revokeObjectURL: vi.fn() });
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+    renderAt(core, <SettingsScreen />);
+    fireEvent.click(await screen.findByTestId('act-export-data'));
+    expect((await screen.findByTestId('export-msg')).textContent).toMatch(/Downloaded/);
+    expect(create).toHaveBeenCalledTimes(1);
+    expect(click).toHaveBeenCalledTimes(1);
+  });
+});
+
+async function remaining(store: LocalStore) {
+  const u = ME.uid;
+  return {
+    profile: await store.get(paths.user(u)),
+    member: await store.get(paths.member(u)),
+    garden: [
+      ...(await store.list(paths.spaces(u))),
+      ...(await store.list(paths.plants(u))),
+      ...(await store.list(paths.events(u))),
+      ...(await store.list(paths.observations(u))),
+      ...(await store.list(paths.health(u))),
+    ].length,
+    photos: (await store.list(paths.photos, { where: [['owner', '==', u]] })).length,
+    posts: (await store.list(paths.posts, { where: [['by', '==', u]] })).length,
+    commentsUnderMine: (await store.list(paths.comments('po1'))).length,
+    likesUnderMine: (await store.list(paths.likes('po1'))).length,
+    myComments: (await store.listGroup('comments', { where: [['by', '==', u]] })).length,
+    myLikes: (await store.listGroup('likes', { where: [['by', '==', u]] })).length,
+    taps: (await store.list(paths.taps, { where: [['by', '==', u]] })).length,
+    pastMeters: [await store.get(paths.meterDay(u, TODAY - 3)), await store.get(paths.meterDay(u, TODAY - 1))].filter(Boolean).length,
+    listings: (await store.list(paths.listings, { where: [['seller', '==', u]] })).length,
+    seller: await store.get(paths.seller(u)),
+    enquiries: (await store.list<Enquiry>(paths.enquiries)).filter((e) => e.buyer === u || e.seller === u).length,
+    refs: (await store.list<Enquiry>(paths.enquiries)).filter((e) => e.ref?.by === u).length,
+    requests: (await store.list(paths.plantRequests, { where: [['by', '==', u]] })).length,
+    reports: (await store.list(paths.reports, { where: [['by', '==', u]] })).length,
+    stats: await store.get(paths.stat(u)),
+  };
+}
+
+const ALL_GONE = {
+  profile: null, member: null, garden: 0, photos: 0, posts: 0, commentsUnderMine: 0, likesUnderMine: 0, myComments: 0, myLikes: 0,
+  taps: 0, pastMeters: 0, listings: 0, seller: null, enquiries: 0, refs: 0, requests: 0, reports: 0, stats: null,
+};
+
+async function othersIntact(store: LocalStore) {
+  expect(await store.get(paths.user(OTHER))).not.toBeNull();
+  expect(await store.list(paths.plants(OTHER))).toHaveLength(1);
+  expect(await store.get(paths.photo(`${OTHER}_0`))).not.toBeNull();
+  expect(await store.get(paths.post('po2'))).not.toBeNull();
+  expect((await store.list<{ id: string }>(paths.comments('po2'))).map((c) => c.id)).toEqual(['co-theirs']);
+  expect(await store.get(`${paths.listings}/li2`)).not.toBeNull();
+  expect(await store.get(paths.seller(OTHER))).not.toBeNull();
+  expect(await store.get(paths.stat(OTHER))).not.toBeNull();
+  expect(await store.get(paths.meterDay(OTHER, TODAY - 1))).not.toBeNull();
+  expect(await store.get(`${paths.plantRequests}/rq-other`)).not.toBeNull();
+  // The referred enquiry stays with its buyer and seller, without the person's name on it.
+  const ref = await store.get<Enquiry>(`${paths.enquiries}/en-ref`);
+  expect(ref).toMatchObject({ buyer: 'u-third', seller: OTHER });
+  expect(ref && 'ref' in ref).toBe(false);
+}
+
+describe('Delete my account', () => {
+  it('asks for DELETE, removes everything the person owns, deletes the sign-in record and signs out', async () => {
+    const sink = freshAnalytics();
+    setAnalyticsAllowed(true);
+    const { core, store, auth } = makeCore();
+    await seed(store);
+    const del = vi.spyOn(auth, 'deleteAccount');
+    renderAt(core, <SettingsScreen />);
+
+    fireEvent.click(await screen.findByTestId('act-delete-account'));
+    const sheet = await screen.findByTestId('delete-sheet');
+    const confirm = within(sheet).getByTestId('act-confirm-delete');
+    expect(confirm).toHaveProperty('disabled', true);
+    fireEvent.change(within(sheet).getByTestId('delete-word'), { target: { value: 'delete' } });
+    expect(confirm).toHaveProperty('disabled', true);
+    fireEvent.change(within(sheet).getByTestId('delete-word'), { target: { value: 'DELETE' } });
+    expect(confirm).toHaveProperty('disabled', false);
+    await act(async () => {
+      fireEvent.click(confirm);
+    });
+
+    await waitFor(() => expect(del).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(auth.user()).toBeNull());
+    expect(await remaining(store)).toEqual(ALL_GONE);
+    // Today's count stays: the rules refuse it, the admin's cleanup removes it.
+    expect(await store.get(paths.meterDay(ME.uid, TODAY))).not.toBeNull();
+    await othersIntact(store);
+
+    // Analytics is off on this phone: the next event sends nothing.
+    sink.sent.length = 0;
+    track('task_done', { kind: 'water', result: 'done' });
+    await new Promise((r) => setTimeout(r, 0));
+    expect(sink.sent).toEqual([]);
+  });
+
+  it('a failure half-way says what is left, and running it again finishes the job', async () => {
+    const gate: { fn: Refuse | null } = { fn: null };
+    const { core, store, auth } = makeCore({ refuse: gate });
+    await seed(store);
+    gate.fn = (op, path) => op === 'write' && path.startsWith('listings/');
+    const del = vi.spyOn(auth, 'deleteAccount');
+
+    const first = await deleteEverything({ ...core, uid: ME.uid });
+    expect(first.ok).toBe(false);
+    if (first.ok) return;
+    expect(first.failedAt).toBe('listings');
+    const at = DELETE_STEPS.findIndex((s) => s.key === 'listings');
+    expect(first.left).toEqual(DELETE_STEPS.slice(at).map((s) => s.label));
+    expect(del).not.toHaveBeenCalled();
+    expect(await store.get(paths.member(ME.uid))).not.toBeNull();
+    expect((await remaining(store)).posts).toBe(0);
+
+    gate.fn = null;
+    const second = await deleteEverything({ ...core, uid: ME.uid });
+    expect(second).toEqual({ ok: true });
+    expect(del).toHaveBeenCalledTimes(1);
+    expect(await remaining(store)).toEqual(ALL_GONE);
+    await othersIntact(store);
+  });
+
+  it('the screen lists what is left after a failure and offers to try again', async () => {
+    const gate: { fn: Refuse | null } = { fn: null };
+    const { core, store } = makeCore({ refuse: gate });
+    await seed(store);
+    gate.fn = (op, path) => op === 'write' && path.startsWith('photos/');
+    renderAt(core, <SettingsScreen />);
+    fireEvent.click(await screen.findByTestId('act-delete-account'));
+    fireEvent.change(screen.getByTestId('delete-word'), { target: { value: 'DELETE' } });
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('act-confirm-delete'));
+    });
+    const left = await screen.findByTestId('delete-left');
+    expect(left.textContent).toContain('Your photos');
+    expect(left.textContent).toContain('Your membership');
+    expect(left.textContent).not.toContain('Your posts');
+    expect(screen.getByTestId('act-confirm-delete').textContent).toContain('Try again');
+  });
+
+  it('an old session: says to sign in once more, signs in and finishes', async () => {
+    const { core, store, auth } = makeCore();
+    await seed(store);
+    let calls = 0;
+    vi.spyOn(auth, 'deleteAccount').mockImplementation(async () => {
+      calls++;
+      if (calls === 1) throw new StoreError('requires-recent-login');
+      auth.setUser(null);
+    });
+    const signIn = vi.spyOn(auth, 'signIn');
+    const seen: string[] = [];
+    const out = await deleteEverything({ ...core, uid: ME.uid }, (p) => p.kind === 'reauth' && seen.push(p.text));
+    expect(out).toEqual({ ok: true });
+    expect(seen).toEqual([REAUTH_TEXT]);
+    expect(REAUTH_TEXT).toBe('For your safety, sign in once more to finish');
+    expect(signIn).toHaveBeenCalledTimes(1);
+    expect(calls).toBe(2);
+  });
+});
+
+describe('City and usage counts', () => {
+  it('changing the city saves it on the profile and says whose climate the tasks follow', async () => {
+    const { core, store } = makeCore();
+    await seed(store, profileOf({ city: { id: 'pune', name: 'Pune', state: 'Maharashtra', lat: 18.52, lng: 73.86, zone: 'deccan' } }));
+    renderAt(core, <SettingsScreen />);
+    expect((await screen.findByTestId('settings-city-name')).textContent).toContain('Pune');
+    fireEvent.click(screen.getByTestId('act-change-city'));
+    const target = searchCities('Chennai', 1)[0]!;
+    fireEvent.change(screen.getByTestId('city-search'), { target: { value: 'Chennai' } });
+    fireEvent.click(screen.getByTestId(`city-${target.id}`));
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('act-save-city'));
+    });
+    expect((await screen.findByTestId('city-saved')).textContent).toContain(`Your tasks now follow ${target.name}'s climate`);
+    const p = await store.get<Profile>(paths.user(ME.uid));
+    expect(p?.city).toEqual({ id: target.id, name: target.name, state: target.state, lat: target.lat, lng: target.lng, zone: target.zone });
+    await waitFor(() => expect(screen.getByTestId('settings-city-name').textContent).toContain(target.name));
+  });
+
+  it("the switch shows analyticsOn, switching off stops sending, switching on sends again, and the export holds it", async () => {
+    const sink = freshAnalytics();
+    setAnalyticsAllowed(true); // as the consent step leaves it
+    const { core, store } = makeCore();
+    await seed(store, profileOf({ analyticsOn: true }));
+    renderAt(core, <SettingsScreen />);
+    const sw = await screen.findByTestId('act-toggle-usage');
+    expect(sw).toHaveProperty('checked', true);
+
+    track('task_done', { kind: 'water', result: 'done' });
+    await waitFor(() => expect(sink.sent.map((s) => s.name)).toContain('task_done'));
+
+    await act(async () => {
+      fireEvent.click(sw);
+    });
+    await waitFor(async () => expect((await store.get<Profile>(paths.user(ME.uid)))?.analyticsOn).toBe(false));
+    expect(screen.getByTestId('act-toggle-usage')).toHaveProperty('checked', false);
+    sink.sent.length = 0;
+    track('task_done', { kind: 'water', result: 'skipped' });
+    await new Promise((r) => setTimeout(r, 0));
+    expect(sink.sent).toEqual([]);
+    expect((await buildExport({ ...core, uid: ME.uid })).profile?.analyticsOn).toBe(false);
+
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('act-toggle-usage'));
+    });
+    await waitFor(async () => expect((await store.get<Profile>(paths.user(ME.uid)))?.analyticsOn).toBe(true));
+    expect(screen.getByTestId('act-toggle-usage')).toHaveProperty('checked', true);
+    track('task_done', { kind: 'water', result: 'done' });
+    await waitFor(() => expect(sink.sent.map((s) => s.name)).toContain('task_done'));
+    expect((await buildExport({ ...core, uid: ME.uid })).profile?.analyticsOn).toBe(true);
+  });
+
+  it('a profile with analyticsOn false shows the switch off', async () => {
+    const { core, store } = makeCore();
+    await seed(store, profileOf({ analyticsOn: false }));
+    renderAt(core, <SettingsScreen />);
+    expect(await screen.findByTestId('act-toggle-usage')).toHaveProperty('checked', false);
+  });
+});
+
+describe('About, privacy and credits', () => {
+  it("About shows the guidance line; Report a mistake writes an 'about' report and fires report_mistake", async () => {
+    const sink = freshAnalytics();
+    setAnalyticsAllowed(true);
+    const { core, store } = makeCore();
+    await seed(store);
+    renderAt(core, <SettingsScreen />);
+    const about = await screen.findByTestId('about-guidance');
+    expect(about.textContent).toContain(GUIDANCE_LINE);
+    expect(GUIDANCE_LINE).toMatch(/general guidance/);
+    expect(document.body.textContent ?? '').not.toMatch(new RegExp(['ai', 'drafted'].join('-') + '|' + ['drafted', 'with', 'ai'].join(' '), 'i'));
+
+    fireEvent.click(within(about).getByTestId('act-report-mistake'));
+    fireEvent.change(screen.getByTestId('report-text'), { target: { value: 'Neem oil advice seems off.' } });
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('act-send-report'));
+    });
+    await waitFor(async () => {
+      const reports = (await store.list<Report>(paths.reports)).filter((r) => r.targetId === 'about');
+      expect(reports).toHaveLength(1);
+      expect(reports[0]).toMatchObject({ by: ME.uid, targetType: 'guide', targetId: 'about', reason: 'Neem oil advice seems off.', status: 'open' });
+    });
+    await waitFor(() => expect(sink.sent.filter((s) => s.name === 'report_mistake').map((s) => s.params)).toEqual([expect.objectContaining({ where: 'about' })]));
+  });
+
+  it('/privacy renders every row of PRIVACY_ROWS', async () => {
+    const { core, store } = makeCore();
+    await seed(store);
+    renderAt(core, <PrivacyScreen />);
+    const rows = await screen.findAllByTestId('privacy-row');
+    expect(rows).toHaveLength(PRIVACY_ROWS.length);
+    PRIVACY_ROWS.forEach((r, i) => {
+      expect(rows[i]!.textContent).toContain(r.what);
+      expect(rows[i]!.textContent).toContain(r.where);
+      expect(rows[i]!.textContent).toContain(r.who);
+      expect(rows[i]!.textContent).toContain(r.kept);
+    });
+    expect(screen.getByTestId('privacy-who-to-ask').textContent).toContain('the app owner');
+    expect(document.body.textContent ?? '').not.toMatch(/@/);
+  });
+
+  it("credits list each catalogue photo's credit and licence from photoFor, and the packages shipped", () => {
+    const [a, b] = [NAMES[0]!, NAMES[1]!];
+    registerPhotos({
+      [a.id]: { url: '/x/a.jpg', credit: 'Photo by Test Person A', licence: 'CC BY 4.0', source: 'https://example.org/a' },
+      [b.id]: { url: '/x/b.jpg', credit: 'Photo by Test Person B', licence: 'CC0', source: 'https://example.org/b' },
+    });
+    render(<CreditsList />);
+    const photos = screen.getAllByTestId('credit-photo');
+    const text = photos.map((p) => p.textContent).join('\n');
+    expect(text).toContain('Photo by Test Person A');
+    expect(text).toContain('CC BY 4.0');
+    expect(text).toContain('Photo by Test Person B');
+    expect(text).toContain('CC0');
+    const pk = screen.getAllByTestId('credit-package');
+    expect(pk).toHaveLength(PACKAGES.length);
+    for (const name of ['React', 'React Router', 'Firebase', 'SunCalc']) expect(pk.map((p) => p.textContent).join(' ')).toContain(name);
+  });
+});
+
+describe('Demo', () => {
+  it('Export works on the demo data and Delete is replaced by Reset demo', async () => {
+    const core = createLocalServices({ demo: true, clock });
+    await ensureDemoSeed(core.store as LocalStore, NOW);
+    renderAt(core, <SettingsScreen />);
+    expect(await screen.findByTestId('act-reset-demo')).toBeTruthy();
+    expect(screen.queryByTestId('act-delete-account')).toBeNull();
+    expect(screen.queryByTestId('act-sign-out')).toBeNull();
+    expect(screen.getByTestId('act-toggle-usage')).toHaveProperty('disabled', true);
+    const data = await buildExport({ ...core, uid: core.auth.user()!.uid });
+    expect(data.plants.length).toBeGreaterThan(0);
+
+    await (core.store as LocalStore).put(paths.plants(core.auth.user()!.uid), { id: 'extra', catalogId: null, status: 'have', spaceId: null, waterAdjDays: 0, createdAt: NOW, updatedAt: NOW });
+    fireEvent.click(screen.getByTestId('act-reset-demo'));
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('act-confirm-reset'));
+    });
+    await waitFor(async () => expect(await core.store.get(`${paths.plants(core.auth.user()!.uid)}/extra`)).toBeNull());
+  });
+});
