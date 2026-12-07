@@ -8,7 +8,7 @@
  *    reloads one time. Coming back from another app is not an open. In every other case the page
  *    gets a "vibe-sw" event {type: 'update-waiting'} (show a notice if you like) and the new
  *    version waits for the next open. Nobody loses what they were typing.
- * 4. After the takeover the page gets a "vibe-sw" event ({type: 'updated', version}) and a small
+ * 4. After the takeover the page gets a "vibe-sw" event ({type: 'updated', version}) and a small light
  *    "Updated" note shows for 3 s. Turn the note off with <html data-vibe-sw-toast="off">.
  *
  * Escape hatch: open any page with ?sw=off to drop the worker and every cache on that phone.
@@ -44,9 +44,12 @@
     var el = document.createElement('div');
     el.setAttribute('role', 'status');
     el.textContent = text;
-    el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));' +
-      'z-index:2147483647;padding:10px 16px;border-radius:999px;font:500 15px/1.3 -apple-system,system-ui,sans-serif;' +
-      'background:rgba(20,20,22,.92);color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25);pointer-events:none';
+    // A light card in the app's own tokens (fallbacks for pages without them), above the tab bar.
+    el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);' +
+      'bottom:calc(12px + var(--tabbar-h, 0px) + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);' +
+      'z-index:2147483647;padding:10px 16px;border-radius:14px;font:600 15px/1.3 var(--font, -apple-system, system-ui, sans-serif);' +
+      'background:var(--surface, #fff);color:var(--ink, #17402C);border:1px solid var(--line, #D7EADD);' +
+      'box-shadow:0 6px 20px rgba(23,64,44,.14);pointer-events:none';
     (document.body || document.documentElement).appendChild(el);
     setTimeout(function () { el.remove(); }, 3000);
   }
@@ -120,6 +123,23 @@
       if (Date.now() - lastK > 30000) { ss(false, 'vibe-sw-killed-at', String(Date.now())); location.reload(); }
     }
   });
+
+  // When a worker first controls this page, hand it the hashed files the page loaded before
+  // that (on the first visit those requests bypassed it), so photos already shown are kept for
+  // offline use. The worker decides what to keep and takes them from the HTTP cache where it can.
+  function sendSeen() {
+    var c = navigator.serviceWorker.controller;
+    if (!c || !window.performance || !performance.getEntriesByType) return;
+    var urls = [];
+    performance.getEntriesByType('resource').forEach(function (e) {
+      try {
+        var u = new URL(e.name, location.href);
+        if (u.origin === location.origin && u.pathname.indexOf('/assets/') === 0 && urls.indexOf(u.pathname) < 0) urls.push(u.pathname);
+      } catch (err) { /* not a URL */ }
+    });
+    if (urls.length) c.postMessage({ type: 'vibe-sw-keep', urls: urls });
+  }
+  navigator.serviceWorker.addEventListener('controllerchange', sendSeen);
 
   // Coming back to the front is not an open: the person may be half-way through something.
   // Look for an update, and if one is waiting, tell the page; never take over or reload here.

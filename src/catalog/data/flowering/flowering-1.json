@@ -55,7 +55,7 @@
    "why": "Packed soil starves roots of air, and a hibiscus shows that with yellow leaves."
   },
   "fertiliser": {
-   "text": "Feed every 2 weeks from March to October: a handful of vermicompost once, a cup of diluted seaweed liquid or banana-peel water the next. Skip heavy urea-type feeds that push only leaves.",
+   "text": "Every 2 weeks from March to October, take turns on a 30 cm pot: a handful of vermicompost scratched into the top soil one time, a mug of seaweed liquid at half the bottle's dose or banana-peel water (2 peels soaked 2 days in a litre) the next. Fresh buds at the branch tips mean the food is working; a burst of big dark leaves with few buds means too much nitrogen, so skip urea-type feeds.",
    "why": "Hibiscus flowers on new growth, and steady light feeding keeps that new growth coming.",
    "everyWeeks": 2,
    "months": [
@@ -174,7 +174,7 @@
    "why": "Rose roots rot quickly in waterlogged soil, especially during monsoon weeks."
   },
   "fertiliser": {
-   "text": "Feed every 2 weeks from October to April: alternate a handful of vermicompost, a spoon of bone meal and diluted seaweed liquid. Stop in the May heat and in the monsoon.",
+   "text": "Every 2 weeks from October to April, rotate three feeds on a 30 cm pot: a handful of vermicompost, a level tablespoon of bone meal scratched in, then a mug of seaweed liquid at half the bottle's dose. Stout reddish new shoots with buds at the tips mean it is well fed; crisp brown leaf edges a week after a feed mean the dose was too strong, so water deeply and skip the next one. Stop in the May heat and the monsoon.",
    "why": "The flowering season in the plains is winter, so that is when food turns into buds.",
    "everyWeeks": 2,
    "months": [
@@ -297,7 +297,7 @@
    "why": "Salt build-up from hard water burns fine roots and browns the leaf tips."
   },
   "fertiliser": {
-   "text": "Feed every 3 weeks from March to September with a handful of vermicompost or neem khali mixed into the top soil. A spoon of bone meal in March helps buds.",
+   "text": "Every 3 weeks from March to September, mix a handful of vermicompost or 2 tablespoons of neem khali into the top soil of a 30 cm pot, and add a level tablespoon of bone meal once in March. Clusters of buds at the shoot tips by April show it is working; long leafy shoots with no buds mean too much feed, so stretch the gap to 5 weeks.",
    "why": "Feeding in spring prepares the plant to flower through the long summer.",
    "everyWeeks": 3,
    "months": [
@@ -412,7 +412,7 @@
    "why": "Air pockets in the soil keep a climber's large root system healthy."
   },
   "fertiliser": {
-   "text": "Feed every 3 weeks from February to October with vermicompost or a cup of diluted seaweed liquid. Add a spoon of bone meal before flowering in March.",
+   "text": "Every 3 weeks from February to October, scratch 2 handfuls of vermicompost into its large pot or pour in 2 mugs of seaweed liquid at half the bottle's dose; add a tablespoon of bone meal in March, before it flowers. Fresh shoots tipped with buds mean the food is reaching it; small, pale new leaves say it is hungry, and a white crust on the soil says to flush the pot with plain water.",
    "why": "A vine this size uses a lot of food to grow and bud each season.",
    "everyWeeks": 3,
    "months": [
@@ -450,7 +450,7 @@
    ]
   },
   "support": {
-   "text": "Give it a trellis, a railing or strings to climb, at least 1.5 metres tall. Tie new shoots loosely in place every few weeks; chameli scrambles rather than twining tightly.",
+   "text": "Give it a trellis, a railing or strings to climb, at least 1.5 metres tall. Tie new shoots loosely in place every few weeks; chameli scrambles and leans on its support, so the ties are what hold it up.",
    "why": "Without ties the stems sprawl, tangle and shade each other out of flowering."
   },
   "pests": {
@@ -532,7 +532,7 @@
    "why": "A raised pot drains freely even during weeks of daily monsoon rain."
   },
   "fertiliser": {
-   "text": "Feed every 4 weeks from March to October with vermicompost or neem khali. Too much rich food gives a jungle of leaves and fewer flowers.",
+   "text": "Every 4 weeks from March to October, scratch a handful of vermicompost or 2 tablespoons of neem khali into the top of a 30 cm pot. Bud clusters at the branch ends mean it is fed right; a jungle of soft leaves and few flowers means the food is too rich, so feed every 8 weeks for a while.",
    "why": "A lightly fed plant puts more of its energy into flowering than into leaves.",
    "everyWeeks": 4,
    "months": [
@@ -651,7 +651,7 @@
    "why": "Compacted soil in a big drum stays wet for days and rots the root base."
   },
   "fertiliser": {
-   "text": "Feed every 4 weeks from March to August with vermicompost or neem khali, then stop.",
+   "text": "Every 4 weeks from March to August, scatter 2 handfuls of vermicompost or 3 tablespoons of neem khali over the soil of its large pot or drum and water it in; stop after August. Firm, dark green new leaves in summer mean it is fed; soft, sappy shoots still growing in September mean late feeding, and it will set fewer autumn flowers.",
    "why": "Stopping in late summer lets the branches ripen and set autumn buds.",
    "everyWeeks": 4,
    "months": [
@@ -765,7 +765,7 @@
    "why": "Water that runs off never reaches the deep roots of a big climber."
   },
   "fertiliser": {
-   "text": "Feed every 3 weeks from March to September with vermicompost or neem khali.",
+   "text": "Every 3 weeks from March to September, scratch 2 handfuls of vermicompost or 3 tablespoons of neem khali into the soil of its large pot and water well. Long new stems ending in hanging flower bunches mean the food is working; small, pale leaves on new growth say it wants the next feed sooner.",
    "why": "Each summer it grows metres of new stem, and those stems need food to flower.",
    "everyWeeks": 3,
    "months": [
@@ -788,7 +788,7 @@
    ]
   },
   "repotting": {
-   "text": "Repot or top-dress every 2 years in February; once it is in a large drum, replace the top 5 cm of soil instead.",
+   "text": "Repot or top-dress every 2 years in February; once it is in a large drum, refresh just the top 5 cm of soil.",
    "why": "Fresh top soil feeds a climber that is too big to move without damage.",
    "everyMonths": 24
   },
@@ -877,7 +877,7 @@
   },
   "soil": {
    "text": "Mix 2 parts garden soil, 1 coarse sand and 1 compost, and leave out cow dung and extra manure. The mix should feel gritty when rubbed between thumb and finger, and a mug of water should drain through it within 30 seconds.",
-   "why": "Rich soil makes leaves and long stems instead of the colour you want.",
+   "why": "Rich soil makes leaves and long stems, while lean soil gives the colour you want.",
    "mix": "2 garden soil : 1 coarse sand : 1 compost"
   },
   "aeration": {
@@ -885,7 +885,7 @@
    "why": "Bougainvillea roots rot in wet soil faster than almost any other balcony plant."
   },
   "fertiliser": {
-   "text": "Feed lightly every 4 weeks from February to October with a spoon of bone meal or banana-peel water. Avoid high-nitrogen feeds like urea or fresh dung.",
+   "text": "Every 4 weeks from February to October, scratch a level tablespoon of bone meal into a 30 cm pot or pour in a mug of banana-peel water (2 peels soaked 2 days in a litre). Strong flushes of coloured bracts show it is working; long green whips with big leaves and no colour mean too much nitrogen, so keep urea and fresh dung away from it.",
    "why": "Phosphorus and potash push the bracts, while nitrogen only pushes leaves.",
    "everyWeeks": 4,
    "months": [
@@ -1009,7 +1009,7 @@
    "why": "Loose top soil stops the stem base staying wet and rotting."
   },
   "fertiliser": {
-   "text": "Feed every 3 weeks with a handful of vermicompost once buds appear. Too much feeding gives tall leafy plants.",
+   "text": "Once buds appear, between September and February, scratch half a handful of vermicompost into a 25 cm pot every 3 weeks and water it in. Big, full flower heads mean it is fed right; tall, leafy plants with few buds mean too much food, so skip the next feed.",
    "why": "A light feed at bud time keeps the flower heads big all season.",
    "everyWeeks": 3,
    "months": [
@@ -1130,7 +1130,7 @@
    "why": "Roots that sit in water rot just as the plant needs them for flowering."
   },
   "fertiliser": {
-   "text": "Feed every 2 weeks from August until buds show colour, with vermicompost and diluted seaweed liquid. Stop once flowers open.",
+   "text": "Every 2 weeks from July until the buds show colour, take turns between a handful of vermicompost on a 25 cm pot and a mug of seaweed liquid at half the bottle's dose. Fat buds and deep green leaves mean it is working; leaf edges turning brown after a feed mean the dose was strong, so water deeply. Stop once the flowers open.",
    "why": "Feeding during bud growth decides how big and how many the flowers will be.",
    "everyWeeks": 2,
    "months": [

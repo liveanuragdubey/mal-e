@@ -197,7 +197,7 @@
    ]
   },
   "pruning": {
-   "text": "Harvest by cutting whole stems above a node (the bump where a leaf joins the stem) instead of stripping single leaves. Cut the main stem back to 45 cm in March to make it bush out.",
+   "text": "Harvest whole stems, cutting just above a node (the bump where a leaf joins the stem), and the plant branches at each cut. Cut the main stem back to 45 cm in March to make it bush out.",
    "why": "Every cut stem sends out two or three new ones, so harvesting is also pruning.",
    "months": [
     3,
@@ -549,7 +549,7 @@
   },
   "aeration": {
    "text": "Loosen the top 3 cm around the clump each month. A clump that has filled the pot so the soil cannot be seen needs dividing.",
-   "why": "Dense clumps shed water off the sides instead of letting it soak in."
+   "why": "Dense clumps shed water off the sides, so loosening them lets it soak in."
   },
   "fertiliser": {
    "text": "Feed every 4 weeks from March to September with vermicompost or 1 tablespoon of neem khali per pot. Stop in winter.",
@@ -1140,7 +1140,7 @@
   },
   "fertiliser": {
    "text": "Feed every 3 weeks from March to October: a handful of vermicompost plus 1 tablespoon of neem khali per pot. Once it flowers, a banana-peel soak or wood ash pinch adds potassium.",
-   "why": "Steady feeding keeps the plant flowering in flushes instead of stopping after one.",
+   "why": "Steady feeding keeps the plant flowering in flush after flush through the season.",
    "everyWeeks": 3,
    "months": [
     3,

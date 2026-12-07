@@ -249,7 +249,7 @@
       ]
     },
     "water": {
-      "text": "Water when the top 5 cm is dry, about every 7 days in summer and every 3 weeks in winter. Small leaves along the ridges falling in winter is normal and not a call for water.",
+      "text": "Water when the top 5 cm is dry, about every 7 days in summer and every 3 weeks in winter. Small leaves along the ridges fall in winter as part of its rest, so keep to the winter gap.",
       "why": "Its stems hold water, and wet soil in cool months rots the roots.",
       "everyDays": {
         "summer": 7,
@@ -379,7 +379,7 @@
       "why": "Monsoon rain fills a pot standing on a wet floor."
     },
     "fertiliser": {
-      "text": "Feed once a month from March to September with a half-strength liquid feed or a spoon of vermicompost. If new leaves come out large and widely spaced, skip a feed and give it more sun instead.",
+      "text": "Feed once a month from March to September with a half-strength liquid feed or a spoon of vermicompost. If new leaves come out large and widely spaced, skip a feed and move it to more sun.",
       "why": "It grows quickly in warm weather and a little food keeps it green.",
       "everyWeeks": 4,
       "months": [
@@ -758,7 +758,7 @@
       ]
     },
     "support": {
-      "text": "No support needed. If it flops, pinch the tips back by a third instead of staking it.",
+      "text": "No support needed. If it flops, pinch the tips back by a third and it grows back bushy.",
       "why": "A pinched plant becomes bushy and holds itself up."
     },
     "pests": {
@@ -1104,9 +1104,9 @@
       "chemical": false
     },
     "toxicity": {
-      "pets": "caution",
+      "pets": "toxic",
       "children": "caution",
-      "text": "Keep out of reach: the sap can cause skin redness and itching in people and pets. Wear gloves when trimming.",
+      "text": "The ASPCA lists other Tradescantia, such as the Tahitian bridal veil, as toxic to cats and dogs. The sap causes skin redness and itching in people and pets, and chewing can mildly upset a pet's stomach. Wear gloves when trimming and keep it out of reach of pets and children.",
       "checked": false
     },
     "maturity": {

@@ -6,6 +6,14 @@
  * - Hashed assets (/assets/name-abc123.js) are cache first. Their names change when their content
  *   does, so a cached copy is never stale. Other same-origin files (icons, manifest) are served from
  *   the cache and refreshed in the background.
+ * - Hashed files live in caches whose names carry no VERSION, so they survive an update. A new
+ *   version's install fetches only the page shell, the small unhashed files and the hashed files
+ *   whose names changed; everything it already holds is kept without a request. When it activates,
+ *   code files that left the precache list are dropped.
+ * - Photos (hashed images that are not on the precache list, such as the plant catalogue's) are not
+ *   fetched at install. Each is saved the first time it is shown, in a photo cache of at most
+ *   PHOTOS_MAX entries, so a photo seen once still shows offline. Images the page loaded before the
+ *   worker took control are saved when register-sw.js sends their addresses ("vibe-sw-keep").
  * - A new version installs quietly and waits. register-sw.js lets it take over only on a fresh open
  *   before the person has touched or typed anything, then reloads once and tells the page. Coming
  *   back to the app from another app is not an open: the page is told an update is waiting and
@@ -19,18 +27,22 @@
  * - Cross-origin requests and anything other than GET are left alone.
  *
  * deploy-vercel.sh rewrites the VERSION line on every deploy. A changed byte makes the browser
- * install the new worker; the old caches are deleted when it activates.
+ * install the new worker; the old page and static caches are deleted when it activates.
  */
 const VERSION = 'v-dev';
 const KILL = false;
 
 const PREFIX = 'vibe-';
 const PAGES = PREFIX + 'pages-' + VERSION;
-const ASSETS = PREFIX + 'assets-' + VERSION;
 const STATIC = PREFIX + 'static-' + VERSION;
-const KEEP = [PAGES, ASSETS, STATIC];
+// No VERSION in these two: a hashed name always means the same bytes, so a copy stays good across versions.
+const ASSETS = PREFIX + 'assets';
+const PHOTOS = PREFIX + 'photos';
+const KEEP = [PAGES, STATIC, ASSETS, PHOTOS];
+const PHOTOS_MAX = 250;
 
 // Files fetched at install so the app opens offline after one visit. Missing ones are skipped.
+// The build adds every code and style file from /assets/ here; photos stay off the list.
 const PRECACHE = [
   '/',
   '/manifest.webmanifest',
@@ -39,11 +51,18 @@ const PRECACHE = [
   '/apple-touch-icon.png',
   '/favicon-48.png',
 ];
+const LISTED = new Set(PRECACHE);
 
 const NETWORK_TIMEOUT_MS = 4000;
 // Hashed: anything under /assets/ (Vite's output), or a name like app.3f9a1c2b.js / index-BXr3a9Qd.css
 // (a run of 8+ letters and digits holding at least one digit, just before the extension).
 const HASHED = /^\/assets\/|[.-](?=[0-9a-zA-Z_]*[0-9])[0-9a-zA-Z_]{8,}\.(?:js|mjs|css|woff2?|png|jpe?g|webp|avif|svg|gif|mp4|webm|json|wasm)$/;
+const IMAGE = /\.(?:png|jpe?g|webp|avif|gif|svg)$/i;
+
+// Which cache a hashed path belongs in: listed files and code in ASSETS, unlisted images in PHOTOS.
+function hashedCache(path) {
+  return !LISTED.has(path) && IMAGE.test(path) ? PHOTOS : ASSETS;
+}
 
 self.addEventListener('install', (event) => {
   if (KILL) {
@@ -56,25 +75,34 @@ self.addEventListener('install', (event) => {
     const assets = await caches.open(ASSETS);
     const put = async (url) => {
       try {
-        const res = await fetch(new Request(url, { cache: 'reload' }));
-        if (!res.ok) return null;
         const path = new URL(url, self.location.href).pathname;
-        const cache = url === '/' || path.endsWith('.html') ? pages : HASHED.test(path) ? assets : statics;
-        await cache.put(url, res.clone());
+        const isPage = url === '/' || path.endsWith('.html');
+        const hashed = !isPage && HASHED.test(path);
+        if (hashed) {
+          // Already held: no request. A copy in an older worker's cache is moved over, also without one.
+          if (await assets.match(url)) return null;
+          const old = await caches.match(url);
+          if (old) { await assets.put(url, old); return null; }
+        }
+        // Hashed files may come from the HTTP cache (the page may have just loaded them); the page
+        // shell and the unhashed files are always checked with the server.
+        const res = await fetch(new Request(url, { cache: hashed ? 'default' : 'no-cache' }));
+        if (!res.ok) return null;
+        await (isPage ? pages : hashed ? assets : statics).put(url, res.clone());
         return res;
       } catch (e) { return null; /* offline at install: skip this file */ }
     };
     const results = await Promise.all(PRECACHE.map(put));
     // Also save what the start page itself loads (its scripts, styles, images), so the first
     // visit is enough to open offline. Lazy-loaded chunks are saved the first time they are used.
-    const start = results[0];
+    const start = results[PRECACHE.indexOf('/')];   // the build puts the /assets/ entries first
     if (start) {
       const html = await start.text();
       const refs = new Set();
       for (const m of html.matchAll(/(?:src|href)\s*=\s*["']([^"'#]+)["']/g)) {
         const u = new URL(m[1], self.location.origin + '/');
         if (u.origin === self.location.origin && /\.(?:m?js|css|png|jpe?g|webp|avif|svg|ico|woff2?|webmanifest|json)$/.test(u.pathname) &&
-            u.pathname !== '/sw.js' && !PRECACHE.includes(u.pathname)) refs.add(u.pathname + u.search);
+            u.pathname !== '/sw.js' && u.pathname !== '/register-sw.js' && !LISTED.has(u.pathname)) refs.add(u.pathname + u.search);
       }
       await Promise.all([...refs].map(put));
     }
@@ -95,7 +123,28 @@ self.addEventListener('activate', (event) => {
       }
       return;
     }
+    const photos = await caches.open(PHOTOS);
+    // Photos held in an asset cache named with a VERSION (workers before this one) move to the
+    // photo cache, so they are never fetched again.
+    for (const n of names.filter((x) => x.startsWith(PREFIX + 'assets-'))) {
+      try {
+        const old = await caches.open(n);
+        for (const req of await old.keys()) {
+          if (hashedCache(new URL(req.url).pathname) !== PHOTOS || (await photos.match(req))) continue;
+          const res = await old.match(req);
+          if (res) await photos.put(req, res);
+        }
+      } catch (e) { /* storage trouble: the photo is fetched again when shown */ }
+    }
     await Promise.all(names.filter((n) => n.startsWith(PREFIX) && !KEEP.includes(n)).map((n) => caches.delete(n)));
+    // The asset cache keeps only this version's files; photos stay within PHOTOS_MAX.
+    try {
+      const assets = await caches.open(ASSETS);
+      for (const req of await assets.keys()) {
+        if (!LISTED.has(new URL(req.url).pathname)) await assets.delete(req);
+      }
+      await trimPhotos(photos);
+    } catch (e) { /* tidy-up only */ }
     await self.clients.claim();
     const list = await self.clients.matchAll({ type: 'window' });
     for (const c of list) c.postMessage({ type: 'vibe-sw-activated', version: VERSION });
@@ -106,7 +155,31 @@ self.addEventListener('message', (event) => {
   const data = event.data || {};
   if (data.type === 'vibe-sw-skip-waiting') self.skipWaiting();
   if (data.type === 'vibe-sw-version' && event.source) event.source.postMessage({ type: 'vibe-sw-version', version: VERSION });
+  // Hashed files the page loaded before this worker controlled it (the first visit): save the
+  // ones that belong in a cache. They usually come from the browser's HTTP cache.
+  if (data.type === 'vibe-sw-keep' && Array.isArray(data.urls) && !KILL) {
+    event.waitUntil(keep(data.urls.slice(0, 400)));
+  }
 });
+
+async function keep(urls) {
+  for (const raw of urls) {
+    try {
+      const u = new URL(String(raw), self.location.href);
+      if (u.origin !== self.location.origin || u.search || !HASHED.test(u.pathname)) continue;
+      const name = hashedCache(u.pathname);
+      // Code from another version (a page that was not reloaded) is not kept.
+      if (name === ASSETS && !LISTED.has(u.pathname)) continue;
+      const cache = await caches.open(name);
+      if (await cache.match(u.pathname)) continue;
+      const res = await fetch(u.pathname);
+      if (res.status === 200 && res.type === 'basic') {
+        await cache.put(u.pathname, res);
+        if (name === PHOTOS) await trimPhotos(cache);
+      }
+    } catch (e) { /* offline or storage trouble: it is saved when next shown */ }
+  }
+}
 
 self.addEventListener('fetch', (event) => {
   if (KILL) return;
@@ -122,7 +195,7 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     event.respondWith(networkFirst(event, req));
   } else if (HASHED.test(url.pathname)) {
-    event.respondWith(cacheFirst(req));
+    event.respondWith(cacheFirst(event, req, hashedCache(url.pathname)));
   } else {
     event.respondWith(staleWhileRevalidate(event, req));
   }
@@ -153,13 +226,22 @@ async function networkFirst(event, req) {
   }
 }
 
-async function cacheFirst(req) {
-  const cache = await caches.open(ASSETS);
+async function cacheFirst(event, req, name) {
+  const cache = await caches.open(name);
   const hit = await cache.match(req);
   if (hit) return hit;
   const res = await fetch(req);
-  if (res.status === 200 && res.type === 'basic') await cache.put(req, res.clone()).catch(() => {});
+  if (res.status === 200 && res.type === 'basic') {
+    await cache.put(req, res.clone()).catch(() => {});
+    if (name === PHOTOS) event.waitUntil(trimPhotos(cache).catch(() => {}));
+  }
   return res;
+}
+
+// Keep the photo cache within PHOTOS_MAX entries, dropping the oldest saved first.
+async function trimPhotos(cache) {
+  const keys = await cache.keys();
+  for (let i = 0; i < keys.length - PHOTOS_MAX; i++) await cache.delete(keys[i]);
 }
 
 async function staleWhileRevalidate(event, req) {

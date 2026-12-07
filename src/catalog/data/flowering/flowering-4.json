@@ -26,7 +26,7 @@
    ]
   },
   "water": {
-   "text": "Water when the top 2 cm is dry to your finger, at the soil and not over the crown. That is every 2 to 3 days from November to February.",
+   "text": "Water when the top 2 cm is dry to your finger, pouring at the soil so the crown stays dry. That is every 2 to 3 days from November to February.",
    "why": "Water trapped in the dense centre of the plant rots it from the middle.",
    "everyDays": {
     "summer": 1,
@@ -47,7 +47,7 @@
    "why": "Wet mulch against the stems is the usual start of crown rot in dianthus."
   },
   "fertiliser": {
-   "text": "Feed every 3 weeks from November to February with diluted seaweed liquid or a spoon of vermicompost.",
+   "text": "Every 3 weeks from November to February, pour a mug of seaweed liquid at half the bottle's dose into each 20 cm pot, or scratch in a tablespoon of vermicompost. Fresh buds rising after each flush mean it is working; soft, floppy leaves at the crown mean too much, so skip the next feed.",
    "why": "A light, regular feed carries the plant through three months of flowering.",
    "everyWeeks": 3,
    "months": [
@@ -155,7 +155,7 @@
    "why": "Free drainage and a dry crown are what keep a gerbera alive past its first month."
   },
   "fertiliser": {
-   "text": "Feed every 2 weeks from October to March with diluted seaweed liquid or a liquid feed high in potash.",
+   "text": "Every 2 weeks from October to March, pour a mug of seaweed liquid or a potash-rich liquid feed, mixed at half the bottle's dose, into its 20 cm pot. Long, straight flower stems mean it is fed right; small flowers on short stems say it is hungry, and brown leaf edges after a feed say the dose was strong.",
    "why": "Potash supports the long flower stems and their large heads.",
    "everyWeeks": 2,
    "months": [
@@ -269,7 +269,7 @@
    "why": "Digging deep breaks the bulbs, while a crust stops rain soaking in."
   },
   "fertiliser": {
-   "text": "Feed every 4 weeks from March to September with a little vermicompost or bone meal.",
+   "text": "Every 4 weeks from March to September, scratch a tablespoon of vermicompost or a level teaspoon of bone meal into a 20 cm pot. Flowers popping up a few days after each rain mean the bulbs are strong; thin, pale leaves say the bulbs are hungry.",
    "why": "Feeding during growth builds bulbs strong enough for next year's flowers.",
    "everyWeeks": 4,
    "months": [
@@ -383,7 +383,7 @@
    "why": "A small pot dries out quickly, which suits a bulb that hates wet feet."
   },
   "fertiliser": {
-   "text": "Feed every 3 weeks from March to September with bone meal or a potash-rich feed.",
+   "text": "Every 3 weeks from March to September, scratch a level tablespoon of bone meal into its 20 cm pot or pour in a mug of potash-rich liquid feed at half the bottle's dose. Broad, upright, dark green leaves through summer mean the bulb is filling up for next year's stalk; leaves that yellow early in summer say it is hungry or too wet.",
    "why": "Feeding after flowering refills the bulb for the next season's stalk.",
    "everyWeeks": 3,
    "months": [
@@ -494,7 +494,7 @@
    "why": "Rotting leaves foul the water and use up the oxygen the roots need."
   },
   "fertiliser": {
-   "text": "Push a cloth pouch with a spoon of bone meal deep into the clay every 4 weeks from March to September.",
+   "text": "Every 4 weeks from March to September, push a small cloth pouch holding a tablespoon of bone meal deep into the clay of its tub. New pads and buds rising every week mean it is fed right; green, cloudy water a few days after a feed means the pouch sat too near the top, so push the next one deeper.",
    "why": "Food buried in the clay feeds the roots without turning the water green.",
    "everyWeeks": 4,
    "months": [
@@ -612,7 +612,7 @@
    "why": "Standing water around the pot is how most crown of thorns plants die."
   },
   "fertiliser": {
-   "text": "Feed every 4 weeks from March to September with a spoon of vermicompost scratched into the top soil.",
+   "text": "Every 4 weeks from March to September, scratch a tablespoon of vermicompost into the top soil of a 20 cm pot. Red or pink bracts at the stem tips mean it is fed right; small, pale new leaves say it is hungry, and soft, stretched growth means too much.",
    "why": "Light feeding is enough for a slow-growing succulent.",
    "everyWeeks": 4,
    "months": [
@@ -728,7 +728,7 @@
    "why": "Foil wrappers trap water at the bottom and rot the roots within weeks."
   },
   "fertiliser": {
-   "text": "Feed every 3 weeks from April to September with vermicompost or seaweed liquid; stop once the bracts colour.",
+   "text": "Every 3 weeks from April to September, scratch a tablespoon of vermicompost into a 20 cm pot or pour in a mug of seaweed liquid at half the bottle's dose; stop once the bracts start to colour. Dark green, firm leaves mean it is fed right; yellowing lower leaves say it is hungry, and brown leaf edges after a feed say the dose was strong.",
    "why": "Feeding during the growing months builds a strong plant for its winter show.",
    "everyWeeks": 3,
    "months": [
@@ -786,7 +786,7 @@
     1,
     2
    ],
-   "note": "The red is coloured leaves, not flowers; getting it back next year depends on dark nights from October."
+   "note": "The red parts are coloured leaves called bracts; the true flowers are the tiny yellow buds in the middle. Getting the red back next year depends on dark nights from October."
   }
  },
  {
@@ -837,7 +837,7 @@
    "why": "Loose soil keeps the climber's roots healthy through the monsoon."
   },
   "fertiliser": {
-   "text": "Feed every 3 weeks from March to October with vermicompost or neem khali, plus banana-peel water once a month.",
+   "text": "Every 3 weeks from March to October, scratch a handful of vermicompost or 2 tablespoons of neem khali into a 30 cm pot, and once a month water with banana-peel water (2 peels soaked 2 days in a litre). Yellow trumpets at every stem tip mean it is fed right; lots of glossy leaf with few flowers means too much nitrogen, so leave out the neem khali for a month.",
    "why": "Regular feeding supports the long flowering season of allamanda.",
    "everyWeeks": 3,
    "months": [
@@ -950,7 +950,7 @@
    "why": "Loose soil drains fast, which keeps the bulbs firm through the monsoon."
   },
   "fertiliser": {
-   "text": "Feed every 3 weeks from March to September with vermicompost and a spoon of bone meal when spikes appear.",
+   "text": "Every 3 weeks from March to September, scratch a tablespoon of vermicompost into a 25 cm pot, and add a level teaspoon of bone meal once the spikes appear. Tall, straight spikes packed with buds mean it is fed right; plenty of grassy leaves and no spikes by July say it needs more sun and that bone meal.",
    "why": "Steady food during growth gives tall spikes with many buds.",
    "everyWeeks": 3,
    "months": [
@@ -1063,7 +1063,7 @@
    "why": "Air reaching the roots is as important as water for an orchid."
   },
   "fertiliser": {
-   "text": "Feed weakly every 2 weeks from March to September with diluted orchid feed or seaweed liquid.",
+   "text": "Every 2 weeks from March to September, water the bark with orchid feed or seaweed liquid at a quarter of the bottle's dose. Fat new canes and flower spikes mean it is working; a white crust on the bark or blackened root tips mean too much, so rinse the pot under the tap and skip two feeds.",
    "why": "Light, frequent feeding matches how orchids absorb food from rain.",
    "everyWeeks": 2,
    "months": [
@@ -1108,7 +1108,7 @@
   "toxicity": {
    "pets": "caution",
    "children": "caution",
-   "text": "Keep out of reach: not on the common toxic lists, but little is known about dendrobiums if eaten.",
+   "text": "Keep out of reach: the common toxic lists leave dendrobiums out, and little is known about them if eaten.",
    "checked": false
   },
   "maturity": {

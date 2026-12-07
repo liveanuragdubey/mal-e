@@ -202,8 +202,8 @@
    ]
   },
   "support": {
-   "text": "No support needed. If a tall leaf leans, it usually wants more light or the pot is too wet, so fix that instead of tying it.",
-   "why": "Leaning leaves are a sign of weak light or soft roots rather than missing stakes."
+   "text": "No support needed. A tall leaf that leans usually wants more light or a drier pot; fix those two and the new leaves grow straight.",
+   "why": "Leaning leaves are a sign of weak light or soft roots, and a stake would only hide the real problem."
   },
   "pests": {
    "text": "Mealybugs hide deep in the leaf base; flush them out with soap water and wipe with neem oil. Brown soft spots after monsoon rain mean rot, so move it out of the rain and let it dry out fully.",
@@ -316,7 +316,7 @@
   },
   "support": {
    "text": "No support needed. Stems that flop outward usually mean too little light or too much water.",
-   "why": "Firm upright stems come from good light and dry rhizomes, not from ties."
+   "why": "Good light and dry rhizomes are what keep the stems firm and upright on their own."
   },
   "pests": {
    "text": "Few pests bother it; mealybugs are the usual one, wiped off with cotton and soap water. Most problems are rot from overwatering.",
@@ -521,7 +521,7 @@
    ]
   },
   "repotting": {
-   "text": "Repot every 18 months to two years in spring, into a pot 5 cm wider. When it is too big to move, replace the top 5 cm of soil with fresh compost instead.",
+   "text": "Repot every 18 months to two years in spring, into a pot 5 cm wider. When it is too big to move, scrape off the top 5 cm of soil and replace it with fresh compost.",
    "why": "Fresh soil on top feeds a large plant that can no longer be repotted.",
    "everyMonths": 18
   },
@@ -643,11 +643,11 @@
    ]
   },
   "support": {
-   "text": "No stake or tie needed. If the whole plant lies flat, it is asking for water, not support.",
+   "text": "No stake or tie needed. If the whole plant lies flat, it is asking for water; it stands up again within a few hours of a good drink.",
    "why": "The leaves stand on their own once the plant is watered well."
   },
   "pests": {
-   "text": "Mealybugs and spider mites appear in dry air; wipe the leaves with soap water and mist the room. Brown leaf tips are usually from hard water or dry air rather than insects.",
+   "text": "Mealybugs and spider mites appear in dry air; wipe the leaves with soap water and mist the room. Brown leaf tips usually point to hard water or dry air, and the new leaves come out clean once you switch to stored water.",
    "chemical": false
   },
   "toxicity": {
@@ -762,10 +762,10 @@
   },
   "support": {
    "text": "No support needed; it looks best hanging or on a shelf where the runners trail.",
-   "why": "The runners arch down naturally and need space below rather than ties."
+   "why": "The runners arch down naturally, so give them open space below the pot to hang."
   },
   "pests": {
-   "text": "Mostly trouble-free. Brown tips are a reaction to hard tap water and dry air, not a disease; use stored or RO water sometimes. Wipe off any mealybugs with soap water.",
+   "text": "Mostly trouble-free. Brown tips are a reaction to hard tap water and dry air; use stored or RO water sometimes and the new leaves stay green. Wipe off any mealybugs with soap water.",
    "chemical": false
   },
   "toxicity": {
@@ -988,7 +988,7 @@
   },
   "propagation": {
    "text": "Cut a 10 cm stem or pull a whole leaf, let it dry for 3 to 5 days until the cut end callouses, then set it on dry sandy soil. Mist lightly; roots come in 2 to 4 weeks.",
-   "why": "The dry callus seals the wound so the cutting roots instead of rotting.",
+   "why": "The dry callus seals the wound, so the cutting grows roots while the cut end stays firm and clean.",
    "methods": [
     "cutting"
    ]
@@ -998,7 +998,7 @@
    "why": "Jade stems get thick and woody, but heavy tops can pull a light pot over."
   },
   "pests": {
-   "text": "Mealybugs hide in leaf joints; dab them with cotton dipped in soap water. Leaf drop in winter usually means cold wet soil, not pests.",
+   "text": "Mealybugs hide in leaf joints; dab them with cotton dipped in soap water. Leaf drop in winter usually means cold wet soil, so let the pot dry out before the next watering.",
    "chemical": false
   },
   "toxicity": {
@@ -1051,7 +1051,7 @@
    ]
   },
   "water": {
-   "text": "In water: keep the roots covered and change all the water every 5 to 7 days, rinsing the pebbles. In soil: water when the top 2 cm is dry to your finger. Use RO or stored water, not straight chlorinated tap water if you can.",
+   "text": "In water: keep the roots covered and change all the water every 5 to 7 days, rinsing the pebbles. In soil: water when the top 2 cm is dry to your finger. Use RO or stored water if you can; tap water left overnight in an open jug also works, as the chlorine escapes.",
    "why": "Stale water grows algae and smells, which rots the roots and yellows the stems.",
    "everyDays": {
     "summer": 5,

@@ -5,7 +5,7 @@
 // It lives only inside the User-Agent string in memory: never printed, logged or written.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 
@@ -33,6 +33,25 @@ const ccUrl = (l) => {
   const m = /^CC (BY(?:-SA)?) (\d\.\d)$/.exec(l);
   return m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/` : FALLBACK_URL[l] ?? '';
 };
+
+/**
+ * The author as a credit should show it. Commons' Artist field sometimes carries its own prefix or wiki
+ * clutter: "Photo by X" and "Photo: X" become "X"; "No machine-readable author provided. X assumed (based on
+ * copyright claims)." becomes "X"; "(talk)", "(Uploads)" and dated talk-page signatures are dropped.
+ * src/catalog/photos/index.ts has the same function for the credit line; photos.test.ts checks they agree.
+ */
+export function cleanAuthor(raw) {
+  const original = String(raw ?? '').replace(/\s+/g, ' ').trim();
+  let s = original;
+  const assumed = /^No machine-readable author provided\.\s*(.+?)\s+assumed \(based on copyright claims\)\.?$/i.exec(s);
+  if (assumed) s = assumed[1];
+  s = s.replace(/^(?:(?:photo(?:graph)?|image)\s*(?:by\b|:)\s*)+/i, '');
+  s = s.replace(/\s*-{1,2}\s*[^\s,]+ \d{1,2}:\d{2}, \d{1,2} [A-Za-z]+ \d{4} \(UTC\)/g, '');
+  s = s.replace(/\s*\(upload \d{1,2}:\d{2}, \d{1,2} [A-Za-z]+ \d{4}\)/gi, '');
+  s = s.replace(/\s*\((?:talk|uploads|contribs)\)/gi, '');
+  s = s.replace(/\s+/g, ' ').trim();
+  return s || original;
+}
 
 const args = process.argv.slice(2);
 const flag = (f) => args.includes(f);
@@ -75,6 +94,8 @@ function check() {
     for (const k of ['file', 'author', 'licence', 'licenceUrl', 'source']) {
       if (!c[k] || typeof c[k] !== 'string' || !c[k].trim()) problems.push(`${id}: missing ${k}`);
     }
+    if (typeof c.author === 'string' && c.author !== cleanAuthor(c.author)) problems.push(`${id}: author "${c.author}" is not clean (expected "${cleanAuthor(c.author)}")`);
+    if (typeof c.author === 'string' && /^photo\b|photo by|no machine-readable/i.test(c.author)) problems.push(`${id}: author "${c.author}" carries a photo prefix or the Commons placeholder`);
     if (c.licence && !ALLOWED.includes(c.licence)) problems.push(`${id}: licence "${c.licence}" is not on the allow list`);
     if (c.licence && /\b(NC|ND)\b/.test(c.licence)) problems.push(`${id}: NC or ND licence`);
     if (c.licenceUrl && !/^https:\/\//.test(c.licenceUrl)) problems.push(`${id}: licence URL is not https`);
@@ -170,7 +191,7 @@ async function lookup(botanical, ua) {
   const md = info.extmetadata ?? {};
   const licence = stripHtml(md.LicenseShortName?.value).replace(/^CC-BY/i, 'CC BY').replace(/^CC BY-SA\s?(\d)/, 'CC BY-SA $1');
   if (!ALLOWED.includes(licence)) return { skip: `licence "${licence}" not allowed` };
-  const author = stripHtml(md.Artist?.value);
+  const author = cleanAuthor(stripHtml(md.Artist?.value));
   if (!author) return { skip: 'no author recorded' };
   if (!info.thumburl) return { skip: 'no thumbnail' };
   return {
@@ -224,5 +245,8 @@ async function run() {
   return true;
 }
 
-const ok = flag('--check') ? check() : flag('--sizes') ? sizes() : await run();
-process.exit(ok ? 0 : 1);
+// Run only as a script, so tests can import cleanAuthor without starting a fetch.
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const ok = flag('--check') ? check() : flag('--sizes') ? sizes() : await run();
+  process.exit(ok ? 0 : 1);
+}

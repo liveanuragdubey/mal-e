@@ -1,6 +1,6 @@
 // Health records: the saved answers under users/{uid}/health, and the current answer kept for a reload.
 import { paths } from '../data/core/paths';
-import type { Photos, Store } from '../data/core/store';
+import { hasCode, type Photos, type Store } from '../data/core/store';
 import { newId } from '../domain/ids';
 import type { DiagnoseResult, HealthRecord, IdentifyResult, Ms } from '../domain/types';
 import type { VisionMode, VisionTask } from './client';
@@ -19,6 +19,29 @@ export async function saveHealth(
   }
   await services.store.put(paths.health(services.uid), rec);
   return rec;
+}
+
+/**
+ * Removes a saved check (s42, requirements-5): its photo first, then the record, so a failed photo
+ * removal leaves the record in place to try again and never strands a photo slot with no record
+ * pointing at it. A photo that is already gone does not stop the record going.
+ */
+export async function removeHealth(
+  services: { store: Store; photos: Pick<Photos, 'remove'>; uid: string | null },
+  rec: Pick<HealthRecord, 'id' | 'photoId'>,
+): Promise<void> {
+  if (!services.uid) throw new Error('Sign in to remove photo help results');
+  if (rec.photoId) {
+    try {
+      await services.photos.remove(rec.photoId);
+    } catch (e) {
+      // The rules refuse a delete of a photo that no longer exists; any other failure keeps the record.
+      if (!hasCode(e, 'permission-denied') && !hasCode(e, 'not-found')) throw e;
+    }
+  }
+  await services.store.remove(`${paths.health(services.uid)}/${rec.id}`);
+  const c = loadCurrent();
+  if (c?.recordId === rec.id) storeCurrent(null);
 }
 
 /** The answer on screen, kept in sessionStorage so a reload shows it again. No photo goes in here. */

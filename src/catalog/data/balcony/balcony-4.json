@@ -422,7 +422,7 @@
    ]
   },
   "repotting": {
-   "text": "Move up one size every 2 to 3 years in March, after flowering. Once in a 50 cm pot, refresh the top 5 cm of soil each spring instead.",
+   "text": "Move up one size every 2 to 3 years in March, after flowering. Once in a 50 cm pot, refresh the top 5 cm of soil each spring.",
    "why": "A slow vine takes years to fill a large pot.",
    "everyMonths": 30
   },
@@ -743,7 +743,7 @@
   },
   "pruning": {
    "text": "Deadhead every few days by cutting the faded flower stem to the leaves. Cut the plant back by half if it sprawls in April.",
-   "why": "Deadheading keeps new flowers coming for months instead of seed.",
+   "why": "Deadheading stops seed forming, so new flowers keep coming for months.",
    "months": [
     2,
     3,
@@ -1092,7 +1092,7 @@
    "everyMonths": 5
   },
   "propagation": {
-   "text": "Sow the fine seed on moist cocopeat in September, barely covered, and keep it shaded and cool; it sprouts in 10 to 14 days. Most people buy nursery seedlings in November instead.",
+   "text": "Sow the fine seed on moist cocopeat in September, barely covered, and keep it shaded and cool; it sprouts in 10 to 14 days. Most people buy nursery seedlings in November, which is the easier start.",
    "why": "Seed needs cool nights to sprout, which the plains give only from late September.",
    "methods": [
     "seed"

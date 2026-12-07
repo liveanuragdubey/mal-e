@@ -25,7 +25,7 @@
    ]
   },
   "water": {
-   "text": "Water when the top 2 cm is dry to your finger, at the soil, not over the flowers. In February that is every 2 days; in December every 3 to 4.",
+   "text": "Water when the top 2 cm is dry to your finger, pouring at the soil so the flowers stay dry. In February that is every 2 days; in December every 3 to 4.",
    "why": "Wet petals rot into a brown mush and spread mould to the buds.",
    "everyDays": {
     "summer": 1,
@@ -46,7 +46,7 @@
    "why": "Shallow fine roots suffer first when the surface crusts over in a small pot."
   },
   "fertiliser": {
-   "text": "Feed every 2 weeks from November to March with diluted seaweed liquid or a spoon of vermicompost. Yellowing new leaves can mean the plant is hungry.",
+   "text": "Every 2 weeks from November to March, pour a mug of seaweed liquid at half the bottle's dose into each 20 cm pot or hanging basket, or scratch in a tablespoon of vermicompost. A steady stream of new buds means it is fed; yellowing new leaves mean it is hungry, and a white crust on the soil means too much, so flush the pot with plain water.",
    "why": "Petunias flower nonstop for months and use up the food in a small pot quickly.",
    "everyWeeks": 2,
    "months": [
@@ -59,7 +59,7 @@
   },
   "pruning": {
    "text": "Snip off every faded flower with its little green seed case, and cut leggy stems back by half in January.",
-   "why": "Removing seed cases makes the plant spend its energy on new flowers instead.",
+   "why": "Removing seed cases sends the plant's energy into a fresh round of flowers.",
    "months": [
     12,
     1,
@@ -140,7 +140,7 @@
   },
   "water": {
    "text": "Water only when the top 3 cm is dry. Every 2 days in May, every week in winter, and let the monsoon rain do most of the work.",
-   "why": "Overwatering, not drought, is what kills most sadabahar plants in pots.",
+   "why": "Overwatering is what kills most sadabahar plants in pots; they handle a dry spell well.",
    "everyDays": {
     "summer": 2,
     "monsoon": 5,
@@ -160,7 +160,7 @@
    "why": "Monsoon root rot is the main reason sadabahar dies suddenly in July."
   },
   "fertiliser": {
-   "text": "Feed every 4 weeks from March to October with a little vermicompost.",
+   "text": "Every 4 weeks from March to October, scratch a tablespoon of vermicompost into the top of its 20 cm pot. Glossy leaves and a flower at every tip mean that is enough; big soft leaves and floppy stems mean it is overfed, so stretch the gap to 8 weeks.",
    "why": "Sadabahar needs only light feeding; heavy feeding gives leaves and soft stems.",
    "everyWeeks": 4,
    "months": [
@@ -184,7 +184,7 @@
    ]
   },
   "repotting": {
-   "text": "Move it once from the nursery bag to a 20 cm pot; replace an old plant every 2 years rather than repotting.",
+   "text": "Move it once from the nursery bag to a 20 cm pot. After 2 years, replace the old plant with a fresh cutting, which flowers better than a repotted old one.",
    "why": "Young sadabahar flowers better than an old woody plant in tired soil.",
    "everyMonths": 24
   },
@@ -280,7 +280,7 @@
    "why": "A shallow pot dries fast, which matches this plant's shallow roots."
   },
   "fertiliser": {
-   "text": "Feed once a month in summer with a pinch of vermicompost, or not at all.",
+   "text": "Once a month from March to September, sprinkle a teaspoon of vermicompost over a 20 cm pot or tray; lean soil suits it, so skip a feed whenever it is flowering well. A carpet of open flowers every sunny morning means it has enough; soft, lush green stems with few flowers mean it is too rich, so stop feeding for the season.",
    "why": "Rich feeding gives soft green growth with fewer flowers on this plant.",
    "everyWeeks": 4,
    "months": [
@@ -316,7 +316,7 @@
   },
   "support": {
    "text": "No support needed; it spreads flat and spills over the pot edge.",
-   "why": "This creeping plant grows along the soil rather than upward."
+   "why": "This creeping plant spreads along the soil and drapes over the pot's edge."
   },
   "pests": {
    "text": "Mealybug may hide at the stem joints. Dab them with soap water on a cotton bud and keep the pot drier.",
@@ -394,7 +394,7 @@
    "why": "Salt and lime build-up is the main cause of yellow ixora leaves."
   },
   "fertiliser": {
-   "text": "Feed every 3 weeks from March to October with vermicompost; add a spoon of Epsom salt in a litre of water once a month if new leaves are pale with green veins.",
+   "text": "Every 3 weeks from March to October, scratch a handful of vermicompost into the top of a 30 cm pot. If new leaves are pale with green veins, also water once a month with a teaspoon of Epsom salt dissolved in a litre of water. Deep green new leaves and round flower heads mean it is working; leaves that stay pale after two doses need an iron feed for acid-loving plants at the pack's dose.",
    "why": "Magnesium and iron keep the leaves green so the plant can flower.",
    "everyWeeks": 3,
    "months": [
@@ -441,7 +441,7 @@
   "toxicity": {
    "pets": "caution",
    "children": "caution",
-   "text": "Keep out of reach: not on the common toxic lists, but little is known, so keep pets and children from chewing it.",
+   "text": "Keep out of reach: the ASPCA lists ixora as non-toxic to cats and dogs, and little is known about people eating it, so keep pets and children from chewing it.",
    "checked": false
   },
   "maturity": {
@@ -457,7 +457,7 @@
     9,
     10
    ],
-   "note": "Dwarf nursery ixora flowers in its first summer; pale new leaves are a soil problem, not a dying plant."
+   "note": "Dwarf nursery ixora flowers in its first summer; pale new leaves point to a soil problem, and the plant recovers once the soil is put right."
   },
   "zoneNotes": {
    "north-plains": "It dislikes the January cold; move it to the warmest, sheltered corner and water sparingly."
@@ -512,7 +512,7 @@
    "why": "Water sitting around the trunk base is the most common way adeniums die."
   },
   "fertiliser": {
-   "text": "Feed every 4 weeks from March to September with a spoon of bone meal or a phosphorus-rich liquid. Stop from November.",
+   "text": "Every 4 weeks from March to September, scratch a level teaspoon of bone meal into a 20 cm pot, or water with a phosphorus-rich liquid feed at half the bottle's dose. Buds at the branch tips in spring and summer show it is working; long, thin, leafy stems mean too much feed or too little sun. Give nothing from October to February, its rest.",
    "why": "Phosphorus pushes flower buds, while the winter rest needs no food.",
    "everyWeeks": 4,
    "months": [
@@ -626,8 +626,8 @@
    "why": "Fast drainage keeps the fleshy roots firm through the monsoon."
   },
   "fertiliser": {
-   "text": "Feed every 4 weeks from March to September with bone meal or a phosphorus feed.",
-   "why": "A phosphorus-rich feed pushes flower clusters instead of more leaves.",
+   "text": "Every 4 weeks from March to September, scratch a tablespoon of bone meal or 2 tablespoons of a phosphorus-rich flower feed into the soil of its large pot or drum, then water. Flower clusters at the branch tips through summer mean it is working; plenty of big leaves with no flowers point to too little light, so move it to the sunniest spot you have.",
+   "why": "A phosphorus-rich feed pushes the plant to put its energy into flower clusters.",
    "everyWeeks": 4,
    "months": [
     3,
@@ -735,7 +735,7 @@
    "why": "Compacted wet soil is the only condition that troubles this tough shrub."
   },
   "fertiliser": {
-   "text": "Feed every 6 weeks from March to August with a handful of compost scratched into the top soil. Skip feeding in winter.",
+   "text": "Every 6 weeks from March to August, scratch a handful of compost into the top soil of its large pot and water it in; skip feeding in winter. Steady flowering at the stem tips means that is plenty; lush, soft growth that flops means too much, so feed twice a season at most.",
    "why": "Light feeding is enough for a shrub adapted to poor, dry ground.",
    "everyWeeks": 6,
    "months": [
@@ -825,7 +825,7 @@
   },
   "water": {
    "text": "Push a finger 3 cm into the soil and water when it is dry: every 2 days in May and June, about once a week in winter. Water until it runs out of the hole.",
-   "why": "Steady but not soggy moisture keeps the flowers coming through summer.",
+   "why": "Evenly moist soil, drained between waterings, keeps the flowers coming through summer.",
    "everyDays": {
     "summer": 2,
     "monsoon": 4,
@@ -845,7 +845,7 @@
    "why": "Air in the soil keeps the fast-growing roots healthy in a drum."
   },
   "fertiliser": {
-   "text": "Feed every 4 weeks from March to October with a handful of compost or neem khali (the cake left after pressing neem seed for oil).",
+   "text": "Every 4 weeks from March to October, scratch a handful of compost or 2 tablespoons of neem khali (the cake left after pressing neem seed for oil) into a 30 cm pot or drum. Yellow bells at every branch tip mean it is fed right; a pale, thin plant says it is hungry, and lots of leaf with few flowers says to halve the feed.",
    "why": "A steady feed supports its fast growth and long flowering season.",
    "everyWeeks": 4,
    "months": [
@@ -861,7 +861,7 @@
   },
   "pruning": {
    "text": "Cut every branch back by half in February. Through summer, snip off the long green seed pods as they form.",
-   "why": "Removing pods stops the plant spending energy on seed instead of flowers.",
+   "why": "Removing pods saves the plant's energy for a steady run of new flowers.",
    "months": [
     2,
     3,
@@ -893,7 +893,7 @@
   "toxicity": {
    "pets": "caution",
    "children": "caution",
-   "text": "Keep out of reach: not on the common toxic lists, but little is known about its effects if eaten.",
+   "text": "Keep out of reach: the common toxic lists leave it out, and little is known about its effects if eaten.",
    "checked": false
   },
   "maturity": {
@@ -963,7 +963,7 @@
    "why": "Flushing removes the lime from hard tap water that yellows gardenia leaves."
   },
   "fertiliser": {
-   "text": "Feed every 3 weeks from March to September with vermicompost; give an acid-loving plant feed if leaves are pale.",
+   "text": "Every 3 weeks from March to September, scratch a handful of vermicompost into a 30 cm pot. If new leaves come out pale yellow with green veins, add a feed for acid-loving plants at the pack's dose. Dark glossy leaves and fat buds mean it is working; brown leaf edges after a feed mean the dose was too strong, so water deeply.",
    "why": "Regular feeding with acid in the mix keeps leaves green and buds forming.",
    "everyWeeks": 3,
    "months": [
@@ -1073,7 +1073,7 @@
    "why": "Loose soil helps the roots breathe during the wet monsoon months."
   },
   "fertiliser": {
-   "text": "Feed a handful of vermicompost every 4 weeks from March to October, worked into the top soil.",
+   "text": "Every 4 weeks from March to October, work a handful of vermicompost into the top soil of a 30 cm pot and water it in. Glossy dark leaves and white flowers through summer mean it is fed right; pale new leaves say it is hungry, and a white crust on the soil says to flush the pot with plain water.",
    "why": "Light, regular feeding keeps the leaves glossy and the flowers coming.",
    "everyWeeks": 4,
    "months": [

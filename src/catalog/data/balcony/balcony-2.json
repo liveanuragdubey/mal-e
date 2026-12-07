@@ -146,7 +146,7 @@
    ]
   },
   "water": {
-   "text": "Water when the top 2 cm is dry to your finger, at the base. In May that is daily in the evening; in a rainy monsoon week, often not at all.",
+   "text": "Water when the top 2 cm is dry to your finger, at the base. In May that is daily in the evening; in a rainy monsoon week the rain often does it for you.",
    "why": "Celosia handles heat but drops flowers if the soil dries out completely.",
    "everyDays": {
     "summer": 1,
@@ -168,7 +168,7 @@
   },
   "fertiliser": {
    "text": "Feed every 3 weeks from April to September with vermicompost or diluted seaweed liquid. Stop once plumes are fully coloured.",
-   "why": "Moderate feeding builds big plumes; too much nitrogen gives leaves instead.",
+   "why": "Moderate feeding builds big plumes; too much nitrogen gives a mass of leaves.",
    "everyWeeks": 3,
    "months": [
     4,

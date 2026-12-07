@@ -9,11 +9,24 @@ import { useCol, useDoc, useServices } from '../data/core/services';
 import { epochDay } from '../domain/dates';
 import type { HealthRecord, PlantEntry, VisionState } from '../domain/types';
 import { namesOf } from '../garden/shared';
-import { Button, Card, Field, Form, HeaderBand, PhotoPicker, PlantThumb, Screen, Select, Spinner, TextArea, formatDay, photoErrorText } from '../ui';
+import { Button, Card, ConfirmDialog, Field, Form, HeaderBand, PhotoPicker, PlantThumb, Screen, Select, Spinner, TextArea, formatDay, photoErrorText, useToast } from '../ui';
 import { askVision, isLive, VisionError, type VisionContext, type VisionDeps, type VisionTask } from './client';
-import { isIdentify, loadCurrent, recordTitle, saveHealth, storeCurrent, type Current } from './records';
+import { isIdentify, loadCurrent, recordTitle, removeHealth, saveHealth, storeCurrent, type Current } from './records';
 import { DiagnoseView, IdentifyView, SampleNote, demoPath } from './Results';
-import { DIAGNOSE_TIP, IDENTIFY_TIP, LIMIT_ALL_TEXT, NOTE_HINT, PAUSED_REASON, PAUSED_TEXT, errorText } from './text';
+import {
+  DIAGNOSE_TIP,
+  IDENTIFY_TIP,
+  LIMIT_ALL_TEXT,
+  NOTE_HINT,
+  PAUSED_REASON,
+  PAUSED_TEXT,
+  REMOVE_BODY,
+  REMOVE_BODY_NO_PHOTO,
+  REMOVE_FAILED_TEXT,
+  REMOVE_TITLE,
+  REMOVED_TEXT,
+  errorText,
+} from './text';
 import './vision.css';
 
 export type PhotoHelpOptions = Omit<VisionDeps, 'services'>;
@@ -40,11 +53,14 @@ function PausedCard({ reason, guideId, demo }: { reason: NonNullable<VisionState
   );
 }
 
-function LastResults({ uid, demo }: { uid: string; demo: boolean }) {
-  const { rows } = useCol<HealthRecord>(paths.health(uid), { orderBy: ['at', 'desc'], limit: 5 });
+/**
+ * The last five results. A section of its own after the photo bar, so where the bar sits in the flow
+ * (short, landscape screens) Take a photo comes straight after the task choice and the tip.
+ */
+function LastResults({ rows, demo, foot, style }: { rows: HealthRecord[]; demo: boolean; foot: boolean; style?: CSSProperties }) {
   if (!rows.length) return null;
   return (
-    <section className="vis-last" aria-label="Last results">
+    <section className={`ui-body vis-body vis-past${foot ? ' vis-foot' : ''}`} style={style} aria-label="Last results" data-testid="vision-last">
       <h2 className="vis-h2">Last results</h2>
       <ul className="vis-records">
         {rows.map((r) => (
@@ -86,6 +102,10 @@ export function PhotoHelpScreen({ options }: { options?: PhotoHelpOptions } = {}
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [remaining, setRemaining] = useState<number | null>(null);
+  const [confirmRemove, setConfirmRemove] = useState(false);
+  const [removeBusy, setRemoveBusy] = useState(false);
+  const [removeError, setRemoveError] = useState<string | null>(null);
+  const toast = useToast();
   const runId = useRef(0);
 
   // The fixed photo bar's height, so the start screen pads its foot by exactly that much.
@@ -112,6 +132,7 @@ export function PhotoHelpScreen({ options }: { options?: PhotoHelpOptions } = {}
   const now = clock.now();
   const { doc: meter } = useDoc<{ count?: number }>(live && uid ? paths.meterDay(uid, epochDay(now)) : null);
   const { doc: record, loading: recordLoading } = useDoc<HealthRecord>(uid && recordId ? `${paths.health(uid)}/${recordId}` : null);
+  const { rows: lastRows } = useCol<HealthRecord>(uid && !recordId && !viewResult ? paths.health(uid) : null, { orderBy: ['at', 'desc'], limit: 5 });
 
   const paused: NonNullable<VisionState['paused']> | null = error?.kind === 'paused' ? (error.reason ?? 'credits') : (visionState?.paused ?? null);
 
@@ -182,7 +203,26 @@ export function PhotoHelpScreen({ options }: { options?: PhotoHelpOptions } = {}
     setCurrent(null);
     setError(null);
     setSaveError(null);
+    setRemoveError(null);
     setQuery({ view: null, record: null });
+  };
+
+  // Removes the saved check on screen with its photo (s42), then goes back to the start screen.
+  const removeCheck = async () => {
+    if (!record || removeBusy) return;
+    setRemoveBusy(true);
+    setRemoveError(null);
+    try {
+      await removeHealth(services, record);
+      setConfirmRemove(false);
+      toast.show(REMOVED_TEXT);
+      again();
+    } catch {
+      setConfirmRemove(false);
+      setRemoveError(REMOVE_FAILED_TEXT);
+    } finally {
+      setRemoveBusy(false);
+    }
   };
 
   const save = async () => {
@@ -230,10 +270,29 @@ export function PhotoHelpScreen({ options }: { options?: PhotoHelpOptions } = {}
               )}
             </>
           )}
+          {removeError ? (
+            <p className="vis-error" role="alert" data-testid="vision-remove-error">
+              {removeError}
+            </p>
+          ) : null}
           <Button block onClick={again} data-testid="act-check-another">
             Check another photo
           </Button>
+          {record ? (
+            <Button variant="danger" block busy={removeBusy} onClick={() => setConfirmRemove(true)} data-testid="act-remove-check">
+              Remove this check
+            </Button>
+          ) : null}
         </div>
+        <ConfirmDialog
+          open={confirmRemove && record !== null}
+          title={REMOVE_TITLE}
+          body={record?.photoId ? REMOVE_BODY : REMOVE_BODY_NO_PHOTO}
+          confirmLabel="Remove"
+          danger
+          onConfirm={() => void removeCheck()}
+          onCancel={() => setConfirmRemove(false)}
+        />
       </Screen>
     );
   }
@@ -283,11 +342,14 @@ export function PhotoHelpScreen({ options }: { options?: PhotoHelpOptions } = {}
   const guideId = chosen?.catalogId && getPlant(chosen.catalogId) ? chosen.catalogId : null;
 
   const barStyle = barH > 0 ? ({ '--vis-bar-h': `${barH}px` } as CSSProperties) : undefined;
+  // The section that ends the page pads its foot by the fixed bar's height (tall screens only).
+  const hasPast = uid !== null && lastRows.length > 0;
+  const bodyFoot = !paused && !hasPast;
 
   return (
     <Screen name="photo">
       {band}
-      <div className={`ui-body vis-body${paused ? '' : ' vis-body--bar'}`} style={barStyle}>
+      <div className={`ui-body vis-body vis-start${paused ? '' : ' vis-body--bar'}${bodyFoot ? ' vis-foot' : ''}`} style={barStyle}>
         <div className="vis-choices" role="group" aria-label="What do you need?">
           <button type="button" className={`vis-choice${task === 'identify' ? ' vis-choice--on' : ''}`} aria-pressed={task === 'identify'} onClick={() => chooseTask('identify')} data-testid="act-identify-plant">
             What plant is this?
@@ -324,12 +386,13 @@ export function PhotoHelpScreen({ options }: { options?: PhotoHelpOptions } = {}
             <p className="vis-tip">{task === 'identify' ? IDENTIFY_TIP : DIAGNOSE_TIP}</p>
           </Card>
         )}
-
-        {uid ? <LastResults uid={uid} demo={demo} /> : null}
       </div>
       {paused ? null : (
-        // The photo actions sit in a bar fixed above the tab bar, so Take a photo is always in the lower
-        // half and never under the tab bar, whichever task is chosen. The body pads by the bar's height.
+        // On a tall screen the photo actions sit in a bar fixed above the tab bar, so Take a photo is always
+        // in the lower half and never under the tab bar, whichever task is chosen; the last section pads its
+        // foot by the bar's height. On a short screen (a phone turned sideways) a fixed bar and the tab bar
+        // would leave too little room, so vision.css puts the bar in the flow here, between the tip and
+        // the last results, where it covers nothing.
         <div ref={barRef} className="vis-bar ui-col-fixed" data-testid="vision-bar">
           {shown ? (
             <div className="vis-error" role="alert" data-testid="vision-error">
@@ -350,6 +413,7 @@ export function PhotoHelpScreen({ options }: { options?: PhotoHelpOptions } = {}
           <PhotoPicker onPick={(f) => void run(f)} disabled={busy} testId="plant-photo" />
         </div>
       )}
+      {hasPast ? <LastResults rows={lastRows} demo={demo} foot={!paused} style={barStyle} /> : null}
     </Screen>
   );
 }

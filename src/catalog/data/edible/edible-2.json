@@ -49,7 +49,7 @@
    "why": "Mulch keeps the soil moisture even, which is what prevents most fruit problems."
   },
   "fertiliser": {
-   "text": "Feed every 2 weeks once the first flowers appear: a handful of vermicompost, and every other time a cup of banana-peel water (peels soaked 2 days) for potassium. Avoid piling on fresh cow dung, which gives leaves instead of fruit.",
+   "text": "Feed every 2 weeks once the first flowers appear: a handful of vermicompost, and every other time a cup of banana-peel water (peels soaked 2 days) for potassium. Go easy on fresh cow dung, which gives a jungle of leaves and few fruit.",
    "why": "A fruiting tomato uses food fast, and too much nitrogen makes leaves at the cost of fruit.",
    "everyWeeks": 2,
    "months": [
@@ -213,9 +213,9 @@
    "chemical": false
   },
   "toxicity": {
-   "pets": "caution",
+   "pets": "toxic",
    "children": "caution",
-   "text": "The cooked fruit is food. The leaves and raw green parts belong to the nightshade family and are not eaten; keep pets and children from chewing them.",
+   "text": "The cooked fruit is food. The leaves and stems belong to the nightshade group, which the ASPCA lists as toxic to cats and dogs; a pet that chews them can drool, vomit, get diarrhoea or turn drowsy. Keep pets and children from chewing the leaves and raw green parts.",
    "checked": false
   },
   "maturity": {
@@ -1101,7 +1101,7 @@
   },
   "fertiliser": {
    "text": "Mix well-rotted compost in before sowing and never use fresh cow dung. Water once with vermicompost tea at 4 weeks and once at 8 weeks.",
-   "why": "Fresh manure gives forked, hairy roots instead of one straight carrot.",
+   "why": "Fresh manure gives forked, hairy roots; well-rotted compost gives one straight carrot.",
    "everyWeeks": 4,
    "months": [
     10,
@@ -1111,7 +1111,7 @@
    ]
   },
   "pruning": {
-   "text": "Thin seedlings to 5 cm apart when they are 5 cm tall, snipping with scissors instead of pulling. The thinnings are tender enough for a salad.",
+   "text": "Thin seedlings to 5 cm apart when they are 5 cm tall, snipping the extras at soil level with scissors so the neighbouring roots stay undisturbed. The thinnings are tender enough for a salad.",
    "why": "Pulling seedlings disturbs the roots next to them, while snipping leaves them untouched.",
    "months": [
     10,

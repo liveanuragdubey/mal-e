@@ -18,7 +18,7 @@
   ],
   "light": {
    "text": "Give it the sunniest spot you have: 4 hours or more of direct sun on a balcony, or right at a south or west window indoors. A metre back from the glass it lives, but the leaves stretch and go pale.",
-   "why": "It is not a true palm but a desert plant, and it stores sunlight as food in its swollen trunk.",
+   "why": "Despite the name it is a desert plant, and strong sun builds the swollen trunk where it stores its water.",
    "need": "full-sun",
    "ok": [
     "full-sun",
@@ -85,7 +85,7 @@
    "why": "Its stout trunk holds itself up, but a light plastic pot can blow over on a balcony."
   },
   "pests": {
-   "text": "Mealybugs and scale can hide at the leaf base; wipe them off with cotton and soap water. A soft base almost always means overwatering, not insects.",
+   "text": "Mealybugs and scale can hide at the leaf base; wipe them off with cotton and soap water. A soft base almost always means overwatering, so stop watering and let the soil dry right through.",
    "chemical": false
   },
   "toxicity": {
@@ -97,7 +97,7 @@
   "maturity": {
    "flowers": false,
    "fruits": false,
-   "note": "Grown for its leaves and swollen trunk. It grows a few cm a year in a pot; flowering takes decades and happens outdoors, not on a balcony."
+   "note": "Grown for its leaves and swollen trunk. It grows a few cm a year in a pot; flowering takes decades and happens only on old plants in the ground."
   },
   "zoneNotes": {
    "north-plains": "It enjoys the dry May heat in full sun; protect it from frost on December nights by bringing it under the roof."
@@ -460,7 +460,7 @@
    ]
   },
   "water": {
-   "text": "Water only when the soil is fully dry: poke a finger in to the second knuckle and feel no damp. Water the soil, not the rosette, and keep it out of monsoon rain.",
+   "text": "Water only when the soil is fully dry: poke a finger in to the second knuckle and feel no damp. Pour at the soil around the rosette so the leaves stay dry, and keep it out of monsoon rain.",
    "why": "Water collecting in the rosette rots it from the centre outwards.",
    "everyDays": {
     "summer": 5,
@@ -677,7 +677,7 @@
    ]
   },
   "water": {
-   "text": "Water when the top 3 cm is dry to your finger and the pot feels light. In May about every 5 days; in winter every 2 to 3 weeks. Water the soil, not the flowers.",
+   "text": "Water when the top 3 cm is dry to your finger and the pot feels light. In May about every 5 days; in winter every 2 to 3 weeks. Pour at the soil under the leaves and keep the flowers dry.",
    "why": "Its fleshy leaves store water, and wet soil rots the stems.",
    "everyDays": {
     "summer": 5,
@@ -690,7 +690,7 @@
   },
   "soil": {
    "text": "After flowering, move the nursery plant into equal parts garden soil, coarse sand and cocopeat; the dark peat it is sold in stays wet for a week. Test the new mix with a mug of water: it should drain out within about 20 seconds.",
-   "why": "Nursery peat is meant for the greenhouse, not for a home balcony.",
+   "why": "Nursery peat suits a misted greenhouse; on a home balcony it stays soggy for days and rots the roots.",
    "mix": "1 garden soil : 1 coarse sand : 1 cocopeat"
   },
   "aeration": {
@@ -885,7 +885,7 @@
   ],
   "light": {
    "text": "Keep it in bright light with only gentle morning sun, such as an east window or a shaded balcony. Strong afternoon sun turns the flat segments red and limp.",
-   "why": "It is a forest cactus that grows on tree branches in shade, not a desert plant.",
+   "why": "It is a forest cactus that grows on tree branches in dappled shade, so it likes soft light.",
    "need": "bright-indirect",
    "ok": [
     "bright-indirect",
@@ -936,7 +936,7 @@
   },
   "repotting": {
    "text": "Repot only every 3 years, after flowering in February or March; it flowers best a little pot-bound.",
-   "why": "A snug pot pushes the plant towards flowering rather than growing roots.",
+   "why": "A snug pot pushes the plant to put its energy into flowers.",
    "everyMonths": 36
   },
   "propagation": {
@@ -952,7 +952,7 @@
    "why": "The jointed stems break easily if they bend sharply over a pot edge."
   },
   "pests": {
-   "text": "Mealybugs hide in the joints between segments; wipe them off with soap water. Buds dropping suddenly are usually from moving the pot or a cold draft, not pests.",
+   "text": "Mealybugs hide in the joints between segments; wipe them off with soap water. Buds that drop suddenly usually follow a move of the pot or a cold draft, so pick its spot before the buds form and leave it there.",
    "chemical": false
   },
   "toxicity": {
@@ -1027,7 +1027,7 @@
    "why": "A dry base stops rot at the point where the pads meet the soil."
   },
   "fertiliser": {
-   "text": "Every 8 weeks in March, April, July and August, give a cactus feed or liquid feed at a quarter of the bottle's dose. New pads that come small and yellowish say it wants food; soft, wrinkled pads point to a watering problem instead.",
+   "text": "Every 8 weeks in March, April, July and August, give a cactus feed or liquid feed at a quarter of the bottle's dose. New pads that come small and yellowish say it wants food; soft, wrinkled pads point to a watering problem, so check the soil before you feed.",
    "why": "It grows slowly in a pot and needs only a little food.",
    "everyWeeks": 8,
    "months": [
@@ -1052,7 +1052,7 @@
   },
   "propagation": {
    "text": "Twist off a pad, let it dry for a week until the cut end is sealed, then stand it upright in dry sand. Water after 2 weeks.",
-   "why": "A dried, sealed pad roots instead of rotting.",
+   "why": "A dried, sealed pad grows roots and stays firm in the soil.",
    "methods": [
     "cutting"
    ]
@@ -1068,7 +1068,7 @@
   "toxicity": {
    "pets": "caution",
    "children": "caution",
-   "text": "Not on the usual poison lists, but its glochids (tiny hooked bristles in the dots) stick in skin, mouth and paws and are painful to remove. Keep it away from children and pets.",
+   "text": "The ASPCA lists Opuntia as non-toxic to cats and dogs, but its glochids (tiny hooked bristles in the dots) stick in skin, mouth and paws and are painful to remove. Keep it away from children and pets.",
    "checked": false
   },
   "maturity": {

@@ -238,7 +238,7 @@
    ]
   },
   "water": {
-   "text": "Keep the soil just moist: touch the top every second day, and water when it feels dry. Use stored, RO or rain water, not straight from the tap.",
+   "text": "Keep the soil just moist: touch the top every second day, and water when it feels dry. Use stored, RO or rain water; tap water left to stand overnight is the next best.",
    "why": "Calathea leaves brown at the edges from both dryness and the salts in hard tap water.",
    "everyDays": {
     "summer": 2,
@@ -314,7 +314,7 @@
   "maturity": {
    "flowers": false,
    "fruits": false,
-   "note": "Grown for its patterned leaves. It folds them up at night, which is normal and not a sign of trouble."
+   "note": "Grown for its patterned leaves. It folds them up at night, which is normal and a sign of a healthy plant."
   },
   "zoneNotes": {
    "north-plains": "In May and December the air is very dry; keep it away from AC and heater drafts and group it with other plants."
@@ -492,7 +492,7 @@
   },
   "pruning": {
    "text": "Pinch off the top pair of leaves on any stem that grows longer than 15 cm, in spring or early monsoon.",
-   "why": "A pinched stem branches out, so the plant stays round and full instead of sprawling.",
+   "why": "A pinched stem branches out, so the plant stays round, full and compact.",
    "months": [
     3,
     4,
@@ -576,7 +576,7 @@
    "underSigns": "Leaf edges turn crisp and brown and the vine tips hang limp."
   },
   "soil": {
-   "text": "Mix nursery soil half and half with cocopeat and compost so a mug of water soaks in at once instead of sitting on top.",
+   "text": "Mix nursery soil half and half with cocopeat and compost so a mug of water poured on top soaks straight in.",
    "why": "Water that pools on top before soaking in is a sign of clay that will drown ivy roots in monsoon.",
    "mix": "2 garden soil : 1 cocopeat : 1 vermicompost"
   },
@@ -708,7 +708,7 @@
   },
   "pruning": {
    "text": "Pinch off the last 3 cm of each stem every few weeks in the growing season, and cut any bare vine back to 5 cm from the soil.",
-   "why": "Every pinch makes two shoots, which keeps the pot full rather than stringy.",
+   "why": "Every pinch makes two shoots, which keeps the pot full and bushy all year.",
    "months": [
     3,
     4,
@@ -720,7 +720,7 @@
    ]
   },
   "repotting": {
-   "text": "Each spring, take tip cuttings and replant them in fresh soil in the same pot, rather than moving an old leggy plant up a size.",
+   "text": "Each spring, take tip cuttings and replant them in fresh soil in the same pot; young cuttings fill a pot faster than an old leggy plant moved up a size.",
    "why": "Old plants go bare at the centre, and young cuttings give a fuller pot.",
    "everyMonths": 12
   },
@@ -740,9 +740,9 @@
    "chemical": false
   },
   "toxicity": {
-   "pets": "caution",
+   "pets": "toxic",
    "children": "caution",
-   "text": "The sap can cause an itchy skin rash in people and pets. Wash your hands after cutting it and keep it away from pets that chew plants.",
+   "text": "The ASPCA lists other Tradescantia, such as the inch plant, as toxic to cats and dogs. The sap gives an itchy skin rash in people and pets, and chewing can upset a pet's stomach; the effects are mild. Wash your hands after cutting it and keep it away from pets and children that chew plants.",
    "checked": false
   },
   "maturity": {
@@ -853,9 +853,9 @@
    "chemical": false
   },
   "toxicity": {
-   "pets": "caution",
+   "pets": "toxic",
    "children": "caution",
-   "text": "The sap can irritate skin and the mouth, so wash hands after handling. Keep it away from pets and children who chew leaves; growers disagree on how harmful it is.",
+   "text": "Rhoeo is a Tradescantia, and the ASPCA lists other Tradescantia as toxic to cats and dogs. The sap irritates skin and the mouth, and a pet that chews the leaves can get a mild stomach upset. Wash your hands after handling it and keep it away from pets and children who chew leaves.",
    "checked": false
   },
   "maturity": {

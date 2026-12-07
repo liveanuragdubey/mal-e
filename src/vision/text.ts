@@ -1,4 +1,5 @@
 // Photo help's words: confidence, error messages and the paused state.
+import { LIMITS } from '../config/app';
 import type { VisionState } from '../domain/types';
 import { photoErrorText } from '../ui';
 import type { VisionError } from './client';
@@ -17,6 +18,12 @@ export const PAUSED_REASON: Record<NonNullable<VisionState['paused']>, string> =
   credits: 'The photo credits for this month are used up.',
   key: 'Photo help is switched off for a moment.',
 };
+
+export const REMOVE_TITLE = 'Remove this photo check?';
+export const REMOVE_BODY = `The answer and its photo are deleted for good. That frees one of your ${LIMITS.photosPerUser} photo spaces.`;
+export const REMOVE_BODY_NO_PHOTO = 'The answer is deleted for good.';
+export const REMOVED_TEXT = 'Photo check removed.';
+export const REMOVE_FAILED_TEXT = 'The check could not be removed. Check the connection and try again.';
 
 export const LIMIT_TEXT = "Today's photo help is used up. It resets tomorrow morning.";
 export const LIMIT_ALL_TEXT = 'Everyone in the group has used today’s photo checks between them.';

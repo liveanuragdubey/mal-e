@@ -48,7 +48,7 @@
    "why": "Root nodules, the small pink beads on its roots, need air in the soil to work."
   },
   "fertiliser": {
-   "text": "Feed every 4 weeks from March to October with a handful of vermicompost; skip urea or other nitrogen feeds.",
+   "text": "Every 4 weeks from March to October, scratch a handful of vermicompost into the soil of its 30 cm pot; skip urea and other nitrogen feeds. Blue flowers along the vine every week mean it has enough; a thick curtain of leaves and few flowers means too much, so stop feeding for 2 months.",
    "why": "Extra nitrogen makes a thick curtain of leaves and pushes flowering back.",
    "everyWeeks": 4,
    "months": [
@@ -72,7 +72,7 @@
    ]
   },
   "repotting": {
-   "text": "Rather than repotting, sow fresh seed every year or two; an old vine gets woody and bare at the bottom.",
+   "text": "Sow fresh seed every year or two and retire the old vine, which gets woody and bare at the bottom.",
    "why": "A young vine flowers more freely than a tired two-year-old one in old soil.",
    "everyMonths": 18
   },
@@ -162,7 +162,7 @@
    "why": "Moss shows the surface stays wet long enough to suffocate the shallow roots."
   },
   "fertiliser": {
-   "text": "Feed once every 6 weeks in summer with a little compost, or not at all.",
+   "text": "Every 6 weeks from March to August, scatter a small handful of compost over its 30 cm pot, and skip the feed whenever it is already flowering hard. Constant flower heads mean it has all it needs; big soft leaves with few flowers mean too much food, so stop feeding for the year.",
    "why": "Lantana is naturally a weed of dry land and flowers best when lightly fed.",
    "everyWeeks": 6,
    "months": [
@@ -174,7 +174,7 @@
   },
   "pruning": {
    "text": "Cut it back hard to 20 cm in February, and shear the tips after each flush in summer. Snip off the green berry clusters.",
-   "why": "Removing berries stops seed and keeps the plant flowering instead.",
+   "why": "Removing berries stops seed forming and keeps the plant busy flowering all season.",
    "months": [
     2,
     3,
@@ -276,7 +276,7 @@
    "why": "Fine roots rot quickly when the drainage hole gets blocked by soil."
   },
   "fertiliser": {
-   "text": "Feed every 3 weeks from March to October with vermicompost or diluted seaweed liquid.",
+   "text": "Every 3 weeks from March to October, scratch a tablespoon of vermicompost into a 20 cm pot or pour in a mug of seaweed liquid at half the bottle's dose. Flat flower clusters on every stem tip mean it is fed right; small, pale new leaves say it is hungry, and browning leaf edges after a feed say the dose was too strong.",
    "why": "Regular feeding keeps the clusters coming on a plant that flowers nonstop.",
    "everyWeeks": 3,
    "months": [
@@ -326,7 +326,7 @@
   "toxicity": {
    "pets": "caution",
    "children": "caution",
-   "text": "Keep out of reach: not on the common toxic lists, but little is known if eaten.",
+   "text": "Keep out of reach: the common toxic lists leave pentas out, and little is known about it if eaten.",
    "checked": false
   },
   "maturity": {
@@ -394,7 +394,7 @@
    "why": "A terracotta pot breathes and dries out faster than a plastic one."
   },
   "fertiliser": {
-   "text": "Feed every 3 weeks from October to March with diluted seaweed liquid or a spoon of vermicompost. Too much feeding gives big leaves and few flower heads.",
+   "text": "Every 3 weeks from October to March, pour a mug of seaweed liquid at half the bottle's dose into a 20 cm pot, or scratch in a tablespoon of vermicompost. New flower heads rising above the leaves mean it is working; big leaves and few flower heads mean too much feed, so skip one.",
    "why": "Feeding in the cool months supports the season's flower heads.",
    "everyWeeks": 3,
    "months": [
@@ -505,7 +505,7 @@
    "why": "Air in the soil protects the tuber from rotting while it grows."
   },
   "fertiliser": {
-   "text": "Feed every 2 weeks from November to February with a handful of vermicompost, and a spoon of bone meal when buds appear.",
+   "text": "Every 2 weeks from November to February, scratch a handful of vermicompost into a 30 cm pot, and add a level tablespoon of bone meal once the buds appear. Thick stems and fat buds mean the food is working; soft, sappy stems that flop mean it is too rich, so stretch the gap to 3 weeks.",
    "why": "Steady feeding during growth decides the size of the winter flowers.",
    "everyWeeks": 2,
    "months": [
@@ -543,7 +543,7 @@
    "why": "Putting the stake in early avoids stabbing the tuber later."
   },
   "pests": {
-   "text": "Aphids, thrips (silver streaks on petals) and powdery mildew are common. Spray soap water and then neem oil weekly, and water the soil, not the leaves.",
+   "text": "Aphids, thrips (silver streaks on petals) and powdery mildew are common. Spray soap water and then neem oil weekly, and water at the soil so the leaves stay dry.",
    "chemical": false
   },
   "toxicity": {
@@ -562,7 +562,7 @@
     2,
     3
    ],
-   "note": "Flowers about 3 months after planting the tuber; dying back in the April heat is its rest, not its death."
+   "note": "Flowers about 3 months after planting the tuber; when it dies back in the April heat it is resting, and the tuber sprouts again."
   }
  },
  {
@@ -590,7 +590,7 @@
    ]
   },
   "water": {
-   "text": "Water at the soil, not over the leaves, when the top 2 cm is dry to your finger. In May that is every day, sometimes twice on a west balcony.",
+   "text": "When the top 2 cm is dry to your finger, water at the soil and keep the leaves dry. In May that is every day, sometimes twice on a west balcony.",
    "why": "Wet leaves invite powdery mildew, so keep the water off the foliage.",
    "everyDays": {
     "summer": 1,
@@ -608,10 +608,10 @@
   },
   "aeration": {
    "text": "Scratch the top soil with a fork every week and make sure the hole drains freely. A crust that sheds water needs breaking.",
-   "why": "Loose soil lets water soak down to the roots rather than run off."
+   "why": "Loose soil lets water soak down to the roots, where the plant can use it."
   },
   "fertiliser": {
-   "text": "Feed every 3 weeks with a handful of vermicompost once the first buds appear, not before.",
+   "text": "Once the first buds appear, scratch a handful of vermicompost into each 25 cm pot every 3 weeks, from March to September. Hold back until those buds show, since an earlier feed only makes the plant taller. Flowers on every side shoot mean it is fed right; tall, leafy plants with few buds mean too much, so skip a feed.",
    "why": "A light feed at bud time keeps the flowers coming through summer.",
    "everyWeeks": 3,
    "months": [
@@ -725,7 +725,7 @@
    "why": "Loose soil stops the base of the soft stem staying wet and rotting."
   },
   "fertiliser": {
-   "text": "Feed every 3 weeks with a handful of vermicompost once buds form along the stem.",
+   "text": "Once buds form along the stem, between April and September, scratch half a handful of vermicompost into each 20 cm pot every 3 weeks. Flowers crowding the stem mean it is fed right; pale lower leaves say it is hungry, and a tall soft plant that flops says it got too much.",
    "why": "A light feed keeps flowers coming on this fast-growing annual.",
    "everyWeeks": 3,
    "months": [
@@ -769,7 +769,7 @@
   "toxicity": {
    "pets": "caution",
    "children": "caution",
-   "text": "Keep out of reach: not on the common toxic lists, but little is known about its effects if eaten.",
+   "text": "Keep out of reach: the ASPCA lists balsam's genus, Impatiens, as non-toxic to cats and dogs, and little is known about its effects if a child eats it.",
    "checked": false
   },
   "maturity": {
@@ -834,8 +834,8 @@
    "why": "Free-draining soil suits cosmos roots far better than wet clay."
   },
   "fertiliser": {
-   "text": "Feed at most a pinch of compost once a month; poor soil is fine.",
-   "why": "Too much food makes cosmos leafy and floppy instead of flowering.",
+   "text": "Once a month in March, April, September and October, sprinkle at most a teaspoon of compost on a 25 cm pot, and skip it entirely in decent soil. Wiry stems full of flowers mean it has plenty; tall, leafy, floppy plants mean it got too much, so stop feeding for the season.",
+   "why": "Too much food makes cosmos leafy and floppy; lean soil gives the most flowers.",
    "everyWeeks": 4,
    "months": [
     3,
@@ -878,7 +878,7 @@
   "toxicity": {
    "pets": "caution",
    "children": "caution",
-   "text": "Keep out of reach: not on the common toxic lists, but little is known if eaten.",
+   "text": "Keep out of reach: the common toxic lists leave cosmos out, and little is known if it is eaten.",
    "checked": false
   },
   "maturity": {
@@ -942,10 +942,10 @@
   },
   "aeration": {
    "text": "Loosen the top soil weekly, and press a finger in near the stem to check that water has soaked down.",
-   "why": "Loose soil lets water reach the deep taproot instead of running off."
+   "why": "Loose soil lets water sink deep to the taproot, where the plant drinks."
   },
   "fertiliser": {
-   "text": "Feed every 2 weeks with a handful of vermicompost once the plant is 30 cm tall.",
+   "text": "From the time the plant is 30 cm tall, scratch a handful of vermicompost into its 30 cm pot every 2 weeks and water it in. A thick stem and broad dark leaves mean the head will be big; pale, yellowing lower leaves say it is hungry, and brown leaf edges after a feed say the dose was strong.",
    "why": "Sunflowers grow very fast and need steady food to build big heads.",
    "everyWeeks": 2,
    "months": [
@@ -1051,7 +1051,7 @@
    "why": "Loose soil keeps the fine pansy roots healthy and breathing."
   },
   "fertiliser": {
-   "text": "Feed every 2 weeks from November to February with seaweed liquid diluted in water to the colour of weak tea.",
+   "text": "Every 2 weeks from November to February, water each 15 cm pot with a mug of seaweed liquid diluted to the colour of weak tea. A new flush of flowers every week means it is fed right; small, pale new leaves say it is hungry, and stretched, leggy stems mean too much, so skip a feed.",
    "why": "Pansies flower nonstop and need regular food to keep going.",
    "everyWeeks": 2,
    "months": [

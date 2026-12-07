@@ -17,10 +17,14 @@
 
 .vis-ask { display: flex; flex-direction: column; gap: var(--sp-3); }
 
-/* The photo actions: a white bar fixed above the tab bar (and the home bar), inside the app column.
-   The start screen pads its foot by the bar's measured height (--vis-bar-h), so nothing hides behind it. */
+/* The start screen: the task choice and tip (.vis-start), the photo bar, then the last results (.vis-past).
+   On a tall screen the photo actions are a white bar fixed above the tab bar (and the home bar), inside
+   the app column, and the section that ends the page (.vis-foot) pads its foot by the bar's measured
+   height (--vis-bar-h), so nothing hides behind it. */
 /* Specific enough to beat `.ui-screen > .ui-body`, whatever order the two files load in. */
-.ui-screen > .ui-body.vis-body--bar { padding-bottom: calc(var(--vis-bar-h, 136px) + var(--sp-4)); }
+.ui-screen > .ui-body.vis-start { padding-bottom: var(--sp-2); }
+.ui-screen > .ui-body.vis-past { padding-top: var(--sp-2); padding-bottom: var(--sp-4); }
+.ui-screen > .ui-body.vis-foot { padding-bottom: calc(var(--vis-bar-h, 136px) + var(--sp-4)); }
 .vis-bar {
   position: fixed; z-index: 15;
   bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
@@ -33,6 +37,21 @@
 /* While a text field has focus the shell hides the tab bar; the photo bar then sits on the home bar line. */
 .app:has(.app-tabbar[hidden]) .vis-bar { bottom: env(safe-area-inset-bottom); }
 .vis-bar .ui-picker .ui-btn { width: 100%; }
+
+/* A short screen (a phone turned sideways, 390 or 360 px tall): a fixed bar of about 136 px over the
+   tab bar would leave under 200 px and cover the task choice and the last results (s42, phone-1).
+   The bar sits in the flow instead, as a card right after the tip, so Take a photo is one short
+   scroll away and covers nothing. */
+@media (max-height: 500px) {
+  .vis-bar.ui-col-fixed {
+    position: static; z-index: auto;
+    margin: var(--sp-2) var(--sp-4);
+    padding: var(--sp-3);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+  }
+  .ui-screen > .ui-body.vis-foot { padding-bottom: var(--sp-4); }
+}
 .vis-busy { display: flex; align-items: center; gap: var(--sp-2); color: var(--ink); font-weight: 600; }
 .vis-error { display: flex; flex-direction: column; gap: var(--sp-2); color: var(--danger); font-weight: 650; font-size: var(--fs-md); }
 .vis-error .ui-btn { align-self: flex-start; }
@@ -66,7 +85,7 @@
 
 .vis-photo { border-radius: var(--r-md); object-fit: cover; }
 
-.vis-last, .vis-health { display: flex; flex-direction: column; gap: var(--sp-2); }
+.vis-health { display: flex; flex-direction: column; gap: var(--sp-2); }
 .vis-records { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
 .vis-record {
   display: flex; align-items: center; gap: var(--sp-3); min-height: var(--tap); padding: var(--sp-2);

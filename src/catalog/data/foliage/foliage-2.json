@@ -277,7 +277,7 @@
   },
   "pruning": {
    "text": "Pinch or cut long vines above a node to encourage new branches. Remove any yellow leaves.",
-   "why": "Regular pinching gives a fuller pot instead of a few long bare vines.",
+   "why": "Regular pinching gives a full, leafy pot with many short vines.",
    "months": [
     3,
     4,
@@ -704,7 +704,7 @@
   },
   "pruning": {
    "text": "Cut back leggy stems in March just above a leaf. Wear gloves, as the milky sap irritates skin.",
-   "why": "Pruning keeps it bushy and full rather than tall and sparse.",
+   "why": "Pruning makes it branch low, so it stays bushy, full and well coloured.",
    "months": [
     3,
     4
@@ -815,7 +815,7 @@
   },
   "pruning": {
    "text": "Cut leggy stems back to the height you want in spring; new shoots form below the cut.",
-   "why": "Cutting back keeps it bushy instead of tall and bare.",
+   "why": "Cutting back makes it branch, so it stays bushy and leafy right down to the base.",
    "months": [
     3,
     4,
@@ -1041,7 +1041,7 @@
    "why": "Rotating keeps the trunk straight and the leaves evenly spread."
   },
   "pests": {
-   "text": "Brown spots usually come from overwatering, not insects. Spider mites and scale wipe off with soap water and neem oil.",
+   "text": "Brown spots usually come from overwatering, so check the soil first when you see them. Spider mites and scale wipe off with soap water and neem oil.",
    "chemical": false
   },
   "toxicity": {
