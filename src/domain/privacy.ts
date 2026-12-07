@@ -73,7 +73,7 @@ export const PRIVACY_ROWS: readonly PrivacyRow[] = [
   },
   {
     what:
-      "Usage counts, only with the switch on: screens opened, first-run steps, plants added, tasks done, guides opened, photo help outcomes, the city's name, the words of a plant search that found nothing; a random id Google Analytics keeps on the phone in a cookie",
+      'Usage counts: which screens get used and what gets added, counted by Google Analytics with a random id kept on this phone. No name, e-mail or photo. A search that finds nothing is sent, so missing plants can be added. On from the start; turn it off any time in Settings.',
     where: 'Google Analytics, through the Firebase project',
     who: 'The owner, as counts and trends; never tied to an account, name or e-mail',
     kept:

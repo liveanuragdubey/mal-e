@@ -4,6 +4,7 @@ import type { ComponentType } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
 import { EmptyState, Screen, TopBar } from '../ui';
 import { TodayScreen } from '../care';
+import { GardenScreen, PlantScreen } from '../garden';
 
 export type RouteName =
   | 'today'
@@ -59,6 +60,8 @@ export const ROUTE_TITLES: Record<RouteName, string> = Object.fromEntries(DEFS.m
  */
 export const SCREENS: Partial<Record<RouteName, ComponentType>> = {
   today: TodayScreen,
+  garden: GardenScreen,
+  'garden-plant': PlantScreen,
 };
 
 /** A path that keeps `?demo=1` while the demo is on, so a reload stays in the demo. */
