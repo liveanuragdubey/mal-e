@@ -61,6 +61,8 @@ How to read a row:
 | s39 cleanup (members with their uid) | collection | members | - | - | - | - |
 | s39 clear closed reports | collection | reports | status == | - | - | - |
 | s44 cleanup (markers of deleted accounts) | collection | left | - | - | - | - |
+| s53 referral cleanup | collection | enquiries | at <= | - | - | - |
+| s53 referral cleanup | collection | taps | at <= | - | - | - |
 
 Notes:
 - `owner == ; id in` needs no composite (Firestore merges equality filters), but s32's brief asks for it to be
@@ -71,3 +73,6 @@ Notes:
   `orderBy`); Firestore orders by `__name__` on its own, so no index is needed.
 - s44's cleanup lists the whole `left` collection (admin only, one small document per deleted account) and
   deletes `meters/{uid}/days/{day}` for each past marker: plain gets and deletes, no index.
+- s53's cleanup (admin only) lists enquiries and taps with one range filter, `at <=` 366 days back. The rules
+  let the admin read only documents older than 365 days, so the query must keep that filter. The single-field
+  index on `at` serves it; no composite.
