@@ -1,0 +1,148 @@
+{
+  "dir": "../../dist",
+  "device": "iphone",
+  "engine": "both",
+  "clock": "2026-12-08T17:00:00+05:30",
+  "blockExternal": true,
+  "timeout": 8000,
+  "name": "secondary-social-shop",
+  "steps": [
+    {
+      "goto": "/social?demo=1",
+      "note": "Flow E on the demo: a post that carries a Shop listing, then a reader who contacts the seller"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-social\"]"
+    },
+    {
+      "expect": "Demo data",
+      "in": "[data-testid=\"demo-label\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"post-demo-post-1\"]",
+      "note": "the seed's six posts are there"
+    },
+    {
+      "tap": "[data-testid=\"act-new-post\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-social-new\"]"
+    },
+    {
+      "fill": "[data-testid=\"input-post-text\"]",
+      "text": "Soaked one cocopeat block and repotted three tulsi cuttings with it. Light, no mess."
+    },
+    {
+      "tap": "[data-testid=\"act-add-video\"]"
+    },
+    {
+      "fill": "[data-testid=\"input-post-video\"]",
+      "text": "https://youtu.be/DEMOVIDEO07",
+      "note": "a YouTube link in the parser's shape; the feed draws a tile and asks YouTube for nothing"
+    },
+    {
+      "tap": "[data-testid=\"act-attach-open\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"attach-sheet\"]"
+    },
+    {
+      "tap": "[data-testid=\"act-attach-listing\"]"
+    },
+    {
+      "fill": "[data-testid=\"input-attach-search\"]",
+      "text": "cocopeat"
+    },
+    {
+      "tap": "[data-testid=\"pick-listing-demo-listing-cocopeat\"]"
+    },
+    {
+      "expect": "Cocopeat block",
+      "in": "[data-testid=\"attach-current\"]",
+      "note": "the sheet closed and the summary names the listing"
+    },
+    {
+      "noConsoleErrors": true
+    },
+    {
+      "tap": "[data-testid=\"act-save-post\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-social\"]"
+    },
+    {
+      "expect": "Soaked one cocopeat block",
+      "in": "[data-testid=\"feed-list\"] > :first-child"
+    },
+    {
+      "reload": true,
+      "note": "the post lives in the demo store, not in the screen's memory"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-social\"]"
+    },
+    {
+      "expect": "Soaked one cocopeat block",
+      "in": "[data-testid=\"feed-list\"] > :first-child",
+      "note": "after the reload the new post is still at the top"
+    },
+    {
+      "expect": "Demo",
+      "in": "[data-testid=\"feed-list\"] > :first-child",
+      "note": "posted as the demo user"
+    },
+    {
+      "expectSelector": "[data-testid=\"feed-list\"] > :first-child [data-testid^=\"act-play-\"]",
+      "note": "the YouTube link became a play tile"
+    },
+    {
+      "expect": "Cocopeat block",
+      "in": "[data-testid=\"feed-list\"] > :first-child [data-testid=\"listing-card\"][data-state=\"open\"]"
+    },
+    {
+      "shot": "post-with-listing",
+      "check": true
+    },
+    {
+      "tap": "[data-testid=\"feed-list\"] > :first-child [data-testid=\"listing-card\"][data-state=\"open\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-shop-listing\"]"
+    },
+    {
+      "expect": "Cocopeat block",
+      "in": "[data-testid=\"screen-shop-listing\"]"
+    },
+    {
+      "expect": "Green Corner Nursery",
+      "in": "[data-testid=\"listing-seller\"]"
+    },
+    {
+      "expect": "You pay the seller directly. Mal-E takes no payment.",
+      "in": "[data-testid=\"listing-payment\"]"
+    },
+    {
+      "eval": "const a = document.querySelector('[data-testid=act-contact-seller]'); if (!a || !a.href.startsWith('https://wa.me/910000000000?text=')) throw new Error(a ? a.href : 'no link'); if (a.getAttribute('data-method') !== 'whatsapp') throw new Error('method ' + a.getAttribute('data-method')); if (!decodeURIComponent(a.href).includes('Cocopeat block')) throw new Error('message does not name the listing: ' + a.href);",
+      "note": "the WhatsApp link to the seed's made-up number, checked without following it"
+    },
+    {
+      "shot": "listing-from-post",
+      "check": true
+    },
+    {
+      "tap": "[data-testid=\"act-contact-seller\"]",
+      "note": "the journey blocks outside requests, so WhatsApp never opens"
+    },
+    {
+      "expect": "Enquiry noted.",
+      "in": "[data-testid=\"enquiry-noted\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"screen-shop-listing\"]",
+      "note": "the app page stays where it was"
+    },
+    {
+      "noConsoleErrors": true
+    }
+  ]
+}
