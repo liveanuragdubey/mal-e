@@ -1,0 +1,32 @@
+{
+ "dir": "../../dist",
+ "device": "iphone",
+ "engine": "both",
+ "clock": "2026-12-08T17:00:00+05:30",
+ "blockExternal": true,
+ "timeout": 8000,
+ "name": "space-name-done",
+ "steps": [
+  {
+   "goto": "/space/new?demo=1"
+  },
+  {
+   "expectSelector": "[data-testid=\"act-save-space\"]"
+  },
+  {
+   "fill": "[data-testid=\"input-space-name\"]",
+   "text": "Bedroom window"
+  },
+  {
+   "press": "Enter",
+   "note": "the keyboard's done key, to close the keyboard and pick the facing below"
+  },
+  {
+   "wait": 800
+  },
+  {
+   "expectUrl": "/space/new",
+   "note": "the facing and openness cards below are not set yet"
+  }
+ ]
+}

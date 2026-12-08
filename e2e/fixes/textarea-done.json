@@ -1,0 +1,32 @@
+{
+ "dir": "../../dist",
+ "device": "iphone",
+ "engine": "both",
+ "clock": "2026-12-08T17:00:00+05:30",
+ "blockExternal": true,
+ "timeout": 8000,
+ "name": "textarea-done",
+ "steps": [
+  {
+   "goto": "/social/new?demo=1"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-social-new\"]"
+  },
+  {
+   "fill": "[data-testid=\"input-post-text\"]",
+   "text": "Done key test"
+  },
+  {
+   "press": "Enter",
+   "note": "the return key, which the keyboard labels with enterkeyhint"
+  },
+  {
+   "wait": 500
+  },
+  {
+   "eval": "const t=document.querySelector('[data-testid=\"input-post-text\"]');const h=t.getAttribute('enterkeyhint');if(h==='done'&&t.value.includes('\\n'))throw new Error('the key labelled done added a line: '+JSON.stringify(t.value));",
+   "note": "a key labelled done must not just add a line"
+  }
+ ]
+}

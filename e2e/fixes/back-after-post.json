@@ -1,0 +1,55 @@
+{
+ "dir": "../../dist",
+ "device": "iphone",
+ "engine": "both",
+ "clock": "2026-12-08T17:00:00+05:30",
+ "blockExternal": true,
+ "timeout": 8000,
+ "name": "back-after-post",
+ "steps": [
+  {
+   "goto": "/?demo=1"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-today\"]"
+  },
+  {
+   "tap": "[data-testid=\"menu-open\"]"
+  },
+  {
+   "tap": "[data-testid=\"menu-social\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-social\"]"
+  },
+  {
+   "tap": "[data-testid=\"act-new-post\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-social-new\"]"
+  },
+  {
+   "fill": "[data-testid=\"input-post-text\"]",
+   "text": "Back test post"
+  },
+  {
+   "tap": "[data-testid=\"act-save-post\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-social\"]"
+  },
+  {
+   "expect": "Back test post",
+   "in": "[data-testid=\"feed-list\"] > :first-child"
+  },
+  {
+   "eval": "history.back()"
+  },
+  {
+   "wait": 1200
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-today\"]"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "dir": "../../dist",
+ "device": "iphone",
+ "engine": "both",
+ "clock": "2026-12-08T17:00:00+05:30",
+ "blockExternal": true,
+ "timeout": 8000,
+ "name": "video-done",
+ "steps": [
+  {
+   "goto": "/social/new?demo=1"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-social-new\"]"
+  },
+  {
+   "fill": "[data-testid=\"input-post-text\"]",
+   "text": "Tulsi repotting video, photo to follow"
+  },
+  {
+   "tap": "[data-testid=\"act-add-video\"]"
+  },
+  {
+   "fill": "[data-testid=\"input-post-video\"]",
+   "text": "https://youtu.be/dQw4w9WgXcQ"
+  },
+  {
+   "press": "Enter",
+   "note": "the keyboard's Done key to close the keyboard before adding a photo"
+  },
+  {
+   "wait": 800
+  },
+  {
+   "expectUrl": "/social/new",
+   "note": "still writing: the photo and tags are not added yet"
+  },
+  {
+   "expectSelector": "[data-testid=\"act-add-post-photo\"]"
+  }
+ ]
+}
