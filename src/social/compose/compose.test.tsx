@@ -11,7 +11,7 @@ import { createLocalServices, ServicesProvider, type CoreServices } from '../../
 import type { Photos } from '../../data/core/store';
 import type { Post } from '../../domain/types';
 import { ToastProvider, photoErrorText } from '../../ui';
-import { ComposeScreen, DRAFT_KEY, NEED_CONTENT, NO_NAME, NOT_SAVED, PRIVACY_LINE } from './ComposeScreen';
+import { ComposeScreen, DRAFT_KEY, FROM_SOCIAL, NEED_CONTENT, NO_NAME, NOT_SAVED, PRIVACY_LINE, openedFromSocial } from './ComposeScreen';
 
 const T0 = 1_765_022_400_000;
 const UID = 'u-asha-test';
@@ -276,6 +276,97 @@ describe('/social/new: history (s50)', () => {
     fireEvent.click(screen.getByTestId('hist-back'));
     expect(screen.queryByTestId('screen-social-new')).toBeNull();
     expect(screen.getByTestId('where').textContent).toBe('/social?demo=1');
+  });
+});
+
+// s54 (requirements-r2-1, phone-r2-1): opened from Social's New post button, the save goes back, so one
+// Back after posting lands on the page before Social; Enter in the video link field publishes nothing.
+function showFromSocial(core: CoreServices, entries: (string | { pathname: string; search?: string; state?: unknown })[]) {
+  return render(
+    <MemoryRouter initialEntries={entries} initialIndex={entries.length - 1}>
+      <ServicesProvider core={core}>
+        <ToastProvider>
+          <Routes>
+            <Route path="/" element={<HistoryProbe name="today" />} />
+            <Route path="/social" element={<HistoryProbe name="social" />} />
+            <Route path="/social/new" element={<ComposeScreen />} />
+          </Routes>
+        </ToastProvider>
+      </ServicesProvider>
+    </MemoryRouter>,
+  );
+}
+
+describe('/social/new: one Back after posting (s54)', () => {
+  it('opened from Social, the post goes back to Social and one Back lands on Today', async () => {
+    const { core, store } = await services();
+    showFromSocial(core, ['/', '/social', { pathname: '/social/new', state: FROM_SOCIAL }]);
+    await screen.findByTestId('screen-social-new');
+    type('input-post-text', 'Back test post');
+    post();
+    await screen.findByTestId('probe-social');
+    expect(await posts(store)).toHaveLength(1);
+    fireEvent.click(screen.getByTestId('hist-back'));
+    expect(screen.queryByTestId('screen-social-new')).toBeNull();
+    expect(screen.getByTestId('probe-today')).toBeTruthy();
+  });
+
+  it('in the demo the way back keeps ?demo=1', async () => {
+    const { core } = await services({ demo: true });
+    showFromSocial(core, ['/?demo=1', '/social?demo=1', { pathname: '/social/new', search: '?demo=1', state: FROM_SOCIAL }]);
+    await screen.findByTestId('screen-social-new');
+    type('input-post-text', 'Demo post');
+    post();
+    await screen.findByTestId('probe-social');
+    expect(screen.getByTestId('where').textContent).toBe('/social?demo=1');
+  });
+
+  it('a reloaded or shared New post (first entry, even with the mark) still replaces itself with Social', async () => {
+    const { core } = await services();
+    showFromSocial(core, [{ pathname: '/social/new', state: FROM_SOCIAL }]);
+    await screen.findByTestId('screen-social-new');
+    type('input-post-text', 'Shared link post');
+    post();
+    await screen.findByTestId('probe-social');
+    expect(screen.getByTestId('where').textContent).toBe('/social');
+    fireEvent.click(screen.getByTestId('hist-back'));
+    expect(screen.queryByTestId('screen-social-new')).toBeNull();
+  });
+
+  it('openedFromSocial needs both the mark and a page before it in the app', () => {
+    expect(openedFromSocial({ key: 'abc123', state: FROM_SOCIAL })).toBe(true);
+    expect(openedFromSocial({ key: 'default', state: FROM_SOCIAL })).toBe(false);
+    expect(openedFromSocial({ key: 'abc123', state: null })).toBe(false);
+    expect(openedFromSocial({ key: 'abc123', state: { from: 'plant' } })).toBe(false);
+  });
+});
+
+describe('/social/new: the video link key (s54)', () => {
+  it('says next, and Enter there publishes nothing and leaves Add a photo on screen', async () => {
+    const { core, store } = await services();
+    show(core);
+    await screen.findByTestId('screen-social-new');
+    type('input-post-text', 'Tulsi repotting video, photo to follow');
+    fireEvent.click(screen.getByTestId('act-add-video'));
+    const video = screen.getByTestId('input-post-video');
+    expect(video.getAttribute('enterkeyhint')).toBe('next');
+    type('input-post-video', 'https://youtu.be/dQw4w9WgXcQ');
+    video.focus();
+    const ev = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+    video.dispatchEvent(ev);
+    expect(ev.defaultPrevented).toBe(true);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(screen.getByTestId('screen-social-new')).toBeTruthy();
+    expect(screen.getByTestId('act-add-post-photo')).toBeTruthy();
+    expect(screen.queryByTestId('feed-stub')).toBeNull();
+    expect(await posts(store)).toEqual([]);
+  });
+
+  it('the post text box says enter (return), so its key never claims Done', async () => {
+    const { core } = await services();
+    show(core);
+    await screen.findByTestId('screen-social-new');
+    expect(screen.getByTestId('input-post-text').getAttribute('enterkeyhint')).toBe('enter');
   });
 });
 

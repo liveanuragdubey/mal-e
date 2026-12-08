@@ -379,7 +379,7 @@ export function PhotoHelpScreen({ options }: { options?: PhotoHelpOptions } = {}
                   />
                 </Field>
                 <Field label="Anything to add? (optional)" hint={NOTE_HINT}>
-                  <TextArea value={note} onChange={(e) => setNote(e.currentTarget.value)} rows={2} maxLength={500} enterKeyHint="done" data-testid="input-vision-note" />
+                  <TextArea value={note} onChange={(e) => setNote(e.currentTarget.value)} rows={2} maxLength={500} data-testid="input-vision-note" />
                 </Field>
               </Form>
             ) : null}

@@ -19,6 +19,12 @@ export const ENQUIRY_NO_NAME = 'This enquiry was not noted. Your Google account 
 
 type Loaded = { id: string; listing: Listing | null; seller: Seller | null; ref: Ref | null };
 
+/** A stored thumb is drawn only when it is a picture held in the document itself (s55). A thumb written
+ * before the rules checked it could be an outside address, and loading it would tell that host who looked. */
+function isDataImage(src: string | undefined | null): src is string {
+  return typeof src === 'string' && src.startsWith('data:image/');
+}
+
 function ListingPhoto({ listing }: { listing: Listing }) {
   const { photos } = useServices();
   const [url, setUrl] = useState<string | null>(null);
@@ -33,7 +39,7 @@ function ListingPhoto({ listing }: { listing: Listing }) {
       live = false;
     };
   }, [photos, listing.photoId]);
-  const src = url ?? listing.thumb;
+  const src = url ?? (isDataImage(listing.thumb) ? listing.thumb : null);
   return (
     <div className="shop-photo">
       {src ? <img src={src} alt={listing.title} data-testid="listing-photo" /> : <PlantThumb size={160} seed={listing.id} />}

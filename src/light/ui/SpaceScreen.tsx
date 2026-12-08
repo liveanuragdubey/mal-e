@@ -88,9 +88,10 @@ function NewSpace() {
       <TopBar title="New space" back={() => navigate(-1)} />
       <div className="ui-body light-body">
         <Card>
+          {/* The name says next (s54): Enter moves to Kind and never saves the space before its facing and openness. */}
           <Form onSubmit={() => void save()}>
             <Field label="Name" error={error}>
-              <TextInput value={name} onChange={(e) => setName(e.currentTarget.value)} maxLength={40} autoComplete="off" enterKeyHint="done" data-testid="input-space-name" />
+              <TextInput value={name} onChange={(e) => setName(e.currentTarget.value)} maxLength={40} autoComplete="off" enterKeyHint="next" data-testid="input-space-name" />
             </Field>
             <Field label="Kind">
               <Select value={kind} onChange={(e) => setKind(e.currentTarget.value as Space['kind'])} options={KINDS} data-testid="input-space-kind" />

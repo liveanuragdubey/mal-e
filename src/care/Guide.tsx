@@ -113,7 +113,7 @@ function ReportSheet({ open, onClose, plant, start }: { open: boolean; onClose: 
           <Select options={REPORT_TOPICS} value={topic} onChange={(e) => setTopic(e.currentTarget.value)} data-testid="input-report-topic" />
         </Field>
         <Field label="What looks wrong" hint="A line or two is enough." error={error}>
-          <TextArea value={text} onChange={(e) => setText(e.currentTarget.value)} enterKeyHint="done" rows={3} maxLength={1000} data-testid="input-report-text" />
+          <TextArea value={text} onChange={(e) => setText(e.currentTarget.value)} rows={3} maxLength={1000} data-testid="input-report-text" />
         </Field>
         <Button type="submit" variant="main" block busy={busy} data-testid="act-send-report">
           Send report

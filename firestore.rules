@@ -451,6 +451,7 @@ service cloud.firestore {
       allow read: if isMember() && (resource.data.buyer == request.auth.uid
                                     || resource.data.seller == request.auth.uid
                                     || resource.data.ref.by == request.auth.uid);
+      // s55: at is the phone's clock and the 12-month cleanup goes by it, so it must sit within a day of the server's.
       allow create: if isMember()
         && incoming().keys().hasOnly(['id', 'listingId', 'seller', 'buyer', 'buyerName', 'ref', 'at'])
         && idOk(incoming(), eid)
@@ -462,7 +463,8 @@ service cloud.firestore {
             && incoming().ref.keys().hasOnly(['postId', 'by'])
             && nonEmpty(incoming().ref.postId, 100)
             && incoming().ref.by == postDoc(incoming().ref.postId).data.by))
-        && incoming().at is number;
+        && incoming().at is number
+        && incoming().at > request.time.toMillis() - 86400000 && incoming().at < request.time.toMillis() + 86400000;
       // The referrer may only take their name off (Delete my account).
       allow update: if isMember() && resource.data.ref.by == request.auth.uid
         && onlyChanged(['ref']) && !('ref' in incoming());
@@ -496,7 +498,8 @@ service cloud.firestore {
         && incoming().author == postDoc(incoming().postId).data.by
         && incoming().author != request.auth.uid
         && incoming().target in ['listing', 'link']
-        && incoming().at is number;
+        && incoming().at is number
+        && incoming().at > request.time.toMillis() - 86400000 && incoming().at < request.time.toMillis() + 86400000;
       allow delete: if isMember() && resource.data.by == request.auth.uid;
 
       // s53: the admin's 12-month cleanup reads and deletes any tap older than 365 days.

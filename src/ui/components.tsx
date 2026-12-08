@@ -295,10 +295,14 @@ type EnterHint = 'go' | 'search' | 'done' | 'next' | 'send' | 'enter' | 'previou
 
 /* What the keyboard's Enter key does, by the label it shows (enterKeyHint):
    - search: shows the results below the field. Nothing is submitted; the field lets go of the keyboard.
-   - next, previous: moves to the next (or previous) entry of the same form. Nothing is submitted.
+   - next, previous: moves to the next (or previous) entry of the same form. Nothing is submitted. With no
+     entry after it in its form, Next puts the keyboard away (s54): a field that says next never publishes
+     a post or a space the person is still filling in.
    - go, done, send, enter on a one-line entry: submits the form once, through its submit button, the
      way a browser does (nothing when that button is disabled, for example while it is busy).
-   - send on a TextArea: Enter submits once, with trailing blank lines trimmed; Shift+Enter adds a line. */
+   - TextArea: the key says enter (return) by default and Enter adds a line (s54). With send, Enter submits
+     once, with trailing blank lines trimmed, and Shift+Enter adds a line. A TextArea takes no other label,
+     so its key never claims Done while it only adds a line. */
 
 const NOT_TYPED = new Set(['hidden', 'submit', 'button', 'reset', 'image', 'file', 'checkbox', 'radio', 'range', 'color']);
 /** Input types that stop a form with no submit button from submitting on Enter when there are two or more. */
@@ -399,7 +403,10 @@ export function TextInput({ enterKeyHint = 'done', className, onFocus, onKeyDown
   );
 }
 
-export function TextArea({ enterKeyHint = 'done', className, onFocus, onKeyDown, ref, id, rows = 4, ...rest }: TextareaHTMLAttributes<HTMLTextAreaElement> & { enterKeyHint?: EnterHint; ref?: Ref<HTMLTextAreaElement> }) {
+/** What a TextArea's key may say: return (a new line) or send (submit). */
+export type TextAreaHint = 'enter' | 'send';
+
+export function TextArea({ enterKeyHint = 'enter', className, onFocus, onKeyDown, ref, id, rows = 4, ...rest }: TextareaHTMLAttributes<HTMLTextAreaElement> & { enterKeyHint?: TextAreaHint; ref?: Ref<HTMLTextAreaElement> }) {
   const f = useContext(FieldCtx);
   return (
     <textarea

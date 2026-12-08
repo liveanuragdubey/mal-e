@@ -325,7 +325,7 @@ function ReportSheet({ open, onClose, onSent }: { open: boolean; onClose: () => 
     <Sheet open={open} onClose={onClose} title="Report a mistake" testId="report-sheet">
       <Form onSubmit={() => void send()} data-testid="report-form">
         <Field label="What looks wrong?" hint="Name the plant and the advice, if you can." error={msg}>
-          <TextArea value={text} onChange={(e) => setText(e.target.value)} maxLength={1000} enterKeyHint="done" data-testid="report-text" />
+          <TextArea value={text} onChange={(e) => setText(e.target.value)} maxLength={1000} data-testid="report-text" />
         </Field>
         <Button type="submit" variant="main" block busy={busy} disabled={busy} data-testid="act-send-report">
           Send

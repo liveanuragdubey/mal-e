@@ -198,8 +198,10 @@ describe('a gone listing counts no tap (requirements-7, data-3)', () => {
     const { core, store } = await make([post('popen', { attach: { type: 'listing', listingId: 'l-open' } })]);
     await store.put(paths.listings, listing('l-open'));
     show(core);
-    const card = await within(await screen.findByTestId('attach-popen')).findByTestId('listing-card');
-    await waitFor(() => expect(card.getAttribute('data-state')).toBe('open'));
+    // The loading card is a different element from the open one: look it up again once it is open (wave 23).
+    const cardNow = () => within(screen.getByTestId('attach-popen')).getByTestId('listing-card');
+    await waitFor(() => expect(cardNow().getAttribute('data-state')).toBe('open'), { timeout: 3000 });
+    const card = cardNow();
     fireEvent.click(card.querySelector('.shop-mini__title')!);
     expect(recordTap).toHaveBeenCalledTimes(1);
     expect(recordTap).toHaveBeenCalledWith(expect.objectContaining({ uid: ME }), { postId: 'popen', author: OTHER, target: 'listing' });

@@ -87,8 +87,8 @@
    "wait": 1200
   },
   {
-   "expectSelector": "[data-testid=\"screen-social\"], [data-testid=\"screen-today\"]",
-   "note": "Back after posting leaves the person on Social or Today (the save replaces New post, so the stack is Today, Social, Social)"
+   "expectSelector": "[data-testid=\"screen-today\"]",
+   "note": "one Back after posting lands on Today: opened from Social, the save goes back to it, so the stack is Today, Social (s54)"
   },
   {
    "eval": "if (document.querySelector('[data-testid=\"screen-social-new\"]')) throw new Error('Back reopened New post');",

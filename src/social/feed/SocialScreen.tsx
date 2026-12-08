@@ -115,7 +115,8 @@ export function SocialScreen() {
     <Screen name="social">
       <HeaderBand title="Social" line="Videos and tips from other members. Share what worked on your balcony." />
       <div className="ui-body feed-page">
-        <Link className="ui-btn ui-btn--main ui-btn--block feed-new" to={demoPath('/social/new', demo)} data-testid="act-new-post">
+        {/* state from: 'social' (s54): after Post, New post goes back here, so one Back from Social leaves it. */}
+        <Link className="ui-btn ui-btn--main ui-btn--block feed-new" to={demoPath('/social/new', demo)} state={{ from: 'social' }} data-testid="act-new-post">
           New post
         </Link>
         {first.loading ? (

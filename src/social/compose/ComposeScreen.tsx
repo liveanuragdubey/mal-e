@@ -27,6 +27,15 @@ export function demoPath(path: string, demo: boolean): string {
   return demo ? `${path}${path.includes('?') ? '&' : '?'}demo=1` : path;
 }
 
+/** The router state Social's New post button sets (s54). */
+export const FROM_SOCIAL = { from: 'social' } as const;
+
+/** True when the page before this one is Social, inside the app (the router's first entry has the key 'default'). */
+export function openedFromSocial(loc: { key: string; state: unknown }): boolean {
+  const st = loc.state as { from?: unknown } | null | undefined;
+  return loc.key !== 'default' && !!st && st.from === FROM_SOCIAL.from;
+}
+
 type Draft = { text: string; videoText: string; showVideo: boolean; plantIds: string[]; attach: Attach | null; linkText: string };
 const EMPTY: Draft = { text: '', videoText: '', showVideo: false, plantIds: [], attach: null, linkText: '' };
 
@@ -141,8 +150,10 @@ export function ComposeScreen() {
     track('post_created', { with_video: !!post.video, with_image: !!post.photoId, attach: attachKind(post.attach) });
     writeDraft(null);
     toast.show(savedText(store, 'Posted.'));
-    // Replace: Back from Social never reopens an empty New post (s50).
-    navigate(demoPath('/social', demo), { replace: true });
+    // Opened from Social inside the app: go back to it, so one Back from Social leaves Social (s54).
+    // Any other way in (a shared link, a reload, a plant page): replace, so Back never reopens an empty New post (s50).
+    if (openedFromSocial(location)) navigate(-1);
+    else navigate(demoPath('/social', demo), { replace: true });
   }
 
   const addTag = (id: string) => {
@@ -176,6 +187,7 @@ export function ComposeScreen() {
                 type="url"
                 inputMode="url"
                 autoComplete="off"
+                enterKeyHint="next"
                 value={draft.videoText}
                 onChange={(e) => {
                   update({ videoText: e.currentTarget.value });

@@ -23,11 +23,13 @@ import {
 
 const DAY = today();
 
+// s55: the taps and enquiries these tests create come from the helpers' builders, dated now, inside the
+// rules' one-day bound on `at`. The seeded tap is yesterday's, so its `at` is yesterday too.
 const s = useRulesSuite(() => ({
   'posts/p1': post('p1', 'asha', { attach: { type: 'listing', listingId: 'l1' } }),
   'sellers/ravi': seller('ravi', 'Ravi Nursery'),
   'listings/l1': listing('l1', 'ravi', 'Ravi Nursery'),
-  [`taps/p1_nina_${DAY - 1}`]: tap('p1', 'nina', 'asha', { id: `p1_nina_${DAY - 1}` }),
+  [`taps/p1_nina_${DAY - 1}`]: tap('p1', 'nina', 'asha', { id: `p1_nina_${DAY - 1}`, at: Date.now() - 86_400_000 }),
 }));
 
 describe('taps', () => {

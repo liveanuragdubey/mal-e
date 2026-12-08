@@ -225,16 +225,18 @@ export const listing = (id: string, sellerUid: Who, sellerName = SELLER_NAME, ov
   updatedAt: T,
   ...over,
 });
+// Enquiries and taps are dated now (s55): the rules accept a created one only when its `at` is within
+// one day of the server's time. A test that needs an old one seeds it with an explicit `at`.
 export const enquiry = (id: string, buyer: Who, sellerUid: Who, over: Record<string, unknown> = {}) => ({
   id,
   listingId: 'l1',
   seller: sellerUid,
   buyer,
   buyerName: NAMES[buyer],
-  at: T,
+  at: Date.now(),
   ...over,
 });
 export const tap = (postId: string, by: Who, author: string, over: Record<string, unknown> = {}) => {
   const id = `${postId}_${by}_${today()}`;
-  return { id, postId, author, by, target: 'listing', at: T, ...over };
+  return { id, postId, author, by, target: 'listing', at: Date.now(), ...over };
 };
