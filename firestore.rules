@@ -331,7 +331,7 @@ service cloud.firestore {
             && ((d.attach.keys().hasOnly(['type', 'listingId']) && d.attach.type == 'listing'
                  && nonEmpty(d.attach.listingId, 100))
              || (d.attach.keys().hasOnly(['type', 'url']) && d.attach.type == 'link'
-                 && nonEmpty(d.attach.url, 500)))))
+                 && nonEmpty(d.attach.url, 500) && d.attach.url.matches('^https://[^\\s]+$')))))
         && d.hidden is bool
         && d.createdAt is number;
     }

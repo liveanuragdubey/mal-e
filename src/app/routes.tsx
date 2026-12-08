@@ -14,6 +14,8 @@ import { SettingsScreen, PrivacyScreen } from '../settings';
 import { ShopScreen, ListingScreen } from '../shop/browse';
 import { MyShopScreen } from '../shop/seller';
 import { ReferralsScreen } from '../shop/referrals';
+import { SocialScreen } from '../social/feed';
+import { ComposeScreen } from '../social/compose';
 
 export type RouteName =
   | 'today'
@@ -51,7 +53,7 @@ const DEFS: RouteDef[] = [
   { name: 'shop', path: '/shop', title: 'Shop', owner: 'shop/browse' },
   { name: 'shop-listing', path: '/shop/:id', title: 'Listing', owner: 'shop/browse' },
   { name: 'my-shop', path: '/my-shop', title: 'My shop', owner: 'shop/seller' },
-  { name: 'referrals', path: '/referrals', title: 'Referrals', owner: 'shop/referrals' },
+  { name: 'referrals', path: '/referrals', title: 'My referrals', owner: 'shop/referrals' },
   { name: 'requests', path: '/requests', title: 'My requests', owner: 'catalog/ui' },
   { name: 'settings', path: '/settings', title: 'Settings', owner: 'settings' },
   { name: 'privacy', path: '/privacy', title: 'Privacy', owner: 'settings' },
@@ -84,6 +86,8 @@ export const SCREENS: Partial<Record<RouteName, ComponentType>> = {
   'shop-listing': ListingScreen,
   'my-shop': MyShopScreen,
   referrals: ReferralsScreen,
+  social: SocialScreen,
+  'social-new': ComposeScreen,
 };
 
 /** A path that keeps `?demo=1` while the demo is on, so a reload stays in the demo. */

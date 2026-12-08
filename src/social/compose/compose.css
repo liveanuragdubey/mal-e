@@ -1,0 +1,40 @@
+/* s24: the compose screen. Colours from tokens only. */
+.ui-screen > .ui-body.compose-page { padding-bottom: calc(var(--compose-bar-h) + var(--sp-4)); }
+.compose-page { --compose-bar-h: 76px; }
+.compose-form { display: flex; flex-direction: column; gap: var(--sp-3); }
+.compose-count { margin: calc(-1 * var(--sp-2)) var(--sp-1) 0; text-align: right; font-size: var(--fs-sm); color: var(--soft); font-variant-numeric: tabular-nums; }
+.compose-count--over { color: var(--ink); font-weight: 800; }
+.compose-row { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.compose-photo { display: flex; align-items: center; gap: var(--sp-3); width: 100%; }
+.compose-photo img { width: 72px; height: 72px; object-fit: cover; border-radius: var(--r-md); border: 1px solid var(--line); }
+.compose-photo__name { font-weight: 700; color: var(--ink); }
+.compose-tags { display: flex; gap: var(--sp-2); flex-wrap: wrap; align-items: center; }
+.compose-tags .ui-chip { min-height: 44px; }
+.compose-attach { display: flex; flex-direction: column; gap: var(--sp-2); }
+.compose-label { margin: 0; font-weight: 750; color: var(--ink); }
+.compose-hint { margin: 0; color: var(--soft); font-size: var(--fs-md); }
+.compose-note { margin: 0; color: var(--soft); font-size: var(--fs-md); }
+.compose-error { margin: 0; color: var(--ink); font-weight: 700; padding: var(--sp-2) var(--sp-3); background: var(--surface); border: 1px solid var(--pink); border-radius: var(--r-md); }
+
+.compose-bar {
+  position: fixed; z-index: 15;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  padding: var(--sp-3) calc(var(--sp-4) + env(safe-area-inset-right)) var(--sp-3) calc(var(--sp-4) + env(safe-area-inset-left));
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  box-shadow: var(--shadow-1);
+}
+.compose-bar .ui-btn { min-height: 52px; }
+/* While a text field has focus the tab bar hides; the bar then sits on the home indicator. */
+.app:has(.app-tabbar[hidden]) .compose-bar { bottom: env(safe-area-inset-bottom); }
+
+.compose-hits { list-style: none; margin: var(--sp-2) 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
+.compose-hit {
+  display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px;
+  padding: var(--sp-1) var(--sp-2); background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--r-md); font: inherit; text-align: left; cursor: pointer;
+}
+.compose-hit:disabled { cursor: default; opacity: 0.7; }
+.compose-hit__name { flex: 1; font-weight: 650; }
+.compose-hit__on { font-size: var(--fs-sm); color: var(--green); font-weight: 750; }

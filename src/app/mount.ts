@@ -14,5 +14,7 @@ import '../admin';
 import '../shop/browse';
 import '../shop/seller';
 import '../shop/referrals';
+import '../social/feed';
+import '../social/compose';
 import '../demo/seed';
 export {};

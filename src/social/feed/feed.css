@@ -1,0 +1,63 @@
+/* Social feed. Colours from tokens.css only; no dark surface (the play tile is a light leaf tile). */
+
+.feed-page { display: flex; flex-direction: column; gap: var(--sp-3); }
+.feed-new { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; }
+.feed-list { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+.feed-post { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+.feed-post--hidden { border-style: dashed; }
+.feed-post__head { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+.feed-post__who { margin: 0; display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+.feed-post__name { font-weight: 750; font-size: var(--fs-md); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.feed-post__day { color: var(--soft); font-size: var(--fs-sm); }
+.feed-post__text { margin: 0; color: var(--ink); font-size: var(--fs-md); line-height: var(--lh); overflow-wrap: anywhere; white-space: pre-wrap; }
+
+.feed-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; background: var(--leaf); }
+.feed-frame--short { aspect-ratio: 9 / 16; width: min(100%, calc(70vh * 9 / 16)); margin: 0 auto; }   /* a definite width: in the flex-column card, auto with auto margins shrank to 0 */
+.feed-tile {
+  all: unset; box-sizing: border-box; cursor: pointer;
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-2);
+  background: var(--leaf); border: 1px solid var(--line); border-radius: var(--r-md); color: var(--ink);
+}
+.feed-tile:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.feed-tile__play { width: 64px; height: 64px; border-radius: 50%; background: var(--coral); position: relative; box-shadow: var(--shadow-1); }
+.feed-tile__play::after {
+  content: ''; position: absolute; left: 26px; top: 20px;
+  border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent var(--on-coral);
+}
+.feed-tile__label { font-weight: 700; font-size: var(--fs-md); }
+.feed-player { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.feed-insta {
+  display: flex; align-items: center; gap: var(--sp-2); min-height: var(--tap); padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md); background: var(--surface); border: 1.5px solid var(--leaf2); color: var(--ink); font-weight: 700; text-decoration: none;
+}
+.feed-insta__play { width: 28px; height: 28px; border-radius: 50%; background: var(--pink); position: relative; flex: none; }
+.feed-insta__play::after { content: ''; position: absolute; left: 11px; top: 8px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent var(--on-pink); }
+.feed-video-text { margin: 0; color: var(--soft); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+
+.feed-photo { all: unset; cursor: pointer; display: block; width: 100%; border-radius: var(--r-md); overflow: hidden; background: var(--leaf); aspect-ratio: 4 / 3; }
+.feed-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.feed-photo:focus-visible { outline: 3px solid var(--focus); }
+.feed-photo-full { display: grid; place-items: center; min-height: 160px; }
+.feed-photo-full img { max-width: 100%; max-height: 70vh; border-radius: var(--r-md); }
+
+.feed-plants { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.feed-plant { text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; }
+.feed-attach { min-width: 0; }
+.feed-link { text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; gap: var(--sp-1); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.feed-post__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.feed-post__acts .ui-btn { min-height: var(--tap); }
+.feed-like--on { border-color: var(--pink); }
+.feed-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.feed-comments { display: flex; flex-direction: column; gap: var(--sp-3); }
+.feed-comments__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.feed-comment { border-bottom: 1px solid var(--line); padding-bottom: var(--sp-2); }
+.feed-comment__head { margin: 0; display: flex; gap: var(--sp-2); align-items: baseline; }
+.feed-comment__name { font-weight: 700; font-size: var(--fs-md); color: var(--ink); }
+.feed-comment__day { color: var(--soft); font-size: var(--fs-sm); }
+.feed-comment__text { margin: 2px 0 0; color: var(--ink); font-size: var(--fs-md); line-height: var(--lh); overflow-wrap: anywhere; white-space: pre-wrap; }
+.feed-comment__acts { display: flex; gap: var(--sp-2); }
+.feed-comments__quote { margin: 0; color: var(--soft); font-size: var(--fs-md); font-style: italic; overflow-wrap: anywhere; }
