@@ -1,0 +1,14 @@
+{
+  "device": "iphone", "engine": "both", "clock": "2026-12-08T17:00:00+05:30", "blockExternal": true, "timeout": 6000,
+  "name": "phone-comment-send-key",
+  "steps": [
+    { "goto": "/social?demo=1" },
+    { "expectSelector": "[data-testid=\"screen-social\"]" },
+    { "tap": "[data-testid^=\"act-comments-\"] >> nth=0" },
+    { "expectSelector": "[data-testid=\"comments-sheet\"]" },
+    { "fill": "[data-testid=\"input-comment\"]", "text": "Mine did the same in May" },
+    { "press": "Enter", "note": "the key the keyboard labels Send" },
+    { "wait": 800 },
+    { "expect": "Mine did the same in May", "in": "[data-testid=\"comments-sheet\"] ul", "note": "the comment was sent" }
+  ]
+}

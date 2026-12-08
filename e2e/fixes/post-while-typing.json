@@ -1,0 +1,47 @@
+{
+ "dir": "/Users/me/Developer/mal-e/dist",
+ "device": "iphone",
+ "engine": "both",
+ "clock": "2026-12-08T17:00:00+05:30",
+ "blockExternal": true,
+ "timeout": 8000,
+ "name": "post-while-typing",
+ "steps": [
+  {
+   "goto": "/?demo=1"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-today\"]"
+  },
+  {
+   "tap": "[data-testid=\"menu-open\"]"
+  },
+  {
+   "tap": "[data-testid=\"menu-social\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-social\"]"
+  },
+  {
+   "tap": "[data-testid=\"act-new-post\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-social-new\"]"
+  },
+  {
+   "fill": "[data-testid=\"input-post-text\"]",
+   "text": "Back test post"
+  },
+  {
+   "tap": "[data-testid=\"act-save-post\"]",
+   "note": "one tap on Post with the text field still focused (keyboard up)"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-social\"]"
+  },
+  {
+   "expect": "Back test post",
+   "in": "[data-testid=\"feed-list\"] > :first-child"
+  }
+ ]
+}

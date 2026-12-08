@@ -1,0 +1,16 @@
+{
+  "device": "iphone", "engine": "both", "clock": "2026-12-08T17:00:00+05:30", "blockExternal": true, "timeout": 8000,
+  "name": "phone-attach-link-posts-early",
+  "steps": [
+    { "goto": "/social/new?demo=1" },
+    { "expectSelector": "[data-testid=\"screen-social-new\"]" },
+    { "fill": "[data-testid=\"input-post-text\"]", "text": "Cocopeat mix trial, week two" },
+    { "tap": "[data-testid=\"act-attach-open\"]" },
+    { "tap": "[data-testid=\"act-attach-link\"]" },
+    { "fill": "[data-testid=\"input-attach-link\"]", "text": "https://example.com/pots" },
+    { "tap": "[data-testid=\"act-attach-save-link\"]", "note": "Attach this link: should only close the sheet and show the link on the draft" },
+    { "wait": 800 },
+    { "expectUrl": "/social/new", "note": "still writing the post" },
+    { "expectSelector": "[data-testid=\"attach-current\"]" }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+ "device": "iphone",
+ "engine": "both",
+ "clock": "2026-12-08T17:00:00+05:30",
+ "blockExternal": true,
+ "timeout": 8000,
+ "name": "phone-listing-plant-search-key-saves",
+ "steps": [
+  {
+   "goto": "/my-shop?demo=1",
+   "note": "the demo user is not a seller, so My shop starts at the intro"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-my-shop\"]"
+  },
+  {
+   "expect": "Demo data",
+   "in": "[data-testid=\"demo-label\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"shop-intro\"]"
+  },
+  {
+   "tap": "[data-testid=\"act-start-selling\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"seller-form\"]"
+  },
+  {
+   "fill": "[data-testid=\"input-shop-name\"]",
+   "text": "Lotus Lane Pots"
+  },
+  {
+   "eval": "const s=document.querySelector('[data-testid=\"select-shop-kind\"]');if(!s)throw new Error('no kind select');const set=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set;set.call(s,'individual');s.dispatchEvent(new Event('change',{bubbles:true}));if(s.value!=='individual')throw new Error('kind not chosen: '+s.value);",
+   "note": "selects are set this way (the harness has no select step)"
+  },
+  {
+   "fill": "[data-testid=\"input-shop-city\"]",
+   "text": "Guru"
+  },
+  {
+   "tap": "[data-testid=\"pick-city-gurugram\"]"
+  },
+  {
+   "fill": "[data-testid=\"input-shop-area\"]",
+   "text": "Sector 56"
+  },
+  {
+   "fill": "[data-testid=\"input-shop-whatsapp\"]",
+   "text": "9000000001",
+   "note": "a made-up number"
+  },
+  {
+   "tap": "[data-testid=\"check-shop-visible\"]"
+  },
+  {
+   "tap": "[data-testid=\"act-save-shop\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"tab-listings\"]",
+   "note": "the shop is open: the desk with its tabs"
+  },
+  {
+   "expect": "Lotus Lane Pots",
+   "in": "[data-testid=\"screen-my-shop\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"listings-empty\"]"
+  },
+  {
+   "tap": "[data-testid=\"act-add-listing\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"listing-form\"]"
+  },
+  {
+   "fill": "[data-testid=\"input-listing-title\"]",
+   "text": "Clay pot test"
+  },
+  {
+   "eval": "const s=document.querySelector('[data-testid=\"select-listing-category\"]');if(!s)throw new Error('no category select');const set=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set;set.call(s,'pot');s.dispatchEvent(new Event('change',{bubbles:true}));if(s.value!=='pot')throw new Error('category not chosen: '+s.value);"
+  },
+  {
+   "fill": "[data-testid=\"input-listing-price\"]",
+   "text": "150"
+  },
+  {
+   "fill": "[data-testid=\"input-listing-unit\"]",
+   "text": "each"
+  },
+  {
+   "fill": "[data-testid=\"input-listing-plant\"]",
+   "text": "tulsi",
+   "note": "seller searches for the plant to link"
+  },
+  {
+   "press": "Enter",
+   "note": "the keyboard's Search key"
+  },
+  {
+   "wait": 800
+  },
+  {
+   "expectSelector": "[data-testid=\"listing-form\"]",
+   "note": "the sheet should still be open so a plant and photo can be added"
+  }
+ ]
+}
