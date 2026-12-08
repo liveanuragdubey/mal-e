@@ -63,7 +63,7 @@ export const PRIVACY_ROWS: readonly PrivacyRow[] = [
     what: 'Enquiries and referral taps',
     where: 'Firestore',
     who: 'The buyer, the seller, the referring author',
-    kept: '12 months',
+    kept: "12 months. The owner clears older ones for every member. Deleting the account removes the taps the person made and the enquiries they sent or received, and takes their name off enquiries they referred",
   },
   {
     what: 'Invite codes, the admin list, daily photo counts',

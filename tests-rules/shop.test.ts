@@ -19,13 +19,17 @@ import {
   useRulesSuite,
 } from './helpers';
 
+// Enquiries made a day ago: the shared T (6 Dec 2025) is now more than 12 months back, and since wave 22
+// (s53) the admin may read and delete an enquiry that old, which r2-retention.test.ts covers.
+const RECENT = Date.now() - 86_400_000;
+
 const s = useRulesSuite(() => ({
   'sellers/asha': seller('asha'),
   'listings/l1': listing('l1', 'asha'),
   'listings/l3': listing('l3', 'asha', SELLER_NAME, { hidden: true }),
   'posts/p9': post('p9', 'ravi'),
-  'enquiries/e1': enquiry('e1', 'kabir', 'asha'),
-  'enquiries/e2': enquiry('e2', 'kabir', 'asha', { ref: { postId: 'p9', by: 'ravi' } }),
+  'enquiries/e1': enquiry('e1', 'kabir', 'asha', { at: RECENT }),
+  'enquiries/e2': enquiry('e2', 'kabir', 'asha', { at: RECENT, ref: { postId: 'p9', by: 'ravi' } }),
 }));
 
 describe('sellers', () => {

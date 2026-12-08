@@ -1,5 +1,5 @@
 // Social at /social: a New post button, then members' posts, newest first, ten to a page.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LIMITS } from '../../config/app';
 import { paths } from '../../data/core/paths';
@@ -26,6 +26,54 @@ export function SocialScreen() {
   const [ended, setEnded] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [gone, setGone] = useState<Set<string>>(() => new Set());
+  // s52: every read of the later pages takes a number; an answer whose number is no longer the latest is dropped.
+  const seq = useRef(0);
+  const [syncing, setSyncing] = useState(false);
+  const moreRef = useRef(more);
+  const loadingRef = useRef(false);
+  useEffect(() => {
+    moreRef.current = more;
+  }, [more]);
+
+  // s52: the first page is live and holds ten posts. When it changes after More posts (a new post pushed one
+  // down, or the admin hid one), the later pages are read again from the first page's new last post, with
+  // room for one more page, so a post at the seam moves down a place and stays on screen. A More
+  // in flight is dropped: the re-read covers its page.
+  const firstKey = first.rows.map((p) => p.id).join(',');
+  const seenKey = useRef<string | null>(null);
+  useEffect(() => {
+    if (first.loading) return;
+    const before = seenKey.current;
+    seenKey.current = firstKey;
+    if (before === null || before === firstKey) return;
+    const shown = moreRef.current.length;
+    const last = first.rows[first.rows.length - 1];
+    if (!shown && !loadingRef.current) return;
+    const n = ++seq.current;
+    if (!last || first.rows.length < LIMITS.feedPage) {
+      setMore([]);
+      setEnded(true);
+      return;
+    }
+    const limit = shown + LIMITS.feedPage;
+    setSyncing(true);
+    store
+      .list<Post>(paths.posts, { ...feedQuery(last.createdAt), limit })
+      .then(
+        (rows) => {
+          if (n !== seq.current) return;
+          setMore(rows);
+          setEnded(rows.length < limit);
+        },
+        () => {
+          // The rows already shown stay; the next change or More tries again.
+        },
+      )
+      .finally(() => {
+        if (n === seq.current) setSyncing(false);
+      });
+    // first.rows changes with firstKey: the effect runs on the ids only.
+  }, [firstKey, first.loading, store]);
 
   const feed = useMemo(() => {
     const visible = [...first.rows, ...more];
@@ -40,15 +88,19 @@ export function SocialScreen() {
 
   async function loadMore() {
     const last = more.length ? more[more.length - 1] : first.rows[first.rows.length - 1];
-    if (!last || loadingMore) return;
+    if (!last || loadingMore || syncing) return;
+    const n = ++seq.current;
     setLoadingMore(true);
+    loadingRef.current = true;
     try {
       const rows = await loadMorePosts(store, last);
+      if (n !== seq.current) return; // a re-read of the later pages started meanwhile and covers this page
       setMore((m) => [...m, ...rows.filter((r) => !m.some((x) => x.id === r.id))]);
       if (rows.length < LIMITS.feedPage) setEnded(true);
     } catch {
-      toast.show('Could not load more posts. Try again in a moment.', { tone: 'error' });
+      if (n === seq.current) toast.show('Could not load more posts. Try again in a moment.', { tone: 'error' });
     } finally {
+      loadingRef.current = false;
       setLoadingMore(false);
     }
   }
@@ -78,7 +130,7 @@ export function SocialScreen() {
           </div>
         )}
         {!first.loading && canMore ? (
-          <Button variant="outline" block busy={loadingMore} onClick={() => void loadMore()} data-testid="act-more-posts">
+          <Button variant="outline" block busy={loadingMore || syncing} onClick={() => void loadMore()} data-testid="act-more-posts">
             More posts
           </Button>
         ) : null}

@@ -8,7 +8,7 @@ import { useServices } from '../../data/core/services';
 import type { Post } from '../../domain/types';
 import { recordTap } from '../../shop/referrals/taps';
 import { Avatar, Badge, Button, Card, ConfirmDialog, Sheet, Spinner, formatDay, useToast } from '../../ui';
-import { readCounts, readLiked, reportPost, setLiked } from './actions';
+import { DELETE_POST_NEEDS_CONNECTION, PostDeleteNeedsConnection, readCounts, readLiked, reportPost, setLiked } from './actions';
 import { CommentsSheet } from './CommentsSheet';
 import { safeLink } from './docs';
 import { ReportSheet } from './ReportForm';
@@ -30,6 +30,21 @@ function PlantChips({ ids, demo }: { ids: string[]; demo: boolean }) {
   );
 }
 
+/**
+ * s52: a click counts as a referral tap only when it lands on the card's link or button, outside a card
+ * that is still loading or says the listing is no longer available. Those open nothing, so they count nothing.
+ */
+export function opensListing(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) return false;
+  if (target.closest('[data-state="gone"], [aria-busy="true"]')) return false;
+  return target.closest('a[href], button') !== null;
+}
+
+/** s52: only a picture stored inside the post is drawn; any other address would make readers' phones fetch it. */
+export function isDataImage(v: unknown): v is string {
+  return typeof v === 'string' && v.startsWith('data:image/');
+}
+
 function Attachment({ post }: { post: Post }) {
   const services = useServices();
   const a = post.attach;
@@ -39,7 +54,7 @@ function Attachment({ post }: { post: Post }) {
   };
   if (a.type === 'listing') {
     return (
-      <div className="feed-attach" data-testid={`attach-${post.id}`} onClickCapture={() => tap('listing')}>
+      <div className="feed-attach" data-testid={`attach-${post.id}`} onClickCapture={(e) => opensListing(e.target) && tap('listing')}>
         <Slot name="listing.card" listingId={a.listingId} via={{ postId: post.id, by: post.by }} />
       </div>
     );
@@ -59,7 +74,8 @@ function Photo({ post }: { post: Post }) {
   const { photos } = useServices();
   const [open, setOpen] = useState(false);
   const [url, setUrl] = useState<string | null>(null);
-  if (!post.thumb) return null;
+  if (!isDataImage(post.thumb)) return null;
+  const thumb = post.thumb;
   async function show() {
     setOpen(true);
     if (!post.photoId || url) return;
@@ -72,10 +88,10 @@ function Photo({ post }: { post: Post }) {
   return (
     <>
       <button type="button" className="feed-photo" onClick={() => void show()} aria-label="Open the photo" data-testid={`photo-${post.id}`}>
-        <img src={post.thumb} alt="" />
+        <img src={thumb} alt="" />
       </button>
       <Sheet open={open} onClose={() => setOpen(false)} title="Photo">
-        <div className="feed-photo-full">{post.photoId && !url ? <Spinner /> : <img src={url ?? post.thumb} alt="" />}</div>
+        <div className="feed-photo-full">{post.photoId && !url ? <Spinner /> : <img src={url ?? thumb} alt="" />}</div>
       </Sheet>
     </>
   );
@@ -132,8 +148,8 @@ export function PostCard({ post, onDelete }: { post: Post; onDelete: (post: Post
     setDeleting(true);
     try {
       await onDelete(post);
-    } catch {
-      toast.show('That did not delete. Try again in a moment.', { tone: 'error' });
+    } catch (e) {
+      toast.show(e instanceof PostDeleteNeedsConnection ? DELETE_POST_NEEDS_CONNECTION : 'That did not delete. Try again in a moment.', { tone: 'error' });
       setDeleting(false);
     }
   }

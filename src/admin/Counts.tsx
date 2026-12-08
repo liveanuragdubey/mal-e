@@ -1,13 +1,25 @@
 // Counts tab: the few numbers that say whether the pilot works, the photo help state with Clear, the
-// 60-day cleanup of daily photo counts for every member, and the cleanup of answered requests and closed
-// reports (s39). Counts only: never a person's plants, photos or location.
+// 60-day cleanup of daily photo counts for every member, the cleanup of answered requests and closed
+// reports (s39), and the 12-month cleanup of enquiries and referral taps (s53). Counts only: never a
+// person's plants, photos or location.
 import { useEffect, useState } from 'react';
 import { paths } from '../data/core/paths';
 import { useCol, useDoc, useServices } from '../data/core/services';
 import { epochDay } from '../domain/dates';
 import type { Stats, VisionState } from '../domain/types';
 import { Button, Card, ConfirmDialog, Spinner, formatDay, useToast } from '../ui';
-import { ANSWERED_KEEP_DAYS, clearLeftDays, clearOldAnswered, clearOldMeters, clearVisionPause, METER_KEEP_DAYS, meterOwners, sumStats } from './actions';
+import {
+  ANSWERED_KEEP_DAYS,
+  clearLeftDays,
+  clearOldAnswered,
+  clearOldMeters,
+  clearOldReferrals,
+  clearVisionPause,
+  METER_KEEP_DAYS,
+  referralsToast,
+  meterOwners,
+  sumStats,
+} from './actions';
 
 const REASON: Record<'credits' | 'key', { what: string; todo: string }> = {
   credits: {
@@ -38,8 +50,9 @@ export function CountsPanel() {
   const { doc: meter } = useDoc<{ count: number }>(paths.meterAllDay(epochDay(now)));
   const { doc: vision } = useDoc<VisionState>(paths.appStateVision);
   const [members, setMembers] = useState<number | null>(null);
-  const [busy, setBusy] = useState<'vision' | 'meters' | 'answered' | null>(null);
+  const [busy, setBusy] = useState<'vision' | 'meters' | 'answered' | 'referrals' | null>(null);
   const [askAnswered, setAskAnswered] = useState(false);
+  const [askReferrals, setAskReferrals] = useState(false);
 
   useEffect(() => {
     let live = true;
@@ -94,6 +107,19 @@ export function CountsPanel() {
       const { requests, reports } = await clearOldAnswered(services);
       const parts = [requests === 1 ? '1 request' : `${requests} requests`, reports === 1 ? '1 report' : `${reports} reports`];
       toast.show(requests + reports === 0 ? `Nothing answered more than ${ANSWERED_KEEP_DAYS} days ago` : `Cleared ${parts.join(' and ')}`);
+    } catch {
+      toast.show('The cleanup stopped part way. Try again.', { tone: 'error' });
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function clearReferrals() {
+    setAskReferrals(false);
+    setBusy('referrals');
+    try {
+      const { enquiries, taps } = await clearOldReferrals(services);
+      toast.show(referralsToast(enquiries, taps));
     } catch {
       toast.show('The cleanup stopped part way. Try again.', { tone: 'error' });
     } finally {
@@ -168,6 +194,26 @@ export function CountsPanel() {
           danger
           onCancel={() => setAskAnswered(false)}
           onConfirm={() => void clearAnswered()}
+        />
+      </Card>
+      <Card className="adm-card">
+        <h2 className="adm-h2">Enquiries and referral taps</h2>
+        <p className="adm-text">
+          Every member agreed that enquiries and referral taps are kept 12 months. Clear the older ones once a month. This clears them for every member,
+          taps on the posts of deleted accounts included.
+        </p>
+        {busy === 'referrals' ? <Spinner /> : null}
+        <Button variant="outline" disabled={busy !== null} onClick={() => setAskReferrals(true)} data-testid="act-clear-referrals">
+          Clear enquiries and taps older than 12 months
+        </Button>
+        <ConfirmDialog
+          open={askReferrals}
+          title="Clear old enquiries and taps?"
+          body="Enquiries and referral taps made more than 12 months ago are deleted for every member. Sellers and referrers stop seeing them. This cannot be undone."
+          confirmLabel="Clear"
+          danger
+          onCancel={() => setAskReferrals(false)}
+          onConfirm={() => void clearReferrals()}
         />
       </Card>
     </section>

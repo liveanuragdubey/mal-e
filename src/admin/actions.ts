@@ -1,5 +1,6 @@
 // The admin's writes and the small pure helpers behind the Admin screen (s20). Everything goes through
-// the Store; the rules are what really protect it (only an admin may make these writes).
+// the Store; the rules are what really protect it (only an admin may make these writes). s53 adds the
+// 12-month cleanup of enquiries and referral taps.
 import { getPlant, isStub, registerExtra, searchPlants, validatePlant, type CatalogPlant } from '../catalog/core';
 import { paths } from '../data/core/paths';
 import type { Store } from '../data/core/store';
@@ -335,4 +336,51 @@ export async function clearOldAnswered(s: AdminServices): Promise<{ requests: nu
     reports++;
   }
   return { requests, reports };
+}
+
+/* ---------- enquiries and referral taps, kept 12 months (s53) ---------- */
+
+/** Enquiries and referral taps are kept 12 months, the privacy row's promise (PRD section 7). */
+export const REFERRAL_KEEP_DAYS = 365;
+/**
+ * The rules let the admin read and delete an enquiry or a tap only when its `at` is more than 365 days
+ * before the server's time. The cleanup asks for one day further back, so an admin's phone clock that
+ * runs a little ahead never asks for a document the rules would refuse (a list query fails whole).
+ */
+export const REFERRAL_MARGIN_DAYS = 1;
+
+/** The instant at or before which the cleanup removes an enquiry or a tap. */
+export function referralCutoff(now: Ms): Ms {
+  return now - (REFERRAL_KEEP_DAYS + REFERRAL_MARGIN_DAYS) * 86_400_000;
+}
+
+/**
+ * Deletes every enquiry and every referral tap whose `at` is older than 12 months, whoever made it:
+ * this is the only step that removes taps others made on the posts of someone who deleted their
+ * account. Lists from the server with one range filter on `at` (single-field index), and each delete
+ * waits for the server. Returns how many of each went.
+ */
+export async function clearOldReferrals(s: AdminServices): Promise<{ enquiries: number; taps: number }> {
+  const before = referralCutoff(s.clock.now());
+  const q = { where: [['at', '<=', before]] as [string, '<=', number][] };
+  const sweep = async (col: string) => {
+    let n = 0;
+    for (const d of await s.store.list<{ id?: unknown; at?: unknown }>(col, q, { source: 'server' })) {
+      if (typeof d.id !== 'string' || !d.id || typeof d.at !== 'number' || d.at > before) continue;
+      await s.store.remove(`${col}/${d.id}`, { confirm: 'server' });
+      n++;
+    }
+    return n;
+  };
+  const enquiries = await sweep(paths.enquiries);
+  const taps = await sweep(paths.taps);
+  return { enquiries, taps };
+}
+
+/** The toast after the 12-month cleanup: how many enquiries and taps went. */
+export function referralsToast(enquiries: number, taps: number): string {
+  if (enquiries + taps === 0) return 'Nothing older than 12 months';
+  const e = enquiries === 1 ? '1 enquiry' : `${enquiries} enquiries`;
+  const t = taps === 1 ? '1 referral tap' : `${taps} referral taps`;
+  return `Cleared ${e} and ${t} older than 12 months`;
 }

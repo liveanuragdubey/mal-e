@@ -2,7 +2,7 @@
 import { track } from '../../analytics/core';
 import { LIMITS } from '../../config/app';
 import { paths } from '../../data/core/paths';
-import type { Auth, Photos, Query, Store } from '../../data/core/store';
+import { hasCode, type Auth, type Photos, type Query, type Store } from '../../data/core/store';
 import { newId } from '../../domain/ids';
 import type { Comment, Like, Ms, Post } from '../../domain/types';
 import { buildComment, buildCommentReport, buildLike, buildPostReport, postDeletePaths } from './docs';
@@ -83,15 +83,40 @@ export async function reportComment(s: FeedServices, postId: string, commentId: 
   await s.store.put(paths.reports, r);
 }
 
+/** s52: what the feed says when a post could not be deleted for want of a connection. */
+export const DELETE_POST_NEEDS_CONNECTION = 'Deleting a post needs a connection. Try again when you are online.';
+
+/** s52: the server could not be reached, or a write of this phone is still waiting for it. */
+export class PostDeleteNeedsConnection extends Error {
+  readonly code = 'unavailable';
+  constructor() {
+    super(DELETE_POST_NEEDS_CONNECTION);
+    this.name = 'PostDeleteNeedsConnection';
+  }
+}
+
+const SERVER = { source: 'server' } as const;
+const CONFIRM = { confirm: 'server' } as const;
+
 /**
  * The author deletes a post: every comment under it (the author may list them all), every like,
  * the post, and only then its photo (the pointer goes before the photo).
+ * s52: comments and likes are read from the server, because this phone's cache rarely holds other
+ * members' words, and every remove waits for the server. With no connection (or a write of this phone
+ * still queued) it refuses with PostDeleteNeedsConnection before the post goes, so nothing is left behind
+ * under a post that no longer exists.
  */
 export async function deletePost(s: FeedServices, post: Post): Promise<void> {
   if (!s.uid || post.by !== s.uid) throw new Error('Only the author can delete a post.');
-  const comments = await s.store.list<Comment>(paths.comments(post.id));
-  const likes = await s.store.list<Like>(paths.likes(post.id));
-  for (const path of postDeletePaths(post.id, comments.map((c) => c.id), likes.map((l) => l.by))) await s.store.remove(path);
+  try {
+    if ((s.store.pendingWrites?.() ?? 0) > 0) throw new PostDeleteNeedsConnection();
+    const comments = await s.store.list<Comment>(paths.comments(post.id), undefined, SERVER);
+    const likes = await s.store.list<Like>(paths.likes(post.id), undefined, SERVER);
+    for (const path of postDeletePaths(post.id, comments.map((c) => c.id), likes.map((l) => l.by))) await s.store.remove(path, CONFIRM);
+  } catch (e) {
+    if (hasCode(e, 'unavailable')) throw e instanceof PostDeleteNeedsConnection ? e : new PostDeleteNeedsConnection();
+    throw e;
+  }
   if (post.photoId) {
     try {
       await s.photos.remove(post.photoId);
