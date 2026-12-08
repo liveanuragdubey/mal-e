@@ -1,5 +1,5 @@
 {
-  "device": "iphone", "engine": "webkit", "clock": "2026-12-08T17:00:00+05:30", "blockExternal": true, "timeout": 6000,
+  "device": "iphone", "engine": "both", "clock": "2026-12-08T17:00:00+05:30", "blockExternal": true, "timeout": 6000,
   "name": "phone-edit-plant-next-key",
   "steps": [
     { "goto": "/garden/plant/demo-money-plant?demo=1" },
@@ -8,6 +8,7 @@
     { "fill": "[data-testid=\"input-nickname\"]", "text": "Goldie" },
     { "press": "Enter", "note": "iPhone's return key, labelled next: it sends Enter" },
     { "wait": 800 },
-    { "expectSelector": "[data-testid=\"sheet-edit-plant\"]", "note": "still open to fill height and pot size" }
+    { "expectSelector": "[data-testid=\"sheet-edit-plant\"]", "note": "still open to fill height and pot size" },
+    { "eval": "const a=document.activeElement;if(!a||a.getAttribute('data-testid')!=='input-acquired')throw new Error('focus is on '+(a&&(a.getAttribute('data-testid')||a.tagName)));", "note": "next moved to Date bought" }
   ]
 }

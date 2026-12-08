@@ -1,7 +1,7 @@
 // /social/new: write a post. A few lines, a video link, a photo, the plants it is about and,
 // through the `post.attach` slot (s27), a Shop listing or an outside link.
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { track } from '../../analytics/core';
 import { Slot, hasSlot } from '../../app/slots';
 import { getPlant, searchPlants } from '../../catalog/core';
@@ -60,6 +60,7 @@ function writeDraft(d: Draft | null) {
 export function ComposeScreen() {
   const { store, auth, photos, clock, uid, demo } = useServices();
   const navigate = useNavigate();
+  const location = useLocation();
   const toast = useToast();
   const [draft, setDraft] = useState<Draft>(readDraft);
   const [photo, setPhoto] = useState<Blob | null>(null);
@@ -85,7 +86,12 @@ export function ComposeScreen() {
   const hits = useMemo(() => (tagQuery.trim() ? searchPlants(tagQuery, 8) : []), [tagQuery]);
   const tagsFull = draft.plantIds.length >= MAX_TAGS;
   const linkParsed = parseHttpsLink(draft.linkText);
-  const back = () => navigate(demoPath('/social', demo));
+  // s50 (requirements-2): the back arrow adds no history entry. It goes back when the page before this
+  // one is inside the app (the router's first entry has the key 'default'), else it replaces this page with Social.
+  const back = () => {
+    if (location.key !== 'default') navigate(-1);
+    else navigate(demoPath('/social', demo), { replace: true });
+  };
 
   function checkVideo(): { ok: boolean; video: ReturnType<typeof parseVideoUrl> } {
     const t = draft.videoText.trim();
@@ -135,7 +141,8 @@ export function ComposeScreen() {
     track('post_created', { with_video: !!post.video, with_image: !!post.photoId, attach: attachKind(post.attach) });
     writeDraft(null);
     toast.show(savedText(store, 'Posted.'));
-    navigate(demoPath('/social', demo));
+    // Replace: Back from Social never reopens an empty New post (s50).
+    navigate(demoPath('/social', demo), { replace: true });
   }
 
   const addTag = (id: string) => {
@@ -148,7 +155,8 @@ export function ComposeScreen() {
     <Screen name="social-new">
       <TopBar title="New post" back={back} />
       <div className="ui-body compose-page">
-        <Form onSubmit={submit} className="compose-form">
+        {/* data-unsaved: a picked photo is only a file on the phone until Post, so the shell's away-reload waits (s50). */}
+        <Form onSubmit={submit} className="compose-form" data-unsaved={photo ? '' : undefined}>
           <Field label="What worked for you?" error={over ? `Keep it to ${LIMITS.postText} characters.` : undefined}>
             <TextArea
               value={draft.text}

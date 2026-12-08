@@ -2,7 +2,7 @@
 // It takes isAdmin and demo as props so it renders in tests without services; App.tsx feeds it from useServices().
 // While the drawer is open the page behind it is inert; closing it puts focus back on the menu button.
 // Updates (s47): when public/register-sw.js says a new version waits, a light notice offers Reload;
-// a resume after more than an hour away, with nothing open, reloads by itself.
+// a resume after more than an hour away, with nothing open and no unsaved input (s50), reloads by itself.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { leaveDemo, resetDemo } from '../data/core/demo';
@@ -39,19 +39,73 @@ function isTextEntry(el: EventTarget | null): boolean {
   return el.isContentEditable;
 }
 
-/** True while a text field has focus, so the tab bar never rides up over the keyboard. */
+/** How long after a press is released the tab bar may wait for that press's click (s50). */
+export const PRESS_SETTLE_MS = 300;
+const PRESS_DOWN = ['pointerdown', 'mousedown', 'touchstart'] as const;
+const PRESS_UP = ['pointerup', 'pointercancel', 'mouseup', 'touchend', 'touchcancel'] as const;
+
+/**
+ * True while a text field has focus, so the tab bar never rides up over the keyboard.
+ * s50 (requirements-1): when a pointer press inside the app takes focus out of a field, the tab bar
+ * stays hidden until that press's click has fired (or PRESS_SETTLE_MS after the release, whichever comes
+ * first). Bars anchored above the tab bar (Post, Photo help's bar) then stay put between the press and
+ * the click, so the click lands on the button the person aimed at. Keyboard focus moves are unchanged.
+ */
 export function useTyping(): boolean {
   const [typing, setTyping] = useState(() => typeof document !== 'undefined' && isTextEntry(document.activeElement));
   useEffect(() => {
+    let pressing = false;
+    let deferred = false;
+    let timer: number | undefined;
+    const settle = () => {
+      window.clearTimeout(timer);
+      timer = undefined;
+      pressing = false;
+      if (!deferred) return;
+      deferred = false;
+      setTyping(isTextEntry(document.activeElement));
+    };
+    const onDown = () => {
+      window.clearTimeout(timer);
+      timer = undefined;
+      pressing = true;
+    };
+    const onUp = () => {
+      if (!pressing) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(settle, PRESS_SETTLE_MS);
+    };
+    // The click's own handlers run first (they sit lower in the tree); the bar returns on the next turn.
+    const onClick = () => {
+      if (!pressing) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(settle, 0);
+    };
     const onIn = (e: FocusEvent) => {
-      if (isTextEntry(e.target)) setTyping(true);
+      if (isTextEntry(e.target)) {
+        deferred = false;
+        setTyping(true);
+      }
     };
     const onOut = (e: FocusEvent) => {
-      if (!isTextEntry(e.relatedTarget)) setTyping(false);
+      if (isTextEntry(e.relatedTarget)) return;
+      if (pressing) {
+        deferred = true;
+        return;
+      }
+      setTyping(false);
     };
+    // Mouse and touch events too, for an engine that sends a tap without pointer events.
+    for (const t of PRESS_DOWN) document.addEventListener(t, onDown, true);
+    for (const t of PRESS_UP) document.addEventListener(t, onUp, true);
+    document.addEventListener('click', onClick);
     document.addEventListener('focusin', onIn);
     document.addEventListener('focusout', onOut);
     return () => {
+      window.clearTimeout(timer);
+      for (const t of PRESS_DOWN) document.removeEventListener(t, onDown, true);
+      for (const t of PRESS_UP) document.removeEventListener(t, onUp, true);
+      document.removeEventListener('click', onClick);
       document.removeEventListener('focusin', onIn);
       document.removeEventListener('focusout', onOut);
     };
@@ -129,10 +183,54 @@ function vibeSW(): VibeSW | null {
 
 const reloadWindow = () => window.location.reload();
 
-/** A text field has focus, or a sheet, dialog or the menu is open: a reload could lose what the person is doing. */
-function somethingOpen(): boolean {
+/** Fields whose typing counts as unsaved work: text-like inputs (search excluded), text areas and selects. */
+const UNSAVED_INPUT_TYPES = new Set(['text', 'email', 'tel', 'url', 'password', 'number', 'date', 'time', 'month', 'datetime-local', '']);
+
+function holdsWork(el: Element): boolean {
+  if (!el.isConnected || !el.closest('form')) return false;
+  if (el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) return el.value !== '';
+  if (!(el instanceof HTMLInputElement)) return false;
+  if (!UNSAVED_INPUT_TYPES.has((el.getAttribute('type') ?? '').toLowerCase())) return false;
+  if ((el.getAttribute('enterkeyhint') ?? '').toLowerCase() === 'search') return false;
+  return el.value !== '';
+}
+
+/**
+ * s50 (data-6): fields the person has typed into or changed since the page loaded. A prefilled field
+ * (the profile's city on Start selling) is not unsaved work until the person changes it.
+ */
+function useEditedFields(): () => boolean {
+  const edited = useRef(new Set<Element>());
+  useEffect(() => {
+    const onEdit = (e: Event) => {
+      if (e.target instanceof Element) edited.current.add(e.target);
+    };
+    document.addEventListener('input', onEdit, true);
+    document.addEventListener('change', onEdit, true);
+    return () => {
+      document.removeEventListener('input', onEdit, true);
+      document.removeEventListener('change', onEdit, true);
+    };
+  }, []);
+  return useCallback(() => {
+    let work = false;
+    for (const el of edited.current) {
+      if (!el.isConnected) edited.current.delete(el);
+      else if (holdsWork(el)) work = true;
+    }
+    return work;
+  }, []);
+}
+
+/**
+ * A reload could lose what the person is doing: a text field has focus; a sheet, dialog or the menu is
+ * open; a form holds typed input that is not saved yet; or a screen marks its form `data-unsaved`
+ * (Compose with a picked photo).
+ */
+function somethingOpen(unsavedInput: () => boolean = () => false): boolean {
   if (isTextEntry(document.activeElement)) return true;
-  return document.querySelector('.ui-sheet, .ui-dialog, .app-drawer, [role="dialog"], [role="alertdialog"]') !== null;
+  if (document.querySelector('.ui-sheet, .ui-dialog, .app-drawer, [role="dialog"], [role="alertdialog"], [data-unsaved]') !== null) return true;
+  return unsavedInput();
 }
 
 /** Hands over to a waiting new version when there is one, then reloads. */
@@ -155,6 +253,7 @@ async function takeUpdateAndReload(reload: () => void): Promise<void> {
  */
 function UpdateNotice({ reload, blocked }: { reload: () => void; blocked: boolean }) {
   const [ready, setReady] = useState(false);
+  const unsavedInput = useEditedFields();
   const [busy, setBusy] = useState(false);
   const blockedRef = useRef(blocked);
   blockedRef.current = blocked;
@@ -173,7 +272,7 @@ function UpdateNotice({ reload, blocked }: { reload: () => void; blocked: boolea
       }
       const away = hiddenAt === null ? 0 : Date.now() - hiddenAt;
       hiddenAt = null;
-      if (away > AWAY_RELOAD_MS && !blockedRef.current && !somethingOpen()) void takeUpdateAndReload(reloadRef.current);
+      if (away > AWAY_RELOAD_MS && !blockedRef.current && !somethingOpen(unsavedInput)) void takeUpdateAndReload(reloadRef.current);
     };
     window.addEventListener('vibe-sw', onSw);
     document.addEventListener('visibilitychange', onVisibility);
@@ -181,7 +280,7 @@ function UpdateNotice({ reload, blocked }: { reload: () => void; blocked: boolea
       window.removeEventListener('vibe-sw', onSw);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, []);
+  }, [unsavedInput]);
   // Wave 17 integrator: the notice sits at the top of the page and scrolls with it; the header bars
   // move down by its height (--update-gap in ui.css) while it shows, so it covers no Menu or Back button.
   const boxRef = useRef<HTMLDivElement>(null);

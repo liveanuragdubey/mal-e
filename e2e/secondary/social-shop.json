@@ -65,6 +65,10 @@
       "noConsoleErrors": true
     },
     {
+      "tap": "[data-testid=\"input-post-text\"]",
+      "note": "focus the text again (keyboard up), so Post is tapped once with the field still focused (wave 21, s50)"
+    },
+    {
       "tap": "[data-testid=\"act-save-post\"]"
     },
     {

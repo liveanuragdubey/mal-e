@@ -42,7 +42,7 @@ function PlantRow({ plant, matched, from, demo }: { plant: AnyPlant; matched?: s
   return (
     <li className="cat-row" data-testid="plant-row" data-plant={plant.id}>
       <Link className="cat-row__link" to={demoPath(`/plants/${plant.id}?from=${from}`, demo)} state={FROM_LIST_STATE} onClick={() => track('plant_opened', { from })} data-testid={`open-plant-${plant.id}`}>
-        <PlantThumb thumb={photo?.url} seed={plant.id} alt="" />
+        <PlantThumb src={photo?.url} seed={plant.id} alt="" />
         <span className="cat-row__names">
           <Name className="cat-row__en" text={plant.english} matched={matched} />
           <span className="cat-row__more">

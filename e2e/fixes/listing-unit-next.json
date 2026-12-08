@@ -1,6 +1,6 @@
 {
  "device": "iphone",
- "engine": "webkit",
+ "engine": "both",
  "clock": "2026-12-08T17:00:00+05:30",
  "blockExternal": true,
  "timeout": 8000,
@@ -98,6 +98,10 @@
   {
    "expectSelector": "[data-testid=\"listing-form\"]",
    "note": "still open for plant, photo and note"
+  },
+  {
+   "eval": "const a=document.activeElement;if(!a||a.getAttribute('data-testid')!=='input-listing-plant')throw new Error('focus is on '+(a&&(a.getAttribute('data-testid')||a.tagName)));",
+   "note": "next moved to the plant search"
   }
  ]
 }

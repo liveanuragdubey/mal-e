@@ -2,6 +2,7 @@
 // screen and the rules test (tests-rules/r2-seller.test.ts) use the same code. Key lists follow
 // `validSeller` and `validListing` in firestore.rules: optional keys are left out, never undefined.
 import type { Listing, Ms, Seller } from '../../domain/types';
+import { formatRs } from '../../ui/format';
 
 export const SELLER_KINDS: { value: Seller['kind']; label: string }[] = [
   { value: 'nursery', label: 'Nursery' },
@@ -55,11 +56,27 @@ export function showMobile(stored: string | undefined): string {
   return stored ? stored.replace(/\D/g, '').slice(-10) : '';
 }
 
-/** "Rs 120.50" -> 12050. Whole paise; 0 when the text holds no usable price. */
+/**
+ * One price, read whole: digits, with Indian or plain commas (1,20,000 or 120,000), at most one decimal
+ * point and two decimals, an optional "Rs", "Rs.", "INR" or "₹" before it, an optional "/-" after it, spaces
+ * around it. Anything else, such as a range ("120-150"), two numbers ("2 for 100") or "12.3.4", is
+ * not a price.
+ */
+const PRICE = /^(?:(?:rs\.?|inr|₹)\s*)?(\d+|\d{1,3}(?:,\d{2,3})*,\d{3})(?:\.(\d{1,2}))?\s*(?:\/-)?$/i;
+
+/** "Rs 120.50" -> 12050, "Rs 1,200" -> 120000. Whole paise; 0 when the text is not one price above zero. */
 export function parsePaise(text: string): number {
-  const t = text.trim().replace(/^(rs\.?|inr|₹)\s*/i, '');
-  const n = Math.round(Number(t.replace(/[^0-9.]/g, '')) * 100);
-  return Number.isFinite(n) && n > 0 ? n : 0;
+  const m = PRICE.exec(text.trim());
+  if (!m) return 0;
+  const rupees = m[1]!.replace(/,/g, '');
+  const paise = Number(rupees + (m[2] ?? '').padEnd(2, '0'));
+  return Number.isSafeInteger(paise) && paise > 0 ? paise : 0;
+}
+
+/** What the form shows under the price field: the price it understood, or nothing while it reads none. */
+export function priceHint(text: string): string | undefined {
+  const paise = parsePaise(text);
+  return paise > 0 ? `Buyers see ${formatRs(paise)}` : undefined;
 }
 
 /** 12050 -> "120.50", 12000 -> "120", for the price field of a saved listing. */
@@ -158,6 +175,11 @@ export function sellerFlag(): { isSeller: true } {
   return { isSeller: true };
 }
 
+/** The profile patch on Stop selling. */
+export function sellerOffFlag(): { isSeller: false } {
+  return { isSeller: false };
+}
+
 // ---------- listings ----------
 
 export type ListingDraft = {
@@ -190,13 +212,16 @@ export function listingDraftOf(l: Listing): ListingDraft {
   };
 }
 
+/** The price error: one number above zero. */
+export const PRICE_ERROR = 'Type one price, like 120 or 120.50.';
+
 export function checkListing(d: ListingDraft): Errors<ListingField> {
   const e: Errors<ListingField> = {};
   const title = d.title.trim();
   if (!title) e.title = 'Give it a title, like "Tulsi in a 6 inch pot".';
   else if (title.length > MAX.title) e.title = `Keep the title under ${MAX.title} characters.`;
   if (!d.category) e.category = 'Pick a category.';
-  if (parsePaise(d.price) <= 0) e.price = 'Type a price above zero, like 120 or 99.50.';
+  if (parsePaise(d.price) <= 0) e.price = PRICE_ERROR;
   const unit = d.unit.trim();
   if (!unit) e.unit = 'Say what the price is for: per plant, each, per kg.';
   else if (unit.length > MAX.unit) e.unit = `Keep the unit under ${MAX.unit} characters.`;

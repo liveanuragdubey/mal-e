@@ -1,7 +1,8 @@
 // My shop's writes and reads. Every document comes from docs.ts. Order rules:
 //   - the seller document is saved before any listing write (the rules compare sellerName with it);
 //   - Start selling writes sellers/{uid}, then isSeller on the profile;
-//   - Delete removes the listing first, then its photo (the pointer goes before the photo).
+//   - Delete removes the listing first, then its photo (the pointer goes before the photo);
+//   - Stop selling removes every listing (each before its photo), then sellers/{uid}, then isSeller.
 import { paths } from '../../data/core/paths';
 import { replacePhoto, type Repoint } from '../../data/core/photos';
 import type { Photos, Query, Store } from '../../data/core/store';
@@ -14,6 +15,7 @@ import {
   listingEditPatch,
   photoPatch,
   sellerFlag,
+  sellerOffFlag,
   statusPatch,
   type ListingDraft,
   type SellerDraft,
@@ -120,6 +122,32 @@ export async function deleteListing(s: SellerPhotoServices, listing: Pick<Listin
   } catch {
     return false;
   }
+}
+
+/**
+ * Stop selling: takes the shop down and leaves the garden, posts and account alone. Lists the seller's
+ * listings from the server (hidden ones too), removes each (server-confirmed) and then its photo, then
+ * `sellers/{uid}` with its name, area and number, then sets `isSeller` false on the profile. A listing
+ * or seller removal that fails rejects before the next step, so the seller document never goes while a
+ * listing that names it is still up. Resolves with the listings removed and the photos that could not
+ * be removed yet (the listings are gone either way).
+ */
+export async function stopSelling(s: SellerPhotoServices): Promise<{ listings: number; photosLeft: number }> {
+  const uid = needUid(s);
+  const mine = await s.store.list<Listing>(paths.listings, myListingsQuery(uid), { source: 'server' });
+  let photosLeft = 0;
+  for (const l of mine) {
+    await s.store.remove(listingPath(l.id), { confirm: 'server' });
+    if (!l.photoId) continue;
+    try {
+      await s.photos.remove(l.photoId);
+    } catch {
+      photosLeft++;
+    }
+  }
+  await s.store.remove(paths.seller(uid), { confirm: 'server' });
+  await s.store.patch(paths.user(uid), sellerOffFlag());
+  return { listings: mine.length, photosLeft };
 }
 
 // ---------- enquiries ----------

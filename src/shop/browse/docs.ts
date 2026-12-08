@@ -34,6 +34,14 @@ export function buildEnquiry(input: {
   };
 }
 
+/**
+ * The patch that gives the day's enquiry a referral it lacks: only `ref`, nothing else. The rules let
+ * the buyer make it once, on an enquiry with no `ref`, and check `ref.by` against the post's `by`.
+ */
+export function enquiryRefPatch(ref: Ref): { ref: Ref } {
+  return { ref: { postId: ref.postId, by: ref.by } };
+}
+
 export const REPORT_MAX = 1500;
 
 /** A report on a listing; reason 1 to 1,500 characters, trimmed. */

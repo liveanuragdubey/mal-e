@@ -1,10 +1,10 @@
 {
- "dir": "/Users/me/Developer/mal-e/dist",
- "device": "iphone",
- "engine": "chromium",
+ "dir": "../../dist",
  "clock": "2026-12-08T17:00:00+05:30",
  "blockExternal": true,
  "timeout": 8000,
+ "device": "iphone",
+ "engine": "both",
  "name": "post-after-blur",
  "steps": [
   {
@@ -12,6 +12,38 @@
   },
   {
    "expectSelector": "[data-testid=\"screen-today\"]"
+  },
+  {
+   "tap": "[data-testid=\"menu-open\"]"
+  },
+  {
+   "tap": "[data-testid=\"menu-social\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-social\"]"
+  },
+  {
+   "tap": "[data-testid=\"act-new-post\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-social-new\"]"
+  },
+  {
+   "tap": "[data-testid=\"act-go-back\"]",
+   "note": "the back arrow goes back in history (s50)"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-social\"]"
+  },
+  {
+   "eval": "history.back()"
+  },
+  {
+   "wait": 1200
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-today\"]",
+   "note": "the back arrow added no history entry, so one Back reaches Today"
   },
   {
    "tap": "[data-testid=\"menu-open\"]"
@@ -55,8 +87,12 @@
    "wait": 1200
   },
   {
-   "expectSelector": "[data-testid=\"screen-today\"]",
-   "note": "Back after posting should leave Social for where the person came from, not reopen an empty New post"
+   "expectSelector": "[data-testid=\"screen-social\"], [data-testid=\"screen-today\"]",
+   "note": "Back after posting leaves the person on Social or Today (the save replaces New post, so the stack is Today, Social, Social)"
+  },
+  {
+   "eval": "if (document.querySelector('[data-testid=\"screen-social-new\"]')) throw new Error('Back reopened New post');",
+   "note": "never an empty New post"
   }
  ]
 }

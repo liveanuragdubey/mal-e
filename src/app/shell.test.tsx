@@ -6,10 +6,12 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DEMO_UID, ensureDemoSeed } from '../data/core/demo';
 import { paths } from '../data/core/paths';
-import { createLocalServices, ServicesProvider } from '../data/core/services';
-import { Screen, TextArea, TextInput, TopBar } from '../ui';
+import { createLocalServices, ServicesProvider, type CoreServices } from '../data/core/services';
+import type { City, Profile } from '../domain/types';
+import { MyShopScreen } from '../shop/seller';
+import { Button, Form, Screen, TextArea, TextInput, TopBar } from '../ui';
 import { ROUTES, SCREENS, type RouteName } from './routes';
-import { Shell } from './Shell';
+import { PRESS_SETTLE_MS, Shell } from './Shell';
 import { __resetSlotsForTest, registerSlot, Slot } from './slots';
 
 // Leave the demo runs for real (session flag and all); only the page load at the end is recorded.
@@ -129,6 +131,122 @@ describe('tabs and menu (R-36)', () => {
     renderShell('/');
     expect(screen.queryByTestId('demo-label')).toBeNull();
     expect(screen.getByTestId('nav-garden').getAttribute('href')).toBe('/garden');
+  });
+});
+
+describe('a tap that leaves a text field lands where it was aimed (s50, requirements-1)', () => {
+  function Compose() {
+    return (
+      <Form onSubmit={() => {}}>
+        <TextArea data-testid="ta" />
+        <TextInput data-testid="ti" />
+        <Button type="submit" variant="main" data-testid="post">
+          Post
+        </Button>
+      </Form>
+    );
+  }
+  function renderCompose() {
+    render(
+      <MemoryRouter>
+        <Shell isAdmin={false} demo={false} screens={{ today: Compose }} />
+      </MemoryRouter>,
+    );
+    return screen.getByTestId('tabbar');
+  }
+
+  it('a press on Post while typing keeps the tab bar hidden until its click has fired, then shows it', async () => {
+    const bar = renderCompose();
+    const post = screen.getByTestId('post');
+    act(() => screen.getByTestId('ta').focus());
+    expect(bar.hidden).toBe(true);
+    // The press: pointerdown, then mousedown moves focus to the button, then pointerup.
+    act(() => {
+      fireEvent.pointerDown(post);
+      post.focus();
+      fireEvent.pointerUp(post);
+    });
+    expect(document.activeElement).toBe(post);
+    expect(bar.hidden).toBe(true);
+    // The click lands while the bar is still hidden; the tab bar returns on the next turn.
+    let hiddenAtClick: boolean | null = null;
+    post.addEventListener('click', () => (hiddenAtClick = bar.hidden === true), { once: true });
+    act(() => fireEvent.click(post));
+    expect(hiddenAtClick).toBe(true);
+    await vi.waitFor(() => expect(bar.hidden).toBe(false));
+  });
+
+  it('on a touch tap the focus moves after pointerup: the bar still waits for the click', async () => {
+    const bar = renderCompose();
+    const post = screen.getByTestId('post');
+    act(() => screen.getByTestId('ta').focus());
+    act(() => {
+      fireEvent.pointerDown(post);
+      fireEvent.pointerUp(post);
+      (document.activeElement as HTMLElement).blur(); // WebKit: a tapped button takes no focus
+    });
+    expect(bar.hidden).toBe(true);
+    act(() => fireEvent.click(post));
+    await vi.waitFor(() => expect(bar.hidden).toBe(false));
+  });
+
+  it('a tap seen only as touch and mouse events (no pointer events) also waits for its click', async () => {
+    const bar = renderCompose();
+    const post = screen.getByTestId('post');
+    act(() => screen.getByTestId('ta').focus());
+    act(() => {
+      fireEvent.touchStart(post);
+      fireEvent.touchEnd(post);
+      fireEvent.mouseDown(post);
+      post.focus();
+      fireEvent.mouseUp(post);
+    });
+    expect(bar.hidden).toBe(true);
+    act(() => fireEvent.click(post));
+    await vi.waitFor(() => expect(bar.hidden).toBe(false));
+  });
+
+  it('a press with no click (a drag or a cancelled press) shows the bar about 300 ms after release', async () => {
+    vi.useFakeTimers();
+    try {
+      const bar = renderCompose();
+      act(() => screen.getByTestId('ta').focus());
+      act(() => {
+        fireEvent.pointerDown(document.body);
+        (document.activeElement as HTMLElement).blur();
+      });
+      expect(bar.hidden).toBe(true);
+      act(() => fireEvent.pointerCancel(document.body));
+      act(() => vi.advanceTimersByTime(PRESS_SETTLE_MS - 50));
+      expect(bar.hidden).toBe(true);
+      act(() => vi.advanceTimersByTime(60));
+      expect(bar.hidden).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('a press that moves focus to another text field keeps the bar hidden; keyboard moves are unchanged', async () => {
+    const bar = renderCompose();
+    act(() => screen.getByTestId('ta').focus());
+    act(() => {
+      fireEvent.pointerDown(screen.getByTestId('ti'));
+      screen.getByTestId('ti').focus();
+      fireEvent.pointerUp(screen.getByTestId('ti'));
+      fireEvent.click(screen.getByTestId('ti'));
+    });
+    await new Promise((r) => setTimeout(r, 10));
+    expect(bar.hidden).toBe(true);
+    // Tab to the button with no pointer: the bar returns at once, as before.
+    act(() => screen.getByTestId('post').focus());
+    expect(bar.hidden).toBe(false);
+  });
+
+  it('the bars that sit above the tab bar still drop while it hides (source check)', () => {
+    const composeCss = readFileSync(join(process.cwd(), 'src', 'social', 'compose', 'compose.css'), 'utf8');
+    const visionCss = readFileSync(join(process.cwd(), 'src', 'vision', 'vision.css'), 'utf8');
+    expect(composeCss).toContain('.app:has(.app-tabbar[hidden]) .compose-bar');
+    expect(visionCss).toContain('.app:has(.app-tabbar[hidden]) .vis-bar');
   });
 });
 
@@ -474,6 +592,110 @@ describe('a new version (phone-r2-2)', () => {
     clockNow += 2 * HOUR;
     await act(async () => setVisibility('visible'));
     expect(reload).not.toHaveBeenCalled();
+  });
+
+  describe('unsaved input holds the away-reload (s50, data-6)', () => {
+    const DELHI: City = { id: 'delhi', name: 'Delhi', state: 'Delhi', lat: 28.61, lng: 77.21, zone: 'north-plains' };
+    const SELLER_UID = 'u-shell-seller';
+    async function sellerCore(): Promise<CoreServices> {
+      const core = createLocalServices({ user: { uid: SELLER_UID, displayName: 'Meera Test' }, clock: { now: () => 1_765_022_400_000 } });
+      const profile: Profile = { uid: SELLER_UID, displayName: 'Meera Test', city: DELHI, consentAt: 1, analyticsOn: false, isSeller: false, createdAt: 1 };
+      await core.store.set(paths.user(SELLER_UID), profile);
+      return core;
+    }
+    async function renderMyShop(reload: () => void) {
+      const core = await sellerCore();
+      render(
+        <ServicesProvider core={core}>
+          <MemoryRouter initialEntries={['/my-shop']}>
+            <Shell isAdmin={false} demo={false} screens={{ ...STUB_SCREENS, 'my-shop': MyShopScreen }} reload={reload} />
+          </MemoryRouter>
+        </ServicesProvider>,
+      );
+      fireEvent.click(await screen.findByTestId('act-start-selling'));
+      return screen.getByTestId('input-shop-name') as HTMLInputElement;
+    }
+    async function away() {
+      setVisibility('hidden');
+      clockNow += 2 * HOUR;
+      await act(async () => setVisibility('visible'));
+    }
+
+    it('Start selling with a typed name, field blurred, two hours away: no reload', async () => {
+      fakeSW(false);
+      const reload = vi.fn();
+      const name = await renderMyShop(reload);
+      name.focus();
+      fireEvent.input(name, { target: { value: 'Meera Greens' } });
+      expect(name.value).toBe('Meera Greens');
+      name.blur();
+      expect(document.activeElement).toBe(document.body);
+      await away();
+      expect(reload).not.toHaveBeenCalled();
+      // A picked kind alone counts too.
+      fireEvent.input(name, { target: { value: '' } });
+      fireEvent.change(screen.getByTestId('select-shop-kind'), { target: { value: 'nursery' } });
+      await away();
+      expect(reload).not.toHaveBeenCalled();
+    });
+
+    it('with no unsaved input (the form only as it opened, the city prefilled) it reloads once', async () => {
+      fakeSW(false);
+      const reload = vi.fn();
+      const name = await renderMyShop(reload);
+      expect((screen.getByTestId('input-shop-city') as HTMLInputElement).value).toBe('Delhi');
+      expect(name.value).toBe('');
+      await away();
+      expect(reload).toHaveBeenCalledTimes(1);
+    });
+
+    it('a typed field that was emptied again, a search field and a field outside a form do not hold it', async () => {
+      fakeSW(false);
+      const reload = vi.fn();
+      function Mixed() {
+        return (
+          <>
+            <Form onSubmit={() => {}}>
+              <TextInput data-testid="name" />
+              <TextInput enterKeyHint="search" data-testid="find" />
+              <TextInput type="search" data-testid="find2" />
+            </Form>
+            <TextInput data-testid="loose" />
+          </>
+        );
+      }
+      render(
+        <MemoryRouter>
+          <Shell isAdmin={false} demo={false} screens={{ today: Mixed }} reload={reload} />
+        </MemoryRouter>,
+      );
+      fireEvent.input(screen.getByTestId('name'), { target: { value: 'x' } });
+      fireEvent.input(screen.getByTestId('name'), { target: { value: '' } });
+      fireEvent.input(screen.getByTestId('find'), { target: { value: 'tulsi' } });
+      fireEvent.input(screen.getByTestId('find2'), { target: { value: 'tulsi' } });
+      fireEvent.input(screen.getByTestId('loose'), { target: { value: 'note' } });
+      await away();
+      expect(reload).toHaveBeenCalledTimes(1);
+    });
+
+    it('a form marked data-unsaved (Compose with a picked photo) holds it', async () => {
+      fakeSW(false);
+      const reload = vi.fn();
+      function Marked() {
+        return (
+          <Form onSubmit={() => {}} data-unsaved="">
+            <p>photo picked</p>
+          </Form>
+        );
+      }
+      render(
+        <MemoryRouter>
+          <Shell isAdmin={false} demo={false} screens={{ today: Marked }} reload={reload} />
+        </MemoryRouter>,
+      );
+      await away();
+      expect(reload).not.toHaveBeenCalled();
+    });
   });
 
   it('the shell listens for the vibe-sw event and register-sw.js lets it hand over (source check)', () => {

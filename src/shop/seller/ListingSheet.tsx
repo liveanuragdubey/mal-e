@@ -16,6 +16,7 @@ import {
   emptyListingDraft,
   isClean,
   listingDraftOf,
+  priceHint,
   type Errors,
   type ListingDraft,
   type ListingField,
@@ -107,7 +108,7 @@ function ListingForm({ seller, listing, onDone }: { seller: Seller; listing: Lis
         />
       </Field>
       <div className="sel-pair">
-        <Field label="Price in Rs" error={errors.price}>
+        <Field label="Price in Rs" hint={priceHint(d.price)} error={errors.price}>
           <TextInput value={d.price} inputMode="decimal" enterKeyHint="next" placeholder="120" onChange={(e) => set('price', e.target.value)} data-testid="input-listing-price" />
         </Field>
         <Field label="Unit" error={errors.unit}>
@@ -171,10 +172,10 @@ function ListingForm({ seller, listing, onDone }: { seller: Seller; listing: Lis
         <Segmented label="How buyers get it" options={FULFIL} value={d.fulfil} onChange={(v) => set('fulfil', v)} />
       </div>
       <Field label="Note (optional)" hint="Size, pot, how long it lasts, when you are open." error={errors.note}>
-        <TextArea value={d.note} maxLength={MAX.note} rows={3} onChange={(e) => set('note', e.target.value)} data-testid="input-listing-note" />
+        <TextArea value={d.note} maxLength={MAX.note} rows={3} enterKeyHint="enter" onChange={(e) => set('note', e.target.value)} data-testid="input-listing-note" />
       </Field>
       <Field label="Reward for referrals (optional)" hint="Your own offer, which you honour yourself. The app pays nothing." error={errors.rewardText}>
-        <TextInput value={d.rewardText} maxLength={MAX.reward} placeholder="Rs 20 off your next order for whoever sends a buyer" onChange={(e) => set('rewardText', e.target.value)} data-testid="input-listing-reward" />
+        <TextInput value={d.rewardText} maxLength={MAX.reward} enterKeyHint="done" placeholder="Rs 20 off your next order for whoever sends a buyer" onChange={(e) => set('rewardText', e.target.value)} data-testid="input-listing-reward" />
       </Field>
       {fail ? (
         <p className="sel-error" role="alert">

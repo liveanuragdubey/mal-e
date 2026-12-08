@@ -135,7 +135,7 @@ describe('phone numbers and prices', () => {
     expect(parsePaise('120')).toBe(12000);
     expect(parsePaise('Rs. 99.5')).toBe(9950);
     expect(parsePaise('1,250')).toBe(125000);
-    expect(parsePaise('0.333')).toBe(33);
+    expect(parsePaise('0.333')).toBe(0);
     expect(parsePaise('0')).toBe(0);
     expect(parsePaise('free')).toBe(0);
   });

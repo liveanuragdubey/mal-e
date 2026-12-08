@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { __resetForTest, __setEnvForTest, __setSinkForTest, setAnalyticsAllowed } from '../../analytics/core/gate';
 import { __resetSlotsForTest, registerSlot } from '../../app/slots';
 import { searchPlants } from '../../catalog/core';
@@ -207,6 +207,78 @@ function LocationProbe() {
   return <p data-testid="where">{l.pathname + l.search}</p>;
 }
 
+// s50 (requirements-2): Back after a post leaves the person on Social or Today, never on an empty New post,
+// and the back arrow on New post adds no history entry.
+function HistoryProbe({ name }: { name: string }) {
+  const l = useLocation();
+  const nav = useNavigate();
+  return (
+    <div data-testid={`probe-${name}`}>
+      <p data-testid="where">{l.pathname + l.search}</p>
+      <button type="button" data-testid="hist-back" onClick={() => nav(-1)}>
+        Back
+      </button>
+    </div>
+  );
+}
+
+function showWithHistory(core: CoreServices, entries: string[]) {
+  return render(
+    <MemoryRouter initialEntries={entries} initialIndex={entries.length - 1}>
+      <ServicesProvider core={core}>
+        <ToastProvider>
+          <Routes>
+            <Route path="/" element={<HistoryProbe name="today" />} />
+            <Route path="/social" element={<HistoryProbe name="social" />} />
+            <Route path="/social/new" element={<ComposeScreen />} />
+          </Routes>
+        </ToastProvider>
+      </ServicesProvider>
+    </MemoryRouter>,
+  );
+}
+
+describe('/social/new: history (s50)', () => {
+  it('after a post, Back goes to Social, then Today, and never to an empty New post', async () => {
+    const { core } = await services();
+    showWithHistory(core, ['/', '/social', '/social/new']);
+    await screen.findByTestId('screen-social-new');
+    type('input-post-text', 'Back test post');
+    post();
+    await screen.findByTestId('probe-social');
+    fireEvent.click(screen.getByTestId('hist-back'));
+    expect(screen.queryByTestId('screen-social-new')).toBeNull();
+    expect(screen.getByTestId('where').textContent).toBe('/social');
+    fireEvent.click(screen.getByTestId('hist-back'));
+    expect(screen.queryByTestId('screen-social-new')).toBeNull();
+    expect(screen.getByTestId('probe-today')).toBeTruthy();
+  });
+
+  it('the back arrow goes back in history when the page before is in the app, adding no entry', async () => {
+    const { core } = await services();
+    showWithHistory(core, ['/', '/social', '/social/new']);
+    await screen.findByTestId('screen-social-new');
+    fireEvent.click(screen.getByTestId('act-go-back'));
+    await screen.findByTestId('probe-social');
+    // Had the arrow pushed /social, this Back would reopen New post.
+    fireEvent.click(screen.getByTestId('hist-back'));
+    expect(screen.queryByTestId('screen-social-new')).toBeNull();
+    expect(screen.getByTestId('probe-today')).toBeTruthy();
+  });
+
+  it('opened straight from a link, the back arrow replaces New post with Social (demo kept)', async () => {
+    const { core } = await services({ demo: true });
+    showWithHistory(core, ['/social/new?demo=1']);
+    await screen.findByTestId('screen-social-new');
+    fireEvent.click(screen.getByTestId('act-go-back'));
+    await screen.findByTestId('probe-social');
+    expect(screen.getByTestId('where').textContent).toBe('/social?demo=1');
+    fireEvent.click(screen.getByTestId('hist-back'));
+    expect(screen.queryByTestId('screen-social-new')).toBeNull();
+    expect(screen.getByTestId('where').textContent).toBe('/social?demo=1');
+  });
+});
+
 describe('/social/new: photo', () => {
   it('saves the photo with kind "post" and visibility "members" on Post, and the post carries its photoId and thumb', async () => {
     const { core, store, photos } = await services();
@@ -239,6 +311,18 @@ describe('/social/new: photo', () => {
     expect(screen.getByTestId('post-photo-picked')).toBeTruthy();
     expect(await posts(store)).toEqual([]);
     expect(sent.filter((e) => e.name === 'post_created')).toEqual([]);
+  });
+
+  it('a picked photo marks the form data-unsaved, so the away-reload waits (s50, data-6); removing it clears the mark', async () => {
+    const { core } = await services();
+    show(core);
+    await screen.findByTestId('screen-social-new');
+    const form = screen.getByTestId('act-save-post').closest('form')!;
+    expect(form.hasAttribute('data-unsaved')).toBe(false);
+    await pickPhoto();
+    expect(form.hasAttribute('data-unsaved')).toBe(true);
+    fireEvent.click(screen.getByTestId('act-remove-post-photo'));
+    expect(form.hasAttribute('data-unsaved')).toBe(false);
   });
 
   it('shows the cap message for PhotoCapReached', async () => {

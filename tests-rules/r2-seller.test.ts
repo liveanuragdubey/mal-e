@@ -1,6 +1,8 @@
 // s26 (My shop): the documents the screen writes, built by the same functions it calls
 // (src/shop/seller/docs.ts), checked against firestore.rules. The seller (asha) is a member and
 // succeeds; meher is signed in with no members document and is refused every write.
+// s51 (Stop selling): the owner deletes their listings, the listing photos and sellers/{uid}, and sets
+// isSeller false with sellerOffFlag; another member, a non-member and a signed-out caller may not.
 import { describe, expect, it } from 'vitest';
 import {
   buildListing,
@@ -11,12 +13,13 @@ import {
   listingEditPatch,
   photoPatch,
   sellerFlag,
+  sellerOffFlag,
   statusPatch,
   type ListingDraft,
   type SellerDraft,
 } from '../src/shop/seller/docs';
 import type { Seller } from '../src/domain/types';
-import { assertFails, assertSucceeds, del, fs, patch, profile, set, T, useRulesSuite } from './helpers';
+import { assertFails, assertSucceeds, del, fs, patch, photo, plant, profile, set, T, useRulesSuite } from './helpers';
 
 const draft = (over: Partial<SellerDraft> = {}): SellerDraft => ({
   ...emptySellerDraft('pune'),
@@ -113,5 +116,47 @@ describe('r2 seller: listings', () => {
     await assertFails(patch(db, 'listings/L1', statusPatch('active', T + 2)));
     await assertFails(del(db, 'listings/L1'));
     expect((await s.peek('listings/L1'))?.status).toBe('active');
+  });
+});
+
+describe('r2 seller: Stop selling (s51)', () => {
+  const shop = () => ({
+    'sellers/asha': ASHA,
+    'users/asha/plants/p1': plant('p1'),
+    'photos/asha_0': photo('asha_0', 'asha', { kind: 'listing', visibility: 'members' }),
+    'listings/L1': buildListing({ id: 'L1', seller: ASHA, draft: listingDraft(), now: T, photo: { photoId: 'asha_0', thumb: 'data:image/jpeg;base64,AA' } }),
+    'listings/L2': { ...buildListing({ id: 'L2', seller: ASHA, draft: listingDraft(), now: T }), hidden: true },
+  });
+
+  it('the owner deletes each listing, its photo, then the seller profile, and turns isSeller off; the garden stays', async () => {
+    await s.seed(shop());
+    await assertSucceeds(patch(s.db('asha'), 'users/asha', sellerFlag()));
+    const db = s.db('asha');
+    await assertSucceeds(del(db, 'listings/L1'));
+    await assertSucceeds(del(db, 'photos/asha_0'));
+    await assertSucceeds(del(db, 'listings/L2'));
+    await assertSucceeds(del(db, 'sellers/asha'));
+    await assertSucceeds(patch(db, 'users/asha', sellerOffFlag()));
+    expect(await s.peek('sellers/asha')).toBeNull();
+    expect(await s.peek('listings/L1')).toBeNull();
+    expect(await s.peek('listings/L2')).toBeNull();
+    expect(await s.peek('photos/asha_0')).toBeNull();
+    expect((await s.peek('users/asha'))?.isSeller).toBe(false);
+    expect(await s.peek('users/asha/plants/p1')).not.toBeNull();
+  });
+
+  it('another member, a non-member and a signed-out caller cannot delete the seller profile, a listing or its photo', async () => {
+    await s.seed(shop());
+    for (const db of [s.db('kabir'), s.db('meher'), s.anon()]) {
+      await assertFails(del(db, 'sellers/asha'));
+      await assertFails(del(db, 'listings/L1'));
+      await assertFails(del(db, 'listings/L2'));
+      await assertFails(del(db, 'photos/asha_0'));
+      await assertFails(patch(db, 'users/asha', sellerOffFlag()));
+    }
+    expect(await s.peek('sellers/asha')).not.toBeNull();
+    expect(await s.peek('listings/L1')).not.toBeNull();
+    expect(await s.peek('listings/L2')).not.toBeNull();
+    expect(await s.peek('photos/asha_0')).not.toBeNull();
   });
 });

@@ -6,7 +6,7 @@ import { useCol, useDoc, useServices } from '../../data/core/services';
 import { paths } from '../../data/core/paths';
 import type { Enquiry, Listing, Seller } from '../../domain/types';
 import { Badge, Button, Card, ConfirmDialog, EmptyState, HeaderBand, PlantThumb, Screen, Spinner, TopBar, formatDay, formatRs, savedText, useToast } from '../../ui';
-import { deleteListing, enquiryRows, myEnquiriesQuery, myListingsQuery, referrerNames, saveSellerProfile, setListingStatus, startSelling } from './actions';
+import { deleteListing, enquiryRows, myEnquiriesQuery, myListingsQuery, referrerNames, saveSellerProfile, setListingStatus, startSelling, stopSelling } from './actions';
 import { emptySellerDraft, sellerDraftOf } from './docs';
 import { ListingSheet } from './ListingSheet';
 import { SellerForm, cityName } from './SellerForm';
@@ -286,9 +286,29 @@ function EnquiriesTab({ seller }: { seller: Seller }) {
   );
 }
 
+export const STOP_TITLE = 'Stop selling?';
+export const STOP_BODY = 'Your shop name, area and number come off the app, and every listing goes with its photo. Your garden, posts and account stay. You can start selling again any time.';
+export const STOPPED = 'You have stopped selling. Your shop and number are off the app.';
+
 function ProfileTab({ seller }: { seller: Seller }) {
   const services = useServices();
   const toast = useToast();
+  const [asking, setAsking] = useState(false);
+  const [stopping, setStopping] = useState(false);
+
+  async function stop() {
+    setAsking(false);
+    setStopping(true);
+    try {
+      const { photosLeft } = await stopSelling(services);
+      // The seller document is gone, so My shop goes back to its intro and this tab unmounts.
+      toast.show(photosLeft ? `${STOPPED} ${photosLeft === 1 ? 'One listing photo' : 'Some listing photos'} could not be removed yet.` : STOPPED);
+    } catch {
+      setStopping(false);
+      toast.show('Could not stop selling. Check the connection and try again.', { tone: 'error' });
+    }
+  }
+
   return (
     <section className="sel-panel" data-testid="panel-profile">
       <SellerForm
@@ -299,6 +319,22 @@ function ProfileTab({ seller }: { seller: Seller }) {
           await saveSellerProfile(services, seller, d);
           toast.show(savedText(services.store, 'Shop saved.'));
         }}
+      />
+      <Card className="sel-intro" data-testid="stop-selling">
+        <h2 className="sel-h2">Stop selling</h2>
+        <p className="sel-meta">Takes your shop, your number and all your listings off the app. Your garden and posts stay.</p>
+        <Button block busy={stopping} onClick={() => setAsking(true)} data-testid="act-stop-selling">
+          Stop selling
+        </Button>
+      </Card>
+      <ConfirmDialog
+        open={asking}
+        title={STOP_TITLE}
+        body={STOP_BODY}
+        confirmLabel="Stop selling"
+        danger
+        onConfirm={() => void stop()}
+        onCancel={() => setAsking(false)}
       />
     </section>
   );

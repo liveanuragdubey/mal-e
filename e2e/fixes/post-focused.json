@@ -1,10 +1,10 @@
 {
- "dir": "/Users/me/Developer/mal-e/dist",
- "device": "iphone",
- "engine": "chromium",
+ "dir": "../../dist",
  "clock": "2026-12-08T17:00:00+05:30",
  "blockExternal": true,
  "timeout": 8000,
+ "device": "iphone",
+ "engine": "both",
  "name": "post-focused",
  "steps": [
   {
@@ -36,10 +36,15 @@
    "shot": "focused-before-post"
   },
   {
-   "tap": "[data-testid=\"act-save-post\"]"
+   "tap": "[data-testid=\"act-save-post\"]",
+   "note": "one tap with the text field still focused"
   },
   {
-   "wait": 1500
+   "expectSelector": "[data-testid=\"screen-social\"]"
+  },
+  {
+   "expect": "Back test post",
+   "in": "[data-testid=\"feed-list\"] > :first-child"
   },
   {
    "shot": "after-first-tap"

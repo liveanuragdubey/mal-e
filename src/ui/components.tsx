@@ -12,12 +12,13 @@ import {
   type FormEvent,
   type FormHTMLAttributes,
   type InputHTMLAttributes,
+  type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
   type Ref,
   type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
 } from 'react';
-import { createPortal } from 'react-dom';
+import { createPortal, flushSync } from 'react-dom';
 import { IconBack, IconCamera, IconClose, IconImage, IconLeaf, IconMenu } from './icons';
 
 const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');
@@ -230,14 +231,21 @@ export function ConfirmDialog({
 
 /* ---------- form entries ---------- */
 
-/** Wraps entries so the keyboard's Go, Search or Done submits. */
+/**
+ * Wraps entries so the keyboard's Go or Done submits. A submit stops here: React passes events up its
+ * own tree, through portals, so without this a form in a Sheet would also submit the form around the
+ * Sheet's opener.
+ */
 export function Form({ onSubmit, children, className, ...rest }: Omit<FormHTMLAttributes<HTMLFormElement>, 'onSubmit'> & { onSubmit: () => void; children: ReactNode }) {
   return (
     <form
       className={cx('ui-form', className)}
       noValidate
-      onSubmit={(e: FormEvent) => {
+      onSubmit={(e: FormEvent<HTMLFormElement>) => {
+        // A plain <form> rendered inside this one (through a portal) is not ours to submit.
+        if (e.target !== e.currentTarget) return;
         e.preventDefault();
+        e.stopPropagation();
         onSubmit();
       }}
       {...rest}
@@ -285,7 +293,78 @@ function scrollIntoViewSoon(el: HTMLElement) {
 
 type EnterHint = 'go' | 'search' | 'done' | 'next' | 'send' | 'enter' | 'previous';
 
-export function TextInput({ enterKeyHint = 'done', className, onFocus, ref, id, ...rest }: InputHTMLAttributes<HTMLInputElement> & { enterKeyHint?: EnterHint; ref?: Ref<HTMLInputElement> }) {
+/* What the keyboard's Enter key does, by the label it shows (enterKeyHint):
+   - search: shows the results below the field. Nothing is submitted; the field lets go of the keyboard.
+   - next, previous: moves to the next (or previous) entry of the same form. Nothing is submitted.
+   - go, done, send, enter on a one-line entry: submits the form once, through its submit button, the
+     way a browser does (nothing when that button is disabled, for example while it is busy).
+   - send on a TextArea: Enter submits once, with trailing blank lines trimmed; Shift+Enter adds a line. */
+
+const NOT_TYPED = new Set(['hidden', 'submit', 'button', 'reset', 'image', 'file', 'checkbox', 'radio', 'range', 'color']);
+/** Input types that stop a form with no submit button from submitting on Enter when there are two or more. */
+const BLOCKS_IMPLICIT = new Set(['text', 'search', 'url', 'tel', 'email', 'password', 'date', 'month', 'week', 'time', 'datetime-local', 'number']);
+
+type Entry = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+function isEntry(el: Element): el is Entry {
+  if (el.closest('[hidden],[inert]')) return false;
+  if (el instanceof HTMLInputElement) return !NOT_TYPED.has(el.type) && !el.disabled && !el.readOnly && el.tabIndex >= 0;
+  if (el instanceof HTMLTextAreaElement) return !el.disabled && !el.readOnly && el.tabIndex >= 0;
+  if (el instanceof HTMLSelectElement) return !el.disabled && el.tabIndex >= 0;
+  return false;
+}
+
+/** The entry after (or before) `from` in its form, in page order. */
+function siblingEntry(from: Entry, step: 1 | -1): Entry | null {
+  const form = from.form;
+  if (!form) return null;
+  const all = Array.from(form.elements).filter(isEntry);
+  const i = all.indexOf(from);
+  return i < 0 ? null : (all[i + step] ?? null);
+}
+
+function defaultButton(form: HTMLFormElement): HTMLButtonElement | HTMLInputElement | null {
+  for (const el of Array.from(form.elements)) {
+    if (el instanceof HTMLButtonElement && el.type === 'submit') return el;
+    if (el instanceof HTMLInputElement && (el.type === 'submit' || el.type === 'image')) return el;
+  }
+  return null;
+}
+
+/** Submits once, as a browser does for Enter: through the default button, and never past a disabled one. */
+function submitFromEnter(form: HTMLFormElement, fromTextArea: boolean) {
+  const btn = defaultButton(form);
+  if (btn) {
+    if (!btn.disabled) form.requestSubmit(btn);
+    return;
+  }
+  if (!fromTextArea) {
+    const blocking = Array.from(form.elements).filter((el) => el instanceof HTMLInputElement && BLOCKS_IMPLICIT.has(el.type));
+    if (blocking.length > 1) return;
+  }
+  form.requestSubmit();
+}
+
+function isPlainEnter(e: ReactKeyboardEvent) {
+  return e.key === 'Enter' && !e.nativeEvent.isComposing && e.keyCode !== 229 && !e.altKey && !e.ctrlKey && !e.metaKey;
+}
+
+/** Drops blank lines (and the spaces on them) from the end of a message. */
+function trimTrailingBlankLines(v: string): string {
+  return v.replace(/(?:\r?\n[^\S\r\n]*)+$/, '').replace(/^[^\S\r\n]+$/, '');
+}
+
+/** Sets a field's value as typing would, so React's onChange sees it before the submit runs. */
+function setValueNow(el: HTMLTextAreaElement, v: string) {
+  const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set;
+  flushSync(() => {
+    if (setter) setter.call(el, v);
+    else el.value = v;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+}
+
+export function TextInput({ enterKeyHint = 'done', className, onFocus, onKeyDown, ref, id, ...rest }: InputHTMLAttributes<HTMLInputElement> & { enterKeyHint?: EnterHint; ref?: Ref<HTMLInputElement> }) {
   const f = useContext(FieldCtx);
   return (
     <input
@@ -298,12 +377,29 @@ export function TextInput({ enterKeyHint = 'done', className, onFocus, ref, id, 
         scrollIntoViewSoon(e.currentTarget);
         onFocus?.(e);
       }}
+      onKeyDown={(e) => {
+        onKeyDown?.(e);
+        if (e.defaultPrevented || !isPlainEnter(e)) return;
+        const el = e.currentTarget;
+        if (enterKeyHint === 'search') {
+          e.preventDefault();
+          el.blur();
+        } else if (enterKeyHint === 'next' || enterKeyHint === 'previous') {
+          e.preventDefault();
+          const to = siblingEntry(el, enterKeyHint === 'next' ? 1 : -1);
+          if (to) to.focus();
+          else el.blur();
+        } else if (el.form && !e.shiftKey) {
+          e.preventDefault();
+          submitFromEnter(el.form, false);
+        }
+      }}
       {...rest}
     />
   );
 }
 
-export function TextArea({ enterKeyHint = 'done', className, onFocus, ref, id, rows = 4, ...rest }: TextareaHTMLAttributes<HTMLTextAreaElement> & { enterKeyHint?: EnterHint; ref?: Ref<HTMLTextAreaElement> }) {
+export function TextArea({ enterKeyHint = 'done', className, onFocus, onKeyDown, ref, id, rows = 4, ...rest }: TextareaHTMLAttributes<HTMLTextAreaElement> & { enterKeyHint?: EnterHint; ref?: Ref<HTMLTextAreaElement> }) {
   const f = useContext(FieldCtx);
   return (
     <textarea
@@ -316,6 +412,17 @@ export function TextArea({ enterKeyHint = 'done', className, onFocus, ref, id, r
       onFocus={(e) => {
         scrollIntoViewSoon(e.currentTarget);
         onFocus?.(e);
+      }}
+      onKeyDown={(e) => {
+        onKeyDown?.(e);
+        if (e.defaultPrevented || enterKeyHint !== 'send' || e.shiftKey || !isPlainEnter(e)) return;
+        const el = e.currentTarget;
+        const form = el.form;
+        if (!form) return;
+        e.preventDefault();
+        const trimmed = trimTrailingBlankLines(el.value);
+        if (trimmed !== el.value) setValueNow(el, trimmed);
+        submitFromEnter(form, true);
       }}
       {...rest}
     />
@@ -367,13 +474,28 @@ export function Avatar({ name, url, size = 40 }: { name: string; url?: string; s
 
 const TILE_TONES = ['leaf', 'sun', 'pink', 'leaf2'] as const;
 
-/** A plant's thumbnail data URL, or a drawn leaf on a pastel tile. */
-export function PlantThumb({ thumb, alt = '', size = 48, seed }: { thumb?: string | null; alt?: string; size?: number; seed?: string }) {
+/** Stored thumbs are drawn only when they are image data URLs, so a stored web address never loads. */
+function isImageData(v: string | null | undefined): v is string {
+  return typeof v === 'string' && v.startsWith('data:image/');
+}
+
+/** A picture shipped with the app: a path on this site, never another host. */
+function isAppPath(v: string | null | undefined): v is string {
+  return typeof v === 'string' && /^\/(?![/\\])/.test(v);
+}
+
+/**
+ * A plant's thumbnail, or a drawn leaf on a pastel tile. `thumb` is a stored thumbnail and shows only
+ * when it is a `data:image/` URL. `src` is a picture shipped with the app (a catalogue photo), a path
+ * on this site.
+ */
+export function PlantThumb({ thumb, src, alt = '', size = 48, seed }: { thumb?: string | null; src?: string | null; alt?: string; size?: number; seed?: string }) {
   let n = 0;
   for (const ch of seed ?? '') n = (n + ch.charCodeAt(0)) % TILE_TONES.length;
+  const shown = isImageData(thumb) ? thumb : isAppPath(src) ? src : null;
   return (
     <span className={cx('ui-thumb', `ui-thumb--${TILE_TONES[n]}`)} style={{ width: size, height: size }}>
-      {thumb ? <img src={thumb} alt={alt} width={size} height={size} /> : <IconLeaf size={Math.round(size * 0.62)} />}
+      {shown ? <img src={shown} alt={alt} width={size} height={size} /> : <IconLeaf size={Math.round(size * 0.62)} />}
     </span>
   );
 }

@@ -464,6 +464,15 @@ service cloud.firestore {
       // The referrer may only take their name off (Delete my account).
       allow update: if isMember() && resource.data.ref.by == request.auth.uid
         && onlyChanged(['ref']) && !('ref' in incoming());
+      // The buyer may add a missing ref once (a later contact the same day came from a post); nothing else changes.
+      allow update: if isMember() && resource.data.buyer == request.auth.uid
+        && !('ref' in resource.data)
+        && onlyChanged(['ref'])
+        && incoming().ref is map
+        && incoming().ref.keys().hasOnly(['postId', 'by'])
+        && nonEmpty(incoming().ref.postId, 100)
+        && incoming().ref.by != request.auth.uid
+        && incoming().ref.by == postDoc(incoming().ref.postId).data.by;
       allow delete: if isMember() && (resource.data.buyer == request.auth.uid
                                       || resource.data.seller == request.auth.uid);
     }

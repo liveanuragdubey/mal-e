@@ -97,7 +97,7 @@ function EditSheet({ entry, open, onClose }: { entry: PlantEntry; open: boolean;
           <TextInput value={form.nickname} onChange={set('nickname')} maxLength={40} autoComplete="off" enterKeyHint="next" data-testid="input-nickname" />
         </Field>
         <Field label="Date bought" error={errors.acquiredOn}>
-          <TextInput type="date" value={form.acquiredOn} onChange={set('acquiredOn')} data-testid="input-acquired" />
+          <TextInput type="date" value={form.acquiredOn} onChange={set('acquiredOn')} enterKeyHint="next" data-testid="input-acquired" />
         </Field>
         <Field label="Age when bought, in months" hint="A guess is fine. Leave it empty if you have no idea." error={errors.ageMonthsAtAdd}>
           <TextInput inputMode="numeric" value={form.ageMonthsAtAdd} onChange={set('ageMonthsAtAdd')} enterKeyHint="next" data-testid="input-age" />

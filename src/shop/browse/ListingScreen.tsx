@@ -14,6 +14,8 @@ import './shop.css';
 
 export const PAYMENT_LINE = `You pay the seller directly. ${APP_NAME} takes no payment.`;
 export const ENQUIRY_NOTED = 'Enquiry noted.';
+export const ENQUIRY_FAILED = 'This enquiry was not noted. Try the button again later.';
+export const ENQUIRY_NO_NAME = 'This enquiry was not noted. Your Google account has no name for the seller to see. Add one there, then try again.';
 
 type Loaded = { id: string; listing: Listing | null; seller: Seller | null; ref: Ref | null };
 
@@ -167,13 +169,20 @@ export function ListingScreen() {
   function contact() {
     if (!link) return;
     // No preventDefault and no await: the anchor opens WhatsApp or the dialler while the write runs.
+    // 'recorded', 'referred' (the day's enquiry gained this post's ref) and 'already' (a same-day repeat)
+    // all mean the seller has the enquiry. Any other refusal rejects: the seller got nothing, so no
+    // "Enquiry noted." line, only the error toast.
     const method = link.method;
+    const named = !!services.auth.user()?.displayName?.trim();
     recordEnquiry(services, l, ready!.ref).then(
       () => {
         setNoted(true);
         track('seller_contacted', { method, from_post: fromPost });
       },
-      () => toast.show('This enquiry was not noted. Try the button again later.', { tone: 'error' }),
+      () => {
+        setNoted(false);
+        toast.show(named ? ENQUIRY_FAILED : ENQUIRY_NO_NAME, { tone: 'error' });
+      },
     );
   }
 
