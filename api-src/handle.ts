@@ -166,6 +166,13 @@ export async function handle(request: Request, deps: Deps): Promise<Response> {
     case 'paused':
       deps.log({ task, mode, status: 503, ...counts });
       return json(503, { error: 'paused', reason: answer.reason });
+    case 'busy':
+      // 502 on purpose, never 503: an older copy of the app on a phone records a 503 as a pause for everyone.
+      deps.log({ task, mode, status: 502, ...counts });
+      return json(502, { error: 'busy' });
+    case 'quota':
+      deps.log({ task, mode, status: 429, ...counts });
+      return json(429, { error: 'quota' });
     case 'cut':
     case 'failed':
     default:

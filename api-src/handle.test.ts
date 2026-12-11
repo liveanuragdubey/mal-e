@@ -292,6 +292,22 @@ describe('live mode: Claude', () => {
     expect((await handle(post(identify()), deps)).status).toBe(502);
   });
 
+  it('a busy service answers 502 { error: "busy" } and a used-up free tier 429 { error: "quota" }, never a 503', async () => {
+    const busy = await handle(post(identify()), make(LIVE, firestore({}), { kind: 'busy' }).deps);
+    expect(busy.status).toBe(502);
+    expect(await busy.json()).toEqual({ error: 'busy' });
+    const quota = await handle(post(identify()), make(LIVE, firestore({}), { kind: 'quota' }).deps);
+    expect(quota.status).toBe(429);
+    expect(await quota.json()).toEqual({ error: 'quota' });
+  });
+
+  it('a Gemini key alone makes the function live, with the Gemini model', async () => {
+    const { deps, askClaude } = make({ GEMINI_API_KEY: 'g-test-made-up', FIREBASE_PROJECT_ID: 'demo-mal-e' });
+    const res = await handle(post(identify()), deps);
+    expect(res.status).toBe(200);
+    expect(askClaude).toHaveBeenCalledWith(expect.objectContaining({ model: 'gemini-4-hydrogen' }));
+  });
+
   it('a billing error answers 503 paused credits; a refused key 503 paused key', async () => {
     for (const reason of ['credits', 'key'] as const) {
       const { deps } = make(LIVE, firestore({}), { kind: 'paused', reason });

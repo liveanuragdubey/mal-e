@@ -21,14 +21,29 @@ export const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
 
 export const MAX_TOKENS = 16000;
 
+/** Google's Gemini model on the free tier (owner, 12 Dec 2026: "I have the gemini API key ready"). */
+export const GEMINI_MODEL_DEFAULT = 'gemini-4-hydrogen';
+
 export type VisionEnv = {
+  GEMINI_API_KEY?: string;
+  GEMINI_MODEL?: string;
   ANTHROPIC_API_KEY?: string;
   VISION_MODEL?: string;
   VISION_EFFORT?: string;
   FIREBASE_PROJECT_ID?: string;
 };
 
+export type Provider = 'gemini' | 'claude';
+
+/** Gemini when its key is set, else Claude when its key is set, else none (labelled samples). */
+export function providerFrom(env: VisionEnv): Provider | null {
+  if ((env.GEMINI_API_KEY ?? '').trim()) return 'gemini';
+  if ((env.ANTHROPIC_API_KEY ?? '').trim()) return 'claude';
+  return null;
+}
+
 export function modelFrom(env: VisionEnv): string {
+  if (providerFrom(env) === 'gemini') return (env.GEMINI_MODEL ?? '').trim() || GEMINI_MODEL_DEFAULT;
   const m = (env.VISION_MODEL ?? '').trim();
   return m || VISION_MODEL_DEFAULT;
 }
@@ -39,5 +54,5 @@ export function effortFrom(env: VisionEnv): Effort {
 }
 
 export function hasKey(env: VisionEnv): boolean {
-  return Boolean((env.ANTHROPIC_API_KEY ?? '').trim());
+  return providerFrom(env) !== null;
 }

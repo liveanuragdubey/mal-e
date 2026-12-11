@@ -22,6 +22,8 @@ export type AskResult =
   | { kind: 'refused'; category: string | null; usage?: Usage }
   | { kind: 'cut'; usage?: Usage }
   | { kind: 'paused'; reason: 'credits' | 'key' }
+  | { kind: 'busy' }   // the service is overloaded or rate-limited for a moment
+  | { kind: 'quota' }  // the service's daily allowance (Gemini's free tier) is used up
   | { kind: 'failed'; usage?: Usage };
 
 export type AskClaude = (input: AskInput) => Promise<AskResult>;
@@ -84,6 +86,7 @@ export function classifyError(e: unknown): AskResult {
     if (e.type === 'authentication_error' || e.type === 'permission_error' || e.status === 401 || e.status === 403) {
       return { kind: 'paused', reason: 'key' };
     }
+    if (e.type === 'rate_limit_error' || e.type === 'overloaded_error' || e.status === 429 || e.status === 529) return { kind: 'busy' };
   }
   return { kind: 'failed' };
 }

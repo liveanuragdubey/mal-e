@@ -32,6 +32,9 @@ export const REFUSED_TEXT = 'I could not read this photo. Try another angle, in 
 export const SIGN_IN_TEXT = 'Your sign-in has run out. Sign in again to use photo help.';
 export const TOO_LARGE_TEXT = 'This photo is too big to send. Try another one.';
 export const NETWORK_TEXT = 'The photo did not go through. Check the connection and try again.';
+export const BUSY_TEXT = 'AI photo scan is unavailable right now due to excessive traffic. Try again in a few minutes.';
+export const QUOTA_TEXT =
+  "AI photo scan has reached today's free limit. It comes back after 1:30 pm India time. Meanwhile, search the plant in Plants and read the 'Common problems' part of its guide.";
 export const NO_ANSWER_TEXT = 'No clear answer came back this time. Try again in a minute.';
 
 /** The message for a failed check, and whether Try again makes sense with the same photo. */
@@ -53,6 +56,10 @@ export function errorText(e: VisionError): { text: string; retry: boolean } {
       return { text: NETWORK_TEXT, retry: true };
     case 'paused':
       return { text: PAUSED_TEXT, retry: false };
+    case 'busy':
+      return { text: BUSY_TEXT, retry: true };
+    case 'quota':
+      return { text: QUOTA_TEXT, retry: false };
     default:
       return { text: NO_ANSWER_TEXT, retry: true };
   }

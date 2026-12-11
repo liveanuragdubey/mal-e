@@ -30,6 +30,8 @@ export type VisionErrorKind =
   | 'limit' // 429
   | 'no-answer' // 502 and anything unexpected
   | 'paused' // 503
+  | 'busy' // 502 { error: 'busy' }: the AI service is overloaded or rate-limited for a moment
+  | 'quota' // 429 { error: 'quota' }: the AI service's free daily allowance is used up
   | 'bad-request' // 400
   | 'network' // fetch itself failed
   | 'photo'; // the phone could not prepare the photo
@@ -83,7 +85,7 @@ function cleanContext(context: VisionContext | undefined): VisionContext | undef
   return Object.keys(out).length ? out : undefined;
 }
 
-const OUTCOME: Partial<Record<VisionErrorKind, 'refused' | 'paused' | 'limit'>> = { refused: 'refused', paused: 'paused', limit: 'limit' };
+const OUTCOME: Partial<Record<VisionErrorKind, 'refused' | 'paused' | 'limit'>> = { refused: 'refused', paused: 'paused', limit: 'limit', quota: 'limit' };
 
 function report(task: VisionTask, mode: VisionMode, outcome: 'ok' | 'refused' | 'paused' | 'limit' | 'error') {
   track('photo_help', { task, mode, outcome });
@@ -143,7 +145,9 @@ async function callLive<T extends VisionTask>(task: T, blob: Blob, context: Visi
   if (status === 403) throw new VisionError('not-member', { status });
   if (status === 413) throw new VisionError('too-large', { status });
   if (status === 422) throw new VisionError('refused', { status });
+  if (status === 429 && body.error === 'quota') throw new VisionError('quota', { status });
   if (status === 429) throw new VisionError('limit', { status, scope: body.scope === 'all' ? 'all' : 'user' });
+  if (status === 502 && body.error === 'busy') throw new VisionError('busy', { status });
   if (status === 400) throw new VisionError('bad-request', { status });
   if (status === 503) {
     const reason = body.reason === 'key' ? 'key' : 'credits';

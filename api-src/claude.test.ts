@@ -124,8 +124,17 @@ describe('the answer', () => {
     }
   });
 
+  it('an overload or a rate limit gives busy, after the SDK retries', async () => {
+    for (const err of [apiError(529, 'overloaded_error'), apiError(429, 'rate_limit_error')]) {
+      const { client, parse } = fakeClient(() => { throw err; });
+      expect(classifyError(err)).toEqual({ kind: 'busy' });
+      expect(await createAskClaude('k', client)(input())).toEqual({ kind: 'busy' });
+      expect(parse).toHaveBeenCalledTimes(1);
+    }
+  });
+
   it('other errors give failed, with no retry of our own', async () => {
-    for (const err of [apiError(529, 'overloaded_error'), apiError(400, 'invalid_request_error'), apiError(429, 'rate_limit_error'), new Error('boom')]) {
+    for (const err of [apiError(400, 'invalid_request_error'), new Error('boom')]) {
       const { client, parse } = fakeClient(() => { throw err; });
       expect(classifyError(err)).toEqual({ kind: 'failed' });
       expect(await createAskClaude('k', client)(input())).toEqual({ kind: 'failed' });

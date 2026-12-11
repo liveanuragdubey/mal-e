@@ -24,11 +24,11 @@ import {
 const REASON: Record<'credits' | 'key', { what: string; todo: string }> = {
   credits: {
     what: 'credits used up',
-    todo: 'Top up the Claude API credits, or wait for next month’s credits. Then press Clear.',
+    todo: 'Check the AI service’s plan or credits (Gemini in Google AI Studio), or wait for them to renew. Then press Clear.',
   },
   key: {
     what: 'the key was refused',
-    todo: 'Check ANTHROPIC_API_KEY in the project’s settings on Vercel, then press Clear.',
+    todo: 'Check GEMINI_API_KEY in the project’s settings on Vercel, then press Clear.',
   },
 };
 

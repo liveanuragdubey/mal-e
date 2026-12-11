@@ -46,7 +46,8 @@ export function PrivacyScreen() {
           <h2 className="st-section__title">How Photo help works</h2>
           <p className="st-note">
             When you ask about a photo, it is shrunk on your phone and sent to the app's server function. When the live service is on, the
-            function passes it to Anthropic's Claude API for an answer, and keeps nothing itself. The photo is stored only if you save the
+            function passes it to Google's Gemini API for an answer, and keeps nothing itself. The app uses Gemini's free tier, under which
+            Google may use what is sent, the photo included, to improve its products. The photo is stored in the app only if you save the
             result to a plant.
           </p>
         </Card>

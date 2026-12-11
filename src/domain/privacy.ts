@@ -31,8 +31,8 @@ export const PRIVACY_ROWS: readonly PrivacyRow[] = [
   },
   {
     what: 'A photo sent to Photo help',
-    where: 'Sent to the server function and on to the Claude API when live; stored only if the person saves the result',
-    who: 'The person; Anthropic processes it under its API terms',
+    where: "Sent to the server function and on to Google's Gemini API when live; stored only if the person saves the result",
+    who: 'The person; Google processes it under the Gemini API terms and, on the free tier, may use it to improve its products',
     kept: 'The function keeps nothing',
   },
   {

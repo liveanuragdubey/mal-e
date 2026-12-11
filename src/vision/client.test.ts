@@ -79,6 +79,8 @@ describe('askVision live', () => {
     [429, { error: 'limit', scope: 'all' }, 'limit', 'limit'],
     [502, { error: 'not-configured' }, 'no-answer', 'error'],
     [400, { error: 'bad-request' }, 'bad-request', 'error'],
+    [502, { error: 'busy' }, 'busy', 'error'],
+    [429, { error: 'quota' }, 'quota', 'limit'],
   ];
   for (const [status, body, kind, outcome] of cases) {
     it(`maps ${status} to ${kind} and fires outcome ${outcome}, with no paused state`, async () => {
@@ -88,7 +90,7 @@ describe('askVision live', () => {
       const err = await askVision('identify', photoFile(), undefined, { services: s, fetch: f, live: true }).catch((e: unknown) => e);
       expect(err).toBeInstanceOf(VisionError);
       expect((err as VisionError).kind).toBe(kind);
-      if (status === 429) expect((err as VisionError).scope).toBe('all');
+      if (kind === 'limit') expect((err as VisionError).scope).toBe('all');
       expect(await s.store.get(paths.appStateVision)).toBeNull();
       expect(sent.filter((e) => e.name === 'photo_help').map((e) => e.params)).toEqual([expect.objectContaining({ task: 'identify', mode: 'live', outcome })]);
     });
