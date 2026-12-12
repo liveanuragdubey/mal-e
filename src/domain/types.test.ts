@@ -56,7 +56,7 @@ const space = {
   kind: 'window',
   facing,
   openness: 'window',
-  planPos: { x: 0.2, y: 0.4 },
+  planPos: { x: 0.2, y: 0.4 }, planArea: { x: 0.1, y: 0.1, w: 0.2, h: 0.15 },
   createdAt: at,
   updatedAt: at,
 } satisfies Required<Space>;

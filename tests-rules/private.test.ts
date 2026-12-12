@@ -93,6 +93,10 @@ describe('users/{uid}, everything under it, and stats/{uid}', () => {
     await assertSucceeds(set(db, 'users/asha/events/e3', { ...careEvent('e3'), kind: 'skip-wet', adj: 1 }));
     await assertFails(set(db, 'users/asha/spaces/s2', { ...space('s2'), name: 'x'.repeat(101) }));
     await assertFails(set(db, 'users/asha/spaces/s2', { ...space('s2'), facing: 'up' }));
+    // A space's rectangle on the floor plan is four fractions of the picture.
+    await assertSucceeds(set(db, 'users/asha/spaces/s3', { ...space('s3'), planArea: { x: 0.1, y: 0.2, w: 0.3, h: 0.25 } }));
+    await assertFails(set(db, 'users/asha/spaces/s2', { ...space('s2'), planArea: { x: 0.1, y: 0.2, w: 3, h: 0.25 } }));
+    await assertFails(set(db, 'users/asha/spaces/s2', { ...space('s2'), planArea: 'top left' }));
     await assertFails(set(db, 'users/asha/observations/o2', { ...observation('o2'), mark: 'dark' }));
     await assertFails(set(db, 'users/asha/health/h2', { ...healthRecord('h2'), mode: 'guess' }));
     await assertFails(set(db, 'users/asha', { ...profile('asha'), uid: 'kabir' }));

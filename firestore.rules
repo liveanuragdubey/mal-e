@@ -49,6 +49,11 @@ service cloud.firestore {
     function optPos(d, k) {
       return !(k in d) || (d[k] is map && d[k].x is number && d[k].y is number);
     }
+    // A space's rectangle on the floor plan: four fractions of the picture.
+    function frac(v) { return v is number && v >= 0 && v <= 1; }
+    function optArea(d, k) {
+      return !(k in d) || (d[k] is map && frac(d[k].x) && frac(d[k].y) && frac(d[k].w) && frac(d[k].h));
+    }
     // put() writes the id inside the document; when it is there it must be the document's own id.
     function idOk(d, id) { return d.get('id', id) == id; }
     function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
@@ -115,6 +120,7 @@ service cloud.firestore {
             || d.get('facing', null) in ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'])
         && d.openness in ['open', 'covered', 'window', 'inside']
         && optPos(d, 'planPos')
+        && optArea(d, 'planArea')
         && d.createdAt is number && d.updatedAt is number;
     }
     function validPlant(d, id) {

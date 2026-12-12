@@ -24,6 +24,9 @@ export type Profile = {
   createdAt: Ms;
 };
 
+/** A rectangle on the floor plan picture, in fractions of its width and height. */
+export type PlanArea = { x: number; y: number; w: number; h: number };
+
 export type Space = {
   id: string;
   name: string;
@@ -31,6 +34,8 @@ export type Space = {
   facing: Facing | null;
   openness: 'open' | 'covered' | 'window' | 'inside';
   planPos?: { x: number; y: number };
+  /** Where the space is on the floor plan: x, y the top-left corner, w, h the size, each a fraction (0 to 1) of the picture. */
+  planArea?: PlanArea;
   createdAt: Ms;
   updatedAt: Ms;
 };
