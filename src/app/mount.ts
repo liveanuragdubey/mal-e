@@ -8,6 +8,7 @@ import '../care';
 import '../onboarding';
 import '../garden';
 import '../light/ui';
+import '../plan';
 import '../vision';
 import '../catalog/photos';
 import '../admin';

@@ -18,14 +18,19 @@ const NAME_ROWS: readonly NameRow[] = (names as NameRow[]).map(({ id, botanical,
 /** The catalogue ids the model may answer with. */
 export const CATALOG_IDS: ReadonlySet<string> = new Set(NAME_ROWS.map((n) => n.id));
 
+/** The catalogue's own names by id: what the screens show for a plant we know, whatever the model wrote. */
+export const CATALOG_NAMES: ReadonlyMap<string, { english: string; botanical: string }> = new Map(NAME_ROWS.map((n) => [n.id, { english: n.english, botanical: n.botanical }]));
+
 const CATALOG_LINES = NAME_ROWS.map((n) => `${n.id} | ${n.english} | ${n.botanical}`).join('\n');
 
 export const IDENTIFY_SYSTEM = `You help beginners in Indian cities name the plant in a photo taken on a phone.
 
 Answer in the given JSON shape:
 - isPlant: false when the photo shows no plant (then give no candidates and say in note what to photograph instead).
-- candidates: at most 3, the most likely first. For each: catalogId, botanical name, common name as Indians say it, confidence (high, medium or low), and why in one short sentence about what you can see.
+- candidates: at most 3, the most likely first. For each: catalogId, botanical name, common name, confidence (high, medium or low), and why in one short sentence about what you can see.
 - catalogId: the id from the catalogue below when the plant is in it; null when it is not. Never invent an id.
+- common: one short name of at most six words. For a plant in the catalogue, copy its English name from the catalogue line exactly. For any other plant, the name most used in India, with the English name in brackets when the two differ, for example "Van tulsi (Clove basil)".
+- Every field holds its final answer and nothing else. Decide before you write. Never put alternatives, corrections, arrows, or words such as "actually" or "let's say" inside a field; a second possibility is a second candidate.
 - note: one or two short sentences. When you are not sure, say what to photograph next: a leaf close up, the whole plant, the flower, or the underside of a leaf, in daylight.
 
 Plain, warm English. No claim of certainty from one photo.
@@ -45,6 +50,8 @@ Answer in the given JSON shape:
 - Suggest a chemical only when home steps usually fail, and then name it by type (for example a copper fungicide or an insecticidal soap), never a brand and never a dose.
 - worryIf: when to take a leaf to a nursery for a closer look.
 - safety: always filled. Keep it to "wash hands after handling, keep away from children and pets" and anything specific to the treatment you named.
+
+Every field holds its final answer and nothing else: no alternatives, corrections or thinking aloud inside a field.
 
 Never claim certainty from one photo. Say nothing about people's health beyond washing hands and keeping the plant and any treatment away from children and pets. Plain, warm English; Indian names for things are fine (cocopeat, neem khali).`;
 

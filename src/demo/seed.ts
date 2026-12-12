@@ -30,7 +30,7 @@ import type {
   Space,
   Stats,
 } from '../domain/types';
-import { DEMO_PLAN_POS } from '../plan/demoPlan';
+import { DEMO_PLAN_AREA, DEMO_PLAN_POS } from '../plan/demoPlan';
 import { DIAGNOSE_SAMPLES, IDENTIFY_SAMPLES } from '../vision/samples';
 import { healthThumb, itemThumb, lightThumb, plantThumb, type LeafStyle } from './thumbs';
 
@@ -115,6 +115,7 @@ export function demoSpaces(now: Ms): Space[] {
     facing: 'N',
     openness: 'open',
     planPos: DEMO_PLAN_POS[id],
+    planArea: DEMO_PLAN_AREA[id],
     createdAt: made + i * 60_000,
     updatedAt: made + i * 60_000,
   });

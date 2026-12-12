@@ -4,8 +4,9 @@ import type { DiagnoseResult, IdentifyResult } from '../src/domain/types';
 import type { AskClaude, VisionImage } from './claude';
 import { VISION_LIMITS, effortFrom, hasKey, modelFrom, type VisionEnv } from './config';
 import { meterPhoto, uidFromToken, type Fetch } from './meter';
-import { CATALOG_IDS, type Task, type VisionContext } from './prompts';
+import type { Task, VisionContext } from './prompts';
 import { sampleFor } from './samples';
+import { tidy } from './tidy';
 
 /** The only fields a log line may hold: no token, key, image or model text. */
 export type LogLine = {
@@ -72,16 +73,6 @@ function parseBody(raw: unknown): Parsed {
     }
   }
   return { ok: true, task, image: { mediaType: mediaType as VisionImage['mediaType'], data }, context };
-}
-
-/** Keeps the answer inside the contract: three candidates at most, and only catalogue ids we know. */
-function tidy(task: Task, result: IdentifyResult | DiagnoseResult): IdentifyResult | DiagnoseResult {
-  if (task !== 'identify') return result;
-  const r = result as IdentifyResult;
-  return {
-    ...r,
-    candidates: r.candidates.slice(0, 3).map((c) => ({ ...c, catalogId: c.catalogId && CATALOG_IDS.has(c.catalogId) ? c.catalogId : null })),
-  };
 }
 
 function bearer(request: Request): string | null {

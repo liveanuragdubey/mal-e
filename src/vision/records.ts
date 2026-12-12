@@ -1,4 +1,5 @@
 // Health records: the saved answers under users/{uid}/health, and the current answer kept for a reload.
+import { getPlant } from '../catalog/core';
 import { paths } from '../data/core/paths';
 import type { Photos, Store } from '../data/core/store';
 import { newId } from '../domain/ids';
@@ -88,6 +89,11 @@ export function isIdentify(r: IdentifyResult | DiagnoseResult): r is IdentifyRes
 export function recordTitle(rec: Pick<HealthRecord, 'kind' | 'result'>): string {
   const r = rec.result;
   if (!r.isPlant) return 'No plant seen';
-  if (isIdentify(r)) return r.candidates[0]?.common ?? 'Not sure what it is';
+  if (isIdentify(r)) {
+    const first = r.candidates[0];
+    if (!first) return 'Not sure what it is';
+    // The catalogue's own name for a plant we know, as on the result card.
+    return (first.catalogId ? getPlant(first.catalogId)?.english : undefined) ?? first.common;
+  }
   return r.issue || 'Plant check';
 }

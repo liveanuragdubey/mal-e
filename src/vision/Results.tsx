@@ -49,15 +49,20 @@ export function IdentifyView({ result, demo }: { result: IdentifyResult; demo: b
         const inCatalogue = c.catalogId && getPlant(c.catalogId) ? c.catalogId : null;
         const main = !mainUsed && inCatalogue !== null;
         if (main) mainUsed = true;
+        // A plant we know carries the catalogue's own names, whatever the answer wrote (and so do
+        // answers saved before the server began tidying names, 12 Dec 2026).
+        const known = inCatalogue ? getPlant(inCatalogue) : null;
+        const common = known?.english ?? c.common;
+        const botanical = known?.botanical ?? c.botanical;
         return (
           <Card key={`${c.botanical}-${i}`} className="vis-cand" data-testid="vision-candidate">
             <div className="vis-cand__head">
-              <h3 className="vis-cand__name">{c.common}</h3>
+              <h3 className="vis-cand__name">{common}</h3>
               <Chip tone={c.confidence === 'high' ? 'sun' : 'leaf'} data-testid="vision-confidence">
                 {CONFIDENCE_WORDS[c.confidence]}
               </Chip>
             </div>
-            <p className="vis-cand__bot">{c.botanical}</p>
+            <p className="vis-cand__bot">{botanical}</p>
             <p className="vis-cand__why">{c.why}</p>
             {inCatalogue ? (
               <Link
@@ -70,7 +75,7 @@ export function IdentifyView({ result, demo }: { result: IdentifyResult; demo: b
             ) : (
               <>
                 <p className="vis-cand__missing">This one is not in the catalogue yet.</p>
-                <Button block onClick={() => setAsking(c.common)} data-testid={`act-request-candidate-${i}`}>
+                <Button block onClick={() => setAsking(common)} data-testid={`act-request-candidate-${i}`}>
                   Request this plant
                 </Button>
               </>

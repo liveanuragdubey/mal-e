@@ -147,7 +147,7 @@ describe('a tour of the demo app', () => {
     await expectScreen('screen-garden-plant');
     fireEvent.click(screen.getByTestId('nav-garden'));
     await expectScreen('screen-garden');
-    fireEvent.click(screen.getByRole('radio', { name: 'Plan' }));
+    fireEvent.click(await screen.findByTestId('act-open-plan'));
     await expectScreen('screen-garden-plan');
     window.history.pushState({}, '', '/space/living-balcony?demo=1');
     await act(async () => {
@@ -167,6 +167,7 @@ describe('a tour of the demo app', () => {
     });
     await expectScreen('screen-plant');
     fireEvent.click(screen.getByTestId('act-add-garden'));
+    fireEvent.click(within(await screen.findByTestId('sheet-add')).getByTestId('act-save-add'));
     await screen.findByTestId('plant-added');
     fireEvent.click(screen.getByTestId('nav-garden'));
     await within(await expectScreen('screen-garden')).findByText('8 plants at home, 2 planned.');
