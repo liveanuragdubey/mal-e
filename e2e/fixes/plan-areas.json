@@ -1,0 +1,110 @@
+{
+ "dir": "../../dist",
+ "device": "iphone",
+ "engine": "both",
+ "clock": "2026-12-12T17:00:00+05:30",
+ "blockExternal": true,
+ "timeout": 8000,
+ "name": "plan-areas",
+ "steps": [
+  {
+   "goto": "/garden/plan?demo=1"
+  },
+  {
+   "expectSelector": "[data-testid=\"plan-space-living-balcony\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"plan-legend-living-balcony\"]"
+  },
+  {
+   "wait": 600,
+   "note": "the picture loads and the board is measured"
+  },
+  {
+   "eval": "const ms=[...document.querySelectorAll('[data-testid^=\"plan-plant-\"]')];if(ms.length<7)throw new Error('expected the 7 demo plants on the plan, found '+ms.length);for(const m of ms){const a=m.closest('.plan-space')&&m.closest('.plan-space').querySelector('[data-testid^=\"plan-space-\"]');if(!a)throw new Error(m.dataset.testid+' is not inside a space');const r=m.getBoundingClientRect(),b=a.getBoundingClientRect();if(r.left<b.left-0.5||r.top<b.top-0.5||r.right>b.right+0.5||r.bottom>b.bottom+0.5)throw new Error(m.dataset.testid+' ('+Math.round(r.left)+','+Math.round(r.top)+','+Math.round(r.width)+') sits outside '+a.dataset.testid+' ('+Math.round(b.left)+','+Math.round(b.top)+','+Math.round(b.width)+'x'+Math.round(b.height)+')');}",
+   "note": "every plant marker lies inside its space's area"
+  },
+  {
+   "shot": "plan-areas",
+   "check": true
+  },
+  {
+   "tap": "[data-testid=\"act-arrange-plan\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"plan-resize-living-balcony\"]"
+  },
+  {
+   "eval": "const h=document.querySelector('[data-testid=\"plan-resize-living-balcony\"]');const board=document.querySelector('[data-testid=\"plan-board\"]').getBoundingClientRect();const b0=document.querySelector('[data-testid=\"plan-space-living-balcony\"]').getBoundingClientRect();const k=h.querySelector('.plan-resize__knob').getBoundingClientRect();const x=k.left+k.width/2,y=k.top+k.height/2;if(Math.abs(x-b0.right)>2||Math.abs(y-b0.bottom)>2)throw new Error('the resize knob is not on the corner');const o={bubbles:true,cancelable:true,composed:true,pointerId:7,pointerType:'touch',isPrimary:true,button:0};h.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));for(let i=1;i<=4;i++){window.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x-10*i,clientY:y-10*i}));await new Promise(r=>setTimeout(r,40));}window.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x-40,clientY:y-40}));await new Promise(r=>setTimeout(r,800));const b1=document.querySelector('[data-testid=\"plan-space-living-balcony\"]').getBoundingClientRect();const ww=Math.max(28,b0.width-40),wh=Math.max(28,b0.height-40);if(Math.abs(b1.width-ww)>2||Math.abs(b1.height-wh)>2)throw new Error('expected the area to be '+Math.round(ww)+'x'+Math.round(wh)+' px after the resize, it is '+Math.round(b1.width)+'x'+Math.round(b1.height));if(Math.abs(b1.left-b0.left)>1||Math.abs(b1.top-b0.top)>1)throw new Error('the top-left corner moved');sessionStorage.setItem('e2e-plan-area',JSON.stringify({w:b1.width/board.width,h:b1.height/board.height}));",
+   "note": "drag the living balcony's corner up and left by 40 px: the area gets smaller, its corner stays"
+  },
+  {
+   "eval": "const ms=[...document.querySelectorAll('[data-testid^=\"plan-plant-\"]')];if(ms.length<7)throw new Error('expected the 7 demo plants on the plan, found '+ms.length);for(const m of ms){const a=m.closest('.plan-space')&&m.closest('.plan-space').querySelector('[data-testid^=\"plan-space-\"]');if(!a)throw new Error(m.dataset.testid+' is not inside a space');const r=m.getBoundingClientRect(),b=a.getBoundingClientRect();if(r.left<b.left-0.5||r.top<b.top-0.5||r.right>b.right+0.5||r.bottom>b.bottom+0.5)throw new Error(m.dataset.testid+' ('+Math.round(r.left)+','+Math.round(r.top)+','+Math.round(r.width)+') sits outside '+a.dataset.testid+' ('+Math.round(b.left)+','+Math.round(b.top)+','+Math.round(b.width)+'x'+Math.round(b.height)+')');}",
+   "note": "after the resize the markers are still inside their areas"
+  },
+  {
+   "shot": "plan-areas-arrange",
+   "check": true
+  },
+  {
+   "reload": true
+  },
+  {
+   "expectSelector": "[data-testid=\"plan-resize-living-balcony\"]"
+  },
+  {
+   "wait": 600
+  },
+  {
+   "eval": "const want=JSON.parse(sessionStorage.getItem('e2e-plan-area')||'null');if(!want)throw new Error('no size was kept before the reload');const board=document.querySelector('[data-testid=\"plan-board\"]').getBoundingClientRect();const b=document.querySelector('[data-testid=\"plan-space-living-balcony\"]').getBoundingClientRect();if(Math.abs(b.width/board.width-want.w)>0.01||Math.abs(b.height/board.height-want.h)>0.01)throw new Error('after the reload the area is '+(b.width/board.width).toFixed(3)+'x'+(b.height/board.height).toFixed(3)+' of the plan, it was '+want.w.toFixed(3)+'x'+want.h.toFixed(3));",
+   "note": "the smaller size survived the reload"
+  },
+  {
+   "eval": "const ms=[...document.querySelectorAll('[data-testid^=\"plan-plant-\"]')];if(ms.length<7)throw new Error('expected the 7 demo plants on the plan, found '+ms.length);for(const m of ms){const a=m.closest('.plan-space')&&m.closest('.plan-space').querySelector('[data-testid^=\"plan-space-\"]');if(!a)throw new Error(m.dataset.testid+' is not inside a space');const r=m.getBoundingClientRect(),b=a.getBoundingClientRect();if(r.left<b.left-0.5||r.top<b.top-0.5||r.right>b.right+0.5||r.bottom>b.bottom+0.5)throw new Error(m.dataset.testid+' ('+Math.round(r.left)+','+Math.round(r.top)+','+Math.round(r.width)+') sits outside '+a.dataset.testid+' ('+Math.round(b.left)+','+Math.round(b.top)+','+Math.round(b.width)+'x'+Math.round(b.height)+')');}"
+  },
+  {
+   "expectSelector": "[data-testid=\"plan-resize-master-balcony\"]",
+   "note": "wave 24 fix: a roomy area whose plants draw at 44 px (the 430 px fault, here at iphone width)"
+  },
+  {
+   "eval": "const h=document.querySelector('[data-testid=\"plan-resize-master-balcony\"]');const board=document.querySelector('[data-testid=\"plan-board\"]').getBoundingClientRect();const b0=document.querySelector('[data-testid=\"plan-space-master-balcony\"]').getBoundingClientRect();const k=h.querySelector('.plan-resize__knob').getBoundingClientRect();const x=k.left+k.width/2,y=k.top+k.height/2;if(Math.abs(x-b0.right)>2||Math.abs(y-b0.bottom)>2)throw new Error('the master balcony resize knob is not on its corner');const o={bubbles:true,cancelable:true,composed:true,pointerId:8,pointerType:'touch',isPrimary:true,button:0};h.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));for(let i=1;i<=5;i++){window.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+6*i,clientY:y+20*i}));await new Promise(r=>setTimeout(r,40));}window.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+30,clientY:y+100}));await new Promise(r=>setTimeout(r,800));const b1=document.querySelector('[data-testid=\"plan-space-master-balcony\"]').getBoundingClientRect();if(Math.abs(b1.left-b0.left)>1||Math.abs(b1.top-b0.top)>1)throw new Error('the top-left corner moved');if(b1.height<b0.height+90)throw new Error('expected the master balcony about 100 px taller, it went from '+Math.round(b0.height)+' to '+Math.round(b1.height)+' px');if(b1.width<b0.width+5)throw new Error('expected the master balcony wider, it went from '+Math.round(b0.width)+' to '+Math.round(b1.width)+' px');if(b1.right>board.right+0.5)throw new Error('the master balcony now runs past the plan');",
+   "note": "drag the master balcony's corner right 30 px and down 100 px, so its two plants fit at 44 px"
+  },
+  {
+   "eval": "const ms=[...document.querySelectorAll('[data-testid^=\"plan-plant-\"]')];if(ms.length<7)throw new Error('expected the 7 demo plants on the plan, found '+ms.length);for(const m of ms){const a=m.closest('.plan-space')&&m.closest('.plan-space').querySelector('[data-testid^=\"plan-space-\"]');if(!a)throw new Error(m.dataset.testid+' is not inside a space');const r=m.getBoundingClientRect(),b=a.getBoundingClientRect();if(r.left<b.left-0.5||r.top<b.top-0.5||r.right>b.right+0.5||r.bottom>b.bottom+0.5)throw new Error(m.dataset.testid+' ('+Math.round(r.left)+','+Math.round(r.top)+','+Math.round(r.width)+') sits outside '+a.dataset.testid+' ('+Math.round(b.left)+','+Math.round(b.top)+','+Math.round(b.width)+'x'+Math.round(b.height)+')');}",
+   "note": "after the second resize the markers are still inside their areas"
+  },
+  {
+   "tap": "[data-testid=\"act-arrange-plan\"]",
+   "note": "Arrange off: the areas are links again"
+  },
+  {
+   "expectSelector": "a[data-testid=\"plan-space-master-balcony\"]"
+  },
+  {
+   "wait": 300
+  },
+  {
+   "eval": "const area=document.querySelector('[data-testid=\"plan-space-master-balcony\"]');if(area.tagName!=='A')throw new Error('with Arrange off the master balcony should be a link, it is a '+area.tagName);const ms=[...area.closest('.plan-space').querySelectorAll('[data-testid^=\"plan-plant-\"]')];if(ms.length<2)throw new Error('expected the master balcony plants on the plan, found '+ms.length);for(const m of ms)if(m.dataset.size!=='44')throw new Error(m.dataset.testid+' is drawn at '+m.dataset.size+' px, expected 44 px in the grown area');for(const m of document.querySelectorAll('[data-testid^=\"plan-plant-\"]')){if(m.tagName!=='SPAN'||m.getAttribute('aria-hidden')!=='true')throw new Error(m.dataset.testid+' should be a drawn span hidden from readers, it is a '+m.tagName);if(getComputedStyle(m).pointerEvents!=='none')throw new Error(m.dataset.testid+' takes pointer events');if(m.closest('a,button')||m.querySelector('a,button'))throw new Error(m.dataset.testid+' is inside or holds a tap target');}for(const m of ms){m.scrollIntoView({block:'center'});const r=m.getBoundingClientRect();const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);const link=hit&&hit.closest('a');if(link!==area)throw new Error('a tap on '+m.dataset.testid+' lands on '+(link?(link.dataset.testid||link.getAttribute('href')):(hit?hit.tagName+'.'+hit.className:'nothing'))+', expected the master balcony');}window.scrollTo(0,0);",
+   "note": "44 px plant markers are drawn only: spans, hidden from readers, no pointer events; a tap on one lands on the area"
+  },
+  {
+   "shot": "plan-areas-44",
+   "check": true,
+   "note": "layout check with 44 px markers on the area link: no overlap or covered fault"
+  },
+  {
+   "tap": "[data-testid=\"plan-space-master-balcony\"]",
+   "note": "a tap on the area, where its plants are drawn, opens the space"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-space\"]"
+  },
+  {
+   "expectUrl": "/space/master-balcony"
+  },
+  {
+   "noConsoleErrors": true
+  }
+ ]
+}

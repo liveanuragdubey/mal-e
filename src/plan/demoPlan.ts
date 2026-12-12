@@ -9,20 +9,20 @@ const H = 380;
 /** The drawing's own units; the plan scales it to the board's width. */
 export const DEMO_PLAN_SIZE = { width: W, height: H } as const;
 
-/** Where a room's name sits: at its top (balconies, above the pin), its middle, or its foot. */
+/** Where a room's name sits: at its top (balconies, above the marked area), its middle, or its foot. */
 type Place = 'top' | 'mid' | 'foot';
 type Room = { x: number; y: number; w: number; h: number; name: string; balcony?: boolean; place: Place };
 
 const ROOMS: Room[] = [
-  // The three balconies along the north edge, deep enough for a two-line name with the pin under it.
-  // The names match the demo seed's spaces (src/demo/seed.ts).
-  { x: 20, y: 16, w: 140, h: 92, name: 'Living balcony', balcony: true, place: 'top' },
-  { x: 176, y: 16, w: 88, h: 92, name: 'Guest room balcony', balcony: true, place: 'top' },
-  { x: 274, y: 16, w: 106, h: 92, name: 'Master balcony', balcony: true, place: 'top' },
-  // The rooms behind them, deep enough for two rows of plants under the pins; their names sit at the foot.
-  { x: 20, y: 108, w: 150, h: 142, name: 'Living-dining', place: 'foot' },
-  { x: 170, y: 108, w: 100, h: 142, name: 'Guest bedroom', place: 'foot' },
-  { x: 270, y: 108, w: 110, h: 142, name: 'Master bedroom', place: 'foot' },
+  // The three balconies along the north edge, with the name at the top and room under it for the
+  // space's marked area (s56). The names match the demo seed's spaces (src/demo/seed.ts).
+  { x: 20, y: 16, w: 140, h: 122, name: 'Living balcony', balcony: true, place: 'top' },
+  { x: 176, y: 16, w: 88, h: 122, name: 'Guest room balcony', balcony: true, place: 'top' },
+  { x: 274, y: 16, w: 106, h: 122, name: 'Master balcony', balcony: true, place: 'top' },
+  // The rooms behind them; their names sit at the foot.
+  { x: 20, y: 138, w: 150, h: 112, name: 'Living-dining', place: 'foot' },
+  { x: 170, y: 138, w: 100, h: 112, name: 'Guest bedroom', place: 'foot' },
+  { x: 270, y: 138, w: 110, h: 112, name: 'Master bedroom', place: 'foot' },
   // South side, west to east.
   { x: 20, y: 250, w: 60, h: 110, name: 'Foyer', place: 'mid' },
   { x: 80, y: 250, w: 90, h: 110, name: 'Kitchen', place: 'foot' },
@@ -34,7 +34,7 @@ const ROOMS: Room[] = [
 /** A generous width for system-ui text: 0.6 of the font size a character (real text runs narrower). */
 const CHAR_EM = 0.6;
 const textWidth = (s: string, size: number) => s.length * size * CHAR_EM;
-// Rooms 100 units wide or less use 11, so "Guest bedroom" stays on one line at its foot, under the plants.
+// Rooms 100 units wide or less use 11, so "Guest bedroom" stays on one line at its foot.
 const fontSize = (r: Room) => (r.w < 70 ? 10 : r.balcony || r.w <= 100 ? 11 : 12);
 const lineGap = (size: number) => Math.round(size * 1.2);
 
@@ -111,16 +111,33 @@ export const DEMO_PLAN_URL = 'data:image/svg+xml;charset=utf-8,' + encodeURIComp
  */
 export const DEMO_NAME_BOXES: NameBox[] = ROOMS.map(nameBox).map((b) => ({ name: b.name, x: b.x / W, y: b.y / H, w: b.w / W, h: b.h / H }));
 
+/** A rectangle in the drawing's own units. */
+type Box = { x: number; y: number; w: number; h: number };
+const frac = (b: Box) => ({ x: b.x / W, y: b.y / H, w: b.w / W, h: b.h / H });
+
 /**
- * Where the demo's spaces sit on the drawing, by the demo seed's space ids. The three balcony pins
- * run along the north edge, 88 px or more apart at 360 px wide (the drawing is then about 326 px,
- * 0.815 px a unit), each under its balcony's name with air between the pin and the name, so its
- * plants cluster just under it in the room behind.
+ * Where the demo's spaces are on the drawing (s56), by the demo seed's space ids: each room's own
+ * rectangle inset by 4 units, so the area's border shows inside the room's lines, and kept clear of
+ * the room's drawn name (balcony names at the top, room names at the foot), so neither the area's
+ * tag nor its plants cover a name. The kitchen window is a box on the kitchen's north wall.
  */
-export const DEMO_PLAN_POS: Record<string, { x: number; y: number }> = {
-  'living-balcony': { x: 90 / W, y: 82 / H },
-  'guest-balcony': { x: 220 / W, y: 82 / H },
-  'master-balcony': { x: 327 / W, y: 82 / H },
-  'living-room': { x: 44 / W, y: 150 / H },
-  'kitchen-window': { x: 125 / W, y: 284 / H },
+const AREA_UNITS: Record<string, Box> = {
+  'living-balcony': { x: 24, y: 52, w: 132, h: 82 },
+  'guest-balcony': { x: 180, y: 52, w: 80, h: 82 },
+  'master-balcony': { x: 278, y: 52, w: 98, h: 82 },
+  'living-room': { x: 24, y: 142, w: 142, h: 80 },
+  'kitchen-window': { x: 88, y: 254, w: 74, h: 36 },
 };
+
+/** The demo's areas as fractions of the drawing: the fallback for a demo space with no area of its own. */
+export const DEMO_PLAN_AREA: Record<string, { x: number; y: number; w: number; h: number }> = Object.fromEntries(
+  Object.entries(AREA_UNITS).map(([id, b]) => [id, frac(b)]),
+);
+
+/**
+ * The centre of each demo area. The demo seed (src/demo/seed.ts) still writes these as the spaces'
+ * `planPos`; on the drawn sample plan the area above wins over that pin.
+ */
+export const DEMO_PLAN_POS: Record<string, { x: number; y: number }> = Object.fromEntries(
+  Object.entries(AREA_UNITS).map(([id, b]) => [id, { x: (b.x + b.w / 2) / W, y: (b.y + b.h / 2) / H }]),
+);

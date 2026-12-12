@@ -48,11 +48,23 @@ describe('addEntry (R-1)', () => {
   });
 });
 
+describe('createSpace starts the openness from the kind (R-3, R-19, s57)', () => {
+  it('a balcony is covered, a terrace open, a window a window and a room inside', async () => {
+    const store = mem();
+    const made: Record<string, string> = {};
+    for (const kind of ['balcony', 'terrace', 'window', 'room', 'other'] as const) made[kind] = (await createSpace(svc(store), { name: `My ${kind}`, kind })).openness;
+    expect(made).toEqual({ balcony: 'covered', terrace: 'open', window: 'window', room: 'inside', other: 'covered' });
+    const rows = await store.list<Space>(paths.spaces(UID));
+    expect(rows.find((r) => r.kind === 'balcony')!.openness).toBe('covered');
+    expect(rows.find((r) => r.kind === 'terrace')!.openness).toBe('open');
+  });
+});
+
 describe('changes keep stats current (R-3, R-4)', () => {
   it('moveToHave keeps the space and dates it today; archiveEntry sets gone with the reason', async () => {
     const store = mem();
     const space = await createSpace(svc(store), { name: 'Living balcony', kind: 'balcony' });
-    expect(space).toMatchObject({ facing: null, openness: 'open', kind: 'balcony' });
+    expect(space).toMatchObject({ facing: null, openness: 'covered', kind: 'balcony' });
     const p = await addEntry(svc(store), { catalogId: 'tulsi', status: 'planned', spaceId: space.id });
     const later = NOW + 3 * 86_400_000;
     await moveToHave(svc(store, later), p.id);

@@ -1,11 +1,12 @@
-// Floor plan writes: the plan picture on the profile, and positions on spaces and plants.
+// Floor plan writes: the plan picture on the profile, a space's marked area, and a plant's space.
 // `floor_plan_set` is fired after the new picture is saved and the profile points at it.
 import { track } from '../analytics/core';
 import { paths } from '../data/core/paths';
 import { replacePhoto } from '../data/core/photos';
 import type { Photos, Store } from '../data/core/store';
-import type { Ms, Profile } from '../domain/types';
+import type { Ms, PlanArea, Profile } from '../domain/types';
 import { updateEntry } from '../garden/actions';
+import { areaCentre, clampArea, nearestArea } from './areas';
 import type { PlanPos } from './geometry';
 
 export type PlanServices = { store: Store; uid: string | null; clock: { now(): Ms }; photos: Photos };
@@ -33,20 +34,36 @@ export async function setPlanPhoto(services: PlanServices, file: Blob): Promise<
   return photoId;
 }
 
-/** Puts a space's pin at a position on the plan. */
-export async function placeSpace(services: Omit<PlanServices, 'photos'>, id: string, pos: PlanPos): Promise<void> {
+/** Marks where a space is on the plan: its area, with `planPos` kept as the area's centre, in one patch. */
+export async function placeArea(services: Omit<PlanServices, 'photos'>, id: string, area: PlanArea): Promise<PlanArea> {
   const uid = needUid(services);
-  await services.store.patch(`${paths.spaces(uid)}/${id}`, { planPos: { x: pos.x, y: pos.y }, updatedAt: services.clock.now() });
+  const a = clampArea(area);
+  await services.store.patch(`${paths.spaces(uid)}/${id}`, { planArea: { x: a.x, y: a.y, w: a.w, h: a.h }, planPos: areaCentre(a), updatedAt: services.clock.now() });
+  return a;
 }
 
-/** Puts a plant's marker at a position on the plan. */
-export async function placePlant(services: Omit<PlanServices, 'photos'>, id: string, pos: PlanPos): Promise<void> {
-  await updateEntry(services, id, { planPos: { x: pos.x, y: pos.y } });
+/** Puts a plant into a space: it joins that space's area, and loses the position of its own it had before s56. */
+export async function putInSpace(services: Omit<PlanServices, 'photos'>, plantId: string, spaceId: string): Promise<void> {
+  await updateEntry(services, plantId, { spaceId, planPos: undefined });
 }
 
-export type PlanItem = { type: 'space' | 'plant'; id: string };
-
-/** Places a space or a plant. */
-export function placeItem(services: Omit<PlanServices, 'photos'>, item: PlanItem, pos: PlanPos): Promise<void> {
-  return item.type === 'space' ? placeSpace(services, item.id, pos) : placePlant(services, item.id, pos);
+/**
+ * Puts each loose plant (one with an old position of its own and no space on the plan) into the area
+ * nearest to that position, one write each. Stops at the first failed write and throws; the plants
+ * moved before it stay moved. Returns how many were moved.
+ */
+export async function adoptLoose(
+  services: Omit<PlanServices, 'photos'>,
+  loose: { id: string; pos: PlanPos }[],
+  areas: { id: string; area: PlanArea }[],
+  aspect = 1,
+): Promise<number> {
+  let moved = 0;
+  for (const { id, pos } of loose) {
+    const spaceId = nearestArea(pos, areas, aspect);
+    if (!spaceId) break;
+    await putInSpace(services, id, spaceId);
+    moved++;
+  }
+  return moved;
 }

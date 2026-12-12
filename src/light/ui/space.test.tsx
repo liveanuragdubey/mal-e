@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { paths } from '../../data/core/paths';
+import { rememberedSpace, rememberSpace } from '../../domain/spaces';
 import type { LightObs, Space } from '../../domain/types';
 import { istMs } from '../engine';
 import { toLocalInput } from './text';
@@ -172,5 +173,119 @@ describe('deleting a space', () => {
     expect((await core.store.get<{ spaceId: string | null }>(`${paths.plants(UID)}/p1`))!.spaceId).toBeNull();
     expect(await core.store.list(paths.observations(UID))).toHaveLength(0);
     expect(core.photos.removed).toEqual([`${UID}_3`]);
+  });
+});
+
+describe('Back from a space goes back (R-3, s57)', () => {
+  const where = () => screen.getByTestId('where').textContent;
+
+  it('opened from the floor plan, one Back lands on the floor plan', async () => {
+    const core = await makeServices({ t: MAY_NOON });
+    await core.store.put(paths.spaces(UID), space());
+    render(<SpaceRoutes core={core} entries={['/garden/plan', '/space/s1']} />);
+    fireEvent.click(await screen.findByTestId('facing-W'));
+    await waitFor(async () => expect((await core.store.get<Space>(`${paths.spaces(UID)}/s1`))!.facing).toBe('W'));
+    fireEvent.click(screen.getByTestId('act-go-back'));
+    await waitFor(() => expect(where()).toBe('/garden/plan'));
+  });
+
+  it('opened from My garden, Back keeps the address it came from', async () => {
+    const core = await makeServices({ t: MAY_NOON });
+    await core.store.put(paths.spaces(UID), space());
+    render(<SpaceRoutes core={core} entries={['/garden?group=all', '/space/s1']} />);
+    fireEvent.click(await screen.findByTestId('act-go-back'));
+    await waitFor(() => expect(where()).toBe('/garden?group=all'));
+  });
+
+  it('opened straight from a link, Back goes to My garden', async () => {
+    const core = await makeServices({ t: MAY_NOON });
+    await core.store.put(paths.spaces(UID), space());
+    render(<SpaceRoutes core={core} path="/space/s1" />);
+    fireEvent.click(await screen.findByTestId('act-go-back'));
+    await waitFor(() => expect(where()).toBe('/garden'));
+  });
+
+  it('a gone space goes back in history too', async () => {
+    const core = await makeServices({ t: MAY_NOON });
+    render(<SpaceRoutes core={core} entries={['/garden/plan', '/space/nope']} />);
+    expect(await screen.findByText('This space is gone')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('act-go-back'));
+    await waitFor(() => expect(where()).toBe('/garden/plan'));
+  });
+
+  it('after Delete space it goes back where it came from', async () => {
+    const core = await makeServices({ t: MAY_NOON });
+    await core.store.put(paths.spaces(UID), space());
+    render(<SpaceRoutes core={core} entries={['/garden/plan', '/space/s1']} />);
+    fireEvent.click(await screen.findByTestId('act-delete-space'));
+    fireEvent.click(screen.getByTestId('act-confirm'));
+    await waitFor(() => expect(where()).toBe('/garden/plan'));
+    expect(await core.store.get(`${paths.spaces(UID)}/s1`)).toBeNull();
+  });
+});
+
+describe('a new space starts from its kind (R-19, s57)', () => {
+  const openOn = () => screen.getAllByRole('radio').filter((b) => b.getAttribute('data-testid')?.startsWith('openness-') && b.getAttribute('aria-checked') === 'true').map((b) => b.getAttribute('data-testid'));
+
+  it('the openness follows the kind until the person picks one; then their pick stays', async () => {
+    const core = await makeServices({ t: MAY_NOON });
+    render(<SpaceRoutes core={core} path="/space/new" />);
+    await screen.findByTestId('input-space-name');
+    expect(openOn()).toEqual(['openness-covered']);
+    fireEvent.change(screen.getByTestId('input-space-kind'), { target: { value: 'terrace' } });
+    expect(openOn()).toEqual(['openness-open']);
+    fireEvent.change(screen.getByTestId('input-space-kind'), { target: { value: 'window' } });
+    expect(openOn()).toEqual(['openness-window']);
+    fireEvent.change(screen.getByTestId('input-space-kind'), { target: { value: 'room' } });
+    expect(openOn()).toEqual(['openness-inside']);
+
+    fireEvent.click(screen.getByTestId('openness-open'));
+    fireEvent.change(screen.getByTestId('input-space-kind'), { target: { value: 'balcony' } });
+    expect(openOn()).toEqual(['openness-open']);
+
+    fireEvent.change(screen.getByTestId('input-space-name'), { target: { value: 'Rooftop balcony' } });
+    fireEvent.click(screen.getByTestId('act-save-space'));
+    await waitFor(async () => expect(await core.store.list<Space>(paths.spaces(UID))).toHaveLength(1));
+    expect((await core.store.list<Space>(paths.spaces(UID)))[0]).toMatchObject({ kind: 'balcony', openness: 'open' });
+  });
+
+  it('a balcony saved without a pick is covered', async () => {
+    const core = await makeServices({ t: MAY_NOON });
+    render(<SpaceRoutes core={core} path="/space/new" />);
+    fireEvent.change(await screen.findByTestId('input-space-name'), { target: { value: 'Living balcony' } });
+    fireEvent.click(screen.getByTestId('act-save-space'));
+    await waitFor(async () => expect(await core.store.list<Space>(paths.spaces(UID))).toHaveLength(1));
+    expect((await core.store.list<Space>(paths.spaces(UID)))[0]).toMatchObject({ kind: 'balcony', openness: 'covered' });
+  });
+
+  it('the Covered and Open hints say what is above', async () => {
+    const core = await makeServices({ t: MAY_NOON });
+    render(<SpaceRoutes core={core} path="/space/new" />);
+    expect((await screen.findByTestId('openness-covered')).textContent).toContain("Covered balcony, with a roof or another flat's slab above");
+    expect(screen.getByTestId('openness-open').textContent).toContain('Open terrace or balcony, with sky above');
+  });
+});
+
+describe('"Add a plant here" on a space (R-3, s57)', () => {
+  it('an empty space says so and offers it; the tap remembers the space and opens Plants', async () => {
+    rememberSpace(null);
+    const core = await makeServices({ t: MAY_NOON });
+    await core.store.put(paths.spaces(UID), space());
+    render(<SpaceRoutes core={core} path="/space/s1" />);
+    expect((await screen.findByTestId('space-plants-empty')).textContent).toBe('No plants here yet.');
+    const add = screen.getByTestId('act-add-here');
+    expect(add.textContent).toBe('Add a plant here');
+    fireEvent.click(add);
+    await waitFor(() => expect(screen.getByTestId('where').textContent).toBe('/plants'));
+    expect(rememberedSpace()).toBe('s1');
+  });
+
+  it('a space with plants offers it too', async () => {
+    const core = await makeServices({ t: MAY_NOON });
+    await core.store.put(paths.spaces(UID), space());
+    await core.store.put(paths.plants(UID), { id: 'p1', catalogId: null, customName: 'Tulsi', status: 'have', spaceId: 's1', waterAdjDays: 0, createdAt: MAY_NOON, updatedAt: MAY_NOON });
+    render(<SpaceRoutes core={core} path="/space/s1" />);
+    expect(await screen.findAllByTestId('space-plant')).toHaveLength(1);
+    expect(within(screen.getByTestId('space-plants')).getByTestId('act-add-here').getAttribute('href')).toBe('/plants');
   });
 });

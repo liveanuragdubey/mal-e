@@ -84,7 +84,7 @@ describe('My garden list (R-1, R-2)', () => {
     expect(screen.getByTestId('open-space-s1').getAttribute('href')).toBe('/space/s1');
   });
 
-  it('New space writes a space with facing null and openness open', async () => {
+  it('New space writes a space with facing null and the openness of its kind', async () => {
     const core = await seed([fern('a1')]);
     show(core, '/garden');
     fireEvent.click(await screen.findByTestId('act-new-space'));
@@ -92,7 +92,7 @@ describe('My garden list (R-1, R-2)', () => {
     fireEvent.change(screen.getByTestId('input-space-kind'), { target: { value: 'window' } });
     fireEvent.click(screen.getByTestId('act-save-space'));
     await waitFor(async () => expect(await core.store.list<Space>(paths.spaces(UID))).toHaveLength(1));
-    expect((await core.store.list<Space>(paths.spaces(UID)))[0]).toMatchObject({ name: 'Bedroom window', kind: 'window', facing: null, openness: 'open' });
+    expect((await core.store.list<Space>(paths.spaces(UID)))[0]).toMatchObject({ name: 'Bedroom window', kind: 'window', facing: null, openness: 'window' });
   });
 });
 
@@ -184,7 +184,8 @@ describe('The plant page (R-5, R-6)', () => {
     fireEvent.click(screen.getByTestId('act-move-plant'));
     fireEvent.change(screen.getByTestId('input-space'), { target: { value: 's1' } });
     await waitFor(async () => expect((await getEntry(core, 'c1'))!.spaceId).toBe('s1'));
-    expect((await screen.findByTestId('plant-space')).textContent).toBe('Living balcony');
+    expect((await screen.findByTestId('plant-space-link')).textContent).toBe('Living balcony');
+    expect(screen.getByTestId('act-change-space').textContent).toBe('Change');
   });
 
   it('a missing plant says so', async () => {

@@ -1,4 +1,6 @@
-// My garden at `/garden` (R-1 to R-4): the plants at home, all or by space, the planned list, and Add a plant.
+// My garden at `/garden` (R-1 to R-4, R-23): the home's layout first (the plan.preview slot, or a card that
+// asks for a picture of the floor plan), then the spaces with their plants, the planned list, and Add a plant.
+// With a space, the plants are grouped by space unless the address says `?group=all` (s57).
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { track } from '../analytics/core';
@@ -6,15 +8,73 @@ import { Slot } from '../app/slots';
 import { carePlantFor, nextDue, type CarePlant } from '../care/engine';
 import { paths } from '../data/core/paths';
 import { useCol, useServices } from '../data/core/services';
+import { rememberSpace } from '../domain/spaces';
 import type { CareEvent, PlantEntry, Space } from '../domain/types';
-import { Button, Card, EmptyState, Field, Form, HeaderBand, PlantThumb, Screen, Segmented, Select, Sheet, TextInput, useToast } from '../ui';
+import { setPlanPhoto } from '../plan/actions';
+import { Button, Card, EmptyState, Field, Form, HeaderBand, PhotoPicker, PlantThumb, Screen, Segmented, Select, Sheet, Spinner, TextInput, photoErrorText, useToast } from '../ui';
 import { createSpace, moveToHave, SPACE_KINDS } from './actions';
 import { BOUGHT_TOAST, DEFAULT_ZONE, demoPath, namesOf } from './shared';
-import { nextTaskText } from './text';
+import { NEW_SPACE_TOAST, NEW_SPACE_TOAST_PLAN, nextTaskText, noPlanKey, planPromptBody } from './text';
 import './garden.css';
 
-type View = 'plants' | 'planned' | 'plan';
+type View = 'plants' | 'planned';
 type Group = 'all' | 'space';
+
+/** "I don't have one", kept on this phone per person. With no storage it lasts for the visit (in state). */
+function readSkip(uid: string | null): boolean {
+  if (!uid) return false;
+  try {
+    return localStorage.getItem(noPlanKey(uid)) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function writeSkip(uid: string | null): void {
+  if (!uid) return;
+  try {
+    localStorage.setItem(noPlanKey(uid), '1');
+  } catch {
+    // Private mode or no storage: the skip lasts for this visit.
+  }
+}
+
+/** The card that asks for a picture of the floor plan, for a person with none who has not skipped it. */
+function PlanPrompt({ spaceCount, onSkip }: { spaceCount: number; onSkip: () => void }) {
+  const services = useServices();
+  const toast = useToast();
+  const navigate = useNavigate();
+  const [saving, setSaving] = useState(false);
+
+  const pick = async (file: Blob) => {
+    if (saving) return;
+    setSaving(true);
+    try {
+      await setPlanPhoto(services, file);
+      navigate(demoPath('/garden/plan?arrange=1', services.demo));
+    } catch (e) {
+      toast.show(photoErrorText(e), { tone: 'error' });
+      setSaving(false);
+    }
+  };
+
+  return (
+    <Card className="garden-plan-prompt" data-testid="garden-plan-prompt">
+      <h2 className="garden-plan-prompt__title">Start with your home's layout</h2>
+      <p className="garden-note">{planPromptBody(spaceCount)}</p>
+      {saving ? (
+        <p className="garden-plan-prompt__saving" data-testid="plan-saving">
+          <Spinner small label="Saving the picture" /> Saving the picture
+        </p>
+      ) : (
+        <PhotoPicker onPick={(f) => void pick(f)} testId="plan" cameraLabel="Take a photo of it" libraryLabel="Choose a picture" />
+      )}
+      <Button variant="plain" onClick={onSkip} disabled={saving} className="garden-plan-prompt__skip" data-testid="act-skip-plan">
+        I don't have one
+      </Button>
+    </Card>
+  );
+}
 
 const NO_SPACE = 'No space yet';
 
@@ -70,7 +130,7 @@ function PlantRow({ entry, spaceName, next, demo, onBought }: { entry: PlantEntr
   );
 }
 
-function NewSpaceSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+function NewSpaceSheet({ open, onClose, hasPlan }: { open: boolean; onClose: () => void; hasPlan: boolean }) {
   const services = useServices();
   const toast = useToast();
   const [name, setName] = useState('');
@@ -88,7 +148,7 @@ function NewSpaceSheet({ open, onClose }: { open: boolean; onClose: () => void }
     try {
       await createSpace(services, { name, kind });
       track('space_created', { kind, facing: 'unknown' });
-      toast.show('Space added. Move plants into it from their page.');
+      toast.show(hasPlan ? NEW_SPACE_TOAST_PLAN : NEW_SPACE_TOAST);
       setName('');
       setError(undefined);
       onClose();
@@ -119,20 +179,32 @@ function NewSpaceSheet({ open, onClose }: { open: boolean; onClose: () => void }
 export function GardenScreen() {
   const services = useServices();
   const toast = useToast();
-  const navigate = useNavigate();
   const { uid, profile, clock, demo } = services;
   const [params, setParams] = useSearchParams();
+  // An old `?view=plan` link falls back to Plants: the layout card at the top replaced that option.
   const view: View = params.get('view') === 'planned' ? 'planned' : 'plants';
-  const group: Group = params.get('group') === 'space' ? 'space' : 'all';
   const showGone = params.get('gone') === '1';
   const [newSpace, setNewSpace] = useState(false);
+  const [skippedHere, setSkippedHere] = useState(false);
 
-  const { rows: entries, loading } = useCol<PlantEntry>(uid ? paths.plants(uid) : null);
+  const { rows: entries, loading: plantsLoading } = useCol<PlantEntry>(uid ? paths.plants(uid) : null);
   const { rows: events } = useCol<CareEvent>(uid ? paths.events(uid) : null);
-  const { rows: spaces } = useCol<Space>(uid ? paths.spaces(uid) : null);
+  const { rows: spaces, loading: spacesLoading } = useCol<Space>(uid ? paths.spaces(uid) : null);
+  const loading = plantsLoading || spacesLoading;
 
   const now = clock.now();
   const zone = profile?.city?.zone ?? DEFAULT_ZONE;
+
+  // The layout: the plan.preview slot with a picture (or in the demo); else the prompt card until the
+  // person says they have none; after that a quiet link under the rows.
+  const hasPlan = demo || !!profile?.planPhotoId;
+  const skipped = skippedHere || readSkip(uid);
+  const askForPlan = !hasPlan && !!profile && !skipped;
+  const offerPlan = !hasPlan && !!profile && skipped;
+  const skipPlan = () => {
+    writeSkip(uid);
+    setSkippedHere(true);
+  };
 
   const setParam = (key: string, value: string | null) => {
     const next = new URLSearchParams(params);
@@ -158,6 +230,10 @@ export function GardenScreen() {
   const sortedSpaces = [...spaces].sort((a, b) => a.createdAt - b.createdAt || a.name.localeCompare(b.name));
   const spaceName = new Map(spaces.map((s) => [s.id, s.name]));
   const spaceOf = (e: PlantEntry) => (e.spaceId && spaceName.has(e.spaceId) ? spaceName.get(e.spaceId)! : NO_SPACE);
+  const hasSpaces = spaces.length > 0;
+  // By space is the default once there is a space; `?group=all` asks for the flat list. With spaces and
+  // no plants the empty sections are the screen, whatever the address says.
+  const group: Group = hasSpaces && (params.get('group') !== 'all' || !have.length) ? 'space' : 'all';
 
   const nextOf = (e: PlantEntry) => {
     const plant = plantOf(e);
@@ -171,14 +247,6 @@ export function GardenScreen() {
     } catch {
       toast.show('That did not save. Try again.', { tone: 'error' });
     }
-  };
-
-  const onSeg = (v: View) => {
-    if (v === 'plan') {
-      navigate(demoPath('/garden/plan', demo));
-      return;
-    }
-    setParam('view', v === 'planned' ? 'planned' : null);
   };
 
   const line = loading
@@ -201,7 +269,7 @@ export function GardenScreen() {
         <EmptyState title="Nothing planned yet" body="Find a plant in Plants and add it to your plan. Bring it home when you are ready, and tap I bought it." testId="garden-planned-empty" />
       </Card>
     );
-  } else if (!have.length) {
+  } else if (!have.length && !hasSpaces) {
     body = (
       <Card>
         <EmptyState title="No plants yet" body="Add the ones you have at home, even the one that is not looking great." testId="garden-empty" />
@@ -220,7 +288,16 @@ export function GardenScreen() {
                 Light and space
               </Link>
             </div>
-            {g.rows.length ? g.rows.map((e) => row(e, false)) : <p className="garden-group__empty">No plants here yet. Move one in from its page.</p>}
+            {g.rows.length ? (
+              g.rows.map((e) => row(e, false))
+            ) : (
+              <p className="garden-group__empty" data-testid={`garden-group-empty-${g.key}`}>
+                No plants here yet.{' '}
+                <Link className="garden-add-here" to={demoPath('/plants', demo)} onClick={() => rememberSpace(g.key)} data-testid={`act-add-here-${g.key}`}>
+                  Add a plant here
+                </Link>
+              </p>
+            )}
           </section>
         ))}
         {loose.length ? (
@@ -234,32 +311,33 @@ export function GardenScreen() {
       </>
     );
   } else {
-    body = have.map((e) => row(e, spaces.length > 0));
+    body = have.map((e) => row(e, hasSpaces));
   }
 
   return (
     <Screen name="garden">
       <HeaderBand title="My garden" line={line} />
       <div className="ui-body garden-body">
+        {hasPlan ? <Slot name="plan.preview" /> : null}
+        {askForPlan ? <PlanPrompt spaceCount={spaces.length} onSkip={skipPlan} /> : null}
         <Card>
           <Segmented<View>
             label="Show"
             value={view}
-            onChange={onSeg}
+            onChange={(v) => setParam('view', v === 'planned' ? 'planned' : null)}
             options={[
               { value: 'plants', label: 'Plants' },
               { value: 'planned', label: 'Planned' },
-              { value: 'plan', label: 'Plan' },
             ]}
           />
         </Card>
         {view === 'plants' && !loading ? (
           <div className="garden-sub">
-            {have.length ? (
+            {hasSpaces && have.length ? (
               <Segmented<Group>
                 label="Group"
                 value={group}
-                onChange={(g) => setParam('group', g === 'space' ? 'space' : null)}
+                onChange={(g) => setParam('group', g === 'all' ? 'all' : 'space')}
                 options={[
                   { value: 'all', label: 'All' },
                   { value: 'space', label: 'By space' },
@@ -281,12 +359,17 @@ export function GardenScreen() {
             {showGone ? gone.map((e) => <PlantRow key={e.id} entry={e} demo={demo} />) : null}
           </section>
         ) : null}
+        {offerPlan && !loading ? (
+          <Link className="garden-add-plan" to={demoPath('/garden/plan', demo)} data-testid="act-add-plan">
+            Add a floor plan
+          </Link>
+        ) : null}
         <div className="garden-fab-room" aria-hidden="true" data-testid="garden-fab-room" />
       </div>
       <Link className="ui-btn ui-btn--main garden-fab" to={demoPath('/plants', demo)} data-testid="act-add-plant">
         + Add a plant
       </Link>
-      <NewSpaceSheet open={newSpace} onClose={() => setNewSpace(false)} />
+      <NewSpaceSheet open={newSpace} hasPlan={hasPlan} onClose={() => setNewSpace(false)} />
     </Screen>
   );
 }

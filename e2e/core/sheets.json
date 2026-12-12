@@ -50,6 +50,14 @@
       "timeout": 10000
     },
     {
+      "expect": "Where does it live?",
+      "in": "[data-testid=\"request-sent\"]",
+      "note": "s58: Add it for now asks the space"
+    },
+    {
+      "expectSelector": "[data-testid=\"request-sent\"] [data-testid=\"space-picker\"] [data-testid=\"space-opt-none\"][aria-checked=\"true\"]"
+    },
+    {
       "tap": "[data-testid=\"act-close-request\"]"
     },
     {

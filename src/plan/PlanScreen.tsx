@@ -1,123 +1,92 @@
-// The floor plan at `/garden/plan` (R-23): a picture of the flat's layout with space pins and plant
-// markers. Arrange turns dragging on; off, a tap opens the plant or the space. What is not placed yet
-// waits in a tray under the plan: drag it on (while arranging), or tap it and then tap the plan.
-import { useEffect, useRef, useState, type CSSProperties, type RefObject, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+// The floor plan at `/garden/plan` (R-23, s56): a picture of the flat's layout on which each space is
+// a marked area, and its plants are drawn inside that area. Arrange turns moving and resizing on; off,
+// a tap on an area opens the space. What is not on the plan waits in a tray under it: tap it and then
+// tap the plan (or, while arranging, drag it on).
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { paths } from '../data/core/paths';
 import { useCol, useServices } from '../data/core/services';
-import type { PlantEntry, Space } from '../domain/types';
+import { defaultOpenness } from '../domain/spaces';
+import type { PlanArea, PlantEntry, Space } from '../domain/types';
 import { demoPath, namesOf } from '../garden/shared';
-import { Button, Card, EmptyState, PhotoPicker, PlantThumb, Screen, Sheet, Spinner, TopBar, photoErrorText, useToast } from '../ui';
-import { placeItem, setPlanPhoto, type PlanItem } from './actions';
-import { DEMO_NAME_BOXES, DEMO_PLAN_POS, DEMO_PLAN_URL } from './demoPlan';
-import { clusterOffsets, inside, isPos, spreadMarkers, toFraction, type PlanPos, type Size } from './geometry';
+import { saveNewSpace } from '../light/ui/actions';
+import { KINDS } from '../light/ui/text';
+import { Button, Card, EmptyState, Field, Form, PhotoPicker, PlantThumb, Screen, Select, Sheet, Spinner, TextInput, TopBar, photoErrorText, useToast } from '../ui';
+import { adoptLoose, placeArea, putInSpace, setPlanPhoto } from './actions';
+import { areaAround, areaAt, moveArea, resizeArea } from './areas';
+import { DEMO_NAME_BOXES } from './demoPlan';
+import { demoAreasFor, layoutPlan, MIN_AREA_PX, PlanDrawing, pinLetters, plantCount, useBack, useBoxSize, usePlanUrl, type PlacedSpace } from './drawing';
+import { inside, toFraction } from './geometry';
 import './plan.css';
 
+export { layoutPlan, pinLetters } from './drawing';
+
 export const PLAN_EMPTY_TEXT = "Add a picture of your flat's layout: the builder's floor plan, or a sketch on paper.";
+export const DROP_MISS_TEXT = 'Drop it inside a space.';
 
-/** What the plan draws: spaces with a pin, plants with a marker (own position or around their pin), and the tray. */
-export type PlanLayout = {
-  pins: { space: Space; pos: PlanPos }[];
-  marks: { entry: PlantEntry; pos: PlanPos; dx: number; dy: number }[];
-  traySpaces: Space[];
-  trayPlants: PlantEntry[];
-};
+export const HINTS = {
+  view: 'Tap a space to open it and see its plants.',
+  arrange: 'Drag a space to move it. Drag its corner to resize it.',
+  space: 'Now tap the plan where it is.',
+  plant: 'Now tap the space it lives in.',
+} as const;
 
-/**
- * Sorts spaces and plants (status "have" only) into pins, markers and the tray. `fallback` gives a
- * position for a space that has none of its own (the demo's drawn plan).
- */
-export function layoutPlan(spaces: Space[], plants: PlantEntry[], fallback: (s: Space) => PlanPos | undefined = () => undefined): PlanLayout {
-  const byName = (a: { createdAt: number; id: string }, b: { createdAt: number; id: string }) => a.createdAt - b.createdAt || a.id.localeCompare(b.id);
-  const pins: PlanLayout['pins'] = [];
-  const traySpaces: Space[] = [];
-  const pinAt = new Map<string, PlanPos>();
-  for (const s of [...spaces].sort(byName)) {
-    const pos = isPos(s.planPos) ? s.planPos : fallback(s);
-    if (pos) {
-      pins.push({ space: s, pos });
-      pinAt.set(s.id, pos);
-    } else traySpaces.push(s);
-  }
-  const marks: PlanLayout['marks'] = [];
-  const trayPlants: PlantEntry[] = [];
-  const clusters = new Map<string, PlantEntry[]>();
-  for (const e of plants.filter((p) => p.status === 'have').sort(byName)) {
-    if (isPos(e.planPos)) marks.push({ entry: e, pos: e.planPos, dx: 0, dy: 0 });
-    else if (e.spaceId && pinAt.has(e.spaceId)) clusters.set(e.spaceId, [...(clusters.get(e.spaceId) ?? []), e]);
-    else trayPlants.push(e);
-  }
-  for (const [spaceId, list] of clusters) {
-    const pos = pinAt.get(spaceId)!;
-    const offs = clusterOffsets(list.length);
-    list.forEach((entry, i) => marks.push({ entry, pos, dx: offs[i]!.dx, dy: offs[i]!.dy }));
-  }
-  return { pins, marks, traySpaces, trayPlants };
-}
-
-/** Up to two letters for a space's round pin: the first letters of its first two words. */
-export function pinLetters(name: string): string {
-  const words = name.trim().split(/[\s_\/-]+/).filter(Boolean);
-  if (words.length === 0) return '?';
-  if (words.length === 1) return words[0]!.slice(0, 2).replace(/^./, (c) => c.toUpperCase());
-  return (words[0]![0]! + words[1]![0]!).toUpperCase();
-}
-
-/**
- * Pixel nudges that keep every 44 px marker clear of the others and inside the plan, in the order
- * pins then plant markers. Without a measured plan (before layout, or under tests) nothing moves.
- */
-export function markerNudges(layout: PlanLayout, size: Size | null): { pins: { dx: number; dy: number }[]; marks: { dx: number; dy: number }[] } {
-  const want = [...layout.pins.map((p) => ({ pos: p.pos, dx: 0, dy: 0 })), ...layout.marks];
-  if (!size || !(size.width > 0) || !(size.height > 0)) {
-    return { pins: layout.pins.map(() => ({ dx: 0, dy: 0 })), marks: layout.marks.map((m) => ({ dx: m.dx, dy: m.dy })) };
-  }
-  const out = spreadMarkers(
-    want.map((w) => ({ x: w.pos.x * size.width + w.dx, y: w.pos.y * size.height + w.dy })),
-    size,
-  ).map((c, i) => ({
-    dx: Math.round((c.x - want[i]!.pos.x * size.width) * 10) / 10,
-    dy: Math.round((c.y - want[i]!.pos.y * size.height) * 10) / 10,
-  }));
-  return { pins: out.slice(0, layout.pins.length), marks: out.slice(layout.pins.length) };
-}
-
-/** The plan's inner size in px (what % positions are measured against), kept current on resize. */
-function useBoxSize(ref: RefObject<HTMLDivElement | null>): Size | null {
-  const [size, setSize] = useState<Size | null>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const read = () => {
-      const width = el.clientWidth;
-      const height = el.clientHeight;
-      setSize((prev) => (width > 0 && height > 0 ? (prev && prev.width === width && prev.height === height ? prev : { width, height }) : null));
-    };
-    read();
-    if (typeof ResizeObserver === 'undefined') {
-      window.addEventListener('resize', read);
-      return () => window.removeEventListener('resize', read);
-    }
-    const ro = new ResizeObserver(read);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [ref]);
-  return size;
-}
-
-const at = (pos: PlanPos, dx = 0, dy = 0): CSSProperties => ({
-  left: dx ? `calc(${pos.x * 100}% + ${dx}px)` : `${pos.x * 100}%`,
-  top: dy ? `calc(${pos.y * 100}% + ${dy}px)` : `${pos.y * 100}%`,
-});
-
-type Drag = { item: PlanItem; x: number; y: number; moved: boolean; fromTray: boolean };
+export type PlanItem = { type: 'space' | 'plant'; id: string };
+type Drag = { item: PlanItem; x: number; y: number; moved: boolean };
 const sameItem = (a: PlanItem | null, b: PlanItem) => !!a && a.type === b.type && a.id === b.id;
 const MOVE_PX = 6;
+const SAVE_FAILED = 'That did not save. Try again.';
+
+/** "1 plant sits ..." or "3 plants sit ...". */
+export function adoptText(n: number): string {
+  return n === 1 ? '1 plant sits on the plan outside a space. Put it into the space nearest to it?' : `${n} plants sit on the plan outside a space. Put each into the space nearest to it?`;
+}
+
+export function adoptedText(n: number): string {
+  return n === 1 ? '1 plant is in its space now. Change it from its page.' : `${n} plants are in their spaces now. Change any of them from its page.`;
+}
+
+/**
+ * Follows one pointer from a press: `move` gets the distance in px from the press once it passed a
+ * few px, `end` gets whether it moved, whether it was cancelled, and where it let go.
+ */
+function follow(
+  e: ReactPointerEvent,
+  detach: { current: (() => void) | null },
+  move: (dx: number, dy: number, at: { x: number; y: number }) => void,
+  end: (moved: boolean, cancelled: boolean, at: { x: number; y: number }) => void,
+) {
+  detach.current?.();
+  const x0 = e.clientX;
+  const y0 = e.clientY;
+  let moved = false;
+  const onMove = (ev: PointerEvent) => {
+    if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) <= MOVE_PX) return;
+    moved = true;
+    move(ev.clientX - x0, ev.clientY - y0, { x: ev.clientX, y: ev.clientY });
+  };
+  const finish = (ev: PointerEvent, cancelled: boolean) => {
+    stop();
+    end(moved, cancelled, { x: ev.clientX, y: ev.clientY });
+  };
+  const onUp = (ev: PointerEvent) => finish(ev, false);
+  const onCancel = (ev: PointerEvent) => finish(ev, true);
+  const stop = () => {
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onCancel);
+    detach.current = null;
+  };
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onCancel);
+  detach.current = stop;
+}
 
 function NoPlan() {
   const services = useServices();
   const toast = useToast();
-  const navigate = useNavigate();
+  const back = useBack();
   const [busy, setBusy] = useState(false);
   const pick = async (file: Blob) => {
     setBusy(true);
@@ -131,7 +100,7 @@ function NoPlan() {
   };
   return (
     <Screen name="garden-plan">
-      <TopBar title="Floor plan" back={() => navigate(demoPath('/garden', services.demo))} />
+      <TopBar title="Floor plan" back={back} />
       <div className="ui-body plan-body">
         <EmptyState
           testId="plan-empty"
@@ -139,7 +108,7 @@ function NoPlan() {
           body={PLAN_EMPTY_TEXT}
           action={busy ? <Spinner label="Saving the picture" /> : <PhotoPicker onPick={(f) => void pick(f)} testId="plan" cameraLabel="Take a photo of it" libraryLabel="Choose a picture" />}
         />
-        <p className="plan-note">The picture stays private to you. Then drag your spaces and plants onto it.</p>
+        <p className="plan-note">The picture stays private to you. Then mark where each of your spaces is on it.</p>
       </div>
     </Screen>
   );
@@ -153,7 +122,7 @@ function ReplaceSheet({ open, onClose }: { open: boolean; onClose: () => void })
     setBusy(true);
     try {
       await setPlanPhoto(services, file);
-      toast.show('New plan saved. Your pins stay where they were.');
+      toast.show('New plan saved. Your spaces stay where they were.');
       onClose();
     } catch (e) {
       toast.show(photoErrorText(e), { tone: 'error' });
@@ -163,8 +132,51 @@ function ReplaceSheet({ open, onClose }: { open: boolean; onClose: () => void })
   };
   return (
     <Sheet open={open} onClose={onClose} title="Change the plan picture" testId="sheet-change-plan">
-      <p className="plan-note">The old picture is deleted. Pins keep their places, so a picture of the same layout lines up best.</p>
+      <p className="plan-note">The old picture is deleted. Spaces keep their places, so a picture of the same layout lines up best.</p>
       {busy ? <Spinner label="Saving the picture" /> : <PhotoPicker onPick={(f) => void pick(f)} testId="plan" cameraLabel="Take a photo of it" libraryLabel="Choose a picture" />}
+    </Sheet>
+  );
+}
+
+function NewSpaceSheet({ open, onClose, onSaved }: { open: boolean; onClose: () => void; onSaved: (space: Space) => void }) {
+  const services = useServices();
+  const toast = useToast();
+  const [name, setName] = useState('');
+  const [kind, setKind] = useState<Space['kind']>('balcony');
+  const [error, setError] = useState<string | undefined>();
+  const [busy, setBusy] = useState(false);
+  const save = async () => {
+    if (busy) return;
+    if (!name.trim()) {
+      setError('Give it a name, like "Living balcony".');
+      return;
+    }
+    setBusy(true);
+    try {
+      const space = await saveNewSpace(services, { name, kind, facing: null, openness: defaultOpenness(kind) });
+      setName('');
+      setKind('balcony');
+      setError(undefined);
+      onSaved(space);
+    } catch {
+      toast.show(SAVE_FAILED, { tone: 'error' });
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Sheet open={open} onClose={onClose} title="New space" testId="sheet-new-space">
+      <Form onSubmit={() => void save()}>
+        <Field label="Name" error={error}>
+          <TextInput value={name} onChange={(e) => setName(e.currentTarget.value)} maxLength={40} enterKeyHint="next" autoComplete="off" data-testid="input-space-name" />
+        </Field>
+        <Field label="Kind">
+          <Select value={kind} onChange={(e) => setKind(e.currentTarget.value as Space['kind'])} options={KINDS} data-testid="input-space-kind" />
+        </Field>
+        <Button type="submit" variant="main" block busy={busy} data-testid="act-save-space">
+          Add space
+        </Button>
+      </Form>
     </Sheet>
   );
 }
@@ -173,24 +185,26 @@ function PlanView({ planUrl, sample }: { planUrl: string; sample: boolean }) {
   const services = useServices();
   const { uid, demo } = services;
   const toast = useToast();
-  const navigate = useNavigate();
+  const back = useBack();
   const [params, setParams] = useSearchParams();
   const arranging = params.get('arrange') === '1';
   const { rows: spaces } = useCol<Space>(uid ? paths.spaces(uid) : null);
   const { rows: plants } = useCol<PlantEntry>(uid ? paths.plants(uid) : null, { where: [['status', '==', 'have']] });
   const [selected, setSelected] = useState<PlanItem | null>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
+  const [live, setLive] = useState<{ id: string; area: PlanArea } | null>(null);
   const [changeOpen, setChangeOpen] = useState(false);
+  const [newOpen, setNewOpen] = useState(false);
+  const [adopting, setAdopting] = useState(false);
   const board = useRef<HTMLDivElement>(null);
-  const dragRef = useRef<Drag | null>(null);
   const swallowClick = useRef(false);
   const detach = useRef<(() => void) | null>(null);
 
   useEffect(() => () => detach.current?.(), []);
 
-  const layout = layoutPlan(spaces, plants, sample ? (s) => DEMO_PLAN_POS[s.id] : undefined);
+  const layout = layoutPlan(spaces, plants, demoAreasFor(sample));
   const size = useBoxSize(board);
-  const nudge = markerNudges(layout, size);
+  const areas = layout.placed.map((p) => ({ id: p.space.id, area: p.area }));
 
   const setArranging = (on: boolean) => {
     setSelected(null);
@@ -205,63 +219,95 @@ function PlanView({ planUrl, sample }: { planUrl: string; sample: boolean }) {
     );
   };
 
-  const place = async (item: PlanItem, pointer: { x: number; y: number }) => {
-    const el = board.current;
-    if (!el) return;
-    const pos = toFraction(pointer, el.getBoundingClientRect());
+  const boardRect = () => board.current?.getBoundingClientRect() ?? null;
+
+  const saveArea = async (id: string, area: PlanArea) => {
     try {
-      await placeItem(services, item, pos);
+      await placeArea(services, id, area);
     } catch {
-      toast.show('That did not save. Try again.', { tone: 'error' });
+      toast.show(SAVE_FAILED, { tone: 'error' });
     }
   };
 
-  /** Starts following the pointer for a marker, or for a tray item while arranging. */
-  const startDrag = (item: PlanItem, fromTray: boolean) => (e: ReactPointerEvent) => {
-    if (!arranging || (e.pointerType === 'mouse' && e.button !== 0)) return;
-    if (!fromTray) e.preventDefault();
-    detach.current?.();
-    const d: Drag = { item, x: e.clientX, y: e.clientY, moved: false, fromTray };
-    dragRef.current = d;
-    if (!fromTray) setDrag(d);
-    const move = (ev: PointerEvent) => {
-      const cur = dragRef.current;
-      if (!cur) return;
-      const moved = cur.moved || Math.hypot(ev.clientX - d.x, ev.clientY - d.y) > MOVE_PX;
-      const next = { ...cur, x: ev.clientX, y: ev.clientY, moved };
-      dragRef.current = next;
-      if (moved) setDrag(next);
-    };
-    const end = (ev: PointerEvent, cancel: boolean) => {
-      const cur = dragRef.current;
-      stop();
-      if (!cur) return;
-      const p = { x: ev.clientX, y: ev.clientY };
-      // A drag ends with a click on whatever is under the finger; let that one pass unanswered.
-      if (cur.moved) {
-        swallowClick.current = true;
-        window.setTimeout(() => (swallowClick.current = false), 0);
-      }
-      if (!cancel && cur.moved && board.current && inside(p, board.current.getBoundingClientRect())) void place(cur.item, p);
-      // Without a move, a marker's press is only a press; a tray item's press becomes a tap (select).
-    };
-    const up = (ev: PointerEvent) => end(ev, false);
-    const cancel = (ev: PointerEvent) => end(ev, true);
-    const stop = () => {
-      window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerup', up);
-      window.removeEventListener('pointercancel', cancel);
-      dragRef.current = null;
-      detach.current = null;
-      setDrag(null);
-    };
-    window.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', up);
-    window.addEventListener('pointercancel', cancel);
-    detach.current = stop;
+  /** Puts a tray item where the pointer is: a space's area centred there, a plant into the area under it. */
+  const putAt = async (item: PlanItem, pointer: { x: number; y: number }): Promise<boolean> => {
+    const rect = boardRect();
+    if (!rect) return false;
+    const pos = toFraction(pointer, rect);
+    if (item.type === 'space') {
+      await saveArea(item.id, areaAround(pos));
+      return true;
+    }
+    const spaceId = areaAt(pos, areas);
+    if (!spaceId) {
+      toast.show(DROP_MISS_TEXT);
+      return false;
+    }
+    try {
+      await putInSpace(services, item.id, spaceId);
+      return true;
+    } catch {
+      toast.show(SAVE_FAILED, { tone: 'error' });
+      return false;
+    }
   };
 
-  /** With a tray item chosen, a tap on the plan places it there (and does not open a marker). */
+  const afterDrag = () => {
+    // A drag ends with a click on whatever is under the finger; let that one pass unanswered.
+    swallowClick.current = true;
+    window.setTimeout(() => (swallowClick.current = false), 0);
+  };
+
+  /** Moving (whole area) or resizing (its corner) a placed space while arranging. */
+  const gesture = (kind: 'move' | 'resize') => (p: PlacedSpace) => (e: ReactPointerEvent) => {
+    if (!arranging || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const rect = boardRect();
+    if (!rect || !(rect.width > 0) || !(rect.height > 0)) return;
+    const start = p.area;
+    let latest: PlanArea = start;
+    follow(
+      e,
+      detach,
+      (dx, dy) => {
+        latest =
+          kind === 'move'
+            ? moveArea(start, dx / rect.width, dy / rect.height)
+            : resizeArea(start, start.w + dx / rect.width, start.h + dy / rect.height, { w: MIN_AREA_PX / rect.width, h: MIN_AREA_PX / rect.height });
+        setLive({ id: p.space.id, area: latest });
+      },
+      (moved, cancelled) => {
+        if (!moved) return;
+        afterDrag();
+        if (cancelled) {
+          setLive(null);
+          return;
+        }
+        void saveArea(p.space.id, latest).finally(() => setLive((cur) => (cur?.id === p.space.id ? null : cur)));
+      },
+    );
+  };
+
+  /** While arranging, a tray chip can be dragged onto the plan; without a move its press becomes a tap. */
+  const trayDown = (item: PlanItem) => (e: ReactPointerEvent) => {
+    if (!arranging || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    follow(
+      e,
+      detach,
+      (_dx, _dy, at) => setDrag({ item, x: at.x, y: at.y, moved: true }),
+      (moved, cancelled, at) => {
+        setDrag(null);
+        if (!moved) return;
+        afterDrag();
+        const rect = boardRect();
+        if (cancelled || !rect || !inside(at, rect)) return;
+        void putAt(item, at).then((ok) => ok && setSelected((cur) => (sameItem(cur, item) ? null : cur)));
+      },
+    );
+  };
+
+  /** With a tray item chosen, a tap on the plan puts it there (and does not open an area). */
   const onBoardClick = (e: ReactMouseEvent) => {
     if (swallowClick.current) {
       swallowClick.current = false;
@@ -273,8 +319,7 @@ function PlanView({ planUrl, sample }: { planUrl: string; sample: boolean }) {
     e.preventDefault();
     e.stopPropagation();
     const item = selected;
-    setSelected(null);
-    void place(item, { x: e.clientX, y: e.clientY });
+    void putAt(item, { x: e.clientX, y: e.clientY }).then((ok) => ok && setSelected((cur) => (sameItem(cur, item) ? null : cur)));
   };
 
   const onTrayClick = (item: PlanItem) => () => {
@@ -285,16 +330,35 @@ function PlanView({ planUrl, sample }: { planUrl: string; sample: boolean }) {
     setSelected((cur) => (sameItem(cur, item) ? null : item));
   };
 
-  const dragging = (item: PlanItem) => !!drag?.moved && sameItem(drag.item, item);
+  const adopt = async () => {
+    if (adopting) return;
+    setAdopting(true);
+    const aspect = size ? size.width / size.height : 1;
+    try {
+      const n = await adoptLoose(
+        services,
+        layout.loose.map((l) => ({ id: l.entry.id, pos: l.pos })),
+        areas,
+        aspect,
+      );
+      toast.show(adoptedText(n));
+    } catch {
+      toast.show(SAVE_FAILED, { tone: 'error' });
+    } finally {
+      setAdopting(false);
+    }
+  };
+
   const ghost = drag?.moved ? drag : null;
   const ghostSpace = ghost?.item.type === 'space' ? spaces.find((s) => s.id === ghost.item.id) : undefined;
   const ghostPlant = ghost?.item.type === 'plant' ? plants.find((p) => p.id === ghost.item.id) : undefined;
   const trayEmpty = layout.traySpaces.length === 0 && layout.trayPlants.length === 0;
   const nothing = spaces.length === 0 && plants.filter((p) => p.status === 'have').length === 0;
+  const hint = selected ? HINTS[selected.type] : arranging ? HINTS.arrange : HINTS.view;
 
   return (
     <Screen name="garden-plan">
-      <TopBar title="Floor plan" back={() => navigate(demoPath('/garden', demo))} />
+      <TopBar title="Floor plan" back={back} />
       <div className="ui-body plan-body">
         <div className="plan-bar">
           <button type="button" role="switch" aria-checked={arranging} className="plan-switch" onClick={() => setArranging(!arranging)} data-testid="act-arrange-plan">
@@ -307,12 +371,18 @@ function PlanView({ planUrl, sample }: { planUrl: string; sample: boolean }) {
             Change picture
           </Button>
         </div>
+        {/* Above the plan, so a garden from before spaces had areas meets this offer first. */}
+        {layout.loose.length > 0 && layout.placed.length > 0 ? (
+          <Card className="plan-adopt" data-testid="plan-adopt">
+            <p className="plan-adopt__text">{adoptText(layout.loose.length)}</p>
+            <Button variant="main" busy={adopting} onClick={() => void adopt()} data-testid="act-adopt-plants">
+              Put them in
+            </Button>
+          </Card>
+        ) : null}
+
         <p className="plan-hint" data-testid="plan-hint">
-          {selected
-            ? 'Now tap the plan where it lives.'
-            : arranging
-              ? 'Drag pins and plants to where they live. Switch Arrange off when done.'
-              : 'Tap a pin to open the space, or a plant to open its page.'}
+          {hint}
         </p>
 
         <div
@@ -324,7 +394,7 @@ function PlanView({ planUrl, sample }: { planUrl: string; sample: boolean }) {
           <img className="plan-board__img" src={planUrl} alt="Your floor plan" draggable={false} data-testid="plan-image" />
           {sample
             ? DEMO_NAME_BOXES.map((b, i) => (
-                // Invisible boxes over the drawn names, so a layout check can measure pins against them.
+                // Invisible boxes over the drawn names, so a layout check can measure areas against them.
                 <span
                   key={i}
                   className="plan-namebox"
@@ -335,46 +405,19 @@ function PlanView({ planUrl, sample }: { planUrl: string; sample: boolean }) {
                 />
               ))
             : null}
-          {layout.pins.map(({ space, pos }, i) => {
-            const item: PlanItem = { type: 'space', id: space.id };
-            const cls = ['plan-mark', 'plan-pin', dragging(item) && 'plan-mark--dragging'].filter(Boolean).join(' ');
-            const style = at(pos, nudge.pins[i]!.dx, nudge.pins[i]!.dy);
-            const letters = <span aria-hidden="true">{pinLetters(space.name)}</span>;
-            return arranging ? (
-              <button key={space.id} type="button" className={cls} style={style} onPointerDown={startDrag(item, false)} aria-label={`Move ${space.name}`} data-testid={`plan-space-${space.id}`}>
-                {letters}
-              </button>
-            ) : (
-              <Link key={space.id} className={cls} style={style} to={demoPath(`/space/${space.id}`, demo)} aria-label={space.name} draggable={false} data-testid={`plan-space-${space.id}`}>
-                {letters}
-              </Link>
-            );
-          })}
-          {layout.marks.map(({ entry, pos }, i) => {
-            const { dx, dy } = nudge.marks[i]!;
-            const item: PlanItem = { type: 'plant', id: entry.id };
-            const { name } = namesOf(entry);
-            const cls = ['plan-mark', 'plan-plant', dragging(item) && 'plan-mark--dragging'].filter(Boolean).join(' ');
-            const thumb = <PlantThumb thumb={entry.thumb} seed={entry.id} size={40} />;
-            return arranging ? (
-              <button key={entry.id} type="button" className={cls} style={at(pos, dx, dy)} onPointerDown={startDrag(item, false)} aria-label={`Move ${name}`} data-testid={`plan-plant-${entry.id}`}>
-                {thumb}
-              </button>
-            ) : (
-              <Link key={entry.id} className={cls} style={at(pos, dx, dy)} to={demoPath(`/garden/plant/${entry.id}`, demo)} aria-label={name} draggable={false} data-testid={`plan-plant-${entry.id}`}>
-                {thumb}
-              </Link>
-            );
-          })}
+          <PlanDrawing layout={layout} size={size} mode={arranging ? 'arrange' : 'view'} live={live} onAreaDown={gesture('move')} onResizeDown={gesture('resize')} />
         </div>
-        {layout.pins.length > 0 ? (
+        {layout.placed.length > 0 ? (
           <ul className="plan-legend" aria-label="Spaces on the plan" data-testid="plan-legend">
-            {layout.pins.map(({ space }) => (
-              <li key={space.id} className="plan-legend__item">
-                <span className="plan-legend__pin" aria-hidden="true">
-                  {pinLetters(space.name)}
-                </span>
-                <span className="plan-legend__name">{space.name}</span>
+            {layout.placed.map(({ space, plants: inIt }) => (
+              <li key={space.id}>
+                <Link className="plan-legend__row" to={demoPath(`/space/${space.id}`, demo)} data-testid={`plan-legend-${space.id}`}>
+                  <span className="plan-legend__pin" aria-hidden="true">
+                    {pinLetters(space.name)}
+                  </span>
+                  <span className="plan-legend__name">{space.name}</span>
+                  <span className="plan-legend__count">· {plantCount(inIt.length)}</span>
+                </Link>
               </li>
             ))}
           </ul>
@@ -391,14 +434,15 @@ function PlanView({ planUrl, sample }: { planUrl: string; sample: boolean }) {
             <p className="plan-tray__line">Everything is on the plan. Switch Arrange on to move things around.</p>
           ) : (
             <>
-              <p className="plan-tray__line">{arranging ? 'Drag one onto the plan, or tap it and then tap the plan.' : 'Tap one, then tap the plan where it lives.'}</p>
+              <p className="plan-tray__line">{arranging ? 'Drag one onto the plan, or tap it and then tap the plan.' : 'Tap one, then tap the plan: a space where it is, a plant on its space.'}</p>
               <ul className="plan-tray__list">
-                {layout.traySpaces.map((s) => {
+                {layout.traySpaces.map(({ space: s, count }) => {
                   const item: PlanItem = { type: 'space', id: s.id };
                   return (
                     <li key={s.id}>
-                      <button type="button" className="plan-tray__item plan-tray__item--space" aria-pressed={sameItem(selected, item)} onClick={onTrayClick(item)} onPointerDown={startDrag(item, true)} data-testid={`tray-space-${s.id}`}>
+                      <button type="button" className="plan-tray__item plan-tray__item--space" aria-pressed={sameItem(selected, item)} onClick={onTrayClick(item)} onPointerDown={trayDown(item)} data-testid={`tray-space-${s.id}`}>
                         <span className="plan-tray__name">{s.name}</span>
+                        {count > 0 ? <span className="plan-tray__count">· {count}</span> : null}
                       </button>
                     </li>
                   );
@@ -408,7 +452,7 @@ function PlanView({ planUrl, sample }: { planUrl: string; sample: boolean }) {
                   const { name } = namesOf(e);
                   return (
                     <li key={e.id}>
-                      <button type="button" className="plan-tray__item" aria-pressed={sameItem(selected, item)} onClick={onTrayClick(item)} onPointerDown={startDrag(item, true)} data-testid={`tray-plant-${e.id}`}>
+                      <button type="button" className="plan-tray__item" aria-pressed={sameItem(selected, item)} onClick={onTrayClick(item)} onPointerDown={trayDown(item)} data-testid={`tray-plant-${e.id}`}>
                         <PlantThumb thumb={e.thumb} seed={e.id} size={36} />
                         <span className="plan-tray__name">{name}</span>
                       </button>
@@ -418,53 +462,41 @@ function PlanView({ planUrl, sample }: { planUrl: string; sample: boolean }) {
               </ul>
             </>
           )}
+          <Button className="plan-tray__new" onClick={() => setNewOpen(true)} data-testid="act-new-space-plan">
+            New space
+          </Button>
         </Card>
       </div>
       {ghost ? (
         <div className="plan-ghost" style={{ left: ghost.x, top: ghost.y }} aria-hidden="true">
-          {ghostSpace ? <span className="plan-pin plan-mark" style={{ position: 'static', transform: 'none' }}>{pinLetters(ghostSpace.name)}</span> : null}
+          {ghostSpace ? <span className="plan-ghost__space">{pinLetters(ghostSpace.name)}</span> : null}
           {ghostPlant ? <PlantThumb thumb={ghostPlant.thumb} seed={ghostPlant.id} size={40} /> : null}
         </div>
       ) : null}
       <ReplaceSheet open={changeOpen} onClose={() => setChangeOpen(false)} />
+      <NewSpaceSheet
+        open={newOpen}
+        onClose={() => setNewOpen(false)}
+        onSaved={(s) => {
+          setNewOpen(false);
+          setSelected({ type: 'space', id: s.id });
+        }}
+      />
     </Screen>
   );
 }
 
-/** Loads the plan picture's address; the demo falls back to its drawn layout. */
-function usePlanUrl(): { url: string | null; sample: boolean; failed: boolean } {
-  const { profile, photos, demo } = useServices();
-  const id = profile?.planPhotoId ?? null;
-  const [loaded, setLoaded] = useState<{ id: string; url: string | null } | null>(null);
-  useEffect(() => {
-    if (!id) return;
-    let live = true;
-    photos.url(id).then(
-      (url) => live && setLoaded({ id, url }),
-      () => live && setLoaded({ id, url: null }),
-    );
-    return () => {
-      live = false;
-    };
-  }, [id, photos]);
-  if (!id) return { url: demo ? DEMO_PLAN_URL : null, sample: demo, failed: false };
-  if (loaded?.id !== id) return { url: null, sample: false, failed: false };
-  return { url: loaded.url, sample: false, failed: loaded.url === null };
-}
-
 function PlanLoader() {
-  const { profile, demo } = useServices();
+  const { profile } = useServices();
   const { url, sample, failed } = usePlanUrl();
-  const navigate = useNavigate();
+  const back = useBack();
   if (!profile?.planPhotoId && !url) return <NoPlan />;
-  if (failed) {
-    // The picture is gone (deleted elsewhere, or not readable): offer a new one.
-    return <NoPlan />;
-  }
+  // The picture is gone (deleted elsewhere, or not readable): offer a new one.
+  if (failed) return <NoPlan />;
   if (!url) {
     return (
       <Screen name="garden-plan">
-        <TopBar title="Floor plan" back={() => navigate(demoPath('/garden', demo))} />
+        <TopBar title="Floor plan" back={back} />
         <div className="ui-body">
           <Spinner label="Loading the plan" />
         </div>
@@ -476,12 +508,13 @@ function PlanLoader() {
 
 export function PlanScreen() {
   const { uid } = useServices();
+  const back = useBack();
   if (!uid) {
     return (
       <Screen name="garden-plan">
-        <TopBar title="Floor plan" />
+        <TopBar title="Floor plan" back={back} />
         <div className="ui-body">
-          <EmptyState title="Sign in to keep a floor plan" body="Your plan and where your plants sit on it are kept with your garden." />
+          <EmptyState title="Sign in to keep a floor plan" body="Your plan and where your spaces sit on it are kept with your garden." />
         </div>
       </Screen>
     );

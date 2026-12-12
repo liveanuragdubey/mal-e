@@ -36,16 +36,27 @@
       "in": "[data-testid=\"sheet-plan\"]"
     },
     {
-      "expectSelector": "[data-testid=\"sheet-plan\"] [data-testid=\"input-space\"]"
+      "expectSelector": "[data-testid=\"sheet-plan\"] [data-testid=\"space-picker\"]",
+      "note": "s58: the space picker's pills"
     },
     {
-      "expect": "Pick the spot you have in mind",
-      "in": "[data-testid=\"sheet-plan\"]",
+      "expect": "My garden then shows if that space's light suits this plant.",
+      "in": "[data-testid=\"sheet-plan\"]"
+    },
+    {
+      "expectSelector": "[data-testid=\"sheet-plan\"] [data-testid=\"space-opt-guest-balcony\"]",
       "note": "the spaces have loaded"
     },
     {
-      "eval": "const s=document.querySelector(\"[data-testid=\\\"sheet-plan\\\"] [data-testid=\\\"input-space\\\"]\");if(!s)throw new Error('no select');const t=[...s.options].map(o=>o.textContent);if(!t.includes('Not sure yet')||!t.includes('Guest room balcony'))throw new Error('options: '+t.join(' | '));const set=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set;set.call(s,\"guest-balcony\");s.dispatchEvent(new Event('change',{bubbles:true}));if(s.value!==\"guest-balcony\")throw new Error('space not chosen');",
-      "note": "Not sure yet and the spaces are listed; choose the guest room balcony"
+      "eval": "const t=[...document.querySelectorAll('[data-testid=\"sheet-plan\"] [data-testid=\"space-picker\"] [role=\"radio\"]')].map(b=>b.textContent);if(!t.includes('Not sure yet')||!t.includes('Guest room balcony'))throw new Error('pills: '+t.join(' | '));const on=document.querySelector('[data-testid=\"sheet-plan\"] [role=\"radio\"][aria-checked=\"true\"]');if(!on||on.getAttribute('data-testid')!=='space-opt-none')throw new Error('starts on '+(on&&on.getAttribute('data-testid')));if(!document.querySelector('[data-testid=\"sheet-plan\"] [data-testid=\"space-opt-new\"]'))throw new Error('no New space');",
+      "note": "the spaces and Not sure yet are listed, Not sure yet chosen, New space offered"
+    },
+    {
+      "tap": "[data-testid=\"sheet-plan\"] [data-testid=\"space-opt-guest-balcony\"]",
+      "note": "choose the guest room balcony"
+    },
+    {
+      "expectSelector": "[data-testid=\"sheet-plan\"] [data-testid=\"space-opt-guest-balcony\"][aria-checked=\"true\"]"
     },
     {
       "tap": "[data-testid=\"sheet-plan\"] [data-testid=\"act-save-plan\"]",

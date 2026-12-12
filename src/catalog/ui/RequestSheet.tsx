@@ -1,13 +1,16 @@
-// "Request this plant": a name, an optional note and photo, then the choice to add it for now as a custom plant.
+// "Request this plant": a name, an optional note and photo, then the choice to add it for now as a custom plant,
+// with its type and the space it lives in (s58).
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { track } from '../../analytics/core';
 import { paths } from '../../data/core/paths';
 import { useServices } from '../../data/core/services';
 import { newId } from '../../domain/ids';
+import { rememberSpace } from '../../domain/spaces';
 import type { PlantEntry, PlantRequest } from '../../domain/types';
 import { addEntry } from '../../garden/actions';
 import { Button, Field, Form, PhotoPicker, Select, Sheet, TextArea, TextInput, photoErrorText, useToast } from '../../ui';
+import { SpaceChoice, useSpaceChoice } from './PlantPage';
 import { CUSTOM_TYPES, demoPath, msSincePlants } from './shared';
 
 type Step = 'form' | 'sent' | 'added';
@@ -65,11 +68,12 @@ export function RequestSheet({ open, onClose, initialName }: { open: boolean; on
     }
   };
 
-  const addNow = async () => {
+  const addNow = async (spaceId: string | null) => {
     if (busy) return;
     setBusy(true);
     try {
-      const entry = await addEntry(services, { catalogId: null, customName: name.trim(), customGroup: type, status: 'have', spaceId: null });
+      const entry = await addEntry(services, { catalogId: null, customName: name.trim(), customGroup: type, status: 'have', spaceId });
+      rememberSpace(spaceId);
       track('plant_added', { source: 'request', status: 'have', ms_since_plants: msSincePlants(services.clock.now()) });
       setAdded(entry);
       setStep('added');
@@ -109,21 +113,7 @@ export function RequestSheet({ open, onClose, initialName }: { open: boolean; on
           </Button>
         </Form>
       ) : step === 'sent' ? (
-        <div className="cat-req-sent" data-testid="request-sent">
-          <p className="cat-req-sent__lead">
-            Sent. You will see its status under <Link to={demoPath('/requests', services.demo)}>My requests</Link>.
-          </p>
-          <p className="cat-req-sent__body">Already have it at home? Add it for now with general care for its type, and it will not wait on us.</p>
-          <Field label="What kind of plant is it?">
-            <Select value={type} options={CUSTOM_TYPES} onChange={(e) => setType(e.currentTarget.value)} data-testid="input-custom-type" />
-          </Field>
-          <Button variant="main" block busy={busy} onClick={addNow} data-testid="act-add-custom">
-            Add it for now
-          </Button>
-          <Button block onClick={onClose} data-testid="act-close-request">
-            Done
-          </Button>
-        </div>
+        <SentStep demo={services.demo} type={type} onType={setType} busy={busy} onAdd={(spaceId) => void addNow(spaceId)} onClose={onClose} />
       ) : (
         <div className="cat-req-sent" data-testid="request-added">
           <p className="cat-req-sent__lead">{name.trim()} is in your garden.</p>
@@ -138,5 +128,29 @@ export function RequestSheet({ open, onClose, initialName }: { open: boolean; on
         </div>
       )}
     </Sheet>
+  );
+}
+
+/** After the request is sent: add it for now, with its type and its space. */
+function SentStep({ demo, type, onType, busy, onAdd, onClose }: { demo: boolean; type: string; onType: (t: string) => void; busy: boolean; onAdd: (spaceId: string | null) => void; onClose: () => void }) {
+  // Here, not in the sheet, so the spaces are read only once the request is sent.
+  const choice = useSpaceChoice();
+  return (
+    <div className="cat-req-sent" data-testid="request-sent">
+      <p className="cat-req-sent__lead">
+        Sent. You will see its status under <Link to={demoPath('/requests', demo)}>My requests</Link>.
+      </p>
+      <p className="cat-req-sent__body">Already have it at home? Add it for now with general care for its type, and it will not wait on us.</p>
+      <Field label="What kind of plant is it?">
+        <Select value={type} options={CUSTOM_TYPES} onChange={(e) => onType(e.currentTarget.value)} data-testid="input-custom-type" />
+      </Field>
+      <SpaceChoice value={choice.value} onChange={choice.set} spaces={choice.spaces} label="Where does it live?" />
+      <Button variant="main" block busy={busy} onClick={() => onAdd(choice.value)} data-testid="act-add-custom">
+        Add it for now
+      </Button>
+      <Button block onClick={onClose} data-testid="act-close-request">
+        Done
+      </Button>
+    </div>
   );
 }

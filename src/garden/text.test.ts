@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { generalProfile } from '../care/engine';
-import { checkEdit, nextTaskText, type EditForm } from './text';
+import { checkEdit, nextTaskText, noPlanKey, planPromptBody, type EditForm } from './text';
 
 const NOW = new Date(2026, 0, 15, 12).getTime();
 const DAY = 86_400_000;
@@ -41,5 +41,14 @@ describe('checkEdit (R-5)', () => {
     expect(checkEdit({ ...blank, ageMonthsAtAdd: '1201' }, NOW).errors.ageMonthsAtAdd).toBeTruthy();
     expect(checkEdit({ ...blank, ageMonthsAtAdd: 'abc' }, NOW).ok).toBe(false);
     expect(checkEdit({ ...blank, acquiredOn: '2026-02-01' }, NOW).errors.acquiredOn).toBeTruthy();
+  });
+});
+
+describe('the layout card words (s57)', () => {
+  it('counts the spaces, says "your space" for one, and keys the skip per person', () => {
+    expect(planPromptBody(0)).toBe("Add a picture of your flat's layout: the builder's floor plan, or a sketch on paper. Then mark your balconies and windows on it and put your plants where they live.");
+    expect(planPromptBody(1)).toBe("Add a picture of your flat's layout, then mark your space on it.");
+    expect(planPromptBody(3)).toBe("Add a picture of your flat's layout, then mark your 3 spaces on it.");
+    expect(noPlanKey('u1')).toBe('mal-e:no-plan:u1');
   });
 });

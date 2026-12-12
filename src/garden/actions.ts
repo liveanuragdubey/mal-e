@@ -5,6 +5,7 @@ import { allPlants, getPlant, isStub, NAMES, normalize, type AnyPlant } from '..
 import { paths } from '../data/core/paths';
 import { hasCode, type Photos, type Store } from '../data/core/store';
 import { dayString } from '../domain/dates';
+import { defaultOpenness } from '../domain/spaces';
 import { newId } from '../domain/ids';
 import type { CareEvent, HealthRecord, Ms, PlantEntry, PlantRequest, Space, Stats } from '../domain/types';
 
@@ -201,13 +202,16 @@ export async function adoptCatalogPlant(services: GardenServices, id: string, ca
   await updateEntry(services, id, { catalogId });
 }
 
-/** The quick "New space": a name and a kind. Facing and openness are set on the space screen later. */
+/**
+ * The quick "New space": a name and a kind. The openness starts from the kind (a balcony covered, a
+ * terrace open: s57); the facing, and a different openness, are set on the space screen later.
+ */
 export async function createSpace(services: GardenServices, input: { name: string; kind: Space['kind'] }): Promise<Space> {
   const uid = needUid(services);
   const name = input.name.trim().slice(0, 40);
   if (!name) throw new Error('A space needs a name');
   const now = services.clock.now();
-  const space: Space = { id: newId(), name, kind: input.kind, facing: null, openness: 'open', createdAt: now, updatedAt: now };
+  const space: Space = { id: newId(), name, kind: input.kind, facing: null, openness: defaultOpenness(input.kind), createdAt: now, updatedAt: now };
   await services.store.put(paths.spaces(uid), space);
   return space;
 }

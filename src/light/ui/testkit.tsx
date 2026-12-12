@@ -1,7 +1,7 @@
 // Test helpers for the light screens: services on a memory store with a fixed clock, a fake photo store
 // and a recording analytics sink. Only tests import this file.
 import type { ReactNode } from 'react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { __resetForTest, __setEnvForTest, __setSinkForTest, setAnalyticsAllowed } from '../../analytics/core/gate';
 import { paths } from '../../data/core/paths';
 import { createLocalServices, ServicesProvider, type CoreServices } from '../../data/core/services';
@@ -87,9 +87,10 @@ export async function makeServices(clock: Clock, city: City | null = DELHI): Pro
   return { ...core, photos: fakePhotos() };
 }
 
-export function Wrap({ core, children, path = '/' }: { core: CoreServices; children: ReactNode; path?: string }) {
+export function Wrap({ core, children, path = '/', entries }: { core: CoreServices; children: ReactNode; path?: string; entries?: string[] }) {
+  const list = entries ?? [path];
   return (
-    <MemoryRouter initialEntries={[path]}>
+    <MemoryRouter initialEntries={list} initialIndex={list.length - 1}>
       <ServicesProvider core={core}>
         <ToastProvider>{children}</ToastProvider>
       </ServicesProvider>
@@ -97,13 +98,26 @@ export function Wrap({ core, children, path = '/' }: { core: CoreServices; child
   );
 }
 
-export function SpaceRoutes({ core, path }: { core: CoreServices; path: string }) {
+/** The current address, for tests that follow Back. */
+export function Where() {
+  const l = useLocation();
+  return <div data-testid="where">{l.pathname + l.search}</div>;
+}
+
+/**
+ * The space screen with stand-ins for the screens it leads to. `entries` is the history (the last one
+ * is open), so a test can say where the person came from; `path` alone opens with no history.
+ */
+export function SpaceRoutes({ core, path, entries }: { core: CoreServices; path?: string; entries?: string[] }) {
   return (
-    <Wrap core={core} path={path}>
+    <Wrap core={core} path={path} entries={entries}>
       <Routes>
         <Route path="/space/:id" element={<SpaceScreen />} />
         <Route path="/garden" element={<p>Garden</p>} />
+        <Route path="/garden/plan" element={<p>Floor plan</p>} />
+        <Route path="/plants" element={<p>Plants tab</p>} />
       </Routes>
+      <Where />
     </Wrap>
   );
 }

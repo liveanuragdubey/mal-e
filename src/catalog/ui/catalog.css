@@ -101,3 +101,9 @@ body:has(.app-tabbar[hidden]):has(.cat-bar--two) .ui-toast-host { bottom: calc(e
 .cat-req a { color: var(--header); font-weight: 700; min-height: var(--tap); display: inline-flex; align-items: center; }
 .cat-req__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
 .cat-req__foot .ui-btn { min-height: var(--tap); padding: 0 var(--sp-2); }
+
+/* The space choice in the add and plan sheets and in the request sheet (s58). */
+.cat-space { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; padding-top: var(--sp-2); }
+.cat-space__pick { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+.cat-space__label { margin: 0; font-size: var(--fs-md); font-weight: 650; color: var(--ink); }
+.cat-space__hint { margin: 0; font-size: var(--fs-sm); color: var(--soft); }

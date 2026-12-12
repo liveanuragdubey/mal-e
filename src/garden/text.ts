@@ -75,3 +75,18 @@ export function checkEdit(form: EditForm, now: Ms): { fields: EditFields; errors
 
   return { fields, errors, ok: Object.keys(errors).length === 0 };
 }
+
+/** The localStorage key for "I don't have one" on My garden's layout card, per person (s57). */
+export const noPlanKey = (uid: string) => `mal-e:no-plan:${uid}`;
+
+/** The layout card's body: an invitation with no spaces yet, else the count of spaces to mark. */
+export function planPromptBody(spaceCount: number): string {
+  if (spaceCount <= 0) {
+    return "Add a picture of your flat's layout: the builder's floor plan, or a sketch on paper. Then mark your balconies and windows on it and put your plants where they live.";
+  }
+  return `Add a picture of your flat's layout, then mark ${spaceCount === 1 ? 'your space' : `your ${spaceCount} spaces`} on it.`;
+}
+
+/** The toast after the quick New space: with a plan picture it points there. */
+export const NEW_SPACE_TOAST = 'Space added.';
+export const NEW_SPACE_TOAST_PLAN = 'Space added. Mark it on your floor plan.';

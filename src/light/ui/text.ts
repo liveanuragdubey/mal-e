@@ -59,8 +59,8 @@ export const SUN_WHERE: { value: SunWhere; label: string }[] = [
 ];
 
 export const OPENNESS: { value: Space['openness']; label: string; hint: string }[] = [
-  { value: 'open', label: 'Open', hint: 'Open balcony or terrace' },
-  { value: 'covered', label: 'Covered', hint: 'Covered balcony with a roof or slab above' },
+  { value: 'open', label: 'Open', hint: 'Open terrace or balcony, with sky above' },
+  { value: 'covered', label: 'Covered', hint: "Covered balcony, with a roof or another flat's slab above" },
   { value: 'window', label: 'Window', hint: 'Window sill or grill' },
   { value: 'inside', label: 'Inside', hint: 'Inside the room, away from the window' },
 ];

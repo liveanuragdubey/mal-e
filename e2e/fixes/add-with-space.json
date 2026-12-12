@@ -1,0 +1,70 @@
+{
+ "dir": "../../dist",
+ "device": "iphone",
+ "engine": "both",
+ "clock": "2026-12-08T17:00:00+05:30",
+ "blockExternal": true,
+ "timeout": 8000,
+ "name": "add-with-space",
+ "steps": [
+  {
+   "goto": "/plants/tulsi?demo=1",
+   "note": "s58: a space made inside the add sheet"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-plant\"]"
+  },
+  {
+   "tap": "[data-testid=\"act-add-garden\"]"
+  },
+  {
+   "expect": "Where does it live?",
+   "in": "[data-testid=\"sheet-add\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"sheet-add\"] [data-testid=\"space-opt-living-balcony\"]",
+   "note": "the demo's spaces have loaded"
+  },
+  {
+   "tap": "[data-testid=\"sheet-add\"] [data-testid=\"space-opt-new\"]"
+  },
+  {
+   "fill": "[data-testid=\"input-new-space-name\"]",
+   "text": "Study window"
+  },
+  {
+   "eval": "const s=document.querySelector('[data-testid=\"input-new-space-kind\"]');if(!s)throw new Error('no kind select');const set=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set;set.call(s,'window');s.dispatchEvent(new Event('change',{bubbles:true}));if(s.value!=='window')throw new Error('kind not chosen');",
+   "note": "kind Window"
+  },
+  {
+   "shot": "add-sheet-new-space"
+  },
+  {
+   "tap": "[data-testid=\"act-create-space\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"sheet-add\"] [role=\"radio\"][aria-checked=\"true\"]:has-text(\"Study window\")",
+   "note": "the new space is chosen"
+  },
+  {
+   "tap": "[data-testid=\"sheet-add\"] [data-testid=\"act-save-add\"]"
+  },
+  {
+   "expect": "Added to Study window. Its care shows on Today.",
+   "in": "[data-testid=\"toast\"]"
+  },
+  {
+   "tap": "[data-testid=\"act-open-entry\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-garden-plant\"]"
+  },
+  {
+   "expect": "Study window",
+   "in": "[data-testid=\"plant-space\"]"
+  },
+  {
+   "noConsoleErrors": true
+  }
+ ]
+}

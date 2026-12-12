@@ -7,7 +7,7 @@ import { paths } from '../../data/core/paths';
 import { createLocalServices, ServicesProvider, type CoreServices } from '../../data/core/services';
 import type { Ms, Photo, PlantEntry, PlantRequest, Profile, Space } from '../../domain/types';
 import { GardenScreen } from '../../garden';
-import { FitBadge } from '../../light/ui/slots';
+import { FitBadge, SpacePicker } from '../../light/ui/slots';
 import { ToastProvider } from '../../ui';
 import { allPlants, getPlant, isStub, NAMES, registerExtra, registerPhotos, type CatalogPlant } from '../core';
 import { clearRequest } from '../../admin/actions';
@@ -80,8 +80,21 @@ const entries = (core: CoreServices) => core.store.list<PlantEntry>(paths.plants
 beforeEach(async () => {
   t = T0;
   __resetTimerForTest();
+  sessionStorage.clear(); // the space remembered by the last add (s58)
+  // s58: the sheets use the real space picker, as the app does. Some tests reset the slots afterwards.
+  registerSlot('space.picker', SpacePicker);
   await recordEvents();
 });
+
+/** s58: Add to my garden opens "Where does it live?"; save it as it starts (Not sure yet with no spaces). */
+async function addThroughSheet() {
+  fireEvent.click(await screen.findByTestId('act-add-garden'));
+  const sheet = await screen.findByTestId('sheet-add');
+  fireEvent.click(within(sheet).getByTestId('act-save-add'));
+  return sheet;
+}
+const pills = (sheet: HTMLElement) => within(sheet).getAllByRole('radio').map((b) => b.textContent);
+const chosen = (sheet: HTMLElement) => within(sheet).getAllByRole('radio').filter((b) => b.getAttribute('aria-checked') === 'true').map((b) => b.getAttribute('data-testid'));
 afterEach(() => cleanup());
 afterAll(() => {
   __resetForTest();
@@ -112,11 +125,17 @@ describe('search to plant page to add (check 2)', () => {
     expect(screen.getByTestId('slot-guide').textContent).toBe('tulsi');
 
     t = T0 + 12_345;
+    // s58: the add asks the space first and saves nothing until its save.
     fireEvent.click(screen.getByTestId('act-add-garden'));
+    const sheet = await screen.findByTestId('sheet-add');
+    expect(sheet.textContent).toContain('Where does it live?');
+    expect(await entries(core)).toHaveLength(0);
+    fireEvent.click(within(sheet).getByTestId('act-save-add'));
     await waitFor(async () => expect(await entries(core)).toHaveLength(1));
     expect((await entries(core))[0]).toMatchObject({ catalogId: 'tulsi', status: 'have', spaceId: null });
     await waitFor(() => expect(events('plant_added')).toHaveLength(1));
     expect(events('plant_added')[0]).toMatchObject({ source: 'search', status: 'have', ms_since_plants: 12_345 });
+    expect((await screen.findByTestId('toast')).textContent).toContain('Added to your garden. Its care shows on Today.');
 
     // s34: once added, the bar says so and offers Open it; the first add buttons are gone, so no second add.
     // (Before s34 this test tapped Plan to buy after the add and expected a second entry: the review's
@@ -151,7 +170,7 @@ describe('search to plant page to add (check 2)', () => {
     show(core, '/plants');
     fireEvent.click(await screen.findByTestId('open-plant-tulsi'));
     expect(events('plant_opened')).toEqual([expect.objectContaining({ from: 'browse' })]);
-    fireEvent.click(await screen.findByTestId('act-add-garden'));
+    await addThroughSheet();
     await waitFor(() => expect(events('plant_added')[0]).toMatchObject({ source: 'browse', status: 'have' }));
   });
 
@@ -172,7 +191,7 @@ describe('search to plant page to add (check 2)', () => {
     const core = await makeServices();
     show(core, `/plants/${stub.id}`);
     expect((await screen.findByTestId('plant-stub')).textContent).toContain('Care guide coming soon');
-    fireEvent.click(screen.getByTestId('act-add-garden'));
+    await addThroughSheet();
     await waitFor(async () => expect(await entries(core)).toHaveLength(1));
   });
 });
@@ -305,12 +324,17 @@ describe('the plant page action bar (s34 check 2)', () => {
     expect(screen.getByTestId('screen-plant').querySelector('.cat-page--bar')).toBeTruthy();
   });
 
-  it('two quick taps on Add to my garden add one entry', async () => {
+  // s58: Add to my garden opens the space sheet, so the double tap moves to the sheet's save.
+  it('two quick taps on Add to my garden open one sheet, and two on its save add one entry', async () => {
     const core = await makeServices();
     show(core, '/plants/tulsi');
     const btn = await screen.findByTestId('act-add-garden');
     fireEvent.click(btn);
     fireEvent.click(btn);
+    expect(screen.getAllByTestId('sheet-add')).toHaveLength(1);
+    const save = within(screen.getByTestId('sheet-add')).getByTestId('act-save-add');
+    fireEvent.click(save);
+    fireEvent.click(save);
     expect((await screen.findByTestId('plant-added')).textContent).toBe('In your garden.');
     await new Promise((r) => setTimeout(r, 20));
     expect(await entries(core)).toHaveLength(1);
@@ -354,12 +378,13 @@ describe('Plan to buy asks the space (s34 check 3)', () => {
     fireEvent.click(await screen.findByTestId('act-plan-plant'));
     const sheet = await screen.findByTestId('sheet-plan');
     expect(sheet.textContent).toContain('Where would it go?');
-    const select = within(sheet).getByTestId('input-space') as HTMLSelectElement;
-    await waitFor(() => expect([...select.options].map((o) => o.textContent)).toEqual(['Not sure yet', 'Hall window', 'Study corner']));
-    expect(select.value).toBe('');
+    expect(sheet.textContent).toContain("My garden then shows if that space's light suits this plant.");
+    // s58: pills, oldest first, then Not sure yet (the select of s34 is gone).
+    await waitFor(() => expect(pills(sheet)).toEqual(['Hall window', 'Study corner', 'Not sure yet']));
+    expect(chosen(sheet)).toEqual(['space-opt-none']);
     expect(await entries(core)).toHaveLength(0); // nothing saved until the space is chosen
 
-    fireEvent.change(select, { target: { value: 'sp-study' } });
+    fireEvent.click(within(sheet).getByTestId('space-opt-sp-study'));
     fireEvent.click(within(sheet).getByTestId('act-save-plan'));
     await waitFor(async () => expect(await entries(core)).toHaveLength(1));
     const [entry] = await entries(core);
@@ -381,15 +406,15 @@ describe('Plan to buy asks the space (s34 check 3)', () => {
     expect(badge.getAttribute('data-level')).toBe('poor');
   });
 
-  it('Not sure yet saves the entry with no space; a person with no spaces is told where to add one', async () => {
+  // s58: a person with no spaces makes one right in the sheet with + New space (add-space.test.tsx).
+  it('Not sure yet saves the entry with no space; a person with no spaces is offered New space', async () => {
     const core = await makeServices();
     show(core, '/plants/tulsi');
     fireEvent.click(await screen.findByTestId('act-plan-plant'));
     const sheet = await screen.findByTestId('sheet-plan');
-    const select = within(sheet).getByTestId('input-space') as HTMLSelectElement;
-    expect([...select.options].map((o) => o.textContent)).toEqual(['Not sure yet']);
-    expect(sheet.textContent).toContain('New space');
-    fireEvent.submit(select.closest('form')!);
+    expect(pills(sheet)).toEqual(['Not sure yet']);
+    expect(within(sheet).getByTestId('space-opt-new').textContent).toBe('+ New space');
+    fireEvent.click(within(sheet).getByTestId('act-save-plan'));
     await waitFor(async () => expect(await entries(core)).toHaveLength(1));
     expect((await entries(core))[0]).toMatchObject({ status: 'planned', spaceId: null });
   });
@@ -399,6 +424,7 @@ describe('Plan to buy asks the space (s34 check 3)', () => {
     show(core, '/plants/tulsi');
     fireEvent.click(await screen.findByTestId('act-plan-plant'));
     const sheet = await screen.findByTestId('sheet-plan');
+    await new Promise((r) => setTimeout(r, 450)); // s58: a sheet ignores a close in its first 400 ms
     fireEvent.click(within(sheet).getByRole('button', { name: 'Close' }));
     expect(screen.queryByTestId('sheet-plan')).toBeNull();
     expect(await entries(core)).toHaveLength(0);
@@ -517,9 +543,9 @@ describe('a second pot of a plant (s46, requirements-r2-1)', () => {
     // Add another asks the space, like Plan to buy.
     fireEvent.click(within(bar).getByTestId('act-add-another'));
     const sheet = await screen.findByTestId('sheet-add');
-    const select = within(sheet).getByTestId('input-space') as HTMLSelectElement;
-    await waitFor(() => expect([...select.options].map((o) => o.textContent)).toEqual(['Not sure yet', 'East balcony', 'Bedroom window']));
-    fireEvent.change(select, { target: { value: 'sp-bed' } });
+    expect(sheet.textContent).toContain('Where does the new one live?');
+    await waitFor(() => expect(pills(sheet)).toEqual(['East balcony', 'Bedroom window', 'Not sure yet']));
+    fireEvent.click(within(sheet).getByTestId('space-opt-sp-bed'));
     fireEvent.click(within(sheet).getByTestId('act-save-add'));
     await waitFor(async () => expect(await entries(core)).toHaveLength(2));
     const second = (await entries(core)).find((e) => e.id !== 'e-goldie')!;
@@ -532,7 +558,8 @@ describe('a second pot of a plant (s46, requirements-r2-1)', () => {
     await waitFor(() => expect((screen.getByTestId('act-plan-another') as HTMLButtonElement).disabled).toBe(false), { timeout: 2500 });
     fireEvent.click(screen.getByTestId('act-plan-another'));
     const plan = await screen.findByTestId('sheet-plan');
-    fireEvent.change(within(plan).getByTestId('input-space'), { target: { value: 'sp-east' } });
+    await waitFor(() => expect(chosen(plan)).toEqual(['space-opt-sp-bed'])); // s58: starts on the space just chosen
+    fireEvent.click(within(plan).getByTestId('space-opt-sp-east'));
     fireEvent.click(within(plan).getByTestId('act-save-plan'));
     await waitFor(async () => expect(await entries(core)).toHaveLength(3));
     expect((await entries(core)).filter((e) => e.status === 'planned')).toEqual([expect.objectContaining({ catalogId: 'money-plant', spaceId: 'sp-east' })]);
@@ -554,12 +581,14 @@ describe('a second pot of a plant (s46, requirements-r2-1)', () => {
     expect(events('plant_added')).toHaveLength(1);
   });
 
-  it('a double tap on Add to my garden makes one entry, and Add another ignores the second tap', async () => {
+  // s58: the first add goes through the sheet, so the double tap lands on its save.
+  it('a double tap on the first add\'s save makes one entry, and Add another ignores the second tap', async () => {
     const core = await makeServices();
     show(core, '/plants/money-plant');
-    const btn = await screen.findByTestId('act-add-garden');
-    fireEvent.click(btn);
-    fireEvent.click(btn);
+    fireEvent.click(await screen.findByTestId('act-add-garden'));
+    const save = within(await screen.findByTestId('sheet-add')).getByTestId('act-save-add');
+    fireEvent.click(save);
+    fireEvent.click(save);
     const another = (await screen.findByTestId('act-add-another')) as HTMLButtonElement;
     expect(another.disabled).toBe(true); // resting: the finger that just tapped lands on nothing new
     fireEvent.click(another);

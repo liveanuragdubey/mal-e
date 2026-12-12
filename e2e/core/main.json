@@ -61,7 +61,26 @@
       "note": "the care guide, nine topics"
     },
     {
-      "tap": "[data-testid=\"act-add-garden\"]"
+      "tap": "[data-testid=\"act-add-garden\"]",
+      "note": "s58: the add asks the space first"
+    },
+    {
+      "expect": "Where does it live?",
+      "in": "[data-testid=\"sheet-add\"]"
+    },
+    {
+      "tap": "[data-testid=\"sheet-add\"] [data-testid=\"space-opt-master-balcony\"]",
+      "note": "a space pill"
+    },
+    {
+      "expectSelector": "[data-testid=\"sheet-add\"] [data-testid=\"space-opt-master-balcony\"][aria-checked=\"true\"]"
+    },
+    {
+      "tap": "[data-testid=\"sheet-add\"] [data-testid=\"act-save-add\"]"
+    },
+    {
+      "expect": "Added to Master balcony. Its care shows on Today.",
+      "in": "[data-testid=\"toast\"]"
     },
     {
       "expect": "In your garden.",

@@ -1,6 +1,7 @@
 // One plant at `/plants/:catalogId` (R-1, R-4, R-9, R-11): picture, the four names, quick facts and the guide
 // slot, with Add to my garden and Plan to buy in a bar fixed above the tab bar, so they are in reach while the
-// guide scrolls. Plan to buy asks which space the plant would go to. Once the plant is in the garden or
+// guide scrolls. Both ask which space the plant lives in (s58: Add to my garden opens `sheet-add`, the space
+// picker can make a new space on the spot, and the add starts on the space last chosen). Once the plant is in the garden or
 // planned, the bar says so and offers Open it where the add button was, so a double tap cannot add a
 // duplicate; above it sit Add another and Plan another (s46), for a second pot or a second spot, each asking
 // the space and resting for a second after an add. A custom plant of the same name is offered this guide first.
@@ -8,12 +9,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { track } from '../../analytics/core';
-import { Slot } from '../../app/slots';
+import { hasSlot, Slot } from '../../app/slots';
 import { paths } from '../../data/core/paths';
 import { useCol, useServices } from '../../data/core/services';
+import { rememberedSpace, rememberSpace } from '../../domain/spaces';
 import type { PlantEntry, PlantRequest, Space, Zone } from '../../domain/types';
 import { addEntry, adoptCatalogPlant, customEntriesFor } from '../../garden/actions';
-import { Button, Card, EmptyState, Field, Form, Screen, Select, Sheet, TopBar, useToast } from '../../ui';
+import { Button, Card, EmptyState, Field, Screen, Select, Sheet, TopBar, useToast } from '../../ui';
 import { getPlant, isStub, seasonFor } from '../core';
 import { PlantPicture } from './PlantPicture';
 import {
@@ -35,51 +37,90 @@ function Fact({ label, value }: { label: string; value: string }) {
   );
 }
 
-/** The space form inside both sheets: the person's spaces and Not sure yet, then the save. */
-function SpaceForm({ have, busy, onSave }: { have: boolean; busy: boolean; onSave: (spaceId: string | null) => void }) {
+/** The person's spaces, oldest first (the picker's order). */
+function useSpaces() {
   const { uid } = useServices();
-  const { rows } = useCol<Space>(uid ? paths.spaces(uid) : null);
+  const { rows, loading } = useCol<Space>(uid ? paths.spaces(uid) : null);
   const spaces = useMemo(() => [...rows].sort((a, b) => a.createdAt - b.createdAt || a.name.localeCompare(b.name)), [rows]);
-  // A fresh form each time a sheet opens (the sheet renders nothing while closed), so it starts at Not sure yet.
-  const [choice, setChoice] = useState(NOT_SURE);
+  return { spaces, loading };
+}
 
+/** Where an add starts: the space last chosen, if it still exists; else the only space; else Not sure yet. */
+export function startSpace(spaces: Space[]): string | null {
+  const last = rememberedSpace();
+  if (last && spaces.some((s) => s.id === last)) return last;
+  return spaces.length === 1 ? spaces[0]!.id : null;
+}
+
+/**
+ * The space chosen in an add's form. Until the person taps a pill it follows `startSpace` as the spaces
+ * load; once they choose, their choice holds (a space made in the picker included).
+ */
+export function useSpaceChoice() {
+  const { spaces, loading } = useSpaces();
+  const [picked, setPicked] = useState<{ id: string | null } | null>(null);
+  const value = picked ? picked.id : loading ? null : startSpace(spaces);
+  const nameOf = (id: string | null) => (id ? spaces.find((s) => s.id === id)?.name : undefined);
+  return { spaces, value, set: (id: string | null) => setPicked({ id }), nameOf };
+}
+
+/**
+ * The space.picker slot (pills, with New space inline) with "Not sure yet" for no space; a plain select of
+ * the spaces while the slot is empty. `label` is shown above the picker when the sheet's title does not ask.
+ */
+export function SpaceChoice({ value, onChange, spaces, label }: { value: string | null; onChange: (id: string | null) => void; spaces: Space[]; label?: string }) {
+  if (hasSlot('space.picker')) {
+    return (
+      <div className="cat-space__pick">
+        {label ? <p className="cat-space__label">{label}</p> : null}
+        <Slot name="space.picker" value={value} onChange={onChange} noneLabel="Not sure yet" />
+      </div>
+    );
+  }
   return (
-    <Form onSubmit={() => onSave(choice === NOT_SURE ? null : choice)} aria-label={have ? 'Add another' : 'Plan to buy'}>
-      <Field
-        label="Space"
-        hint={
-          spaces.length
-            ? have
-              ? 'Pick its spot. Each pot keeps its own space, light check and tasks.'
-              : 'Pick the spot you have in mind. My garden then shows if its light suits this plant.'
-            : 'No spaces yet. Add one in My garden with New space, or save it as Not sure yet for now.'
-        }
-      >
-        <Select
-          value={choice}
-          onChange={(e) => setChoice(e.currentTarget.value)}
-          options={[{ value: NOT_SURE, label: 'Not sure yet' }, ...spaces.map((s) => ({ value: s.id, label: s.name }))]}
-          data-testid="input-space"
-        />
-      </Field>
-      {have ? (
-        <Button type="submit" variant="main" block busy={busy} data-testid="act-save-add">
-          Add to my garden
-        </Button>
-      ) : (
-        <Button type="submit" variant="main" block busy={busy} data-testid="act-save-plan">
-          Add to my plan
-        </Button>
-      )}
-    </Form>
+    <Field label={label ?? 'Space'} hint={spaces.length ? undefined : 'No spaces yet. Add one in My garden with New space, or save it as Not sure yet for now.'}>
+      <Select
+        value={value ?? NOT_SURE}
+        onChange={(e) => onChange(e.currentTarget.value || null)}
+        options={[{ value: NOT_SURE, label: 'Not sure yet' }, ...spaces.map((s) => ({ value: s.id, label: s.name }))]}
+        data-testid="input-space"
+      />
+    </Field>
   );
 }
 
-/** "Where would it go?" for Plan to buy and Plan another; "Where does the new one live?" for Add another. */
-function SpaceSheet({ status, busy, onClose, onSave }: { status: 'have' | 'planned' | null; busy: boolean; onClose: () => void; onSave: (spaceId: string | null) => void }) {
+/**
+ * The space choice inside both sheets, a hint, then the save. A plain group, not a form: the picker's New
+ * space form sits inside it, and a form may not hold another.
+ */
+function SpaceForm({ have, busy, onSave }: { have: boolean; busy: boolean; onSave: (spaceId: string | null, spaceName?: string) => void }) {
+  // A fresh choice each time a sheet opens (the sheet renders nothing while closed).
+  const choice = useSpaceChoice();
+  return (
+    <div className="cat-space" role="group" aria-label={have ? 'Add to my garden' : 'Plan to buy'}>
+      <SpaceChoice value={choice.value} onChange={choice.set} spaces={choice.spaces} />
+      <p className="cat-space__hint">{have ? 'Each pot keeps its own space, light check and tasks.' : "My garden then shows if that space's light suits this plant."}</p>
+      {have ? (
+        <Button variant="main" block busy={busy} onClick={() => onSave(choice.value, choice.nameOf(choice.value))} data-testid="act-save-add">
+          Add to my garden
+        </Button>
+      ) : (
+        <Button variant="main" block busy={busy} onClick={() => onSave(choice.value, choice.nameOf(choice.value))} data-testid="act-save-plan">
+          Add to my plan
+        </Button>
+      )}
+    </div>
+  );
+}
+
+/**
+ * "Where would it go?" for Plan to buy and Plan another; "Where does it live?" for Add to my garden and
+ * "Where does the new one live?" for Add another.
+ */
+function SpaceSheet({ status, another, busy, onClose, onSave }: { status: 'have' | 'planned' | null; another: boolean; busy: boolean; onClose: () => void; onSave: (spaceId: string | null, spaceName?: string) => void }) {
   return (
     <>
-      <Sheet open={status === 'have'} onClose={onClose} title="Where does the new one live?" testId="sheet-add">
+      <Sheet open={status === 'have'} onClose={onClose} title={another ? 'Where does the new one live?' : 'Where does it live?'} testId="sheet-add">
         <SpaceForm have busy={busy} onSave={onSave} />
       </Sheet>
       <Sheet open={status === 'planned'} onClose={onClose} title="Where would it go?" testId="sheet-plan">
@@ -91,6 +132,11 @@ function SpaceSheet({ status, busy, onClose, onSave }: { status: 'have' | 'plann
 
 /** After an add or a switch, Add another and Plan another ignore taps this long, so a double tap adds one. */
 const REST_MS = 1000;
+/**
+ * A sheet that just opened ignores a close this long (s58): the second tap of a double tap on Add to my
+ * garden lands on the scrim, which would shut the sheet the first tap opened.
+ */
+const SETTLE_MS = 400;
 
 export function PlantPage() {
   const { catalogId = '' } = useParams();
@@ -104,17 +150,32 @@ export function PlantPage() {
   const plant = getPlant(catalogId);
   const [busy, setBusy] = useState<'have' | 'planned' | null>(null);
   const [added, setAdded] = useState<PlantEntry | null>(null);
-  // The space sheet: Plan to buy and Plan another ('planned'), Add another ('have').
+  // The space sheet: Plan to buy and Plan another ('planned'), Add to my garden and Add another ('have').
   const [sheet, setSheet] = useState<'have' | 'planned' | null>(null);
   const [switching, setSwitching] = useState(false);
   const [resting, setResting] = useState(false);
   const openedFired = useRef(false);
   const adding = useRef(false);
   const restTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const settling = useRef(false);
+  const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => () => {
     if (restTimer.current) clearTimeout(restTimer.current);
+    if (settleTimer.current) clearTimeout(settleTimer.current);
   }, []);
+
+  const openSheet = (kind: 'have' | 'planned') => {
+    setSheet(kind);
+    settling.current = true;
+    if (settleTimer.current) clearTimeout(settleTimer.current);
+    settleTimer.current = setTimeout(() => {
+      settling.current = false;
+    }, SETTLE_MS);
+  };
+  const closeSheet = () => {
+    if (!settling.current) setSheet(null);
+  };
 
   // This plant already in the garden or planned (from this page, an earlier visit or another phone).
   const q = useMemo(() => ({ where: [['catalogId', '==', catalogId] as [string, '==', unknown]] }), [catalogId]);
@@ -186,7 +247,7 @@ export function PlantPage() {
   };
 
   /** One add. `another` is Add another or Plan another: the person already has this plant and wants a second. */
-  const add = async (status: 'have' | 'planned', spaceId: string | null, another = false) => {
+  const add = async (status: 'have' | 'planned', spaceId: string | null, another = false, spaceName?: string) => {
     // A ref as well as state: two taps in one frame both see busy as null. The first add stops once the
     // plant is here; a second pot goes through Add another or Plan another.
     if (adding.current || (!another && current)) return;
@@ -194,18 +255,30 @@ export function PlantPage() {
     setBusy(status);
     try {
       const entry = await addEntry(services, { catalogId: plant.id, status, spaceId });
+      rememberSpace(spaceId);
       track('plant_added', { source: from ?? 'browse', status, ms_since_plants: msSincePlants(clock.now()) });
       setAdded((prev) => (prev?.status === 'have' ? prev : entry));
       setSheet(null);
       rest();
       if (another) toast.show(status === 'have' ? 'Another one added. Its care shows on Today too.' : 'Another one on your list to buy.');
-      else toast.show(status === 'have' ? 'Added to your garden. Its care shows on Today.' : 'On your list to buy.');
+      else if (status === 'planned') toast.show('On your list to buy.');
+      else {
+        // A space made in the sheet a moment ago may not be in the live list yet: read its name.
+        const name = spaceId ? spaceName ?? (await spaceNameOf(spaceId)) : undefined;
+        toast.show(name ? `Added to ${name}. Its care shows on Today.` : 'Added to your garden. Its care shows on Today.');
+      }
     } catch (e) {
       toast.show(e instanceof Error ? e.message : 'Could not add it. Try again.', { tone: 'error' });
     } finally {
       adding.current = false;
       setBusy(null);
     }
+  };
+
+  const spaceNameOf = async (id: string) => {
+    if (!uid) return undefined;
+    const s = await services.store.get<Space>(`${paths.spaces(uid)}/${id}`).catch(() => null);
+    return s?.name;
   };
 
   /** The custom plant of the same name takes this guide. Its name, space, photo and log stay. */
@@ -271,10 +344,10 @@ export function PlantPage() {
         {has ? (
           <>
             <div className="cat-bar__row">
-              <Button className="cat-bar__more" busy={busy === 'have'} disabled={moreOff} onClick={() => setSheet('have')} data-testid="act-add-another">
+              <Button className="cat-bar__more" busy={busy === 'have'} disabled={moreOff} onClick={() => openSheet('have')} data-testid="act-add-another">
                 Add another
               </Button>
-              <Button className="cat-bar__more" busy={busy === 'planned'} disabled={moreOff} onClick={() => setSheet('planned')} data-testid="act-plan-another">
+              <Button className="cat-bar__more" busy={busy === 'planned'} disabled={moreOff} onClick={() => openSheet('planned')} data-testid="act-plan-another">
                 Plan another
               </Button>
             </div>
@@ -302,17 +375,17 @@ export function PlantPage() {
           </>
         ) : (
           <>
-            <Button variant="main" className="cat-bar__main" busy={busy === 'have'} disabled={busy !== null} onClick={() => void add('have', null)} data-testid="act-add-garden">
+            <Button variant="main" className="cat-bar__main" busy={busy === 'have'} disabled={busy !== null} onClick={() => openSheet('have')} data-testid="act-add-garden">
               Add to my garden
             </Button>
-            <Button className="cat-bar__plan" busy={busy === 'planned'} disabled={busy !== null} onClick={() => setSheet('planned')} data-testid="act-plan-plant">
+            <Button className="cat-bar__plan" busy={busy === 'planned'} disabled={busy !== null} onClick={() => openSheet('planned')} data-testid="act-plan-plant">
               Plan to buy
             </Button>
           </>
         )}
       </div>
 
-      <SpaceSheet status={sheet} busy={busy !== null} onClose={() => setSheet(null)} onSave={(spaceId) => void add(sheet ?? 'planned', spaceId, has)} />
+      <SpaceSheet status={sheet} another={has} busy={busy !== null} onClose={closeSheet} onSave={(spaceId, spaceName) => void add(sheet ?? 'planned', spaceId, has, spaceName)} />
     </Screen>
   );
 }

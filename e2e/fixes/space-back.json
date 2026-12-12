@@ -1,0 +1,46 @@
+{
+ "dir": "../../dist",
+ "device": "iphone",
+ "engine": "both",
+ "clock": "2026-12-08T17:00:00+05:30",
+ "blockExternal": true,
+ "timeout": 8000,
+ "name": "space-back",
+ "steps": [
+  {
+   "goto": "/garden/plan?demo=1",
+   "note": "s57: a space opened from the floor plan goes back to the floor plan with one Back"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-garden-plan\"]"
+  },
+  {
+   "tap": "[data-testid=\"plan-legend-living-balcony\"]",
+   "note": "the legend row under the plan (s56), the full-size target for the living balcony"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-space\"]"
+  },
+  {
+   "tap": "[data-testid=\"facing-NE\"]",
+   "note": "edit the space: say which way it faces"
+  },
+  {
+   "expect": "Faces north-east (NE)",
+   "in": "[data-testid=\"facing-value\"]"
+  },
+  {
+   "tap": "[data-testid=\"act-go-back\"]",
+   "note": "the TopBar's back"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-garden-plan\"]"
+  },
+  {
+   "expectUrl": "/garden/plan"
+  },
+  {
+   "noConsoleErrors": true
+  }
+ ]
+}

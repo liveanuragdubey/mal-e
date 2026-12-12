@@ -43,11 +43,22 @@
 .garden-head__name { font-size: var(--fs-xl); font-weight: 800; line-height: 1.15; margin: 0; }
 .garden-head__hi { color: var(--soft); font-size: var(--fs-md); margin: 2px 0 0; }
 .garden-head__bot { color: var(--soft); font-size: var(--fs-sm); font-style: italic; margin: 2px 0 0; }
-.garden-head__space { font-size: var(--fs-md); margin: var(--sp-1) 0 0; }
+.garden-head__space { font-size: var(--fs-md); margin: var(--sp-1) 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-2); }
 .garden-head__space a { color: var(--green); font-weight: 700; display: inline-flex; align-items: center; min-height: var(--tap); }
+.garden-head__nospace { color: var(--soft); display: inline-flex; align-items: center; min-height: var(--tap); }
+.garden-head__space .garden-head__change { min-height: var(--tap); padding: 0 var(--sp-2); font-size: var(--fs-md); }
 .garden-note { color: var(--soft); font-size: var(--fs-md); line-height: var(--lh); margin: 0; }
 .garden-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .garden-actions > * { flex: 1 1 140px; min-height: 46px; }
 .garden-reasons { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .garden-reasons .ui-chip { min-height: var(--tap); }
 .garden-kind { margin: 0; font-size: var(--fs-md); line-height: var(--lh); }
+
+/* s57: the layout card at the top of My garden, "Add a plant here" in an empty space, and the quiet
+   "Add a floor plan" link for a person who said they have no plan. */
+.garden-plan-prompt { display: flex; flex-direction: column; gap: var(--sp-3); }
+.garden-plan-prompt__title { font-size: var(--fs-lg); font-weight: 800; color: var(--ink); margin: 0; }
+.garden-plan-prompt__saving { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--tap); color: var(--soft); font-size: var(--fs-md); margin: 0; }
+.garden-plan-prompt__skip { align-self: flex-start; min-height: var(--tap); }
+.garden-add-here { color: var(--green); font-weight: 700; display: inline-flex; align-items: center; min-height: var(--tap); }
+.garden-add-plan { align-self: center; color: var(--green); font-weight: 700; font-size: var(--fs-md); display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--sp-2); }

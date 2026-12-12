@@ -1,5 +1,6 @@
 // A plant's page at `/garden/plant/:id` (R-5, R-6): names, photo, space, then expectation, guide, log
 // and photo help through slots. Edit, Move to another space, I bought it, Didn't make it and Remove.
+// The space line in the head card has its own Change (s57), which opens the same move sheet.
 // The back arrow returns to the screen it was opened from (the list keeps its view in the address).
 // A custom plant whose request shipped offers "Use it" to take the catalogue guide (Flow D step 3).
 import { useState } from 'react';
@@ -288,9 +289,21 @@ export function PlantScreen() {
                 </p>
               ) : null}
               {botanical ? <p className="garden-head__bot">{botanical}</p> : null}
-              <p className="garden-head__space" data-testid="plant-space">
-                {space ? <Link to={demoPath(`/space/${space.id}`, demo)}>{space.name}</Link> : 'No space yet'}
-              </p>
+              {/* s57: the space is a row with its own Change, so moving a plant needs no scroll to the foot. */}
+              <div className="garden-head__space" data-testid="plant-space">
+                {space ? (
+                  <Link to={demoPath(`/space/${space.id}`, demo)} data-testid="plant-space-link">
+                    {space.name}
+                  </Link>
+                ) : (
+                  <span className="garden-head__nospace">No space yet</span>
+                )}
+                {entry.status !== 'gone' ? (
+                  <Button variant="plain" className="garden-head__change" onClick={() => setSheet('move')} data-testid="act-change-space">
+                    {space ? 'Change' : 'Choose a space'}
+                  </Button>
+                ) : null}
+              </div>
             </div>
           </div>
           {entry.status === 'planned' ? (
@@ -370,7 +383,7 @@ export function PlantScreen() {
 
       {sheet === 'edit' ? <EditSheet entry={entry} open onClose={() => setSheet(null)} /> : null}
       {sheet === 'gone' ? <GoneSheet entry={entry} open onClose={() => setSheet(null)} /> : null}
-      <Sheet open={sheet === 'move'} onClose={() => setSheet(null)} title="Move to another space" testId="sheet-move">
+      <Sheet open={sheet === 'move'} onClose={() => setSheet(null)} title="Which space is it in?" testId="sheet-move">
         <SpaceChooser value={entry.spaceId} spaces={spaces} onChange={setSpace} />
       </Sheet>
       <Sheet open={sheet === 'photo'} onClose={() => setSheet(null)} title="Plant photo" testId="sheet-photo">

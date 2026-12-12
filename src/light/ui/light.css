@@ -86,3 +86,6 @@
 @media (min-width: 521px) {
   .light-fab { right: calc(50% - var(--col) / 2 + var(--sp-4)); }
 }
+
+/* s57: "Add a plant here" under a space's plants, a 44 px target. */
+.light-add-here { color: var(--green); font-weight: 700; font-size: var(--fs-md); display: inline-flex; align-items: center; min-height: var(--tap); align-self: flex-start; }

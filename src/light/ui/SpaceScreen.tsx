@@ -1,9 +1,11 @@
 // A space and its light at `/space/:id` (R-3, R-4, R-19 to R-22): facing, openness, hours of sun by
 // season, light photos, and the plants that live there. `/space/new` describes a new space.
+// Back goes back in history (s57), so a space opened from the floor plan returns to the plan.
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { paths } from '../../data/core/paths';
 import { useCol, useDoc, useServices } from '../../data/core/services';
+import { defaultOpenness, rememberSpace } from '../../domain/spaces';
 import type { Facing, LightObs, PlantEntry, Space } from '../../domain/types';
 import { namesOf } from '../../garden/shared';
 import { Button, Card, ConfirmDialog, EmptyState, Field, Form, PlantThumb, Screen, Select, Sheet, Spinner, TextInput, TopBar, useToast } from '../../ui';
@@ -21,6 +23,20 @@ export function demoPath(path: string, demo: boolean): string {
 }
 
 const kindLabel = (k: Space['kind']) => KINDS.find((x) => x.value === k)?.label ?? 'Space';
+
+/**
+ * Back from a space: one step back in history when this app has an earlier screen (My garden, the floor
+ * plan, a plant), else My garden in place of this page (a space opened straight from a link).
+ */
+function useBack(): () => void {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { demo } = useServices();
+  return () => {
+    if (location.key !== 'default') navigate(-1);
+    else navigate(demoPath('/garden', demo), { replace: true });
+  };
+}
 
 function NoCity() {
   const { demo } = useServices();
@@ -64,7 +80,9 @@ function NewSpace() {
   const [name, setName] = useState('');
   const [kind, setKind] = useState<Space['kind']>('balcony');
   const [facing, setFacing] = useState<Facing | null>(null);
-  const [openness, setOpenness] = useState<Space['openness']>('open');
+  // The openness follows the kind (a balcony starts covered, a terrace open) until the person picks one.
+  const [picked, setPicked] = useState<Space['openness'] | null>(null);
+  const openness = picked ?? defaultOpenness(kind);
   const [error, setError] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
 
@@ -99,7 +117,7 @@ function NewSpace() {
           </Form>
         </Card>
         <FacingCard facing={facing} onFacing={setFacing} />
-        <OpennessCard value={openness} onChange={setOpenness} />
+        <OpennessCard value={openness} onChange={setPicked} />
         <Button variant="main" block busy={busy} onClick={() => void save()} data-testid="act-save-space">
           Save space
         </Button>
@@ -146,6 +164,11 @@ function RenameSheet({ space, open, onClose }: { space: Space; open: boolean; on
 
 function PlantsHere({ spaceId }: { spaceId: string }) {
   const { uid, demo } = useServices();
+  const addHere = (
+    <Link className="light-add-here" to={demoPath('/plants', demo)} onClick={() => rememberSpace(spaceId)} data-testid="act-add-here">
+      Add a plant here
+    </Link>
+  );
   const { rows, loading } = useCol<PlantEntry>(uid ? paths.plants(uid) : null, { where: [['spaceId', '==', spaceId]] });
   const here = rows.filter((e) => e.status !== 'gone').sort((a, b) => a.createdAt - b.createdAt);
   return (
@@ -167,8 +190,11 @@ function PlantsHere({ spaceId }: { spaceId: string }) {
           })}
         </ul>
       ) : (
-        <p className="light-card__line">No plants here yet. Move one here from its page in My garden.</p>
+        <p className="light-card__line" data-testid="space-plants-empty">
+          No plants here yet.
+        </p>
       )}
+      {loading ? null : addHere}
     </Card>
   );
 }
@@ -177,13 +203,12 @@ function ExistingSpace({ id }: { id: string }) {
   const services = useServices();
   const { uid, profile, clock, demo } = services;
   const toast = useToast();
-  const navigate = useNavigate();
+  const back = useBack();
   const { doc: space, loading } = useDoc<Space>(uid ? `${paths.spaces(uid)}/${id}` : null);
   const { rows: obs } = useCol<LightObs>(uid ? paths.observations(uid) : null, { where: [['spaceId', '==', id]] });
   const [photoOpen, setPhotoOpen] = useState(false);
   const [renameOpen, setRenameOpen] = useState(false);
   const [confirm, setConfirm] = useState(false);
-  const back = () => navigate(demoPath('/garden?group=space', demo));
 
   if (loading) {
     return (
@@ -217,7 +242,7 @@ function ExistingSpace({ id }: { id: string }) {
     try {
       await deleteSpace(services, space.id);
       toast.show('Space deleted. Its plants are under No space yet.');
-      navigate(demoPath('/garden', demo), { replace: true });
+      back();
     } catch {
       toast.show('That did not delete. Try again.', { tone: 'error' });
     }

@@ -36,7 +36,8 @@
       "in": "[data-testid=\"toast\"]"
     },
     {
-      "tap": "role=radio[name=\"By space\"]"
+      "expectSelector": "[data-testid=\"garden-group\"][aria-label=\"East balcony\"]",
+      "note": "s57: My garden groups by space by default, so the new space has its section at once"
     },
     {
       "tap": "[aria-label=\"East balcony\"] [data-testid^=\"open-space-\"]"
@@ -146,7 +147,8 @@
       "tap": "[data-testid=\"nav-garden\"]"
     },
     {
-      "tap": "role=radio[name=\"By space\"]"
+      "expectSelector": "[data-testid=\"open-space-living-balcony\"]",
+      "note": "s57: grouped by space by default"
     },
     {
       "tap": "[data-testid=\"open-space-living-balcony\"]",
