@@ -56,6 +56,15 @@ export function PrivacyScreen() {
           </p>
         </Card>
 
+        <Card className="st-section" data-testid="privacy-feedback">
+          <h2 className="st-section__title">Feedback</h2>
+          <p className="st-note">
+            What you write in Settings under Feedback (the subject, the message and any files) is kept with your name and Google e-mail,
+            so the app owner can read it and write back. A copy may go to the owner's e-mail. Delete my account removes the kept
+            messages; a copy already e-mailed stays in the owner's mailbox.
+          </p>
+        </Card>
+
         <Card className="st-section" data-testid="privacy-who-to-ask">
           <h2 className="st-section__title">Questions</h2>
           <p className="st-note">

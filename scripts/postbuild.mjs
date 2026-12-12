@@ -9,17 +9,19 @@ import { loadEnv } from 'vite';
 const dist = 'dist';
 if (!existsSync(dist)) { console.error('postbuild: dist/ missing, run vite build first'); process.exit(1); }
 
-// 1. The server function.
-if (existsSync('api-src/vision.ts')) {
-  mkdirSync(join(dist, 'api'), { recursive: true });
-  await build({
-    entryPoints: ['api-src/vision.ts'],
-    outfile: join(dist, 'api/vision.mjs'),
-    bundle: true, format: 'esm', platform: 'node', target: 'node22',
-  });
-  console.log('postbuild: bundled dist/api/vision.mjs');
-} else {
-  console.log('postbuild: no api-src/vision.ts, function skipped');
+// 1. The server functions: /api/vision (Photo help) and /api/feedback (Settings, Feedback).
+for (const name of ['vision', 'feedback']) {
+  if (existsSync(`api-src/${name}.ts`)) {
+    mkdirSync(join(dist, 'api'), { recursive: true });
+    await build({
+      entryPoints: [`api-src/${name}.ts`],
+      outfile: join(dist, `api/${name}.mjs`),
+      bundle: true, format: 'esm', platform: 'node', target: 'node22',
+    });
+    console.log(`postbuild: bundled dist/api/${name}.mjs`);
+  } else {
+    console.log(`postbuild: no api-src/${name}.ts, function skipped`);
+  }
 }
 
 // 2. vercel.json: the kit's file (copied here so the build does not depend on the kit folder) plus rewrites.

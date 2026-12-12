@@ -55,6 +55,12 @@ export const paths = {
   taps: 'taps',
   tapId: (postId: string, by: string, epochDay: number) => `${postId}_${by}_${epochDay}`,
 
+  // Feedback (Settings, Write to us): a message, its file chunks `${file}-${chunk}`, the sender's count.
+  feedback: 'feedback',
+  feedbackMessage: (id: string) => `feedback/${id}`,
+  feedbackFiles: (id: string) => `feedback/${id}/files`,
+  feedbackRate: (uid: string) => `feedbackRate/${uid}`,
+
   // App state.
   appStateVision: 'appState/vision',
 } as const;

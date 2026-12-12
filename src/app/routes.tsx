@@ -35,6 +35,8 @@ export type RouteName =
   | 'requests'
   | 'settings'
   | 'privacy'
+  | 'feedback'
+  | 'feedback-inbox'
   | 'admin';
 
 type RouteDef = { name: RouteName; path: string; title: string; owner: string };
@@ -57,6 +59,8 @@ const DEFS: RouteDef[] = [
   { name: 'requests', path: '/requests', title: 'My requests', owner: 'catalog/ui' },
   { name: 'settings', path: '/settings', title: 'Settings', owner: 'settings' },
   { name: 'privacy', path: '/privacy', title: 'Privacy', owner: 'settings' },
+  { name: 'feedback', path: '/feedback', title: 'Feedback', owner: 'feedback' },
+  { name: 'feedback-inbox', path: '/feedback/inbox', title: 'Feedback inbox', owner: 'feedback/inbox' },
   { name: 'admin', path: '/admin', title: 'Admin', owner: 'admin' },
 ];
 

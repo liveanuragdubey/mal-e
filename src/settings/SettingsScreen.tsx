@@ -1,5 +1,6 @@
 // Settings at /settings (R-11, R-17, R-18, R-32, R-33, R-54): profile, city, usage counts, privacy,
-// export, delete (Reset demo in the demo), credits and licences, About, sign out and the version.
+// export, delete (Reset demo in the demo), Feedback (and the admin's Feedback inbox), credits and
+// licences, About, sign out and the version.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { searchCities, type CatalogCity } from '../catalog/core';
@@ -169,6 +170,29 @@ export function SettingsScreen() {
               </Button>
             )}
           </div>
+        </Card>
+
+        <Card className="st-section" data-testid="settings-feedback">
+          <div className="st-row">
+            <div className="st-row__main">
+              <span className="st-row__label">Feedback</span>
+              <span className="st-row__hint">Ideas, problems, anything.</span>
+            </div>
+            <Link className="ui-btn ui-btn--outline" to={withDemo('/feedback', demo)} data-testid="act-open-feedback">
+              Write
+            </Link>
+          </div>
+          {services.isAdmin ? (
+            <div className="st-row" data-testid="settings-inbox">
+              <div className="st-row__main">
+                <span className="st-row__label">Feedback inbox</span>
+                <span className="st-row__hint">Every message people have sent.</span>
+              </div>
+              <Link className="ui-btn ui-btn--outline" to={withDemo('/feedback/inbox', demo)} data-testid="act-open-inbox">
+                Open
+              </Link>
+            </div>
+          ) : null}
         </Card>
 
         <Card className="st-section" data-testid="settings-about">

@@ -403,6 +403,8 @@ describe('routes', () => {
     '/requests',
     '/settings',
     '/privacy',
+    '/feedback',
+    '/feedback/inbox',
     '/admin',
   ];
 

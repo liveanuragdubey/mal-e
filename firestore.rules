@@ -561,5 +561,137 @@ service cloud.firestore {
         && incoming().at > request.time.toMillis() - 3600000
         && incoming().at < request.time.toMillis() + 3600000;
     }
+
+    // ---------- feedback: Settings, Write to us (src/feedback, api-src/feedback) ----------
+    // Every message is kept here and the admin reads it in the app. The feedback function writes a
+    // message with the sender's own ID token in one commit: the message, its file chunks and the
+    // sender's count. A message written straight from a client meets the same checks.
+    // Document calls for the largest message (three files, seven chunks): the message 3 (members and
+    // admins in isMember, getAfter of the count), each chunk 1 (getAfter of its message): 10 of the 20
+    // a commit may make.
+    function feedbackRef(id) { return /databases/$(database)/documents/feedback/$(id); }
+    function feedbackRateRef(uid) { return /databases/$(database)/documents/feedbackRate/$(uid); }
+    // 700 KiB: the most raw bytes in one chunk document (src/feedback/core/limits.ts CHUNK_BYTES).
+    function chunkBytes() { return 716800; }
+    // The extension each kept type gets (src/feedback/core/filetypes.ts EXTENSION, safeFileName).
+    function extensionOf(t) {
+      return {'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp',
+              'application/pdf': 'pdf', 'text/plain': 'txt'}[t];
+    }
+    // One entry of a message's files list: a type from the allowed list, a name ending in that type's
+    // extension, 1 byte to 3 MiB, and as many chunks as 700 KiB pieces.
+    function validFile(f) {
+      return f is map
+        && f.keys().hasOnly(['name', 'type', 'bytes', 'chunks'])
+        && f.keys().hasAll(['name', 'type', 'bytes', 'chunks'])
+        && f.type is string
+        && f.type in ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf', 'text/plain']
+        && f.name is string && f.name.size() <= 165
+        && f.name.matches('[^/]+[.]' + extensionOf(f.type))
+        && f.bytes is int && f.bytes >= 1 && f.bytes <= 3145728
+        && f.chunks is int && f.chunks >= 1 && f.chunks <= 5
+        && f.bytes > (f.chunks - 1) * chunkBytes()
+        && f.bytes <= f.chunks * chunkBytes();
+    }
+    function fileBytesAt(files, k) { return files.size() > k ? files[k].bytes : 0; }
+    // Up to 3 files, each checked, 3 MiB in all (MAX_FILES, MAX_TOTAL_BYTES).
+    function validFiles(files) {
+      return files is list && files.size() <= 3
+        && (files.size() < 1 || validFile(files[0]))
+        && (files.size() < 2 || validFile(files[1]))
+        && (files.size() < 3 || validFile(files[2]))
+        && fileBytesAt(files, 0) + fileBytesAt(files, 1) + fileBytesAt(files, 2) <= 3145728;
+    }
+    function sentByCaller() { return signedIn() && resource.data.senderUid == request.auth.uid; }
+
+    // feedbackRate/{uid}: { last, day, n, id }, written in the same commit as each message (the message
+    // rule requires it). last is the commit's time, day its date (midnight UTC), n is 1 on a new day and
+    // one more on the same day, at most 5; an update comes more than 30 s after the last. id names the
+    // message of the same commit, so one count write lets one message through.
+    function validRate(d) {
+      return d.keys().hasOnly(['last', 'day', 'n', 'id'])
+        && d.keys().hasAll(['last', 'day', 'n', 'id'])
+        && d.id is string && d.id.matches('[A-Za-z0-9]{20}')
+        && d.last == request.time
+        && d.day == request.time.date()
+        && d.n is int && d.n >= 1 && d.n <= 5;
+    }
+    function rateCounts(rate, messageId) { return rate.last == request.time && rate.id == messageId; }
+
+    match /feedbackRate/{uid} {
+      allow get: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid) && validRate(incoming()) && incoming().n == 1;
+      allow update: if isOwner(uid) && validRate(incoming())
+        && request.time > resource.data.last + duration.value(30, 's')
+        && incoming().n == (resource.data.day == incoming().day ? resource.data.n + 1 : 1);
+      // Delete my account removes a count that is a day old (a newer one stays, or leaving and coming
+      // back would reset the day's five); the admin may clear any.
+      allow delete: if isAdmin()
+        || (isOwner(uid) && request.time > resource.data.last + duration.value(1, 'd'));
+    }
+
+    // feedback/{id}: { id, senderUid, senderName, senderEmail, senderEmailVerified, sentAt, subject, text,
+    // docJson, appVersion, userAgent, files, schema }. The id is 20 letters and digits (the page's
+    // draft id). sentAt is the server's time. The name and the e-mail are the sign-in token's own.
+    // Never updated.
+    match /feedback/{id} {
+      allow create: if isMember()
+        && id.matches('[A-Za-z0-9]{20}')
+        && incoming().keys().hasOnly(['id', 'senderUid', 'senderName', 'senderEmail', 'senderEmailVerified', 'sentAt',
+                                      'subject', 'text', 'docJson', 'appVersion', 'userAgent', 'files', 'schema'])
+        && incoming().keys().hasAll(['id', 'senderUid', 'senderName', 'senderEmail', 'senderEmailVerified', 'sentAt',
+                                     'subject', 'text', 'docJson', 'appVersion', 'userAgent', 'files', 'schema'])
+        // The Store lists documents without their ids, so the message carries its own.
+        && incoming().id == id
+        && incoming().senderUid == request.auth.uid
+        && incoming().senderName == request.auth.token.get('name', '')
+        // The token's own e-mail, or '' for an account without one, and whether Firebase verified it.
+        && incoming().senderEmail == request.auth.token.get('email', '')
+        && incoming().senderEmailVerified == request.auth.token.get('email_verified', false)
+        && incoming().sentAt == request.time
+        // 120 characters as the page and the function count them; size() counts UTF-16 units, where
+        // an emoji is 2, so a subject of 120 emoji is 240.
+        && incoming().subject is string && incoming().subject.size() <= 240
+        && incoming().text is string && incoming().text.size() <= 200000
+        && incoming().docJson is string && incoming().docJson.size() <= 200000
+        && incoming().appVersion is string && incoming().appVersion.size() <= 40
+        && incoming().userAgent is string && incoming().userAgent.size() <= 400
+        && validFiles(incoming().files)
+        && incoming().schema is int && incoming().schema == 1
+        // Five a day, 30 s apart: the sender's count moves in this same commit and names this message.
+        && rateCounts(getAfter(feedbackRateRef(request.auth.uid)).data, id);
+      // The admin reads every message. A sender reads their own: the function asks, after a refused
+      // send, whether an earlier try stored it, and Export and Delete my account list them.
+      allow read: if isAdmin() || sentByCaller();
+      // Delete my account removes the sender's messages; the admin may remove any.
+      allow delete: if isAdmin() || sentByCaller();
+    }
+
+    // A chunk fits its message: the message is the caller's and is written in this same commit (its
+    // sentAt is this request's time, so nothing can be added to an earlier message), the chunk is one
+    // its files list names, and every chunk but a file's last carries exactly 700 KiB, the last the rest.
+    function chunkFits(parent, d, chunkId) {
+      return parent.senderUid == request.auth.uid
+        && parent.sentAt == request.time
+        && d.keys().hasOnly(['file', 'chunk', 'data'])
+        && d.keys().hasAll(['file', 'chunk', 'data'])
+        && d.file is int && d.file >= 0 && d.file < parent.files.size()
+        && d.chunk is int && d.chunk >= 0 && d.chunk < parent.files[d.file].chunks
+        && chunkId == string(d.file) + '-' + string(d.chunk)
+        && d.data is bytes
+        && d.data.size() == (d.chunk == parent.files[d.file].chunks - 1
+                               ? parent.files[d.file].bytes - d.chunk * chunkBytes()
+                               : chunkBytes());
+    }
+    function ownsMessage(id) {
+      return signedIn() && get(feedbackRef(id)).data.senderUid == request.auth.uid;
+    }
+
+    // feedback/{id}/files/{file}-{chunk}: { file, chunk, data }, a piece of an attachment. Created only
+    // in the commit that creates its message. Removed before its message (the rule reads the message).
+    match /feedback/{id}/files/{chunkId} {
+      allow create: if signedIn() && chunkFits(getAfter(feedbackRef(id)).data, incoming(), chunkId);
+      allow read, delete: if isAdmin() || ownsMessage(id);
+    }
   }
 }
