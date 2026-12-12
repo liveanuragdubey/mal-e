@@ -2,7 +2,7 @@
 // Watering gap = everyDays[season] x zone factor x pot factor + the plant's adjustment for that season, rounded, at least 1.
 import { dayStart, dayString, daysBetween } from '../domain/dates';
 import type { CareEvent, Ms, PlantEntry, Season, Task, TaskKind, Zone } from '../domain/types';
-import { getPlant, guidePlant, isStub, seasonFor, type CatalogPlant, type PlantKind } from '../catalog/core';
+import { getPlant, isStub, seasonFor, type CatalogPlant, type PlantKind } from '../catalog/core';
 
 export type { Task, TaskKind };
 
@@ -81,16 +81,13 @@ export function generalProfile(customGroup: string | undefined | null): GeneralP
 
 export const isGeneral = (p: CarePlant): p is GeneralProfile => (p as GeneralProfile).general === true;
 
-/** The plant an entry is cared for by: its catalogue data, its own AI-written guide, or a general profile. */
+/** The plant an entry is cared for by: its catalogue data, or a general profile. */
 export function carePlantFor(entry: PlantEntry): CarePlant {
   if (entry.catalogId) {
     const p = getPlant(entry.catalogId);
     if (p && !isStub(p)) return p;
     if (p && isStub(p) && !entry.customGroup) return generalProfile(p.group);
   }
-  // A plant outside the catalogue that Photo help named carries its own AI-written guide (12 Dec 2026).
-  const own = entry.guide ? guidePlant(entry) : null;
-  if (own) return own;
   return generalProfile(entry.customGroup);
 }
 

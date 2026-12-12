@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { addDays, dayStart, dayString } from '../domain/dates';
 import { Link } from 'react-router-dom';
-import { getPlant, isStub, seasonFor, guidePlant } from '../catalog/core';
+import { getPlant, isStub, seasonFor } from '../catalog/core';
 import { paths } from '../data/core/paths';
 import { useCol, useServices } from '../data/core/services';
 import type { CareEvent, LightClass, LightObs, PlantEntry, Space, Task, TaskKind, Zone } from '../domain/types';
@@ -245,8 +245,8 @@ export function TodayScreen() {
     const season = seasonFor(homeCity.zone, now);
     const spaceById = new Map(spaces.map((s) => [s.id, s]));
     for (const e of have) {
-      const space = e.spaceId ? spaceById.get(e.spaceId) : undefined;
-      const plant = !space ? null : e.catalogId ? getPlant(e.catalogId) : e.guide ? guidePlant(e) : null;
+      const space = e.catalogId && e.spaceId ? spaceById.get(e.spaceId) : undefined;
+      const plant = space && e.catalogId ? getPlant(e.catalogId) : null;
       if (!space || !plant || isStub(plant)) continue;
       const light = spaceLight(space, observations, homeCity, season, now);
       if (!light) continue;

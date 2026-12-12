@@ -7,12 +7,11 @@ import { hasCode, type Photos, type Store } from '../data/core/store';
 import { dayString } from '../domain/dates';
 import { defaultOpenness } from '../domain/spaces';
 import { newId } from '../domain/ids';
-import type { CareEvent, EntryGuide, HealthRecord, Ms, PlantEntry, PlantRequest, Space, Stats } from '../domain/types';
+import type { CareEvent, HealthRecord, Ms, PlantEntry, PlantRequest, Space, Stats } from '../domain/types';
 
 export type GardenServices = { store: Store; uid: string | null; clock: { now(): Ms } };
 
-/** guide: the AI-written care guide Photo help gave for a plant outside the catalogue (custom entries only). */
-export type NewEntry = { catalogId: string | null; customName?: string; customGroup?: string; status: 'have' | 'planned'; spaceId: string | null; guide?: EntryGuide };
+export type NewEntry = { catalogId: string | null; customName?: string; customGroup?: string; status: 'have' | 'planned'; spaceId: string | null };
 
 /** The reasons "Didn't make it" offers. */
 export const GONE_REASONS = ['Too much water', 'Too little water', 'Not enough light', 'Too much sun', 'Pests or disease', 'I was away', 'Not sure'] as const;
@@ -61,7 +60,6 @@ export async function addEntry(services: GardenServices, input: NewEntry): Promi
     customGroup: input.catalogId ? undefined : input.customGroup?.trim().slice(0, 40) || undefined,
     status: input.status,
     spaceId: input.spaceId,
-    guide: input.catalogId ? undefined : input.guide,
     waterAdjDays: 0,
     createdAt: now,
     updatedAt: now,
@@ -201,8 +199,7 @@ export function customEntriesFor(catalogId: string, entries: PlantEntry[], reque
 
 /** "Use it": the custom plant takes the catalogue guide. Name, space, photo and log stay as they are. */
 export async function adoptCatalogPlant(services: GardenServices, id: string, catalogId: string): Promise<void> {
-  // The catalogue's guide takes over, so an AI-written one the entry carried goes.
-  await updateEntry(services, id, { catalogId, guide: undefined });
+  await updateEntry(services, id, { catalogId });
 }
 
 /**

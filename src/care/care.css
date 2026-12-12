@@ -38,7 +38,6 @@
 .care-why b { color: var(--ink); }
 .care-fact { background: var(--leaf); border-radius: var(--r-sm); padding: var(--sp-2) var(--sp-3); }
 .care-safety { border-left: 4px solid var(--sun); padding-left: var(--sp-3); }
-.care-ai { border-left: 4px solid var(--sun); }
 
 .care-tox__head { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
 .care-tox__title { font-weight: 700; font-size: var(--fs-lg); }

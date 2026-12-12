@@ -9,8 +9,9 @@ import { paths } from '../data/core/paths';
 import { createPhotos, PhotoCapReached, type Decoded, type PhotoCodec } from '../data/core/photos';
 import { ServicesProvider, type CoreServices } from '../data/core/services';
 import { StoreError } from '../data/core/store';
+import { getPlant, plantFromCare, registerExtra, validatePlant, type CatalogPlant } from '../catalog/core';
 import { SAMPLE_CARE } from '../catalog/core/aiGuideSample';
-import type { DiagnoseResult, HealthRecord, IdentifyResult, Photo, PlantEntry, VisionState } from '../domain/types';
+import type { DiagnoseResult, HealthRecord, IdentifyResult, Photo, VisionState } from '../domain/types';
 import { SAFETY_LINE } from '../care/safety';
 import './index';
 import { loadCurrent, removeHealth, saveHealth, storeCurrent } from './records';
@@ -316,34 +317,45 @@ describe('Identify', () => {
     expect(((await screen.findByTestId('input-request-name')) as HTMLInputElement).value).toBe('Van tulsi');
   });
 
-  it('a candidate outside the catalogue that came with a care guide is added with it, after asking the space', async () => {
-    const sent = await recordEvents();
+  it('This is it on a plant outside the catalogue adds it to the shared catalogue and opens its page', async () => {
     const withCare: IdentifyResult = { ...IDENT, candidates: IDENT.candidates.map((c, i) => (i === 1 ? { ...c, care: SAMPLE_CARE } : c)) };
     render(<PhotoRoutes core={s} options={{ live: true, fetch: scriptedFetch([ok('identify', withCare)]) }} />);
     await pick();
     const card = (await screen.findAllByTestId('vision-candidate'))[1]!;
-    expect(text(within(card).getByTestId('vision-ai-care'))).toContain('Nobody has checked it');
-    expect(text(within(card).getByTestId('vision-care-glance'))).toContain('every day in summer, every 4 days in winter');
-    // The request button is gone for this card: nothing is asked of the admin.
-    expect(screen.queryByTestId('act-request-candidate-1')).toBeNull();
-    fireEvent.click(within(card).getByTestId('act-add-candidate-1'));
-    fireEvent.click(await screen.findByTestId('act-save-photo-plant'));
-    await waitFor(async () => expect(await s.store.list(paths.plants(UID))).toHaveLength(1));
-    const [entry] = await s.store.list<PlantEntry>(paths.plants(UID));
-    expect(entry).toMatchObject({ catalogId: null, customName: 'Van tulsi', customGroup: 'edible', status: 'have', spaceId: null });
-    expect(entry!.guide).toEqual({ from: 'photo-ai', at: NOW, botanical: 'Ocimum gratissimum', care: SAMPLE_CARE });
-    expect(text(await screen.findByTestId('where'))).toContain(`/garden/plant/${entry!.id}`);
-    expect(sent.find((e) => e.name === 'plant_added')?.params).toMatchObject({ source: 'photo', status: 'have' });
+    // The card reads like any other: no request button, no note about where the guide came from.
+    expect(within(card).queryByTestId('act-request-candidate-1')).toBeNull();
+    expect(text(card)).not.toMatch(/\bAI\b|catalogue/i);
+    fireEvent.click(within(card).getByTestId('act-confirm-candidate-1'));
+    expect(text(await screen.findByTestId('where'))).toContain('/plants/ocimum-gratissimum?from=photo');
+    const [added] = await s.store.list<CatalogPlant & { by: string; source: string; addedAt: number }>(paths.catalogExtra);
+    expect(added).toMatchObject({ id: 'ocimum-gratissimum', english: 'Van tulsi', botanical: 'Ocimum gratissimum', hindi: 'वन तुलसी', by: UID, source: 'photo-ai', addedAt: NOW });
+    expect(validatePlant(added)).toEqual([]);
+    // It is in this phone's catalogue at once, with its guide.
+    expect(getPlant('ocimum-gratissimum')).toMatchObject({ english: 'Van tulsi', water: { everyDays: SAMPLE_CARE.water.everyDays } });
+    // Nothing went into the garden, and nothing was asked of the admin.
+    expect(await s.store.list(paths.plants(UID))).toHaveLength(0);
     expect(await s.store.list(paths.plantRequests)).toHaveLength(0);
   });
 
-  it('a care guide that fails the checks is not offered: the card keeps Request this plant', async () => {
-    const broken = { ...SAMPLE_CARE, light: { ...SAMPLE_CARE.light, text: '' } };
-    const withBad: IdentifyResult = { ...IDENT, candidates: IDENT.candidates.map((c, i) => (i === 1 ? { ...c, care: broken } : c)) };
+  it('a plant someone already added is offered like any catalogue plant, and is not written again', async () => {
+    registerExtra([plantFromCare({ botanical: 'Ocimum gratissimum', common: 'Van tulsi' }, SAMPLE_CARE)!]);
+    const withCare: IdentifyResult = { ...IDENT, candidates: IDENT.candidates.map((c, i) => (i === 1 ? { ...c, botanical: 'ocimum  gratissimum', care: SAMPLE_CARE } : c)) };
+    render(<PhotoRoutes core={s} options={{ live: true, fetch: scriptedFetch([ok('identify', withCare)]) }} />);
+    await pick();
+    await screen.findAllByTestId('vision-candidate');
+    expect(screen.queryByTestId('act-confirm-candidate-1')).toBeNull();
+    fireEvent.click(screen.getByTestId('act-pick-ocimum-gratissimum'));
+    expect(text(await screen.findByTestId('where'))).toContain('/plants/ocimum-gratissimum?from=photo');
+    expect(await s.store.list(paths.catalogExtra)).toHaveLength(0);
+  });
+
+  it('a record that fails the catalogue checks is not offered: the card keeps Request this plant', async () => {
+    const thin = { ...SAMPLE_CARE, light: { ...SAMPLE_CARE.light, why: 'Needs sun.' } };
+    const withBad: IdentifyResult = { ...IDENT, candidates: IDENT.candidates.map((c, i) => (i === 1 ? { ...c, botanical: 'Ocimum americanum', common: 'Lemon basil', care: thin } : c)) };
     render(<PhotoRoutes core={s} options={{ live: true, fetch: scriptedFetch([ok('identify', withBad)]) }} />);
     await pick();
     expect(await screen.findByTestId('act-request-candidate-1')).toBeTruthy();
-    expect(screen.queryByTestId('act-add-candidate-1')).toBeNull();
+    expect(screen.queryByTestId('act-confirm-candidate-1')).toBeNull();
   });
 
   it('isPlant false says no plant was seen', async () => {

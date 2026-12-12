@@ -1,6 +1,6 @@
-// From the model's flat care guide to the catalogue's shape. `cleanCare` (shared with the screens) holds
-// every number to its range, drops a guide with a hole in it, and never lets an unreviewed guide clear a
-// plant for pets, children or eating.
+// From the model's flat record to the catalogue's shape. `cleanCare` (shared with the screens) holds every
+// number to its range and drops a record with a hole in it; tidy.ts then keeps it only when the plant
+// built from it passes the catalogue's own validator.
 import { cleanCare } from '../src/catalog/core/aiGuide';
 import type { CareGuide } from '../src/domain/types';
 import type { CareWire } from './schemas';
@@ -8,8 +8,12 @@ import type { CareWire } from './schemas';
 export function careFromWire(w: CareWire): CareGuide | null {
   return cleanCare({
     hindi: w.hindi,
+    hinglish: w.hinglish,
+    aliases: w.aliases,
     group: w.group,
     kind: w.kind,
+    easy: w.easy,
+    where: w.where,
     light: { text: w.light, why: w.lightWhy, need: w.lightNeed, ok: w.lightOk },
     water: {
       text: w.water,

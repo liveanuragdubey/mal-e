@@ -1,0 +1,103 @@
+{
+ "dir": "../../dist",
+ "device": "iphone",
+ "engine": "both",
+ "clock": "2026-12-08T17:00:00+05:30",
+ "blockExternal": true,
+ "timeout": 8000,
+ "name": "photo-care",
+ "steps": [
+  {
+   "goto": "/photo?demo=1",
+   "note": "12 Dec: Photo help names a plant outside the catalogue and brings its guide in the same answer; confirming it adds the plant to the catalogue"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-photo\"]"
+  },
+  {
+   "tap": "[data-testid=\"act-identify-plant\"]"
+  },
+  {
+   "eval": "const sel='[data-testid=\"input-library-plant-photo\"]';const wait=(q,ms=10000)=>new Promise((res,rej)=>{const t0=Date.now();const tick=()=>{const el=document.querySelector(q);if(el)return res(el);if(Date.now()-t0>ms)return rej(new Error('timeout '+q));setTimeout(tick,100)};tick()});let ok=false;for(const w of [320,300,340,280,360,260,380,240]){const c=document.createElement('canvas');c.width=w;c.height=240;const x=c.getContext('2d');x.fillStyle='#6f9a55';x.fillRect(0,0,w,240);x.fillStyle='#3d6b35';x.fillRect(w/3,80,60,90);const b=await new Promise((r)=>c.toBlob(r,'image/jpeg',0.85));const f=new File([b],'photo.jpg',{type:'image/jpeg'});const i=await wait(sel);const d=new DataTransfer();d.items.add(f);i.files=d.files;i.dispatchEvent(new Event('change',{bubbles:true}));await wait('[data-testid=\"vision-result\"] [data-testid=\"vision-candidate\"]');if(document.querySelector('[data-testid=\"act-confirm-candidate-2\"]')){ok=true;break}document.querySelector('[data-testid=\"act-check-another\"]').click();await new Promise((r)=>setTimeout(r,300));}if(!ok)throw new Error('the tulsi sample never came up');",
+   "note": "feeds photos of different sizes until the sample with Van tulsi (not in the catalogue) comes up"
+  },
+  {
+   "expect": "Van tulsi (Clove basil)",
+   "in": "[data-testid=\"vision-result\"]"
+  },
+  {
+   "shot": "photo-care-result"
+  },
+  {
+   "tap": "[data-testid=\"act-confirm-candidate-2\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-plant\"]",
+   "note": "the plant now has a page like any catalogue plant"
+  },
+  {
+   "expect": "Van tulsi (Clove basil)",
+   "in": "[data-testid=\"screen-plant\"]"
+  },
+  {
+   "expect": "Ocimum gratissimum",
+   "in": "[data-testid=\"screen-plant\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"guide\"] [data-testid=\"guide-topic-water\"]"
+  },
+  {
+   "tap": "[data-testid=\"guide-topic-water-open\"]"
+  },
+  {
+   "expect": "Water when the top 2 cm of soil feels dry",
+   "in": "[data-testid=\"guide-topic-water\"]"
+  },
+  {
+   "shot": "photo-care-plant-page"
+  },
+  {
+   "tap": "[data-testid=\"act-add-garden\"]"
+  },
+  {
+   "expect": "Where does it live?",
+   "in": "[data-testid=\"sheet-add\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"sheet-add\"] [data-testid=\"space-opt-living-balcony\"]"
+  },
+  {
+   "tap": "[data-testid=\"sheet-add\"] [data-testid=\"space-opt-living-balcony\"]"
+  },
+  {
+   "tap": "[data-testid=\"sheet-add\"] [data-testid=\"act-save-add\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"toast\"]"
+  },
+  {
+   "tap": "[data-testid=\"act-open-entry\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-garden-plant\"]"
+  },
+  {
+   "expect": "Van tulsi (Clove basil)",
+   "in": "[data-testid=\"plant-head\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"guide\"]",
+   "note": "its care comes from the guide, not general care"
+  },
+  {
+   "shot": "photo-care-in-garden"
+  },
+  {
+   "goto": "/plants?demo=1",
+   "note": "and the Plants search finds it"
+  },
+  {
+   "noConsoleErrors": true
+  }
+ ]
+}

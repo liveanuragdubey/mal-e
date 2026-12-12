@@ -26,16 +26,20 @@ const Light = z.enum(['full-sun', 'part-sun', 'bright-indirect', 'low']);
 const Tox = z.enum(['toxic', 'caution', 'no-known']);
 
 /**
- * One care guide as the model writes it: flat, with short names and no numeric bounds. Google's
+ * One catalogue record as the model writes it: flat, with short names and no numeric bounds. Google's
  * structured-output page (read 12 Dec 2026) says large or deeply nested schemas are refused with a 400,
  * and that nesting, bounds and long property names all add to the count. `careFromWire` (care.ts)
  * turns it into the catalogue's shape and holds every number to its range.
  */
 export const CareWireSchema = z.object({
   plant: z.string().describe('The botanical name of the candidate this guide is for, copied exactly.'),
-  hindi: z.string().describe('The Hindi name in Devanagari script, or "" when there is no common one.'),
+  hindi: z.string().describe('The Hindi name in Devanagari script. When the plant has no Hindi name of its own, its common name written in Devanagari.'),
+  hinglish: z.array(z.string()).describe('The names people say in Hindi, typed in Roman letters, lower case. At least one.'),
+  aliases: z.array(z.string()).describe('Other English or trade names, lower case. May be empty.'),
   group: z.enum(['foliage', 'flowering', 'edible', 'balcony', 'indoor']),
   kind: z.enum(['foliage', 'succulent', 'palm', 'fern', 'flowering-shrub', 'climber', 'seasonal', 'bulb', 'herb', 'vegetable', 'fruit', 'tree', 'sacred']),
+  easy: z.number().describe('How easy it is for a beginner: 1 easy, 2 needs some care, 3 hard.'),
+  where: z.array(z.enum(['indoor', 'balcony', 'terrace'])).describe('Every place it grows well in. At least one.'),
   lightNeed: Light,
   lightOk: z.array(Light),
   light: z.string(),

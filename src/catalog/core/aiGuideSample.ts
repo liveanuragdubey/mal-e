@@ -1,11 +1,16 @@
-// A sample AI-written guide: the demo's Photo help answer and the tests use it. Sample data only.
+// A sample of the record Photo help's answer carries for a plant outside the catalogue: the demo's answer
+// and the tests use it. Sample data only.
 import type { CareGuide } from '../../domain/types';
 
 /** Van tulsi (Clove basil, Ocimum gratissimum): a plant outside the catalogue. */
 export const SAMPLE_CARE: CareGuide = {
   hindi: 'वन तुलसी',
+  hinglish: ['van tulsi', 'ram tulsi'],
+  aliases: ['clove basil', 'african basil'],
   group: 'edible',
   kind: 'herb',
+  easy: 1,
+  where: ['balcony', 'terrace'],
   light: {
     text: 'Give it four to six hours of direct sun. A south or west balcony suits it well.',
     why: 'Basils grow thin and lose their smell when they sit in shade.',
@@ -54,6 +59,6 @@ export const SAMPLE_CARE: CareGuide = {
     why: 'The woody stem holds the plant up once it is a few months old.',
   },
   pests: { text: 'Aphids and whiteflies gather on new growth. Wash them off with water, then spray neem oil in the evening.', chemical: false },
-  toxicity: { pets: 'caution', children: 'caution', text: 'Not checked. Keep it out of reach of pets and children, and wash hands after handling it.' },
+  toxicity: { pets: 'caution', children: 'no-known', text: 'The strong oils can upset a cat or a dog that chews a lot of it.' },
   maturity: { flowers: true, fruits: false, bloomMonths: [8, 9, 10, 11], note: 'Flower spikes come from the third month.' },
 };

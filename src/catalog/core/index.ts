@@ -16,7 +16,7 @@ export const NAMES: readonly PlantName[] = names as PlantName[];
 
 export { CITIES, searchCities, nearestCity, distanceKm, type CatalogCity } from './cities';
 export { seasonFor } from './seasons';
-export { AI_GUIDE_NOTE, AI_TOX_TEXT, cleanCare, guidePlant, isOwnPlant } from './aiGuide';
+export { cleanCare, photoPlantId, plantFromCare } from './aiGuide';
 export { normalize, type SearchHit } from './search';
 export { createCatalog, type Catalog } from './catalog';
 export {

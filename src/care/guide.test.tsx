@@ -3,12 +3,11 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { Slot } from '../app/slots';
-import { AI_GUIDE_NOTE, registerExtra } from '../catalog/core';
-import { SAMPLE_CARE } from '../catalog/core/aiGuideSample';
+import { registerExtra } from '../catalog/core';
 import { paths } from '../data/core/paths';
 import type { PlantEntry, Report } from '../domain/types';
 import './index';
-import { carePlantFor, expectation, isGeneral } from './engine';
+import { expectation } from './engine';
 import { at, fixtureEntry, fixturePlant } from './fixtures';
 import { SAFETY_LINE } from './safety';
 import { makeServices, recordEvents, resetEvents, UID, Wrap, type Sent } from './testkit';
@@ -33,57 +32,6 @@ beforeEach(async () => {
 afterEach(() => {
   cleanup();
   resetEvents();
-});
-
-describe('an AI-written guide kept in the plant entry (12 Dec 2026)', () => {
-  const own = (over: Partial<PlantEntry> = {}): PlantEntry => ({
-    ...fixtureEntry({ id: 'own1', catalogId: null }),
-    customName: 'Van tulsi (Clove basil)',
-    customGroup: 'edible',
-    guide: { from: 'photo-ai', at: at(2026, 12, 12), botanical: 'Ocimum gratissimum', care: SAMPLE_CARE },
-    ...over,
-  });
-
-  it('shows the nine topics under a note that nobody checked it, with no Report button', async () => {
-    const core = await makeServices(at(2026, 5, 15));
-    await core.store.put(paths.plants(UID), own());
-    render(
-      <Wrap core={core}>
-        <Slot name="guide" catalogId={null} entryId="own1" />
-      </Wrap>,
-    );
-    const guide = await screen.findByTestId('guide');
-    expect(within(guide).getByTestId('guide-ai-note').textContent).toContain(AI_GUIDE_NOTE);
-    expect(within(guide).getAllByTestId('guide-why')).toHaveLength(9);
-    expect(within(guide).getByTestId('guide-water-gap').textContent).toContain('about every day for this plant');
-    expect(within(guide).getByTestId('guide-tox-badge').textContent).toBe('Keep out of reach');
-    expect(within(guide).queryByTestId('act-report-guide')).toBeNull();
-  });
-
-  it('shows nothing for a custom plant with no guide, or with a guide that fails the checks', async () => {
-    const core = await makeServices(at(2026, 5, 15));
-    await core.store.put(paths.plants(UID), own({ guide: undefined }));
-    await core.store.put(paths.plants(UID), own({ id: 'own2', guide: { from: 'photo-ai', at: 1, botanical: 'X', care: { ...SAMPLE_CARE, water: { ...SAMPLE_CARE.water, text: '' } } } }));
-    render(
-      <Wrap core={core}>
-        <Slot name="guide" catalogId={null} entryId="own1" />
-        <Slot name="guide" catalogId={null} entryId="own2" />
-      </Wrap>,
-    );
-    await new Promise((r) => setTimeout(r, 30));
-    expect(screen.queryByTestId('guide')).toBeNull();
-    expect(screen.queryByTestId('guide-missing')).toBeNull();
-  });
-
-  it('the care engine schedules from the guide: its watering days, and the plant is not on general care', () => {
-    const p = carePlantFor(own());
-    expect(isGeneral(p)).toBe(false);
-    expect(p.id).toBe('own-own1');
-    expect(p.water.everyDays).toEqual(SAMPLE_CARE.water.everyDays);
-    expect(isGeneral(carePlantFor(own({ guide: undefined })))).toBe(true);
-    // A catalogue plant on the entry wins over a guide left behind.
-    expect(carePlantFor(own({ catalogId: fern.id })).id).toBe(fern.id);
-  });
 });
 
 describe('the guide slot (R-12, R-16, R-17)', () => {

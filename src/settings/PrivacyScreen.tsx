@@ -50,6 +50,10 @@ export function PrivacyScreen() {
             Google may use what is sent, the photo included, to improve its products. The photo is stored in the app only if you save the
             result to a plant.
           </p>
+          <p className="st-note">
+            When Photo help names a plant the catalogue does not hold yet and you confirm it, the plant's names and care guide join the
+            catalogue for every member. Your photo does not.
+          </p>
         </Card>
 
         <Card className="st-section" data-testid="privacy-who-to-ask">

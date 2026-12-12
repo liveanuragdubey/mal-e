@@ -1,12 +1,16 @@
-// A care guide as the model writes it (flat), for tests. It is SAMPLE_CARE laid out in the wire shape.
+// A catalogue record as the model writes it (flat), for tests. It is SAMPLE_CARE laid out in the wire shape.
 import { SAMPLE_CARE as C } from '../src/catalog/core/aiGuideSample';
 import type { CareWire } from './schemas';
 
 export const WIRE_CARE: CareWire = {
   plant: 'Ocimum gratissimum',
   hindi: C.hindi,
+  hinglish: C.hinglish,
+  aliases: C.aliases,
   group: C.group,
   kind: C.kind,
+  easy: C.easy,
+  where: C.where,
   lightNeed: C.light.need,
   lightOk: C.light.ok,
   light: C.light.text,
@@ -41,9 +45,9 @@ export const WIRE_CARE: CareWire = {
   supportWhy: C.support.why,
   pests: C.pests.text,
   chemical: C.pests.chemical,
-  toxPets: 'no-known',
-  toxKids: 'caution',
-  tox: 'Safe around pets.',
+  toxPets: C.toxicity.pets,
+  toxKids: C.toxicity.children,
+  tox: C.toxicity.text,
   flowers: C.maturity.flowers,
   fruits: C.maturity.fruits,
   bloomMonths: C.maturity.bloomMonths,

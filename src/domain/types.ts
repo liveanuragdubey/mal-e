@@ -44,16 +44,21 @@ export type Space = {
 export type CareTopic = { text: string; why: string };
 
 /**
- * A care guide in the catalogue's shape for a plant outside the catalogue. Photo help's answer carries
- * one for a plant it names that the catalogue does not hold (owner, 12 Dec 2026: "AI can get us both in
- * one go"). Written by the AI from one photo; nobody has reviewed it, so a toxicity level is never
- * below 'caution'. `src/catalog/core/aiGuide.ts` checks it and turns it into a catalogue plant.
+ * A plant's catalogue record without its id and its two main names: what Photo help's answer carries
+ * for a plant the catalogue does not hold (owner, 12 Dec 2026: "AI can get us both in one go"). When the
+ * person confirms the plant, the app adds it to the shared catalogue with this guide (catalogExtra), so
+ * the catalogue grows as people scan. `src/catalog/core/aiGuide.ts` checks it and builds the record.
  */
 export type CareGuide = {
-  /** The Hindi name in Devanagari, or ''. */
+  /** The Hindi name in Devanagari. */
   hindi: string;
+  /** The names people say in Hindi, in Roman letters, lower case; at least one. */
+  hinglish: string[];
+  aliases: string[];
   group: 'foliage' | 'flowering' | 'edible' | 'balcony' | 'indoor';
   kind: 'foliage' | 'succulent' | 'palm' | 'fern' | 'flowering-shrub' | 'climber' | 'seasonal' | 'bulb' | 'herb' | 'vegetable' | 'fruit' | 'tree' | 'sacred';
+  easy: 1 | 2 | 3;
+  where: ('indoor' | 'balcony' | 'terrace')[];
   light: CareTopic & { need: LightClass; ok: LightClass[] };
   /** everyDays: whole days between waterings, 1 to 45, summer <= autumn <= winter. */
   water: CareTopic & { everyDays: Record<Season, number>; overSigns: string; underSigns: string };
@@ -65,12 +70,9 @@ export type CareGuide = {
   propagation: CareTopic & { methods: ('cutting' | 'seed' | 'division' | 'grafting' | 'layering' | 'offsets' | 'bulb')[] };
   support: CareTopic;
   pests: { text: string; chemical: boolean };
-  toxicity: { pets: 'toxic' | 'caution'; children: 'toxic' | 'caution'; text: string };
+  toxicity: { pets: 'toxic' | 'caution' | 'no-known'; children: 'toxic' | 'caution' | 'no-known'; text: string };
   maturity: { flowers: boolean; fruits: boolean; bloomMonths: number[]; note: string };
 };
-
-/** The guide a plant entry carries when Photo help named a plant outside the catalogue. */
-export type EntryGuide = { from: 'photo-ai'; at: Ms; botanical: string; care: CareGuide };
 
 export type PlantEntry = {
   id: string;
@@ -88,8 +90,6 @@ export type PlantEntry = {
   thumb?: string;
   photoId?: string;
   planPos?: { x: number; y: number };
-  /** An AI-written care guide for a plant outside the catalogue (catalogId null). Private to this entry. */
-  guide?: EntryGuide;
   goneReason?: string;
   createdAt: Ms;
   updatedAt: Ms;
@@ -118,7 +118,7 @@ export type Confidence = 'high' | 'medium' | 'low';
 
 export type IdentifyResult = {
   isPlant: boolean;
-  /** care: a guide for a candidate outside the catalogue, when the answer carried one that passed the server's checks. */
+  /** care: the catalogue record for a candidate outside the catalogue, when the answer carried one that passed the checks. */
   candidates: { catalogId: string | null; botanical: string; common: string; confidence: Confidence; why: string; care?: CareGuide | null }[];
   note: string;
 };

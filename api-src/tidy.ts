@@ -3,6 +3,7 @@
 // Kamini", seen from Gemini on 12 Dec 2026). The catalogue's own names are used for a plant we know;
 // every other name is cut back to its first clean form; free text is capped.
 import type { DiagnoseResult, IdentifyResult } from '../src/domain/types';
+import { plantFromCare } from '../src/catalog/core/aiGuide';
 import { careFromWire } from './care';
 import { CATALOG_IDS, CATALOG_NAMES, type Task } from './prompts';
 import type { CareWire } from './schemas';
@@ -74,9 +75,11 @@ function tidyIdentify(r: IdentifyResult, guides: readonly CareWire[] = []): Iden
     const key = catalogId ?? `${common.toLowerCase()}|${botanical.toLowerCase()}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    // Care only for a plant outside the catalogue, and only a guide that passes every check.
+    // A record only for a plant outside the catalogue, and only one whose plant passes the catalogue's
+    // validator: what the person confirms is what every member's catalogue will hold.
     const wire = catalogId || !guides.length ? undefined : guideFor(c, botanical);
-    const care = wire ? careFromWire(wire) : null;
+    const cleaned = wire ? careFromWire(wire) : null;
+    const care = cleaned && plantFromCare({ botanical, common }, cleaned) ? cleaned : null;
     candidates.push({ catalogId, botanical, common, confidence: c.confidence, why: tidyLine(c.why, 240), ...(care ? { care } : {}) });
     if (candidates.length === 3) break;
   }

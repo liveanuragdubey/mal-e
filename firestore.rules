@@ -123,17 +123,6 @@ service cloud.firestore {
         && optArea(d, 'planArea')
         && d.createdAt is number && d.updatedAt is number;
     }
-    // An AI-written care guide for a plant outside the catalogue, kept inside the person's own entry
-    // (12 Dec 2026). Only its outline is checked here; the app checks every field when it reads one
-    // (src/catalog/core/aiGuide.ts), and only the owner of the entry can read or write it.
-    function optGuide(d) {
-      return !('guide' in d) || (d.guide is map
-        && d.guide.keys().hasOnly(['from', 'at', 'botanical', 'care'])
-        && d.guide.from == 'photo-ai'
-        && d.guide.at is number
-        && str(d.guide.botanical, 120)
-        && d.guide.care is map && d.guide.care.size() <= 20);
-    }
     function validPlant(d, id) {
       return idOk(d, id)
         && nullOrStr(d, 'catalogId', 100)
@@ -145,7 +134,6 @@ service cloud.firestore {
         && d.waterAdjDays is number
         && optStr(d, 'thumb', 20000) && optStr(d, 'photoId', 200)
         && optPos(d, 'planPos')
-        && optGuide(d)
         && optStr(d, 'goneReason', 500)
         && d.createdAt is number && d.updatedAt is number;
     }
@@ -310,9 +298,45 @@ service cloud.firestore {
         || (isAdmin() && resource.data.status in ['accepted', 'declined', 'added']);
     }
 
+    // ---------- plants added to the catalogue ----------
+    // The admin writes any record. A member adds one plant at a time, and only a new one (12 Dec 2026,
+    // the owner: "the organic way to grow the catalogue"): the plant Photo help named, with the guide
+    // that came in the same answer, once the person confirms it. The record carries who added it. A
+    // member can never change or remove a plant, their own included; the app checks every field of a
+    // record again before it shows it (validatePlant), so a record these checks let through but the
+    // app does not accept is simply not listed.
+    // Kept short on purpose: a rule may evaluate 1,000 expressions, and a full check of every field of a
+    // plant record goes past that. These checks hold who adds it, under which id, the outline, and the
+    // sizes of the long texts; validatePlant in the app checks every field before a record is listed.
+    function careTopic(t) { return t is map && t.text is string && t.text.size() <= 700 && t.why is string && t.why.size() <= 500; }
+    function waterDays(v) { return v is int && v >= 1 && v <= 45; }
+    function validSharedPlant(d, id) {
+      return id.matches('^[a-z0-9]+(-[a-z0-9]+)*$') && id.size() <= 100
+        && d.keys().hasOnly(['id', 'botanical', 'english', 'hindi', 'hinglish', 'aliases', 'group', 'kind', 'easy', 'where',
+                             'light', 'water', 'soil', 'aeration', 'fertiliser', 'pruning', 'repotting', 'propagation',
+                             'support', 'pests', 'toxicity', 'maturity', 'by', 'source', 'addedAt'])
+        && d.keys().hasAll(['id', 'botanical', 'english', 'hindi', 'hinglish', 'aliases', 'group', 'kind', 'easy', 'where',
+                            'light', 'water', 'soil', 'aeration', 'fertiliser', 'pruning', 'repotting', 'propagation',
+                            'support', 'pests', 'toxicity', 'maturity', 'by', 'source', 'addedAt'])
+        && d.id == id
+        && d.by == request.auth.uid && d.source == 'photo-ai' && d.addedAt is number
+        && nonEmpty(d.botanical, 120) && nonEmpty(d.english, 100) && nonEmpty(d.hindi, 100)
+        && d.hinglish is list && d.hinglish.size() <= 12 && d.aliases is list && d.aliases.size() <= 20
+        && d.group is string && d.kind is string && d.easy in [1, 2, 3]
+        && d.where is list && d.where.size() <= 3
+        && careTopic(d.light) && careTopic(d.water) && careTopic(d.soil) && careTopic(d.aeration)
+        && careTopic(d.fertiliser) && careTopic(d.pruning) && careTopic(d.repotting)
+        && careTopic(d.propagation) && careTopic(d.support)
+        && d.water.everyDays is map && waterDays(d.water.everyDays.summer) && waterDays(d.water.everyDays.winter)
+        && d.pests is map && d.pests.text is string && d.pests.text.size() <= 700
+        && d.toxicity is map && d.toxicity.text is string && d.toxicity.text.size() <= 700 && d.toxicity.checked == false
+        && d.maturity is map;
+    }
+
     match /catalogExtra/{id} {
       allow read: if isMember();
       allow write: if isAdmin();
+      allow create: if isMember() && validSharedPlant(incoming(), id);
     }
 
     match /reports/{id} {

@@ -1,6 +1,8 @@
 // The admin's desk and the shared collections around it: plant requests, reports, catalogExtra,
 // appState/vision, and the counts (stats, members) only the admin reads.
 import { describe, expect, it } from 'vitest';
+import { plantFromCare } from '../src/catalog/core/aiGuide';
+import { SAMPLE_CARE } from '../src/catalog/core/aiGuideSample';
 import { assertFails, assertSucceeds, count, del, fs, get, list, patch, set, stats, T, useRulesSuite } from './helpers';
 
 const request = (id: string, by: string, over: Record<string, unknown> = {}) => ({
@@ -133,6 +135,64 @@ describe('catalogExtra', () => {
     await assertFails(set(s.db('kabir'), 'catalogExtra/x2', { id: 'x2' }));
     await assertSucceeds(set(s.db('zoya'), 'catalogExtra/x2', { id: 'x2' }));
     await assertSucceeds(del(s.db('zoya'), 'catalogExtra/x2'));
+  });
+});
+
+describe('catalogExtra: a member adds the plant Photo help named (12 Dec 2026)', () => {
+  // Exactly what the app writes: the plant built from the answer's record, plus who added it.
+  const shared = (by: string, over: Record<string, unknown> = {}) => ({
+    ...plantFromCare({ botanical: 'Ocimum gratissimum', common: 'Van tulsi (Clove basil)' }, SAMPLE_CARE)!,
+    by,
+    source: 'photo-ai',
+    addedAt: T,
+    ...over,
+  });
+  const path = 'catalogExtra/ocimum-gratissimum';
+
+  it('a member creates a new plant as themselves; every member then reads it', async () => {
+    await assertSucceeds(set(s.db('kabir'), path, shared('kabir')));
+    const got = await get(s.db('asha'), path);
+    expect(got.data()?.english).toBe('Van tulsi (Clove basil)');
+    // A plant that needs no feeding carries null weeks and no months.
+    const noFeed = shared('asha', { id: 'no-feed-plant', fertiliser: { text: 'No feeding.', why: 'It takes what it needs from the potting mix alone.', everyWeeks: null, months: [] } });
+    await assertSucceeds(set(s.db('asha'), 'catalogExtra/no-feed-plant', noFeed));
+  });
+
+  it('nobody outside the members adds one, and nobody adds one under another name', async () => {
+    await assertFails(set(s.db('meher'), path, shared('meher')));
+    await assertFails(set(s.anon(), path, shared('kabir')));
+    await assertFails(set(s.db('kabir'), path, shared('asha')));
+    await assertFails(set(s.db('kabir'), path, shared('kabir', { source: 'me' })));
+    await assertFails(set(s.db('kabir'), 'catalogExtra/other-id', shared('kabir')));
+    await assertFails(set(s.db('kabir'), 'catalogExtra/Bad Id', shared('kabir', { id: 'Bad Id' })));
+  });
+
+  it('a record with a wrong outline, an over-long text or an extra field is refused', async () => {
+    const base = shared('kabir');
+    await assertFails(set(s.db('kabir'), path, { ...base, light: 'bright' }));
+    await assertFails(set(s.db('kabir'), path, { ...base, soil: { ...base.soil, text: 'x'.repeat(701) } }));
+    await assertFails(set(s.db('kabir'), path, { ...base, water: { ...base.water, everyDays: { ...base.water.everyDays, summer: 0 } } }));
+    await assertFails(set(s.db('kabir'), path, { ...base, water: { ...base.water, everyDays: 'daily' } }));
+    await assertFails(set(s.db('kabir'), path, { ...base, kind: 5 }));
+    await assertFails(set(s.db('kabir'), path, { ...base, easy: 5 }));
+    await assertFails(set(s.db('kabir'), path, { ...base, hinglish: 'van tulsi' }));
+    await assertFails(set(s.db('kabir'), path, { ...base, english: '' }));
+    await assertFails(set(s.db('kabir'), path, { ...base, toxicity: { ...base.toxicity, checked: true } }));
+    await assertFails(set(s.db('kabir'), path, { ...base, pests: 'Aphids.' }));
+    await assertFails(set(s.db('kabir'), path, { ...base, note: 'x'.repeat(10) }));
+    const { support: _support, ...noSupport } = base;
+    await assertFails(set(s.db('kabir'), path, noSupport));
+  });
+
+  it('a member never changes or removes a plant, their own included; the admin does both', async () => {
+    await assertSucceeds(set(s.db('kabir'), path, shared('kabir')));
+    await assertFails(set(s.db('kabir'), path, shared('kabir', { english: 'Something else' })));
+    await assertFails(set(s.db('asha'), path, shared('asha')));
+    await assertFails(patch(s.db('kabir'), path, { english: 'Renamed' }));
+    await assertFails(del(s.db('kabir'), path));
+    await assertFails(set(s.db('kabir'), 'catalogExtra/x1', shared('kabir', { id: 'x1' })));
+    await assertSucceeds(patch(s.db('zoya'), path, { english: 'Van tulsi' }));
+    await assertSucceeds(del(s.db('zoya'), path));
   });
 });
 

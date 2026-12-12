@@ -23,7 +23,7 @@ export const IDENTIFY_SAMPLES: readonly IdentifyResult[] = [
     candidates: [
       { catalogId: 'tulsi', botanical: 'Ocimum tenuiflorum', common: 'Tulsi (Holy basil)', confidence: 'medium', why: 'Small toothed leaves in pairs with a purple tinge on the stem.' },
       { catalogId: 'sweet-basil', botanical: 'Ocimum basilicum', common: 'Sweet basil', confidence: 'low', why: 'Larger, smoother leaves would point to sweet basil instead.' },
-      { catalogId: null, botanical: 'Ocimum gratissimum', common: 'Van tulsi (Clove basil)', confidence: 'low', why: 'Bigger, hairy leaves with a clove smell. It is not in the catalogue yet.', care: SAMPLE_CARE },
+      { catalogId: null, botanical: 'Ocimum gratissimum', common: 'Van tulsi (Clove basil)', confidence: 'low', why: 'Bigger, hairy leaves with a clove smell.', care: SAMPLE_CARE },
     ],
     note: `${NOT_YOURS} A photo of the flower spike would settle it.`,
   },

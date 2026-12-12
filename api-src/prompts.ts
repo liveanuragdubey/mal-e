@@ -39,23 +39,25 @@ const CATALOG_BLOCK = `Catalogue (id | English name | botanical name):
 ${CATALOG_LINES}`;
 
 /**
- * The care guide for a plant outside the catalogue, asked for in the same answer (owner, 12 Dec 2026:
- * "our prompt also seeks the plant care guide along with it").
+ * The catalogue record for a plant outside the catalogue, asked for in the same answer (owner, 12 Dec
+ * 2026: "our prompt also seeks the plant care guide along with it"). Once the person confirms the plant
+ * the app adds it to the shared catalogue, so the catalogue grows as people scan.
  */
 const CARE_RULES = `Care guides, in the care list of the same answer:
 - care: one guide for every candidate whose catalogId is null, in the candidates' order. Write none for a candidate that is in the catalogue (its guide is already written), so the list is empty when every candidate has an id. plant: that candidate's botanical name, copied exactly.
 - Write each guide for a beginner growing the plant in a pot at home in an Indian city, for the north Indian plains unless the plant only grows elsewhere. Fields come in pairs: the first says what to do in one or two short sentences, and its "Why" gives the reason in one sentence of eight words or more.
-- group: foliage, flowering, edible (herbs, vegetables, fruit), balcony (sun lovers for an open balcony or terrace) or indoor. kind: the closest kind on the list.
+- hindi: the Hindi name in Devanagari; when the plant has no Hindi name of its own, write its common name in Devanagari. hinglish: the names people say in Hindi, typed in Roman letters, lower case, at least one. aliases: other English or trade names, lower case.
+- group: foliage, flowering, edible (herbs, vegetables, fruit), balcony (sun lovers for an open balcony or terrace) or indoor. kind: the closest kind on the list. easy: 1 for a plant a beginner rarely loses, 2 for one that needs some care, 3 for a hard one. where: every place it grows well in (indoor, balcony, terrace), at least one.
 - lightNeed: the light it grows best in. lightOk: every light level it tolerates, lightNeed included.
 - daysSummer, daysMonsoon, daysAutumn, daysWinter: whole days between two waterings in a 20 to 25 cm pot, each from 1 to 45, summer the shortest gap and winter the longest. overSigns, underSigns: what too much and too little water look like.
 - soilMix: the potting mix in parts, for example "2 parts garden soil, 1 part cocopeat, 1 part compost". air: drainage, and loosening the top soil.
 - feed: what to feed it with (compost, vermicompost, a balanced liquid feed). feedWeeks: weeks between two feeds, 0 when it needs none. feedMonths: the months to feed in, numbers 1 to 12.
 - pruneMonths: the months to prune in, empty when it needs no pruning. repotMonths: months between two repottings.
-- grow: how to raise a new plant. growBy: the methods that work. support: staking, tying or a moss stick; say so when it needs none.
+- grow: how to raise a new plant. growBy: the methods that work, at least one. support: staking, tying or a moss stick; say so when it needs none.
 - pests: the two or three commonest pests, a home remedy first (soap water, neem oil). chemical: true only when the text names a pesticide or a fungicide.
-- toxPets, toxKids: toxic, caution or no-known; caution whenever you are not sure. tox: one sentence. Never write that a plant is safe or harmless, and never that any part of it can be eaten.
+- toxPets, toxKids: toxic, caution or no-known; caution whenever you are not sure. tox: one sentence on what happens and to whom. Never use the word "safe"; for a plant with no known toxicity write "No known toxicity".
 - flowers, fruits: whether it flowers and fruits when grown in a pot. bloomMonths: the months it flowers in India, empty when it does not. maturity: one sentence on how long it takes to flower, fruit or fill out.
-- hindi: the Hindi name in Devanagari, "" when it has no common one.`;
+- These guides go into the app's catalogue for every member once the person confirms the plant, so write each one about the species you named, with the care a good nursery would give for it.`;
 
 /** The identify prompt as it was: names only. */
 export const IDENTIFY_SYSTEM = `${IDENTIFY_RULES}

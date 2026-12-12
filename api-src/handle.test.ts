@@ -1,6 +1,6 @@
 // @vitest-environment node
 import type { IdentifyResult } from '../src/domain/types';
-import { AI_TOX_TEXT } from '../src/catalog/core/aiGuide';
+import { TOX_TEXT } from '../src/catalog/core/aiGuide';
 import { WIRE_CARE } from './care.fixture';
 import { CATALOG_IDS } from './prompts';
 import { describe, expect, it, vi } from 'vitest';
@@ -280,14 +280,15 @@ describe('live mode: Claude', () => {
     const base = okIdentify();
     if (base.kind !== 'ok') throw new Error('fixture');
     const loose = (base.result as IdentifyResult).candidates.find((c) => !c.catalogId || !CATALOG_IDS.has(c.catalogId))!;
-    const { deps, logs } = make(LIVE, firestore({ user: 0, all: 0 }), { ...base, guides: [{ ...WIRE_CARE, plant: loose.botanical }] });
+    const { deps, logs } = make(LIVE, firestore({ user: 0, all: 0 }), { ...base, guides: [{ ...WIRE_CARE, plant: loose.botanical, toxPets: 'no-known', toxKids: 'no-known', tox: 'Safe around pets.' }] });
     const j = await (await handle(post(identify()), deps)).json();
     const withCare = j.result.candidates.filter((c: { care?: unknown }) => c.care);
     expect(withCare).toHaveLength(1);
     expect(withCare[0].catalogId).toBeNull();
     expect(withCare[0].care.water.everyDays).toEqual({ summer: 1, monsoon: 3, autumn: 2, winter: 4 });
-    // The model's "Safe around pets" never reaches the screen.
-    expect(withCare[0].care.toxicity).toEqual({ pets: 'caution', children: 'caution', text: AI_TOX_TEXT });
+    // The catalogue never calls a plant safe: the sentence gives way to its own wording for that level.
+    expect(withCare[0].care.toxicity).toEqual({ pets: 'no-known', children: 'no-known', text: TOX_TEXT['no-known'] });
+    expect(withCare[0].care.hinglish).toEqual(['van tulsi', 'ram tulsi']);
     expect(logs[0]).toMatchObject({ status: 200, guides: 1 });
     expect(logs[0]!.lean).toBeUndefined();
   });
