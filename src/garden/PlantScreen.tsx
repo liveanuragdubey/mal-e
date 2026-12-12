@@ -355,7 +355,8 @@ export function PlantScreen() {
         ) : null}
 
         <Slot name="plant.expect" entryId={entry.id} />
-        {entry.catalogId ? <Slot name="guide" catalogId={entry.catalogId} entryId={entry.id} /> : null}
+        {/* A catalogue plant's guide, or the AI-written one a plant from Photo help carries (the slot shows nothing without either). */}
+        {entry.catalogId || entry.guide ? <Slot name="guide" catalogId={entry.catalogId} entryId={entry.id} /> : null}
         <Slot name="plant.log" entryId={entry.id} />
         <Slot name="plant.health" entryId={entry.id} />
 

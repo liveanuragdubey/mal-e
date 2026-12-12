@@ -67,6 +67,7 @@
 .vis-cand__bot { color: var(--soft); font-size: var(--fs-sm); font-style: italic; }
 .vis-cand__why { font-size: var(--fs-md); }
 .vis-cand__missing { color: var(--soft); font-size: var(--fs-sm); }
+.vis-glance { margin: 0; padding: var(--sp-2) var(--sp-3); list-style: none; display: flex; flex-direction: column; gap: var(--sp-1); background: var(--leaf); border-radius: var(--r-sm); font-size: var(--fs-md); }
 .vis-cand .ui-btn, .vis-links .ui-btn, .vis-health .ui-btn { text-decoration: none; }
 
 .vis-diag { display: flex; flex-direction: column; gap: var(--sp-3); }

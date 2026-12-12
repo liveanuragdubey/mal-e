@@ -1,12 +1,20 @@
-// The two answer views. Nothing here writes to the garden: "This is it" opens the plant page, and
-// "Request this plant" opens the Plants tab's request sheet with the name filled in.
+// The two answer views. "This is it" opens the plant page. A plant outside the catalogue that came with a
+// care guide (12 Dec 2026: the same answer carries one, written by the AI) gets "Add to my garden", which
+// asks the space and adds it with that guide. Without a guide, "Request this plant" opens the Plants
+// tab's request sheet with the name filled in.
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { getPlant } from '../catalog/core';
+import { Link, useNavigate } from 'react-router-dom';
+import { track } from '../analytics/core';
+import { cleanCare, getPlant } from '../catalog/core';
+import { SpaceChoice, useSpaceChoice } from '../catalog/ui/PlantPage';
 import { RequestSheet } from '../catalog/ui/RequestSheet';
+import { LIGHT_LABELS, msSincePlants } from '../catalog/ui/shared';
+import { useServices } from '../data/core/services';
+import { rememberSpace } from '../domain/spaces';
+import { addEntry } from '../garden/actions';
 import { SAFETY_LINE } from '../care/safety';
-import type { DiagnoseResult, IdentifyResult } from '../domain/types';
-import { Button, Card, Chip } from '../ui';
+import type { CareGuide, DiagnoseResult, IdentifyResult } from '../domain/types';
+import { Button, Card, Chip, Sheet, useToast } from '../ui';
 import type { VisionMode } from './client';
 import { SAMPLE_LABEL } from './samples';
 import { CONFIDENCE_WORDS, NO_PLANT, NURSERY_LINE } from './text';
@@ -32,8 +40,73 @@ export function NoPlant() {
   );
 }
 
+/** A plant outside the catalogue with the care guide its answer carried. */
+type PhotoPlant = { common: string; botanical: string; care: CareGuide };
+
+const days = (n: number) => (n === 1 ? 'every day' : `every ${n} days`);
+
+/** Three lines of the guide, so the person sees what they are adding before they add it. */
+function CareGlance({ care }: { care: CareGuide }) {
+  const { summer, winter } = care.water.everyDays;
+  return (
+    <ul className="vis-glance" data-testid="vision-care-glance">
+      <li>
+        <b>Light:</b> {LIGHT_LABELS[care.light.need]}
+      </li>
+      <li>
+        <b>Water:</b> about {days(summer)} in summer{winter !== summer ? `, ${days(winter)} in winter` : ''}
+      </li>
+      <li>
+        <b>Feed:</b> {care.fertiliser.everyWeeks ? `every ${care.fertiliser.everyWeeks} weeks while it grows` : 'no feeding needed'}
+      </li>
+    </ul>
+  );
+}
+
+/** "Where does it live?", then the plant goes into the garden with its guide and its page opens. */
+function AddPhotoPlant({ plant, demo, onClose }: { plant: PhotoPlant; demo: boolean; onClose: () => void }) {
+  const services = useServices();
+  const toast = useToast();
+  const navigate = useNavigate();
+  const choice = useSpaceChoice();
+  const [busy, setBusy] = useState(false);
+
+  const save = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const now = services.clock.now();
+      const entry = await addEntry(services, {
+        catalogId: null,
+        customName: plant.common,
+        customGroup: plant.care.group,
+        status: 'have',
+        spaceId: choice.value,
+        guide: { from: 'photo-ai', at: now, botanical: plant.botanical, care: plant.care },
+      });
+      rememberSpace(choice.value);
+      track('plant_added', { source: 'photo', status: 'have', ms_since_plants: msSincePlants(now) });
+      toast.show('Added with its care guide.');
+      navigate(demoPath(`/garden/plant/${entry.id}`, demo));
+    } catch (e) {
+      toast.show(e instanceof Error ? e.message : 'Could not add it. Try again.', { tone: 'error' });
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Sheet open onClose={onClose} title="Where does it live?" testId="sheet-add-photo">
+      <SpaceChoice value={choice.value} onChange={choice.set} spaces={choice.spaces} />
+      <Button variant="main" block busy={busy} onClick={() => void save()} data-testid="act-save-photo-plant">
+        Add to my garden
+      </Button>
+    </Sheet>
+  );
+}
+
 export function IdentifyView({ result, demo }: { result: IdentifyResult; demo: boolean }) {
   const [asking, setAsking] = useState<string | null>(null);
+  const [adding, setAdding] = useState<PhotoPlant | null>(null);
   if (!result.isPlant) return <NoPlant />;
   const list = result.candidates.slice(0, 3);
   let mainUsed = false;
@@ -47,7 +120,9 @@ export function IdentifyView({ result, demo }: { result: IdentifyResult; demo: b
       ) : null}
       {list.map((c, i) => {
         const inCatalogue = c.catalogId && getPlant(c.catalogId) ? c.catalogId : null;
-        const main = !mainUsed && inCatalogue !== null;
+        // The guide the answer carried for a plant outside the catalogue, checked again before it is shown.
+        const care = !inCatalogue && c.care ? cleanCare(c.care) : null;
+        const main = !mainUsed && (inCatalogue !== null || care !== null);
         if (main) mainUsed = true;
         // A plant we know carries the catalogue's own names, whatever the answer wrote (and so do
         // answers saved before the server began tidying names, 12 Dec 2026).
@@ -72,6 +147,16 @@ export function IdentifyView({ result, demo }: { result: IdentifyResult; demo: b
               >
                 This is it
               </Link>
+            ) : care ? (
+              <>
+                <p className="vis-cand__missing" data-testid="vision-ai-care">
+                  Not in our catalogue yet, so AI wrote its care guide with this answer. Nobody has checked it.
+                </p>
+                <CareGlance care={care} />
+                <Button variant={main ? 'main' : undefined} block onClick={() => setAdding({ common, botanical, care })} data-testid={`act-add-candidate-${i}`}>
+                  Add to my garden
+                </Button>
+              </>
             ) : (
               <>
                 <p className="vis-cand__missing">This one is not in the catalogue yet.</p>
@@ -85,6 +170,7 @@ export function IdentifyView({ result, demo }: { result: IdentifyResult; demo: b
       })}
       {result.note ? <p className="vis-note">{result.note}</p> : null}
       <RequestSheet open={asking !== null} onClose={() => setAsking(null)} initialName={asking ?? ''} />
+      {adding ? <AddPhotoPlant plant={adding} demo={demo} onClose={() => setAdding(null)} /> : null}
     </>
   );
 }

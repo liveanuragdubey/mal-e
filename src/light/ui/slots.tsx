@@ -1,6 +1,6 @@
 // The two slots this slice registers: `fit.badge` and `space.picker`.
 import { useMemo, useState } from 'react';
-import { getPlant, isStub, seasonFor } from '../../catalog/core';
+import { getPlant, guidePlant, isStub, seasonFor } from '../../catalog/core';
 import { paths } from '../../data/core/paths';
 import { useCol, useDoc, useServices } from '../../data/core/services';
 import { defaultOpenness } from '../../domain/spaces';
@@ -11,7 +11,7 @@ import { saveNewSpace } from './actions';
 import { KINDS } from './text';
 import './picker.css';
 
-/** For an entry with a space and a catalogue plant: nothing when the light suits, a quiet note for a stretch, a chip when poor. */
+/** For an entry with a space and a catalogue plant (or its own AI-written guide): nothing when the light suits, a quiet note for a stretch, a chip when poor. */
 export function FitBadge({ entryId }: { entryId: string }) {
   const { uid, profile, clock } = useServices();
   const { doc: entry } = useDoc<PlantEntry>(uid ? `${paths.plants(uid)}/${entryId}` : null);
@@ -19,8 +19,8 @@ export function FitBadge({ entryId }: { entryId: string }) {
   const { doc: space } = useDoc<Space>(uid && spaceId ? `${paths.spaces(uid)}/${spaceId}` : null);
   const { rows: obs } = useCol<LightObs>(uid && spaceId ? paths.observations(uid) : null, spaceId ? { where: [['spaceId', '==', spaceId]] } : undefined);
   const city = profile?.city ?? null;
-  if (!entry || !entry.catalogId || !space || !city) return null;
-  const plant = getPlant(entry.catalogId);
+  if (!entry || !space || !city) return null;
+  const plant = entry.catalogId ? getPlant(entry.catalogId) : guidePlant(entry);
   if (!plant || isStub(plant)) return null;
   const now = clock.now();
   const light = spaceLight(space, obs, city, seasonFor(city.zone, now), now);

@@ -1,7 +1,7 @@
 // The `guide` slot: nine topics with their why, pests, toxicity and Report a mistake (R-12, R-13, R-16, R-17).
 import { useState, type ReactNode } from 'react';
 import { track } from '../analytics/core';
-import { getPlant, isStub, seasonFor, type CatalogPlant, type ToxicLevel } from '../catalog/core';
+import { AI_GUIDE_NOTE, getPlant, guidePlant, isStub, seasonFor, type CatalogPlant, type ToxicLevel } from '../catalog/core';
 import { paths } from '../data/core/paths';
 import { useDoc, useServices } from '../data/core/services';
 import type { PlantEntry, Zone } from '../domain/types';
@@ -123,15 +123,22 @@ function ReportSheet({ open, onClose, plant, start }: { open: boolean; onClose: 
   );
 }
 
-/** The care guide for a catalogue plant; with an entry, the watering gap includes that plant's own adjustment. */
-export function Guide({ catalogId, entryId }: { catalogId: string; entryId?: string }) {
+/**
+ * The care guide for a catalogue plant; with an entry, the watering gap includes that plant's own
+ * adjustment. With no catalogId it shows the entry's own AI-written guide (a plant Photo help named
+ * that the catalogue does not hold), under a note that nobody has checked it.
+ */
+export function Guide({ catalogId, entryId }: { catalogId: string | null; entryId?: string }) {
   const services = useServices();
   const { uid, profile, clock } = services;
   const { doc: entry } = useDoc<PlantEntry>(uid && entryId ? `${paths.plants(uid)}/${entryId}` : null);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [report, setReport] = useState<string | null>(null);
 
-  const found = getPlant(catalogId);
+  const own = catalogId ? null : guidePlant(entry);
+  // No catalogue plant and no guide of its own (or the entry is still loading): nothing to show.
+  if (!catalogId && !own) return null;
+  const found = catalogId ? getPlant(catalogId) : own;
   if (!found || isStub(found)) {
     return (
       <Card data-testid="guide-missing">
@@ -156,6 +163,12 @@ export function Guide({ catalogId, entryId }: { catalogId: string; entryId?: str
 
   return (
     <section className="care-guide" data-testid="guide" aria-label="Care guide">
+      {own ? (
+        <Card className="care-ai" data-testid="guide-ai-note">
+          <p className="care-h">Care guide by AI</p>
+          <p className="care-why">{AI_GUIDE_NOTE}</p>
+        </Card>
+      ) : null}
       {GUIDE_TOPICS.map(({ key, title }) => {
         const t = plant[key];
         return (
@@ -199,10 +212,13 @@ export function Guide({ catalogId, entryId }: { catalogId: string; entryId?: str
         <p className="care-why">{plant.toxicity.text}</p>
       </Card>
 
-      <Button onClick={() => startReport('other')} data-testid="act-report-guide">
-        Report a mistake
-      </Button>
-      {report !== null ? <ReportSheet open onClose={() => setReport(null)} plant={plant} start={report} /> : null}
+      {/* Reports go to the admin about a catalogue guide; an AI-written one belongs to this plant alone. */}
+      {own ? null : (
+        <Button onClick={() => startReport('other')} data-testid="act-report-guide">
+          Report a mistake
+        </Button>
+      )}
+      {report !== null && !own ? <ReportSheet open onClose={() => setReport(null)} plant={plant} start={report} /> : null}
     </section>
   );
 }
