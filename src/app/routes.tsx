@@ -16,6 +16,8 @@ import { MyShopScreen } from '../shop/seller';
 import { ReferralsScreen } from '../shop/referrals';
 import { SocialScreen } from '../social/feed';
 import { ComposeScreen } from '../social/compose';
+import { FeedbackScreen } from '../feedback';
+import { FeedbackInboxScreen } from '../feedback/inbox';
 
 export type RouteName =
   | 'today'
@@ -92,6 +94,8 @@ export const SCREENS: Partial<Record<RouteName, ComponentType>> = {
   referrals: ReferralsScreen,
   social: SocialScreen,
   'social-new': ComposeScreen,
+  feedback: FeedbackScreen,
+  'feedback-inbox': FeedbackInboxScreen,
 };
 
 /** A path that keeps `?demo=1` while the demo is on, so a reload stays in the demo. */

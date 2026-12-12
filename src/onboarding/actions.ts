@@ -5,6 +5,7 @@ import { paths } from '../data/core/paths';
 import type { Services } from '../data/core/services';
 import type { Auth } from '../data/core/store';
 import type { City, Profile } from '../domain/types';
+import { clearFeedbackDraft } from '../feedback';
 
 type Svc = Pick<Services, 'store' | 'auth' | 'clock'>;
 
@@ -87,10 +88,11 @@ export async function saveCity(s: Svc, profile: Profile | null, c: City, how: 's
   return city;
 }
 
-/** Sign-out: analytics off on this phone first (it clears the `_ga` cookies), then the session. */
+/** Sign-out: analytics off on this phone first (it clears the `_ga` cookies), the Feedback draft cleared, then the session. */
 export async function signOut(auth: Pick<Auth, 'signOut'>): Promise<void> {
   setAnalyticsAllowed(false);
   forgetSignInMethod();
+  clearFeedbackDraft();
   await auth.signOut();
 }
 

@@ -2,10 +2,13 @@
 // own, own taps included, and the comments and likes others left under their posts, takes their name off
 // enquiries they referred, and deletes members/{uid} last. Today's meter stays (the admin's cleanup).
 // The queries are the ones in tests-rules/QUERIES.md that s21's deleteEverything makes.
+// s61: the feedback step (src/settings/deleteAll.ts): her messages and their chunks go, chunks first;
+// her count stays while it is younger than a day, for the admin's cleanup of leavers.
 import { describe, expect, it } from 'vitest';
 import {
   assertFails,
   assertSucceeds,
+  bytes,
   careEvent,
   comment,
   del,
@@ -17,6 +20,7 @@ import {
   like,
   list,
   listing,
+  NAMES,
   observation,
   patch,
   photo,
@@ -34,6 +38,35 @@ import {
 } from './helpers';
 
 const DAY = today();
+
+// s61: feedback documents, built here (not from tests-rules/feedback.test.ts) as the function stores them.
+const FA = 'AAAAAAAAAAAAAAAAAAA1';
+const FB = 'AAAAAAAAAAAAAAAAAAA2';
+const FK = 'KKKKKKKKKKKKKKKKKKK1';
+const CHUNK = 716_800;
+const feedbackMsg = (id: string, sender: 'asha' | 'kabir', files: { name: string; type: string; bytes: number; chunks: number }[]) => ({
+  id,
+  senderUid: sender,
+  senderName: NAMES[sender],
+  senderEmail: `${sender}@example.com`,
+  senderEmailVerified: true,
+  sentAt: fs.Timestamp.fromMillis(T),
+  subject: 'Leaves going yellow',
+  text: 'Some text',
+  docJson: '',
+  appVersion: '0.9.1',
+  userAgent: 'TestPhone/1.0',
+  files,
+  schema: 1,
+});
+const feedbackChunk = (file: number, chunk: number, n: number) => ({ file, chunk, data: bytes(n) });
+/** The count as the function writes it; `lastMs` decides whether a day has passed. */
+const feedbackRate = (id: string, lastMs: number) => ({
+  last: fs.Timestamp.fromMillis(lastMs),
+  day: fs.Timestamp.fromMillis(Math.floor(lastMs / 86_400_000) * 86_400_000),
+  n: 1,
+  id,
+});
 
 const s = useRulesSuite(() => ({
   // Asha's own records.
@@ -75,6 +108,20 @@ const s = useRulesSuite(() => ({
   'enquiries/q1': enquiry('q1', 'kabir', 'asha', { listingId: 'la' }),
   'enquiries/q2': enquiry('q2', 'asha', 'kabir', { listingId: 'lk' }),
   'enquiries/q3': enquiry('q3', 'ravi', 'kabir', { listingId: 'lk', ref: { postId: 'pa', by: 'asha' } }),
+  // s61: two messages of hers, one with two files (the first in two chunks), and one of Kabir's.
+  [`feedback/${FA}`]: feedbackMsg(FA, 'asha', [
+    { name: 'leaf.jpg', type: 'image/jpeg', bytes: CHUNK + 10, chunks: 2 },
+    { name: 'notes.txt', type: 'text/plain', bytes: 4, chunks: 1 },
+  ]),
+  [`feedback/${FA}/files/0-0`]: feedbackChunk(0, 0, CHUNK),
+  [`feedback/${FA}/files/0-1`]: feedbackChunk(0, 1, 10),
+  [`feedback/${FA}/files/1-0`]: feedbackChunk(1, 0, 4),
+  [`feedback/${FB}`]: feedbackMsg(FB, 'asha', []),
+  [`feedback/${FK}`]: feedbackMsg(FK, 'kabir', [{ name: 'pot.png', type: 'image/png', bytes: 3, chunks: 1 }]),
+  [`feedback/${FK}/files/0-0`]: feedbackChunk(0, 0, 3),
+  // Her count from a minute ago; Kabir's from a week ago.
+  'feedbackRate/asha': feedbackRate(FB, Date.now() - 60_000),
+  'feedbackRate/kabir': feedbackRate(FK, Date.now() - 7 * 86_400_000),
 }));
 
 const ids = (snap: fs.QuerySnapshot) => snap.docs.map((d) => d.ref.path);
@@ -169,5 +216,65 @@ describe('Delete my account through the rules', () => {
     await assertFails(del(db, `taps/pk_asha_${DAY}`));
     await assertFails(patch(db, 'enquiries/q3', { ref: fs.deleteField() }));
     await assertFails(del(db, 'members/asha'));
+  });
+});
+
+describe('Delete my account through the rules: feedback (s61)', () => {
+  /** The feedback step of deleteEverything, as asha: chunks named by each message, then the message, then the count. */
+  async function deleteFeedback() {
+    const db = s.db('asha');
+    const mine = (await assertSucceeds(list(db, 'feedback', fs.where('senderUid', '==', 'asha')))).docs;
+    expect(mine.map((d) => d.id).sort()).toEqual([FA, FB]);
+    for (const m of mine) {
+      const files = (m.data().files ?? []) as { chunks: number }[];
+      for (let k = 0; k < files.length; k++) {
+        for (let c = 0; c < files[k]!.chunks; c++) await assertSucceeds(del(db, `feedback/${m.id}/files/${k}-${c}`));
+      }
+      await assertSucceeds(del(db, m.ref.path));
+    }
+    // A count younger than a day is refused: leaving and coming back must not reset the day's five.
+    await assertFails(del(db, 'feedbackRate/asha'));
+  }
+
+  it('a member with two messages and files runs Delete: nothing of hers is left but a count younger than a day', async () => {
+    await deleteFeedback();
+    expect(await s.peekIds('feedback')).toEqual([FK]);
+    expect(await s.peekIds(`feedback/${FA}/files`)).toEqual([]);
+    expect(await s.peekIds(`feedback/${FK}/files`)).toEqual(['0-0']);
+    expect(await s.peek('feedbackRate/asha')).not.toBeNull();
+    expect(await s.peek('feedbackRate/kabir')).not.toBeNull();
+    // The rest of the run still goes through, the membership last.
+    await deleteEverything();
+    expect(await s.peek('members/asha')).toBeNull();
+    // The admin's cleanup of leavers removes the count (clearLeftDays).
+    await assertSucceeds(del(s.db('zoya'), 'feedbackRate/asha'));
+    expect(await s.peek('feedbackRate/asha')).toBeNull();
+  });
+
+  it('a count a day old is hers to delete; a chunk already gone is fine while its message is there', async () => {
+    await s.seed({ 'feedbackRate/asha': feedbackRate(FB, Date.now() - 25 * 3_600_000) });
+    const db = s.db('asha');
+    await assertSucceeds(del(db, `feedback/${FA}/files/0-0`));
+    await assertSucceeds(del(db, `feedback/${FA}/files/0-0`));
+    await assertSucceeds(del(db, 'feedbackRate/asha'));
+  });
+
+  it('chunks go before their message: once the message is gone its chunks cannot be removed by her', async () => {
+    const db = s.db('asha');
+    await assertSucceeds(del(db, `feedback/${FA}`));
+    await assertFails(del(db, `feedback/${FA}/files/0-1`));
+  });
+
+  it('someone else cannot list, read or remove her messages, chunks or count', async () => {
+    const db = s.db('kabir');
+    await assertFails(list(db, 'feedback', fs.where('senderUid', '==', 'asha')));
+    await assertFails(list(db, 'feedback'));
+    await assertFails(get(db, `feedback/${FA}`));
+    await assertFails(del(db, `feedback/${FA}`));
+    await assertFails(get(db, `feedback/${FA}/files/0-0`));
+    await assertFails(del(db, `feedback/${FA}/files/0-0`));
+    await assertFails(del(db, 'feedbackRate/asha'));
+    // Her own query without the senderUid filter is refused too: the rules cannot prove every row is hers.
+    await assertFails(list(s.db('asha'), 'feedback'));
   });
 });

@@ -5,6 +5,7 @@
 // holds every photo or what other phones wrote, so a part that cannot reach the server refuses the
 // whole export with ExportNeedsConnection: a file cut to the cache is never handed over as complete.
 import { readAdj, type SeasonAdj } from '../care/engine';
+import { sentAtMs } from '../feedback/inbox/source';
 import { dayString } from '../domain/dates';
 import { paths } from '../data/core/paths';
 import { toBase64 } from '../data/core/photos';
@@ -38,6 +39,12 @@ export type ExportedPhoto = Omit<Photo, 'bytes'> & { base64: string };
 /** A plant as exported: `waterAdjDays` raw, and beside it the per-season days it packs (see readAdj). */
 export type ExportedPlant = PlantEntry & { waterAdjBySeason: SeasonAdj };
 
+/**
+ * s61: a message the person sent from Settings > Write to us, without its files' bytes (only each file's
+ * name, type and size). `sentAt` is milliseconds, whatever shape the store gave.
+ */
+export type ExportedFeedback = { id: string; sentAt: Ms; subject: string; text: string; files: { name: string; type: string; bytes: number }[] };
+
 /** The export could not reach the server for at least one part, so no file is made. */
 export class ExportNeedsConnection extends Error {
   readonly code = 'ExportNeedsConnection';
@@ -49,6 +56,10 @@ export class ExportNeedsConnection extends Error {
 
 export const EXPORT_NEEDS_CONNECTION = 'Export needs a connection. Try again when you are online.';
 
+/**
+ * The file's shape. `version` stays 1 while parts are only added (a reader skips a part it does not
+ * know); it goes up only when an existing part changes its meaning or shape. s61 added `feedback`.
+ */
 export type MalEExport = {
   format: 'mal-e-export';
   version: 1;
@@ -71,6 +82,8 @@ export type MalEExport = {
   taps: Tap[];
   stats: Stats | null;
   photos: ExportedPhoto[];
+  /** s61: the messages the person sent as feedback, without file bytes. */
+  feedback: ExportedFeedback[];
   /** Parts that could not be read this time (for example a missing index); try again later. */
   skipped: string[];
 };
@@ -98,6 +111,24 @@ function bytesOf(b: unknown): Uint8Array {
 }
 
 const SERVER: ReadOptions = { source: 'server' };
+
+const text = (v: unknown): string => (typeof v === 'string' ? v : '');
+const count = (v: unknown): number => (typeof v === 'number' && Number.isSafeInteger(v) && v >= 0 ? v : 0);
+
+/** s61: one of the person's messages as the export carries it. File bytes never come along. */
+function feedbackOf(raw: Record<string, unknown>): ExportedFeedback {
+  const files = Array.isArray(raw.files) ? raw.files : [];
+  return {
+    id: text(raw.id),
+    sentAt: sentAtMs(raw.sentAt),
+    subject: text(raw.subject),
+    text: text(raw.text),
+    files: files.map((f) => {
+      const m = f && typeof f === 'object' ? (f as Record<string, unknown>) : {};
+      return { name: text(m.name), type: text(m.type), bytes: count(m.bytes) };
+    }),
+  };
+}
 
 /**
  * Builds the export for the signed-in person from what the server holds. Throws when nobody is signed
@@ -146,6 +177,11 @@ export async function buildExport(s: ExportServices): Promise<MalEExport> {
       .filter((p) => p.owner === uid)
       .map(({ bytes, ...rest }): ExportedPhoto => ({ ...rest, base64: toBase64(bytesOf(bytes)) }));
   });
+  // s61: the rules let a query on senderUid == the caller read only the caller's messages.
+  const feedback = await part('feedback', [], async () => {
+    const rows = await store.list<Record<string, unknown>>(paths.feedback, by('senderUid', uid), SERVER);
+    return rows.filter((m) => m.senderUid === uid).map(feedbackOf);
+  });
 
   return {
     format: 'mal-e-export',
@@ -169,6 +205,7 @@ export async function buildExport(s: ExportServices): Promise<MalEExport> {
     taps: taps.filter((t) => t.by === uid),
     stats,
     photos,
+    feedback,
     skipped,
   };
 }

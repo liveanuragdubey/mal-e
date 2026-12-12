@@ -45,6 +45,7 @@ export const DELETE_STEPS = [
   { key: 'garden', label: 'Your spaces, plants, care log, light notes and photo help results' },
   { key: 'photos', label: 'Your photos' },
   { key: 'meters', label: 'Your past daily photo counts' },
+  { key: 'feedback', label: 'Messages you sent as feedback, with their files' },
   { key: 'profile', label: 'Your counts and profile' },
   { key: 'member', label: 'Your membership' },
   { key: 'account', label: 'Your sign-in record (Google name, email and picture)' },
@@ -233,6 +234,22 @@ async function pastMeterDays(s: DeleteServices, uid: string): Promise<string[]> 
   return found;
 }
 
+/** The most chunks one message can name: 3 files of at most 5 chunks. A larger stored number is not believed. */
+const MAX_CHUNKS_PER_FILE = 5;
+const MAX_FILES_PER_MESSAGE = 3;
+
+/** s61: every chunk document a stored message names, `feedback/{id}/files/{file}-{chunk}`. */
+export function feedbackChunkPaths(id: string, files: unknown): string[] {
+  const list = Array.isArray(files) ? files.slice(0, MAX_FILES_PER_MESSAGE) : [];
+  const out: string[] = [];
+  list.forEach((f, k) => {
+    const n = f && typeof f === 'object' ? (f as { chunks?: unknown }).chunks : 0;
+    const chunks = typeof n === 'number' && Number.isSafeInteger(n) && n > 0 ? Math.min(n, MAX_CHUNKS_PER_FILE) : 0;
+    for (let c = 0; c < chunks; c++) out.push(`${paths.feedbackFiles(id)}/${k}-${c}`);
+  });
+  return out;
+}
+
 async function runStep(s: DeleteServices, uid: string, key: DeleteStepKey): Promise<void> {
   const { store } = s;
   switch (key) {
@@ -301,6 +318,33 @@ async function runStep(s: DeleteServices, uid: string, key: DeleteStepKey): Prom
       // Every past day, however old. Today's count stays: only the admin may delete it, or a person
       // could reset the day's ceiling. The member step leaves a marker so the admin's cleanup finds it.
       await removeAll(s, await pastMeterDays(s, uid));
+      return;
+    }
+    case 'feedback': {
+      // s61: each message the person sent, its file chunks first (the chunk rule reads the message to
+      // see whose it is), then the message. Chunk ids come from the message's files list, so the
+      // sub-collection is never listed; a chunk already gone (an earlier run cut off) is fine.
+      const messages = (await store.list<{ id?: unknown; senderUid?: unknown; files?: unknown }>(paths.feedback, by('senderUid', uid), SERVER)).filter(
+        (m) => m.senderUid === uid && typeof m.id === 'string' && m.id !== '',
+      );
+      for (const m of messages) {
+        const id = m.id as string;
+        for (const chunk of feedbackChunkPaths(id, m.files)) {
+          try {
+            await store.remove(chunk, CONFIRM);
+          } catch (e) {
+            if (!hasCode(e, 'not-found')) throw e;
+          }
+        }
+        await store.remove(paths.feedbackMessage(id), CONFIRM);
+      }
+      // The day's count. The rules let its owner delete it once it is a day old; a younger one stays, or
+      // leaving and coming back would reset the day's five, and the admin's cleanup of leavers removes it.
+      try {
+        await store.remove(paths.feedbackRate(uid), CONFIRM);
+      } catch (e) {
+        if (!hasCode(e, 'permission-denied') && !hasCode(e, 'not-found')) throw e;
+      }
       return;
     }
     case 'profile': {

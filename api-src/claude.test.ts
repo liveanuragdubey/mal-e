@@ -160,8 +160,9 @@ describe('source rules', () => {
     expect(src).not.toMatch(/temperature|top_p|top_k|thinking:/);
   });
 
-  it('no file logs with console except vision.ts', () => {
+  // The two entry files log one JSON line each (vision.ts; feedback.ts since wave 25, as its brief asks).
+  it('no file logs with console except the entry files vision.ts and feedback.ts', () => {
     const loggers = files.filter((f) => /console\./.test(readFileSync(join(dir, f), 'utf8')));
-    expect(loggers).toEqual(['vision.ts']);
+    expect(loggers).toEqual(['feedback.ts', 'vision.ts']);
   });
 });

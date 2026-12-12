@@ -111,3 +111,84 @@ describe('The Settings screen on a cached connection (data-4)', () => {
     expect(create).not.toHaveBeenCalled();
   });
 });
+
+describe('Export: the messages sent as feedback (s61)', () => {
+  const M1 = 'AAAAAAAAAAAAAAAAAAA1';
+  const M2 = 'AAAAAAAAAAAAAAAAAAA2';
+  const MO = 'BBBBBBBBBBBBBBBBBBB1';
+  const message = (id: string, senderUid: string, sentAt: unknown, files: { name: string; type: string; bytes: number; chunks: number }[]) => ({
+    id,
+    senderUid,
+    senderName: 'Meera Test',
+    senderEmail: 'someone@example.com',
+    senderEmailVerified: true,
+    sentAt,
+    subject: `Subject ${id.slice(-1)}`,
+    text: `Text ${id.slice(-1)}`,
+    docJson: '{"type":"doc"}',
+    appVersion: '0.9.1',
+    userAgent: 'TestPhone/1.0',
+    files,
+    schema: 1,
+  });
+
+  async function seedFeedback(store: Store) {
+    // sentAt as the local store keeps it (a number) and as the Firestore adapter decodes it.
+    await store.put(paths.feedback, message(M1, U, NOW - 2000, [{ name: 'leaf.jpg', type: 'image/jpeg', bytes: 5, chunks: 1 }]));
+    await store.set(`${paths.feedbackFiles(M1)}/0-0`, { file: 0, chunk: 0, data: new Uint8Array([9, 9, 9, 9, 9]) });
+    await store.put(paths.feedback, message(M2, U, { seconds: (NOW - 1000) / 1000, nanoseconds: 5_000_000 }, []));
+    await store.put(paths.feedback, message(MO, 'u-ravi-test', NOW, [{ name: 'x.txt', type: 'text/plain', bytes: 1, chunks: 1 }]));
+  }
+
+  it('holds the person’s own messages with each file’s name, type and size, and no file bytes', async () => {
+    const store = createLocalStore({ persist: false });
+    await seed(store);
+    await seedFeedback(store);
+    const data = await buildExport({ store, auth: auth(), clock, uid: U });
+    expect(data.skipped).toEqual([]);
+    expect(data.version).toBe(1);
+    expect([...data.feedback].sort((a, b) => a.sentAt - b.sentAt)).toEqual([
+      { id: M1, sentAt: NOW - 2000, subject: 'Subject 1', text: 'Text 1', files: [{ name: 'leaf.jpg', type: 'image/jpeg', bytes: 5 }] },
+      { id: M2, sentAt: NOW - 1000 + 5, subject: 'Subject 2', text: 'Text 2', files: [] },
+    ]);
+    const json = JSON.stringify(data.feedback);
+    expect(json).not.toContain('chunks');
+    expect(json).not.toContain('"data"');
+    expect(json).not.toContain('base64');
+    expect(json).not.toContain(MO);
+  });
+
+  it('asks the server for senderUid == the person', async () => {
+    const store = createLocalStore({ persist: false });
+    await seed(store);
+    const lists: unknown[][] = [];
+    const spied = new Proxy(store as Store, {
+      get(t, k, r) {
+        const v = Reflect.get(t, k, r) as unknown;
+        if (typeof v !== 'function') return v;
+        return (...a: unknown[]) => {
+          if (k === 'list' && a[0] === paths.feedback) lists.push(a.slice(1));
+          return (v as (...x: unknown[]) => unknown).apply(t, a);
+        };
+      },
+    });
+    await buildExport({ store: spied, auth: auth(), clock, uid: U });
+    expect(lists).toEqual([[{ where: [['senderUid', '==', U]] }, { source: 'server' }]]);
+  });
+
+  it('a refused read adds feedback to skipped and the rest still comes out', async () => {
+    const store = createLocalStore({ persist: false, refuse: (op, path) => op === 'read' && path === paths.feedback });
+    await seed(store);
+    const data = await buildExport({ store, auth: auth(), clock, uid: U });
+    expect(data.skipped).toEqual(['feedback']);
+    expect(data.feedback).toEqual([]);
+    expect(data.photos).toHaveLength(1);
+  });
+
+  it('through the Firestore adapter online it reads from the server and finds nothing missing', async () => {
+    const { store } = await firestore();
+    const data = await buildExport({ store, auth: auth(), clock, uid: U });
+    expect(data.feedback).toEqual([]);
+    expect(data.skipped).toEqual([]);
+  });
+});

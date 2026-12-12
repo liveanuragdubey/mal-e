@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { getPlant, isStub } from '../catalog/core';
 import { paths } from '../data/core/paths';
 import { createLocalServices, ServicesProvider, type CoreServices } from '../data/core/services';
-import type { Photos, Store } from '../data/core/store';
+import { StoreError, type Photos, type Store } from '../data/core/store';
 import { epochDay } from '../domain/dates';
 import { PRIVACY_ROWS } from '../domain/privacy';
 import type { Ms, PlantRequest, Report, Stats, VisionState } from '../domain/types';
@@ -686,5 +686,63 @@ describe('s48: the left marker on a retried Delete and a phone clock near midnig
     expect(await store.get(paths.leaver('u-c'))).not.toBeNull();
     expect(await store.list(paths.meterDays('u-d'))).toHaveLength(2);
     expect(await store.get(paths.meterDay('_all', D - 3))).toEqual({ count: 9 });
+  });
+});
+
+/* ---------- s61: the cleanup of leavers also removes their feedback count ---------- */
+
+const FB_NOW = Date.UTC(2026, 11, 12, 6, 0, 0);
+
+/** Records every remove and lets a test make one call fail as the adapter would. */
+function failingStore(inner: Store, fail?: { fn: ((op: string, path: string) => unknown) | null }) {
+  const removes: string[] = [];
+  const handler: ProxyHandler<Store> = {
+    get(t, k, r) {
+      const v = Reflect.get(t, k, r) as unknown;
+      if (typeof v !== 'function') return v;
+      return (...a: unknown[]) => {
+        const err = fail?.fn?.(String(k), String(a[0]));
+        if (err) return Promise.reject(err);
+        if (k === 'remove') removes.push(String(a[0]));
+        return (v as (...x: unknown[]) => unknown).apply(t, a);
+      };
+    },
+  };
+  return { store: new Proxy(inner, handler), removes };
+}
+
+describe("The admin's cleanup of leavers removes the feedback count (s61)", () => {
+  const D = epochDay(FB_NOW);
+  const NOW = FB_NOW;
+  const clock = { now: () => FB_NOW };
+  it('a past marker: meter days, the feedback count, then the marker go; a member keeps the count', async () => {
+    const store = createLocalStore({ persist: false });
+    await store.set(paths.leaver('u-a'), { uid: 'u-a', day: String(D - 3) });
+    await store.set(paths.meterDay('u-a', D - 3), { count: 1 });
+    await store.set(paths.feedbackRate('u-a'), { last: NOW - 3 * 86_400_000, day: 0, n: 1, id: 'AAAAAAAAAAAAAAAAAAA1' });
+    // u-b left too, with no count: nothing to remove is fine.
+    await store.set(paths.leaver('u-b'), { uid: 'u-b', day: String(D - 4) });
+    // u-c is a member: its count stays.
+    await store.set(paths.member('u-c'), { code: 'X', joinedAt: NOW - 9 * 86_400_000, uid: 'u-c' });
+    await store.set(paths.leaver('u-c'), { uid: 'u-c', day: String(D - 5) });
+    await store.set(paths.feedbackRate('u-c'), { last: NOW, day: 0, n: 1, id: 'AAAAAAAAAAAAAAAAAAA2' });
+    const { store: spied, removes } = failingStore(store);
+    expect(await clearLeftDays({ store: spied, clock })).toBe(2);
+    expect(await store.get(paths.feedbackRate('u-a'))).toBeNull();
+    expect(await store.get(paths.leaver('u-a'))).toBeNull();
+    expect(removes.indexOf(paths.feedbackRate('u-a'))).toBeLessThan(removes.indexOf(paths.leaver('u-a')));
+    expect(await store.get(paths.feedbackRate('u-c'))).not.toBeNull();
+  });
+
+  it('a count already gone (not-found) does not stop the cleanup; another refusal does, and the marker stays', async () => {
+    const store = createLocalStore({ persist: false });
+    await store.set(paths.leaver('u-a'), { uid: 'u-a', day: String(D - 3) });
+    const fail = { fn: (op: string, path: string) => (op === 'remove' && path === paths.feedbackRate('u-a') ? new StoreError('not-found') : null) as unknown };
+    expect(await clearLeftDays({ store: failingStore(store, fail).store, clock })).toBe(1);
+
+    await store.set(paths.leaver('u-a'), { uid: 'u-a', day: String(D - 3) });
+    fail.fn = (op, path) => (op === 'remove' && path === paths.feedbackRate('u-a') ? new StoreError('permission-denied') : null);
+    await expect(clearLeftDays({ store: failingStore(store, fail).store, clock })).rejects.toMatchObject({ code: 'permission-denied' });
+    expect(await store.get(paths.leaver('u-a'))).not.toBeNull();
   });
 });

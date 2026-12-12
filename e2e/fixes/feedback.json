@@ -1,0 +1,115 @@
+{
+ "dir": "../../dist",
+ "device": "iphone",
+ "engine": "both",
+ "clock": "2026-12-12T17:00:00+05:30",
+ "blockExternal": true,
+ "timeout": 8000,
+ "name": "feedback",
+ "steps": [
+  {
+   "goto": "/?demo=1",
+   "note": "s60: Settings, Feedback, Write; a draft survives a reload; Send in the demo keeps the message on this phone"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-today\"]"
+  },
+  {
+   "tap": "[data-testid=\"menu-open\"]"
+  },
+  {
+   "tap": "[data-testid=\"menu-settings\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-settings\"]"
+  },
+  {
+   "tap": "[data-testid=\"act-open-feedback\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-feedback\"]"
+  },
+  {
+   "expect": "Ideas, problems, anything.",
+   "in": "[data-testid=\"screen-feedback\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"feedback-editor\"]",
+   "note": "the formatting editor, or the plain one if its chunk could not load"
+  },
+  {
+   "fill": "[data-testid=\"input-feedback-subject\"]",
+   "text": "Watering reminder"
+  },
+  {
+   "tap": "[data-testid=\"feedback-editor\"] [contenteditable=\"true\"], [data-testid=\"feedback-editor\"] textarea"
+  },
+  {
+   "fill": "[data-testid=\"feedback-editor\"] [contenteditable=\"true\"], [data-testid=\"feedback-editor\"] textarea",
+   "text": "The reminder for the tulsi came twice today."
+  },
+  {
+   "shot": "feedback-draft",
+   "check": true
+  },
+  {
+   "wait": 400,
+   "note": "the draft is saved on every change; a short pause before the reload"
+  },
+  {
+   "reload": true,
+   "note": "mid-draft: the subject and the message come back"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-feedback\"]"
+  },
+  {
+   "eval": "const t0=Date.now();for(;;){const s=document.querySelector('[data-testid=\"input-feedback-subject\"]');if(s&&s.value==='Watering reminder')break;if(Date.now()-t0>8000)throw new Error('the subject did not come back after the reload: '+(s?JSON.stringify(s.value):'no field'));await new Promise((r)=>setTimeout(r,100));}",
+   "note": "the subject is back in its field"
+  },
+  {
+   "expect": "The reminder for the tulsi came twice today.",
+   "in": "[data-testid=\"feedback-editor\"]"
+  },
+  {
+   "tap": "[data-testid=\"act-send-feedback\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"feedback-sent\"]"
+  },
+  {
+   "expect": "Sent. Thank you.",
+   "in": "[data-testid=\"feedback-sent\"]"
+  },
+  {
+   "expect": "This is the demo: the message stayed on this phone.",
+   "in": "[data-testid=\"feedback-sent\"]"
+  },
+  {
+   "shot": "feedback-sent",
+   "check": true
+  },
+  {
+   "reload": true,
+   "note": "after a send the draft is gone"
+  },
+  {
+   "expectSelector": "[data-testid=\"input-feedback-subject\"]"
+  },
+  {
+   "eval": "await new Promise((r)=>setTimeout(r,300));const s=document.querySelector('[data-testid=\"input-feedback-subject\"]');if(!s||s.value!=='')throw new Error('the subject should be empty after a send, it is '+(s?JSON.stringify(s.value):'missing'));"
+  },
+  {
+   "tap": "[data-testid=\"act-go-back\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-settings\"]"
+  },
+  {
+   "expectUrl": "/settings?demo=1"
+  },
+  {
+   "noConsoleErrors": true
+  }
+ ]
+}

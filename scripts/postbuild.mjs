@@ -10,6 +10,15 @@ const dist = 'dist';
 if (!existsSync(dist)) { console.error('postbuild: dist/ missing, run vite build first'); process.exit(1); }
 
 // 1. The server functions: /api/vision (Photo help) and /api/feedback (Settings, Feedback).
+// Two public service addresses must ship inside the feedback function: Google's token-signing account (its
+// key address) and Resend's test sender (the default From). They are nobody's personal address, so their
+// lines carry preflight's own exception marker; any other address in a bundle still fails preflight.
+const PUBLIC_SERVICE_ADDRESSES = ['securetoken@system.gserviceaccount.com', 'onboarding@resend.dev'];
+function markPublicAddresses(file) {
+  const lines = readFileSync(file, 'utf8').split('\n');
+  const marked = lines.map((l) => (PUBLIC_SERVICE_ADDRESSES.some((a) => l.includes(a)) ? `${l} // preflight: allow (public service address)` : l));
+  writeFileSync(file, marked.join('\n'));
+}
 for (const name of ['vision', 'feedback']) {
   if (existsSync(`api-src/${name}.ts`)) {
     mkdirSync(join(dist, 'api'), { recursive: true });
@@ -18,6 +27,7 @@ for (const name of ['vision', 'feedback']) {
       outfile: join(dist, `api/${name}.mjs`),
       bundle: true, format: 'esm', platform: 'node', target: 'node22',
     });
+    markPublicAddresses(join(dist, `api/${name}.mjs`));
     console.log(`postbuild: bundled dist/api/${name}.mjs`);
   } else {
     console.log(`postbuild: no api-src/${name}.ts, function skipped`);

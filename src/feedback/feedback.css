@@ -1,0 +1,57 @@
+/* The Feedback page (s60). Mal-E's tokens only; no colour literal here. Works from 320 px wide. */
+.fb-body { min-width: 0; }
+.fb-intro { margin: 0; color: var(--soft); font-size: var(--fs-md); }
+.fb-card { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
+.fb-setup-title { margin: 0 0 var(--sp-1); font-size: var(--fs-lg); font-weight: 700; color: var(--ink); }
+.fb-quiet { margin: 0; font-size: var(--fs-sm); color: var(--soft); }
+
+/* The editor: one bordered box with a plain toolbar on top. */
+.fb-editor { border: 1.5px solid var(--leaf2); border-radius: var(--r-sm); background: var(--surface); overflow: hidden; min-width: 0; }
+.fb-editor:focus-within { border-color: var(--header); }
+.fb-toolbar { display: flex; flex-wrap: wrap; gap: var(--sp-1); padding: var(--sp-1); border-bottom: 1px solid var(--line); }
+/* Plain glyph buttons: no fill, ring or shadow behind them; the pressed one is underlined in the header green. */
+.fb-tool {
+  min-width: var(--tap); min-height: var(--tap); padding: 0 var(--sp-2); border: 0; background: transparent;
+  color: var(--ink); font: inherit; font-size: var(--fs-base); font-weight: 700; cursor: pointer;
+  text-decoration: none; text-underline-offset: 6px;
+}
+.fb-tool[aria-label='Italic'] { font-style: italic; font-family: Georgia, serif; }
+.fb-tool[aria-pressed='true'] { color: var(--header); text-decoration: underline; text-decoration-thickness: 3px; }
+.fb-tool:disabled { opacity: 0.55; cursor: default; }
+.fb-tool:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.fb-link-row { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-2); border-bottom: 1px solid var(--line); }
+.fb-link-actions { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+
+.fb-editor-area {
+  min-height: 160px; padding: var(--sp-3); font-size: var(--fs-base); line-height: 1.5; color: var(--ink);
+  outline: none; overflow-wrap: anywhere; word-break: break-word;
+}
+.fb-editor-area p { margin: 0 0 var(--sp-2); }
+.fb-editor-area ul, .fb-editor-area ol { margin: 0 0 var(--sp-2); padding-left: var(--sp-6); }
+.fb-editor-area a { color: var(--header); text-decoration: underline; }
+.fb-editor-loading { min-height: 160px; padding: var(--sp-3); }
+
+/* The plain editor that stands in when the formatting editor cannot load. */
+.fb-editor .fb-plain {
+  display: block; width: 100%; box-sizing: border-box; border: 0; border-radius: 0; box-shadow: none;
+  resize: vertical; background: transparent; font: inherit; font-size: var(--fs-base);
+}
+.fb-editor .fb-plain:focus { box-shadow: none; }
+
+/* Files */
+.fb-files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
+.fb-file { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--tap); min-width: 0; }
+.fb-file__name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fb-file__size { flex: none; color: var(--soft); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.fb-file .ui-btn { flex: none; padding: 0 var(--sp-2); }
+
+/* Send and the line about how it went. */
+.fb-error { margin: 0; font-size: var(--fs-sm); font-weight: 600; color: var(--danger); }
+.fb-status { margin: 0; min-height: 1.4em; font-size: var(--fs-sm); color: var(--soft); }
+.fb-foot { display: flex; flex-direction: column; gap: var(--sp-2); padding-bottom: var(--sp-4); }
+.fb-foot .fb-error { min-height: 1.4em; }
+
+/* After a send */
+.fb-sent { display: flex; flex-direction: column; gap: var(--sp-3); }
+.fb-sent__title { margin: 0; font-size: var(--fs-xl); font-weight: 700; color: var(--ink); }
+.fb-sent__actions { display: flex; flex-direction: column; gap: var(--sp-2); }

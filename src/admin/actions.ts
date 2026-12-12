@@ -3,7 +3,7 @@
 // 12-month cleanup of enquiries and referral taps.
 import { getPlant, isStub, registerExtra, searchPlants, validatePlant, type CatalogPlant } from '../catalog/core';
 import { paths } from '../data/core/paths';
-import type { Store } from '../data/core/store';
+import { hasCode, type Store } from '../data/core/store';
 import { addDays, dayString, epochDay } from '../domain/dates';
 import type { Left, Ms, PlantRequest, Report, Stats, VisionState } from '../domain/types';
 
@@ -265,6 +265,8 @@ export async function clearOldMeters(s: AdminServices, uids: string[]): Promise<
  * plus one has passed. Then this deletes every meter day of that uid (from METER_FLOOR_DAY, found with
  * server counts, the marker's own day and any day it did not name), then the marker. A uid that is a
  * member again, or still one because a Delete stopped part way, keeps its days and its marker.
+ * s61: it also removes the uid's feedback count (`feedbackRate/{uid}`), which Delete leaves while it is
+ * under a day old; one already gone is fine.
  * Reads come from the server. Returns how many markers it cleared.
  */
 export async function clearLeftDays(s: AdminServices): Promise<number> {
@@ -280,6 +282,12 @@ export async function clearLeftDays(s: AdminServices): Promise<number> {
     // Up to tomorrow: a day the server may have counted after the marker, wherever the phone's clock was.
     for (const d of await daysIn(s.store, paths.meterDays(m.uid), METER_FLOOR_DAY, today + 2)) {
       await s.store.remove(paths.meterDay(m.uid, d));
+    }
+    // s61: the leaver's feedback count, which their Delete could not remove while it was under a day old.
+    try {
+      await s.store.remove(paths.feedbackRate(m.uid));
+    } catch (e) {
+      if (!hasCode(e, 'not-found')) throw e;
     }
     await s.store.remove(paths.leaver(m.uid));
     cleared++;

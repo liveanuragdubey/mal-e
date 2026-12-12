@@ -63,6 +63,8 @@ How to read a row:
 | s44 cleanup (markers of deleted accounts) | collection | left | - | - | - | - |
 | s53 referral cleanup | collection | enquiries | at <= | - | - | - |
 | s53 referral cleanup | collection | taps | at <= | - | - | - |
+| s61 export, delete (own feedback) | collection | feedback | senderUid == | - | - | - |
+| s61 feedback inbox (admin) | collection | feedback | - | sentAt desc | limit + 1 | - |
 
 Notes:
 - `owner == ; id in` needs no composite (Firestore merges equality filters), but s32's brief asks for it to be
@@ -76,3 +78,8 @@ Notes:
 - s53's cleanup (admin only) lists enquiries and taps with one range filter, `at <=` 366 days back. The rules
   let the admin read only documents older than 365 days, so the query must keep that filter. The single-field
   index on `at` serves it; no composite.
+- s59/s61 feedback: the function itself makes no query; it reads `members/{uid}`, `admins/{uid}`,
+  `feedbackRate/{uid}` and `feedback/{id}` by path and writes in one commit. The rules let a sender list only
+  with `senderUid ==` their own uid, and only the admin list the whole collection. A message's chunks,
+  `feedback/{id}/files/{file}-{chunk}`, are read and deleted by path from its `files` list, never listed by
+  the app. The single-field index on `sentAt` serves the inbox; no composite.
