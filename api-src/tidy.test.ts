@@ -1,3 +1,4 @@
+import { WIRE_CARE } from './care.fixture';
 import { describe, expect, it } from 'vitest';
 import type { DiagnoseResult, IdentifyResult } from '../src/domain/types';
 import { tidy, tidyLine, tidyName } from './tidy';
@@ -74,6 +75,25 @@ describe('tidy', () => {
       ['tulsi', 'Tulsi (Holy basil)'],
       [null, 'Ocimum basilicum'],
     ]);
+  });
+
+  it('pairs a care guide with its candidate outside the catalogue by botanical name, else by order, and never with a catalogue plant', () => {
+    const c = (catalogId: string | null, common: string, botanical: string) => ({ catalogId, common, botanical, confidence: 'low' as const, why: 'x' });
+    const raw = { isPlant: true, candidates: [c('tulsi', 'Tulsi', 'Ocimum tenuiflorum'), c(null, 'Van tulsi', 'Ocimum gratissimum'), c(null, 'Lemon basil', 'Ocimum americanum')], note: 'n' };
+    const lemon = { ...WIRE_CARE, plant: 'ocimum  Americanum', hindi: '' };
+    const byName = tidy('identify', raw, [lemon, WIRE_CARE]) as IdentifyResult;
+    expect(byName.candidates.map((x) => x.care?.hindi)).toEqual([undefined, 'वन तुलसी', '']);
+    expect('care' in byName.candidates[0]!).toBe(false);
+    // Names that match nothing: two guides for two plants outside the catalogue pair in order.
+    const byOrder = tidy('identify', raw, [{ ...WIRE_CARE, plant: 'A' }, { ...lemon, plant: 'B' }]) as IdentifyResult;
+    expect(byOrder.candidates.map((x) => x.care?.hindi)).toEqual([undefined, 'वन तुलसी', '']);
+    // One unmatched guide for two plants is given to neither.
+    const stray = tidy('identify', raw, [{ ...WIRE_CARE, plant: 'Something else' }]) as IdentifyResult;
+    expect(stray.candidates.some((x) => x.care)).toBe(false);
+    // A guide with a hole in it is dropped and the candidate stays.
+    const holed = tidy('identify', raw, [{ ...WIRE_CARE, light: ' ' }]) as IdentifyResult;
+    expect(holed.candidates).toHaveLength(3);
+    expect(holed.candidates.some((x) => x.care)).toBe(false);
   });
 
   it('caps a diagnosis: a short issue name, at most eight steps, one line each', () => {

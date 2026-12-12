@@ -1,6 +1,7 @@
 // Type-level check: one sample of every type in CLAUDE.md's Types block, written with every field.
 // `satisfies Required<T>` fails the type check if a field is missing, renamed or extra.
 
+import { SAMPLE_CARE } from '../catalog/core/aiGuideSample';
 import { describe, expect, it } from 'vitest';
 import type {
   CareEvent,
@@ -76,6 +77,7 @@ const entry = {
   thumb: 'data:image/jpeg;base64,AA==',
   photoId: 'u1_1',
   planPos: { x: 0.1, y: 0.1 },
+  guide: { from: 'photo-ai', at, botanical: 'Ocimum gratissimum', care: SAMPLE_CARE },
   goneReason: 'too much water',
   createdAt: at,
   updatedAt: at,

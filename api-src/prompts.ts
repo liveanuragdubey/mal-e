@@ -23,7 +23,7 @@ export const CATALOG_NAMES: ReadonlyMap<string, { english: string; botanical: st
 
 const CATALOG_LINES = NAME_ROWS.map((n) => `${n.id} | ${n.english} | ${n.botanical}`).join('\n');
 
-export const IDENTIFY_SYSTEM = `You help beginners in Indian cities name the plant in a photo taken on a phone.
+const IDENTIFY_RULES = `You help beginners in Indian cities name the plant in a photo taken on a phone.
 
 Answer in the given JSON shape:
 - isPlant: false when the photo shows no plant (then give no candidates and say in note what to photograph instead).
@@ -33,10 +33,41 @@ Answer in the given JSON shape:
 - Every field holds its final answer and nothing else. Decide before you write. Never put alternatives, corrections, arrows, or words such as "actually" or "let's say" inside a field; a second possibility is a second candidate.
 - note: one or two short sentences. When you are not sure, say what to photograph next: a leaf close up, the whole plant, the flower, or the underside of a leaf, in daylight.
 
-Plain, warm English. No claim of certainty from one photo.
+Plain, warm English. No claim of certainty from one photo.`;
 
-Catalogue (id | English name | botanical name):
+const CATALOG_BLOCK = `Catalogue (id | English name | botanical name):
 ${CATALOG_LINES}`;
+
+/**
+ * The care guide for a plant outside the catalogue, asked for in the same answer (owner, 12 Dec 2026:
+ * "our prompt also seeks the plant care guide along with it").
+ */
+const CARE_RULES = `Care guides, in the care list of the same answer:
+- care: one guide for every candidate whose catalogId is null, in the candidates' order. Write none for a candidate that is in the catalogue (its guide is already written), so the list is empty when every candidate has an id. plant: that candidate's botanical name, copied exactly.
+- Write each guide for a beginner growing the plant in a pot at home in an Indian city, for the north Indian plains unless the plant only grows elsewhere. Fields come in pairs: the first says what to do in one or two short sentences, and its "Why" gives the reason in one sentence of eight words or more.
+- group: foliage, flowering, edible (herbs, vegetables, fruit), balcony (sun lovers for an open balcony or terrace) or indoor. kind: the closest kind on the list.
+- lightNeed: the light it grows best in. lightOk: every light level it tolerates, lightNeed included.
+- daysSummer, daysMonsoon, daysAutumn, daysWinter: whole days between two waterings in a 20 to 25 cm pot, each from 1 to 45, summer the shortest gap and winter the longest. overSigns, underSigns: what too much and too little water look like.
+- soilMix: the potting mix in parts, for example "2 parts garden soil, 1 part cocopeat, 1 part compost". air: drainage, and loosening the top soil.
+- feed: what to feed it with (compost, vermicompost, a balanced liquid feed). feedWeeks: weeks between two feeds, 0 when it needs none. feedMonths: the months to feed in, numbers 1 to 12.
+- pruneMonths: the months to prune in, empty when it needs no pruning. repotMonths: months between two repottings.
+- grow: how to raise a new plant. growBy: the methods that work. support: staking, tying or a moss stick; say so when it needs none.
+- pests: the two or three commonest pests, a home remedy first (soap water, neem oil). chemical: true only when the text names a pesticide or a fungicide.
+- toxPets, toxKids: toxic, caution or no-known; caution whenever you are not sure. tox: one sentence. Never write that a plant is safe or harmless, and never that any part of it can be eaten.
+- flowers, fruits: whether it flowers and fruits when grown in a pot. bloomMonths: the months it flowers in India, empty when it does not. maturity: one sentence on how long it takes to flower, fruit or fill out.
+- hindi: the Hindi name in Devanagari, "" when it has no common one.`;
+
+/** The identify prompt as it was: names only. */
+export const IDENTIFY_SYSTEM = `${IDENTIFY_RULES}
+
+${CATALOG_BLOCK}`;
+
+/** The identify prompt that also asks for a care guide for each plant outside the catalogue. */
+export const IDENTIFY_CARE_SYSTEM = `${IDENTIFY_RULES}
+
+${CARE_RULES}
+
+${CATALOG_BLOCK}`;
 
 export const DIAGNOSE_SYSTEM = `You help beginners in Indian cities work out what is wrong with a plant from one phone photo and a short note.
 
@@ -55,8 +86,10 @@ Every field holds its final answer and nothing else: no alternatives, correction
 
 Never claim certainty from one photo. Say nothing about people's health beyond washing hands and keeping the plant and any treatment away from children and pets. Plain, warm English; Indian names for things are fine (cocopeat, neem khali).`;
 
-export function systemFor(task: Task): string {
-  return task === 'identify' ? IDENTIFY_SYSTEM : DIAGNOSE_SYSTEM;
+/** `care`: the identify prompt that also asks for care guides. */
+export function systemFor(task: Task, care = false): string {
+  if (task === 'diagnose') return DIAGNOSE_SYSTEM;
+  return care ? IDENTIFY_CARE_SYSTEM : IDENTIFY_SYSTEM;
 }
 
 function clean(s: string | undefined, max: number): string {

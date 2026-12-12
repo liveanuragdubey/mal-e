@@ -22,6 +22,69 @@ export const IdentifySchema = z.object({
   note: z.string().describe('One or two short sentences for the person.'),
 });
 
+const Light = z.enum(['full-sun', 'part-sun', 'bright-indirect', 'low']);
+const Tox = z.enum(['toxic', 'caution', 'no-known']);
+
+/**
+ * One care guide as the model writes it: flat, with short names and no numeric bounds. Google's
+ * structured-output page (read 12 Dec 2026) says large or deeply nested schemas are refused with a 400,
+ * and that nesting, bounds and long property names all add to the count. `careFromWire` (care.ts)
+ * turns it into the catalogue's shape and holds every number to its range.
+ */
+export const CareWireSchema = z.object({
+  plant: z.string().describe('The botanical name of the candidate this guide is for, copied exactly.'),
+  hindi: z.string().describe('The Hindi name in Devanagari script, or "" when there is no common one.'),
+  group: z.enum(['foliage', 'flowering', 'edible', 'balcony', 'indoor']),
+  kind: z.enum(['foliage', 'succulent', 'palm', 'fern', 'flowering-shrub', 'climber', 'seasonal', 'bulb', 'herb', 'vegetable', 'fruit', 'tree', 'sacred']),
+  lightNeed: Light,
+  lightOk: z.array(Light),
+  light: z.string(),
+  lightWhy: z.string(),
+  water: z.string(),
+  waterWhy: z.string(),
+  daysSummer: z.number().describe('Whole days between two waterings in summer, 1 to 45.'),
+  daysMonsoon: z.number(),
+  daysAutumn: z.number(),
+  daysWinter: z.number(),
+  overSigns: z.string(),
+  underSigns: z.string(),
+  soil: z.string(),
+  soilWhy: z.string(),
+  soilMix: z.string(),
+  air: z.string(),
+  airWhy: z.string(),
+  feed: z.string(),
+  feedWhy: z.string(),
+  feedWeeks: z.number().describe('Weeks between two feeds; 0 when the plant needs no feeding.'),
+  feedMonths: z.array(z.number()).describe('Months to feed in, as numbers 1 to 12.'),
+  prune: z.string(),
+  pruneWhy: z.string(),
+  pruneMonths: z.array(z.number()),
+  repot: z.string(),
+  repotWhy: z.string(),
+  repotMonths: z.number().describe('Months between two repottings, for example 12, 18, 24 or 36.'),
+  grow: z.string(),
+  growWhy: z.string(),
+  growBy: z.array(z.enum(['cutting', 'seed', 'division', 'grafting', 'layering', 'offsets', 'bulb'])),
+  support: z.string(),
+  supportWhy: z.string(),
+  pests: z.string(),
+  chemical: z.boolean(),
+  toxPets: Tox,
+  toxKids: Tox,
+  tox: z.string(),
+  flowers: z.boolean(),
+  fruits: z.boolean(),
+  bloomMonths: z.array(z.number()),
+  maturity: z.string(),
+});
+export type CareWire = z.infer<typeof CareWireSchema>;
+
+/** The identify answer with a care guide for each candidate outside the catalogue (owner, 12 Dec 2026: "AI can get us both in one go"). */
+export const IdentifyCareSchema = IdentifySchema.extend({
+  care: z.array(CareWireSchema).describe('One care guide for each candidate whose catalogId is null. Empty when every candidate is in the catalogue.'),
+});
+
 export const DiagnoseSchema = z.object({
   isPlant: z.boolean(),
   issue: z.string().describe('A short name for the most likely problem, at most six words. The final name only.'),

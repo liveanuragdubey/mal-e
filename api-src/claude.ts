@@ -4,7 +4,7 @@ import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import type { DiagnoseResult, IdentifyResult } from '../src/domain/types';
 import { FALLBACK_BETA, FALLBACK_MODELS, MAX_TOKENS, type Effort } from './config';
 import { systemFor, userTextFor, type Task, type VisionContext } from './prompts';
-import { DiagnoseSchema, IdentifySchema } from './schemas';
+import { DiagnoseSchema, IdentifySchema, type CareWire } from './schemas';
 
 export type VisionImage = { mediaType: 'image/jpeg' | 'image/png' | 'image/webp'; data: string };
 export type Usage = { input_tokens: number; output_tokens: number };
@@ -18,7 +18,9 @@ export type AskInput = {
 };
 
 export type AskResult =
-  | { kind: 'ok'; result: IdentifyResult | DiagnoseResult; usage: Usage }
+  // guides: the care guides an identify answer carried, as the model wrote them (tidy.ts pairs each with
+  // its candidate). lean: the fuller question was refused or cut, so this answer came from the plain one.
+  | { kind: 'ok'; result: IdentifyResult | DiagnoseResult; usage: Usage; guides?: CareWire[]; lean?: boolean }
   | { kind: 'refused'; category: string | null; usage?: Usage }
   | { kind: 'cut'; usage?: Usage }
   | { kind: 'paused'; reason: 'credits' | 'key' }

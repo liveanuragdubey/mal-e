@@ -40,6 +40,38 @@ export type Space = {
   updatedAt: Ms;
 };
 
+/** One topic of a care guide: what to do, and why. */
+export type CareTopic = { text: string; why: string };
+
+/**
+ * A care guide in the catalogue's shape for a plant outside the catalogue. Photo help's answer carries
+ * one for a plant it names that the catalogue does not hold (owner, 12 Dec 2026: "AI can get us both in
+ * one go"). Written by the AI from one photo; nobody has reviewed it, so a toxicity level is never
+ * below 'caution'. `src/catalog/core/aiGuide.ts` checks it and turns it into a catalogue plant.
+ */
+export type CareGuide = {
+  /** The Hindi name in Devanagari, or ''. */
+  hindi: string;
+  group: 'foliage' | 'flowering' | 'edible' | 'balcony' | 'indoor';
+  kind: 'foliage' | 'succulent' | 'palm' | 'fern' | 'flowering-shrub' | 'climber' | 'seasonal' | 'bulb' | 'herb' | 'vegetable' | 'fruit' | 'tree' | 'sacred';
+  light: CareTopic & { need: LightClass; ok: LightClass[] };
+  /** everyDays: whole days between waterings, 1 to 45, summer <= autumn <= winter. */
+  water: CareTopic & { everyDays: Record<Season, number>; overSigns: string; underSigns: string };
+  soil: CareTopic & { mix: string };
+  aeration: CareTopic;
+  fertiliser: CareTopic & { everyWeeks: number | null; months: number[] };
+  pruning: CareTopic & { months: number[] };
+  repotting: CareTopic & { everyMonths: number };
+  propagation: CareTopic & { methods: ('cutting' | 'seed' | 'division' | 'grafting' | 'layering' | 'offsets' | 'bulb')[] };
+  support: CareTopic;
+  pests: { text: string; chemical: boolean };
+  toxicity: { pets: 'toxic' | 'caution'; children: 'toxic' | 'caution'; text: string };
+  maturity: { flowers: boolean; fruits: boolean; bloomMonths: number[]; note: string };
+};
+
+/** The guide a plant entry carries when Photo help named a plant outside the catalogue. */
+export type EntryGuide = { from: 'photo-ai'; at: Ms; botanical: string; care: CareGuide };
+
 export type PlantEntry = {
   id: string;
   catalogId: string | null;
@@ -56,6 +88,8 @@ export type PlantEntry = {
   thumb?: string;
   photoId?: string;
   planPos?: { x: number; y: number };
+  /** An AI-written care guide for a plant outside the catalogue (catalogId null). Private to this entry. */
+  guide?: EntryGuide;
   goneReason?: string;
   createdAt: Ms;
   updatedAt: Ms;
@@ -84,7 +118,8 @@ export type Confidence = 'high' | 'medium' | 'low';
 
 export type IdentifyResult = {
   isPlant: boolean;
-  candidates: { catalogId: string | null; botanical: string; common: string; confidence: Confidence; why: string }[];
+  /** care: a guide for a candidate outside the catalogue, when the answer carried one that passed the server's checks. */
+  candidates: { catalogId: string | null; botanical: string; common: string; confidence: Confidence; why: string; care?: CareGuide | null }[];
   note: string;
 };
 

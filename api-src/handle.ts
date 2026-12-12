@@ -18,6 +18,10 @@ export type LogLine = {
   inputTokens?: number;
   outputTokens?: number;
   refusal?: string | null;
+  /** Identify only: how many care guides the answer carried after the checks. */
+  guides?: number;
+  /** Identify only: true when the fuller question (names and care) was refused or cut and the plain one answered. */
+  lean?: boolean;
 };
 
 export type Deps = {
@@ -144,12 +148,14 @@ export async function handle(request: Request, deps: Deps): Promise<Response> {
   // g. Map the answer.
   switch (answer.kind) {
     case 'ok': {
-      deps.log({ task, mode, status: 200, ...counts, ...tokens });
+      const result = tidy(task, answer.result, answer.guides);
+      const care = task === 'identify' ? { guides: (result as IdentifyResult).candidates.filter((c) => c.care).length, ...(answer.lean ? { lean: true } : {}) } : {};
+      deps.log({ task, mode, status: 200, ...counts, ...tokens, ...care });
       const remaining = {
         user: Math.max(0, VISION_LIMITS.photoPerUserDay - meter.user),
         all: Math.max(0, VISION_LIMITS.photoAllDay - meter.all),
       };
-      return json(200, { mode: 'live', task, result: tidy(task, answer.result), remaining });
+      return json(200, { mode: 'live', task, result, remaining });
     }
     case 'refused':
       deps.log({ task, mode, status: 422, ...counts, ...tokens, refusal: answer.category });

@@ -1,4 +1,8 @@
 // @vitest-environment node
+import type { IdentifyResult } from '../src/domain/types';
+import { AI_TOX_TEXT } from '../src/catalog/core/aiGuide';
+import { WIRE_CARE } from './care.fixture';
+import { CATALOG_IDS } from './prompts';
 import { describe, expect, it, vi } from 'vitest';
 import { VISION_MODEL_DEFAULT } from '../src/config/app';
 import type { AskClaude, AskResult } from './claude';
@@ -272,6 +276,30 @@ describe('live mode: Claude', () => {
     expect(j.result.candidates.map((c: { catalogId: string | null }) => c.catalogId)).toEqual(['money-plant', null, null]);
   });
 
+  it('a care guide the answer carried reaches the candidate outside the catalogue, cleaned, and is counted in the log', async () => {
+    const base = okIdentify();
+    if (base.kind !== 'ok') throw new Error('fixture');
+    const loose = (base.result as IdentifyResult).candidates.find((c) => !c.catalogId || !CATALOG_IDS.has(c.catalogId))!;
+    const { deps, logs } = make(LIVE, firestore({ user: 0, all: 0 }), { ...base, guides: [{ ...WIRE_CARE, plant: loose.botanical }] });
+    const j = await (await handle(post(identify()), deps)).json();
+    const withCare = j.result.candidates.filter((c: { care?: unknown }) => c.care);
+    expect(withCare).toHaveLength(1);
+    expect(withCare[0].catalogId).toBeNull();
+    expect(withCare[0].care.water.everyDays).toEqual({ summer: 1, monsoon: 3, autumn: 2, winter: 4 });
+    // The model's "Safe around pets" never reaches the screen.
+    expect(withCare[0].care.toxicity).toEqual({ pets: 'caution', children: 'caution', text: AI_TOX_TEXT });
+    expect(logs[0]).toMatchObject({ status: 200, guides: 1 });
+    expect(logs[0]!.lean).toBeUndefined();
+  });
+
+  it('logs lean when the plain question answered in place of the fuller one', async () => {
+    const base = okIdentify();
+    if (base.kind !== 'ok') throw new Error('fixture');
+    const { deps, logs } = make(LIVE, firestore({ user: 0, all: 0 }), { ...base, lean: true });
+    await handle(post(identify()), deps);
+    expect(logs[0]).toMatchObject({ status: 200, guides: 0, lean: true });
+  });
+
   it('a refusal answers 422 { error: "refused" }', async () => {
     const { deps, logs } = make(LIVE, firestore({}), { kind: 'refused', category: 'bio' });
     const res = await handle(post(identify()), deps);
@@ -333,7 +361,7 @@ describe('live mode: Claude', () => {
   it('the log line holds only task, mode, status, counts and token numbers', async () => {
     const { deps, logs } = make(LIVE, firestore({ user: 1, all: 5 }));
     await handle(post(identify()), deps);
-    expect(logs).toEqual([{ task: 'identify', mode: 'live', status: 200, user: 2, all: 6, inputTokens: 4100, outputTokens: 900 }]);
+    expect(logs).toEqual([{ task: 'identify', mode: 'live', status: 200, user: 2, all: 6, inputTokens: 4100, outputTokens: 900, guides: 0 }]);
   });
 
   it('a missing FIREBASE_PROJECT_ID answers 502, never a 503 that would pause the app', async () => {

@@ -97,6 +97,13 @@ describe('users/{uid}, everything under it, and stats/{uid}', () => {
     await assertSucceeds(set(db, 'users/asha/spaces/s3', { ...space('s3'), planArea: { x: 0.1, y: 0.2, w: 0.3, h: 0.25 } }));
     await assertFails(set(db, 'users/asha/spaces/s2', { ...space('s2'), planArea: { x: 0.1, y: 0.2, w: 3, h: 0.25 } }));
     await assertFails(set(db, 'users/asha/spaces/s2', { ...space('s2'), planArea: 'top left' }));
+    // 12 Dec 2026: a plant outside the catalogue may carry the AI-written care guide Photo help gave it.
+    const guide = { from: 'photo-ai', at: 5, botanical: 'Ocimum gratissimum', care: { hindi: '', group: 'edible', kind: 'herb', water: { text: 'w', why: 'y', everyDays: { summer: 1, monsoon: 3, autumn: 2, winter: 4 } } } };
+    await assertSucceeds(set(db, 'users/asha/plants/p4', { ...plant('p4'), catalogId: null, customName: 'Van tulsi', guide }));
+    await assertFails(set(db, 'users/asha/plants/p5', { ...plant('p5'), catalogId: null, customName: 'Van tulsi', guide: { ...guide, from: 'web' } }));
+    await assertFails(set(db, 'users/asha/plants/p5', { ...plant('p5'), catalogId: null, customName: 'Van tulsi', guide: { ...guide, care: 'water daily' } }));
+    await assertFails(set(db, 'users/asha/plants/p5', { ...plant('p5'), catalogId: null, customName: 'Van tulsi', guide: { ...guide, extra: 1 } }));
+    await assertFails(set(s.db('kabir'), 'users/asha/plants/p6', { ...plant('p6'), catalogId: null, customName: 'Van tulsi', guide }));
     await assertFails(set(db, 'users/asha/observations/o2', { ...observation('o2'), mark: 'dark' }));
     await assertFails(set(db, 'users/asha/health/h2', { ...healthRecord('h2'), mode: 'guess' }));
     await assertFails(set(db, 'users/asha', { ...profile('asha'), uid: 'kabir' }));

@@ -3,7 +3,9 @@
 // Kamini", seen from Gemini on 12 Dec 2026). The catalogue's own names are used for a plant we know;
 // every other name is cut back to its first clean form; free text is capped.
 import type { DiagnoseResult, IdentifyResult } from '../src/domain/types';
+import { careFromWire } from './care';
 import { CATALOG_IDS, CATALOG_NAMES, type Task } from './prompts';
+import type { CareWire } from './schemas';
 
 const NAME_MAX = 60;
 
@@ -49,11 +51,22 @@ export function tidyName(s: unknown, max = NAME_MAX): string {
 const list = (items: unknown, n: number, max: number): string[] =>
   (Array.isArray(items) ? items : []).map((x) => tidyLine(x, max)).filter(Boolean).slice(0, n);
 
-function tidyIdentify(r: IdentifyResult): IdentifyResult {
+/** A botanical name with case, spaces and marks taken out, for pairing a guide with its candidate. */
+const nameKey = (v: string) => v.toLowerCase().replace(/[^a-z]/g, '');
+
+function tidyIdentify(r: IdentifyResult, guides: readonly CareWire[] = []): IdentifyResult {
+  const inCatalogue = (c: IdentifyResult['candidates'][number]) => !!c.catalogId && CATALOG_IDS.has(c.catalogId);
+  // A guide belongs to the candidate whose botanical name it repeats; when every plant outside the
+  // catalogue got a guide and a name does not match, the order pairs them.
+  const loose = r.candidates.filter((c) => !inCatalogue(c));
+  const guideFor = (c: IdentifyResult['candidates'][number], botanical: string): CareWire | undefined => {
+    const keys = [nameKey(c.botanical), nameKey(botanical)].filter(Boolean);
+    return guides.find((g) => keys.includes(nameKey(g.plant))) ?? (guides.length === loose.length ? guides[loose.indexOf(c)] : undefined);
+  };
   const seen = new Set<string>();
   const candidates: IdentifyResult['candidates'] = [];
   for (const c of r.candidates) {
-    const catalogId = c.catalogId && CATALOG_IDS.has(c.catalogId) ? c.catalogId : null;
+    const catalogId = inCatalogue(c) ? c.catalogId : null;
     const known = catalogId ? CATALOG_NAMES.get(catalogId) : undefined;
     const botanical = known ? known.botanical : tidyName(c.botanical, 80);
     const common = known ? known.english : tidyName(c.common) || botanical;
@@ -61,7 +74,10 @@ function tidyIdentify(r: IdentifyResult): IdentifyResult {
     const key = catalogId ?? `${common.toLowerCase()}|${botanical.toLowerCase()}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    candidates.push({ catalogId, botanical, common, confidence: c.confidence, why: tidyLine(c.why, 240) });
+    // Care only for a plant outside the catalogue, and only a guide that passes every check.
+    const wire = catalogId || !guides.length ? undefined : guideFor(c, botanical);
+    const care = wire ? careFromWire(wire) : null;
+    candidates.push({ catalogId, botanical, common, confidence: c.confidence, why: tidyLine(c.why, 240), ...(care ? { care } : {}) });
     if (candidates.length === 3) break;
   }
   return { isPlant: r.isPlant, candidates, note: tidyLine(r.note, 360) };
@@ -82,6 +98,6 @@ function tidyDiagnose(r: DiagnoseResult): DiagnoseResult {
 }
 
 /** Three candidates at most, only catalogue ids we know, the catalogue's names for those, and clean text everywhere. */
-export function tidy(task: Task, result: IdentifyResult | DiagnoseResult): IdentifyResult | DiagnoseResult {
-  return task === 'identify' ? tidyIdentify(result as IdentifyResult) : tidyDiagnose(result as DiagnoseResult);
+export function tidy(task: Task, result: IdentifyResult | DiagnoseResult, guides?: readonly CareWire[]): IdentifyResult | DiagnoseResult {
+  return task === 'identify' ? tidyIdentify(result as IdentifyResult, guides) : tidyDiagnose(result as DiagnoseResult);
 }
