@@ -1,7 +1,7 @@
 // The Store, Auth and Photos interfaces from CLAUDE.md ("Contracts between slices").
 // Paths are slash strings; a collection path has an odd number of parts, a document path an even number.
 
-import type { Photo } from '../../domain/types';
+import type { Photo, PhotoSquare } from '../../domain/types';
 
 export type WhereOp = '==' | 'in' | 'array-contains' | '>=' | '<=';
 
@@ -74,7 +74,8 @@ export interface Auth {
 }
 
 export interface Photos {
-  save(file: Blob, kind: Photo['kind'], visibility: Photo['visibility']): Promise<{ photoId: string; thumb: string }>;
+  /** `square` (wave 26): the part the thumbnail shows; without it, the largest centred square. The photo itself is kept whole. */
+  save(file: Blob, kind: Photo['kind'], visibility: Photo['visibility'], square?: PhotoSquare): Promise<{ photoId: string; thumb: string }>;
   url(photoId: string): Promise<string>;
   remove(photoId: string): Promise<void>;
   forVision(file: Blob): Promise<{ mediaType: 'image/jpeg'; data: string }>;
@@ -86,9 +87,14 @@ export interface Photos {
    * new photo before the old one is removed; at the cap the pointer is cleared first.
    */
   replace?(oldId: string | null | undefined, input: PhotoInput): Promise<{ photoId: string; thumb: string }>;
+  /**
+   * Optional (wave 26): a new thumbnail for a stored photo, cut from the whole photo at `square`. It
+   * writes nothing: the caller saves the returned data URL on its own record (plant, listing, post).
+   */
+  rethumb?(photoId: string, square: PhotoSquare): Promise<string>;
 }
 
-export type PhotoInput = { file: Blob; kind: Photo['kind']; visibility: Photo['visibility'] };
+export type PhotoInput = { file: Blob; kind: Photo['kind']; visibility: Photo['visibility']; square?: PhotoSquare };
 
 /** 'unavailable' (s36): the server could not be reached for a read or write that needs it. */
 export type StoreErrorCode = 'permission-denied' | 'not-found' | 'invalid-argument' | 'requires-recent-login' | 'unavailable';

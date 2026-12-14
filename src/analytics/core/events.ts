@@ -21,7 +21,7 @@ export type Events = {
   plant_search: { result_count: number; script: 'latin' | 'devanagari'; query?: string };
   plant_opened: { from: 'search' | 'browse' | 'photo' };
   plant_added: { source: 'search' | 'browse' | 'photo' | 'request'; status: 'have' | 'planned'; ms_since_plants: number };
-  task_done: { kind: TaskKind; result: 'done' | 'skipped' };
+  task_done: { kind: TaskKind; result: 'done' | 'skipped' | 'logged' };
   guide_opened: { topic: string };
   /** `topic` for where 'guide' only. */
   report_mistake: { where: 'guide' | 'about'; topic?: string };

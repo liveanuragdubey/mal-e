@@ -146,6 +146,15 @@ export type HealthRecord = {
   result: IdentifyResult | DiagnoseResult;
 };
 
+/**
+ * The square part of a photo its thumbnail shows (14 Dec 2026, the owner: "No way of seeing full picture
+ * or selecting square portion for thumbnails"). `x` and `y` place the square's top-left corner as
+ * fractions of the photo's width and height; `size` is the square's side as a fraction of the photo's
+ * shorter edge (0 < size <= 1). A square that would spill over an edge is moved back inside. Without one,
+ * the thumbnail is the largest centred square.
+ */
+export type PhotoSquare = { x: number; y: number; size: number };
+
 export type Photo = {
   id: string;
   owner: string;
