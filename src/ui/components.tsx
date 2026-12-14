@@ -19,7 +19,9 @@ import {
   type TextareaHTMLAttributes,
 } from 'react';
 import { createPortal, flushSync } from 'react-dom';
+import type { PhotoSquare } from '../domain/types';
 import { IconBack, IconCamera, IconClose, IconImage, IconLeaf, IconMenu } from './icons';
+import { SquarePicker } from './SquarePicker';
 
 const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');
 
@@ -509,14 +511,61 @@ export function PlantThumb({ thumb, src, alt = '', size = 48, seed }: { thumb?: 
 
 export const PHOTO_ACCEPT = 'image/jpeg,image/png,image/webp,image/*';
 
-/** Camera or library; hands back the picked file as a Blob. */
-export function PhotoPicker({ onPick, disabled, cameraLabel = 'Take a photo', libraryLabel = 'Choose from photos', testId = 'photo' }: { onPick: (file: Blob) => void; disabled?: boolean; cameraLabel?: string; libraryLabel?: string; testId?: string }) {
+/** An object URL for a picked file, or nothing where the page cannot make one (jsdom). */
+function objectUrl(file: Blob): string | null {
+  return typeof URL.createObjectURL === 'function' ? URL.createObjectURL(file) : null;
+}
+
+/**
+ * Camera or library; hands back the picked file as a Blob. With `chooseSquare` (wave 26) a picked file
+ * first opens the square chooser, and `onPick(file, square)` runs after "Use this square"; closing the
+ * chooser cancels the pick. Without it, `onPick(file)` runs at once.
+ */
+export function PhotoPicker({
+  onPick,
+  disabled,
+  cameraLabel = 'Take a photo',
+  libraryLabel = 'Choose from photos',
+  testId = 'photo',
+  chooseSquare,
+}: {
+  onPick: (file: Blob, square?: PhotoSquare) => void;
+  disabled?: boolean;
+  cameraLabel?: string;
+  libraryLabel?: string;
+  testId?: string;
+  chooseSquare?: boolean;
+}) {
   const cam = useRef<HTMLInputElement>(null);
   const lib = useRef<HTMLInputElement>(null);
+  const [pending, setPending] = useState<{ file: Blob; url: string | null } | null>(null);
+  const url = useRef<string | null>(null);
+  const drop = () => {
+    if (url.current) URL.revokeObjectURL(url.current);
+    url.current = null;
+    setPending(null);
+  };
+  // An unmount while choosing lets go of the picked file's URL.
+  useEffect(
+    () => () => {
+      if (url.current) URL.revokeObjectURL(url.current);
+    },
+    [],
+  );
   const take = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.currentTarget.files?.[0];
     e.currentTarget.value = '';
-    if (file) onPick(file);
+    if (!file) return;
+    if (chooseSquare) {
+      if (url.current) URL.revokeObjectURL(url.current);
+      url.current = objectUrl(file);
+      setPending({ file, url: url.current });
+    } else onPick(file);
+  };
+  const use = (square: PhotoSquare) => {
+    const file = pending?.file;
+    drop();
+    if (file) onPick(file, square);
   };
   return (
     <div className="ui-picker">
@@ -528,6 +577,7 @@ export function PhotoPicker({ onPick, disabled, cameraLabel = 'Take a photo', li
       </Button>
       <input ref={cam} className="ui-visually-hidden" type="file" accept={PHOTO_ACCEPT} capture="environment" tabIndex={-1} aria-hidden="true" onChange={take} data-testid={`input-camera-${testId}`} />
       <input ref={lib} className="ui-visually-hidden" type="file" accept={PHOTO_ACCEPT} tabIndex={-1} aria-hidden="true" onChange={take} data-testid={`input-library-${testId}`} />
+      {chooseSquare ? <SquarePicker open={pending !== null} src={pending?.url} onUse={use} onClose={drop} /> : null}
     </div>
   );
 }

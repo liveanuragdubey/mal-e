@@ -5,8 +5,27 @@ import { track } from '../../analytics/core';
 import { getPlant } from '../../catalog/core';
 import { APP_NAME } from '../../config/app';
 import { useServices } from '../../data/core/services';
-import type { Listing, Seller } from '../../domain/types';
-import { Button, Chip, EmptyState, Form, formatRs, PlantThumb, Screen, Sheet, Spinner, TextArea, TopBar, useToast, Field } from '../../ui';
+import type { Listing, PhotoSquare, Seller } from '../../domain/types';
+import { changeListingThumb } from '../seller/actions';
+import {
+  Button,
+  Chip,
+  EmptyState,
+  Form,
+  formatRs,
+  PhotoViewer,
+  PlantThumb,
+  Screen,
+  Sheet,
+  Spinner,
+  SQUARE_CHANGED,
+  TextArea,
+  TopBar,
+  usePhotoUrl,
+  useToast,
+  WholePhoto,
+  Field,
+} from '../../ui';
 import { checkRef, readListing, readSeller, recordEnquiry, reportListing } from './actions';
 import { contactLink, parseRef, REPORT_MAX, whatsappMessage, type Ref } from './docs';
 import { CATEGORIES, cityName, demoPath, FULFIL_TEXT, isAvailable, UNAVAILABLE } from './shared';
@@ -25,25 +44,35 @@ function isDataImage(src: string | undefined | null): src is string {
   return typeof src === 'string' && src.startsWith('data:image/');
 }
 
-function ListingPhoto({ listing }: { listing: Listing }) {
-  const { photos } = useServices();
-  const [url, setUrl] = useState<string | null>(null);
-  useEffect(() => {
-    if (!listing.photoId) return;
-    let live = true;
-    photos.url(listing.photoId).then(
-      (u) => live && setUrl(u),
-      () => {},
+/**
+ * s62: the listing's photo whole, in a box of its own shape (the small picture stands in while the full
+ * one loads); a tap opens it full screen. The seller may change the square its small picture shows.
+ */
+function ListingPhoto({ listing, own, onThumb }: { listing: Listing; own: boolean; onThumb: (thumb: string) => void }) {
+  const services = useServices();
+  const toast = useToast();
+  const [viewing, setViewing] = useState(false);
+  const url = usePhotoUrl(services.photos, listing.photoId);
+  const thumb = isDataImage(listing.thumb) ? listing.thumb : null;
+  if (!url && !thumb) {
+    return (
+      <div className="shop-photo">
+        <PlantThumb size={160} seed={listing.id} />
+      </div>
     );
-    return () => {
-      live = false;
-    };
-  }, [photos, listing.photoId]);
-  const src = url ?? (isDataImage(listing.thumb) ? listing.thumb : null);
+  }
+  const changeSquare =
+    own && listing.photoId && services.photos.rethumb
+      ? async (square: PhotoSquare) => {
+          onThumb(await changeListingThumb(services, listing, square));
+          toast.show(SQUARE_CHANGED);
+        }
+      : undefined;
   return (
-    <div className="shop-photo">
-      {src ? <img src={src} alt={listing.title} data-testid="listing-photo" /> : <PlantThumb size={160} seed={listing.id} />}
-    </div>
+    <>
+      <WholePhoto src={url} placeholder={thumb} alt={listing.title} onOpen={() => setViewing(true)} testId="act-open-listing-photo" imgTestId="listing-photo" />
+      <PhotoViewer open={viewing} src={listing.photoId ? url : thumb} alt={listing.title} onClose={() => setViewing(false)} onChangeSquare={changeSquare} />
+    </>
   );
 }
 
@@ -196,7 +225,7 @@ export function ListingScreen() {
     <Screen name="shop-listing">
       <TopBar title="Listing" back={back} />
       <div className="ui-body shop-listing">
-        <ListingPhoto listing={l} />
+        <ListingPhoto listing={l} own={own} onThumb={(thumb) => setState((st) => (st && st.listing ? { ...st, listing: { ...st.listing, thumb } } : st))} />
 
         <section className="shop-detail">
           <div className="shop-detail__chips">

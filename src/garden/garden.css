@@ -62,3 +62,10 @@
 .garden-plan-prompt__skip { align-self: flex-start; min-height: var(--tap); }
 .garden-add-here { color: var(--green); font-weight: 700; display: inline-flex; align-items: center; min-height: var(--tap); }
 .garden-add-plan { align-self: center; color: var(--green); font-weight: 700; font-size: var(--fs-md); display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--sp-2); }
+
+/* s62: the plant's photo opens full screen. Only the picture shows; the button keeps a 44 px area. */
+.garden-head__photo {
+  flex: none; padding: 0; margin: 0; border: 0; background: transparent; cursor: zoom-in;
+  min-width: var(--tap); min-height: var(--tap); border-radius: var(--r-md);
+}
+.garden-head__photo:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

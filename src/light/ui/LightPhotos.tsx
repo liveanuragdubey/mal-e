@@ -5,7 +5,7 @@ import { seasonFor } from '../../catalog/core';
 import { paths } from '../../data/core/paths';
 import { useServices } from '../../data/core/services';
 import { newId } from '../../domain/ids';
-import type { City, LightObs, Ms } from '../../domain/types';
+import type { City, LightObs, Ms, PhotoSquare } from '../../domain/types';
 import { Button, Card, Chip, ConfirmDialog, Field, Form, PhotoPicker, Sheet, TextInput, photoErrorText, useToast } from '../../ui';
 import { MIN_OBS, blockOf, istHour, type BlockName } from '../engine';
 import { removeLightPhoto } from './actions';
@@ -16,10 +16,13 @@ const BLOCKS: BlockName[] = ['morning', 'midday', 'afternoon'];
 /** Saves one light photo: the photo, then the observation, then the event. */
 export async function addLightPhoto(
   services: Pick<ReturnType<typeof useServices>, 'store' | 'photos' | 'uid'>,
-  input: { spaceId: string; file: Blob; at: Ms; mark: LightObs['mark'] },
+  input: { spaceId: string; file: Blob; at: Ms; mark: LightObs['mark']; square?: PhotoSquare },
 ): Promise<LightObs> {
   if (!services.uid) throw new Error('Sign in to add light photos');
-  const { photoId, thumb } = await services.photos.save(input.file, 'space', 'private');
+  // s62: the square the person chose is what the light strip's small picture shows.
+  const { photoId, thumb } = input.square
+    ? await services.photos.save(input.file, 'space', 'private', input.square)
+    : await services.photos.save(input.file, 'space', 'private');
   const obs: LightObs = { id: newId(), spaceId: input.spaceId, at: input.at, mark: input.mark, photoId, thumb };
   await services.store.put(paths.observations(services.uid), obs);
   track('light_photo_added', { mark: input.mark });
@@ -45,6 +48,7 @@ export function LightPhotoSheet({ open, onClose, spaceId }: { open: boolean; onC
   const services = useServices();
   const toast = useToast();
   const [file, setFile] = useState<Blob | null>(null);
+  const [square, setSquare] = useState<PhotoSquare | undefined>();
   const [when, setWhen] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
@@ -52,6 +56,7 @@ export function LightPhotoSheet({ open, onClose, spaceId }: { open: boolean; onC
   useEffect(() => {
     if (open) {
       setFile(null);
+      setSquare(undefined);
       setWhen(toLocalInput(services.clock.now()));
       setError(undefined);
     }
@@ -69,7 +74,7 @@ export function LightPhotoSheet({ open, onClose, spaceId }: { open: boolean; onC
     }
     setBusy(true);
     try {
-      await addLightPhoto(services, { spaceId, file, at, mark });
+      await addLightPhoto(services, { spaceId, file, at, mark, ...(square ? { square } : {}) });
       toast.show(await savedText(services, spaceId, at));
       onClose();
     } catch (e) {
@@ -87,7 +92,7 @@ export function LightPhotoSheet({ open, onClose, spaceId }: { open: boolean; onC
             Photo ready. <Chip tone="leaf">1 photo</Chip>
           </p>
         ) : (
-          <PhotoPicker onPick={(f) => { setFile(f); setError(undefined); }} disabled={busy} testId="lightphoto" />
+          <PhotoPicker chooseSquare onPick={(f, sq) => { setFile(f); setSquare(sq); setError(undefined); }} disabled={busy} testId="lightphoto" />
         )}
         <Form onSubmit={() => undefined}>
           <Field label="When was it taken?" hint="Now, unless you took it earlier.">

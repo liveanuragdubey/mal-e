@@ -1,0 +1,157 @@
+{
+ "dir": "../../dist",
+ "device": "iphone",
+ "engine": "both",
+ "clock": "2026-12-14T17:00:00+05:30",
+ "blockExternal": true,
+ "timeout": 8000,
+ "name": "photo-square",
+ "steps": [
+  {
+   "goto": "/garden/plant/demo-money-plant?demo=1",
+   "note": "s62 (R-56): a tall photo, the square moved down to its foot, the small picture shows the foot; the viewer shows the photo whole"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-garden-plant\"]"
+  },
+  {
+   "tap": "[data-testid=\"act-set-photo\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"sheet-photo\"]"
+  },
+  {
+   "eval": "const c=document.createElement('canvas');c.width=240;c.height=480;const x=c.getContext('2d');x.fillStyle='#6f9a55';x.fillRect(0,0,240,480);x.fillStyle='#d0342c';x.fillRect(0,380,240,100);const b=await new Promise((r)=>c.toBlob(r,'image/jpeg',0.9));const f=new File([b],'tall.jpg',{type:'image/jpeg'});const sel='[data-testid=\"sheet-photo\"] [data-testid=\"input-library-plant-photo\"]';const i=document.querySelector(sel);if(!i)throw new Error('no file input '+sel);const d=new DataTransfer();d.items.add(f);i.files=d.files;i.dispatchEvent(new Event('change',{bubbles:true}));",
+   "note": "pick a 240 x 480 photo: green, with a red band across its bottom fifth"
+  },
+  {
+   "expectSelector": "[data-testid=\"sheet-square\"]",
+   "note": "the picker asks for the square"
+  },
+  {
+   "expectSelector": "[data-testid=\"square-frame\"][data-y=\"0.25\"]",
+   "timeout": 10000,
+   "note": "the photo loaded: the frame starts as the largest centred square, which misses the band"
+  },
+  {
+   "wait": 400,
+   "note": "integrator (wave 26): let the sheet's 0.2 s entry animation end, so the picture and the layout check see it settled"
+  },
+  {
+   "eval": "const ds=[...document.querySelectorAll('[role=\"dialog\"][aria-modal=\"true\"]')];const top=ds[ds.length-1];if(!top)throw new Error('no open modal');for(const el of [...document.body.children]){if(el!==top&&!el.contains(top)){el.inert=true;el.setAttribute('data-e2e-inert','')}}",
+   "note": "integrator (wave 26): the open sheet is modal, so the page under its scrim is covered by design; mark it inert for this shot so the layout check judges the top dialog"
+  },
+  {
+   "shot": "square-chooser",
+   "check": true
+  },
+  {
+   "eval": "for(const el of [...document.querySelectorAll('[data-e2e-inert]')]){el.inert=false;el.removeAttribute('data-e2e-inert')}",
+   "note": "integrator (wave 26): give the page back"
+  },
+  {
+   "eval": "const f=document.querySelector('[data-testid=\"square-frame\"]');if(!f)throw new Error('no square frame');f.focus();if(document.activeElement!==f)throw new Error('the frame took no focus');",
+   "note": "the frame takes focus, so the arrow keys move it"
+  },
+  {
+   "press": "Shift+ArrowDown"
+  },
+  {
+   "press": "Shift+ArrowDown"
+  },
+  {
+   "press": "Shift+ArrowDown"
+  },
+  {
+   "expectSelector": "[data-testid=\"square-frame\"][data-y=\"0.5\"]",
+   "note": "moved down to the foot and held inside the photo"
+  },
+  {
+   "tap": "[data-testid=\"act-use-square\"]"
+  },
+  {
+   "expect": "Photo saved."
+  },
+  {
+   "eval": "const wait=(f,ms=8000)=>new Promise((res,rej)=>{const t0=Date.now();const tick=()=>{let v=null;try{v=f()}catch(e){}if(v)return res(v);if(Date.now()-t0>ms)return rej(new Error('timed out waiting'));setTimeout(tick,100)};tick()});const img=await wait(()=>{const i=document.querySelector('[data-testid=\"act-open-plant-photo\"] img');return i&&i.complete&&i.naturalWidth>0?i:null});const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext('2d');x.drawImage(img,0,0);const px=(fx,fy)=>Array.from(x.getImageData(Math.floor(fx*c.width),Math.floor(fy*c.height),1,1).data);if(c.width!==c.height)throw new Error('the small picture is not square: '+c.width+'x'+c.height);const lo=px(0.5,0.92),hi=px(0.5,0.1);if(!(lo[0]>150&&lo[1]<120))throw new Error('no red band at the foot of the small picture: '+lo.join(','));if(!(hi[1]>hi[0]))throw new Error('the top of the small picture is not the green of the photo: '+hi.join(','));",
+   "note": "the plant's small picture is square and shows the band at its foot"
+  },
+  {
+   "tap": "[data-testid=\"act-open-plant-photo\"]",
+   "note": "a tap on the photo opens it full screen"
+  },
+  {
+   "expectSelector": "[data-testid=\"photo-viewer\"]"
+  },
+  {
+   "eval": "const wait=(f,ms=8000)=>new Promise((res,rej)=>{const t0=Date.now();const tick=()=>{let v=null;try{v=f()}catch(e){}if(v)return res(v);if(Date.now()-t0>ms)return rej(new Error('timed out waiting'));setTimeout(tick,100)};tick()});const img=await wait(()=>{const i=document.querySelector('[data-testid=\"photo-viewer-img\"]');return i&&i.complete&&i.naturalWidth>0?i:null});if(img.naturalWidth*2!==img.naturalHeight)throw new Error('the viewer shows '+img.naturalWidth+'x'+img.naturalHeight+', not the whole 240x480 photo');const r=img.getBoundingClientRect(),s=document.querySelector('[data-testid=\"photo-viewer-stage\"]').getBoundingClientRect();if(Math.abs(r.width/r.height-0.5)>0.02)throw new Error('the photo is drawn at '+r.width+'x'+r.height+', cut or stretched');if(r.top<s.top-1||r.bottom>s.bottom+1||r.left<s.left-1||r.right>s.right+1)throw new Error('the photo spills out of the viewer');if(document.documentElement.scrollWidth>window.innerWidth)throw new Error('sideways scroll');",
+   "note": "the whole photo, its own shape, inside the viewer"
+  },
+  {
+   "expectSelector": "[data-testid=\"act-change-square\"]",
+   "note": "the owner may change the small picture here"
+  },
+  {
+   "wait": 400,
+   "note": "integrator (wave 26): let the sheet's 0.2 s entry animation end, so the picture and the layout check see it settled"
+  },
+  {
+   "eval": "const ds=[...document.querySelectorAll('[role=\"dialog\"][aria-modal=\"true\"]')];const top=ds[ds.length-1];if(!top)throw new Error('no open modal');for(const el of [...document.body.children]){if(el!==top&&!el.contains(top)){el.inert=true;el.setAttribute('data-e2e-inert','')}}",
+   "note": "integrator (wave 26): the open sheet is modal, so the page under its scrim is covered by design; mark it inert for this shot so the layout check judges the top dialog"
+  },
+  {
+   "shot": "photo-viewer",
+   "check": true
+  },
+  {
+   "eval": "for(const el of [...document.querySelectorAll('[data-e2e-inert]')]){el.inert=false;el.removeAttribute('data-e2e-inert')}",
+   "note": "integrator (wave 26): give the page back"
+  },
+  {
+   "tap": "[data-testid=\"act-close-photo\"]"
+  },
+  {
+   "eval": "const wait=(f,ms=8000)=>new Promise((res,rej)=>{const t0=Date.now();const tick=()=>{let v=null;try{v=f()}catch(e){}if(v)return res(v);if(Date.now()-t0>ms)return rej(new Error('timed out waiting'));setTimeout(tick,100)};tick()});await wait(()=>!document.querySelector('[data-testid=\"photo-viewer\"]'));",
+   "note": "the viewer closed"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-garden-plant\"]"
+  },
+  {
+   "expectUrl": "/garden/plant/demo-money-plant"
+  },
+  {
+   "goto": "/shop/demo-listing-pot?demo=1",
+   "note": "a demo listing's photo shows whole and opens in the viewer"
+  },
+  {
+   "expectSelector": "[data-testid=\"act-open-listing-photo\"]"
+  },
+  {
+   "eval": "const wait=(f,ms=8000)=>new Promise((res,rej)=>{const t0=Date.now();const tick=()=>{let v=null;try{v=f()}catch(e){}if(v)return res(v);if(Date.now()-t0>ms)return rej(new Error('timed out waiting'));setTimeout(tick,100)};tick()});const img=await wait(()=>{const i=document.querySelector('[data-testid=\"listing-photo\"]');return i&&i.complete&&i.naturalWidth>0?i:null});const r=img.getBoundingClientRect();if(r.width<100)throw new Error('the listing photo is drawn too small: '+r.width);if(getComputedStyle(img).objectFit!=='contain')throw new Error('the listing photo is cut: object-fit '+getComputedStyle(img).objectFit);if(document.documentElement.scrollWidth>window.innerWidth)throw new Error('sideways scroll');",
+   "note": "shown whole, no sideways scroll"
+  },
+  {
+   "shot": "listing-photo-whole",
+   "check": true
+  },
+  {
+   "tap": "[data-testid=\"act-open-listing-photo\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"photo-viewer-img\"]"
+  },
+  {
+   "tap": "[data-testid=\"act-close-photo\"]"
+  },
+  {
+   "eval": "const wait=(f,ms=8000)=>new Promise((res,rej)=>{const t0=Date.now();const tick=()=>{let v=null;try{v=f()}catch(e){}if(v)return res(v);if(Date.now()-t0>ms)return rej(new Error('timed out waiting'));setTimeout(tick,100)};tick()});await wait(()=>!document.querySelector('[data-testid=\"photo-viewer\"]'));"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-shop-listing\"]"
+  },
+  {
+   "noConsoleErrors": true
+  }
+ ]
+}

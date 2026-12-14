@@ -5,9 +5,10 @@ import { Link } from 'react-router-dom';
 import { Slot } from '../../app/slots';
 import { getPlant } from '../../catalog/core';
 import { useServices } from '../../data/core/services';
-import type { Post } from '../../domain/types';
+import { paths } from '../../data/core/paths';
+import type { PhotoSquare, Post } from '../../domain/types';
 import { recordTap } from '../../shop/referrals/taps';
-import { Avatar, Badge, Button, Card, ConfirmDialog, Sheet, Spinner, formatDay, useToast } from '../../ui';
+import { Avatar, Badge, Button, Card, ConfirmDialog, PhotoViewer, SQUARE_CHANGED, WholePhoto, formatDay, usePhotoUrl, useToast } from '../../ui';
 import { DELETE_POST_NEEDS_CONNECTION, PostDeleteNeedsConnection, readCounts, readLiked, reportPost, setLiked } from './actions';
 import { CommentsSheet } from './CommentsSheet';
 import { safeLink } from './docs';
@@ -70,31 +71,61 @@ function Attachment({ post }: { post: Post }) {
   );
 }
 
-function Photo({ post }: { post: Post }) {
-  const { photos } = useServices();
+/**
+ * s62: the post's photo whole within a height limit; the full picture loads, the small one stands in
+ * until it does. A tap opens it full screen; the author may change the square its small picture shows,
+ * which saves a new `thumb` on the post (the rules let the author update it).
+ */
+function Photo({ post, mine }: { post: Post; mine: boolean }) {
+  const { photos, store } = useServices();
+  const toast = useToast();
   const [open, setOpen] = useState(false);
-  const [url, setUrl] = useState<string | null>(null);
+  const [thumbNow, setThumbNow] = useState<string | null>(null);
+  // The full photo loads once the post comes within about a screen of view (or the viewer opens), so
+  // opening the feed on mobile data fetches the photos in sight, never a whole page of them.
+  const [box, setBox] = useState<HTMLDivElement | null>(null);
+  const near = useNearScreen(box);
+  const url = usePhotoUrl(photos, isDataImage(post.thumb) ? post.photoId : null, near || open);
   if (!isDataImage(post.thumb)) return null;
-  const thumb = post.thumb;
-  async function show() {
-    setOpen(true);
-    if (!post.photoId || url) return;
-    try {
-      setUrl(await photos.url(post.photoId));
-    } catch {
-      setUrl(null);
-    }
-  }
+  const thumb = thumbNow ?? post.thumb;
+  const changeSquare =
+    mine && post.photoId && photos.rethumb
+      ? async (square: PhotoSquare) => {
+          const next = await photos.rethumb!(post.photoId!, square);
+          await store.patch(paths.post(post.id), { thumb: next });
+          setThumbNow(next);
+          toast.show(SQUARE_CHANGED);
+        }
+      : undefined;
   return (
-    <>
-      <button type="button" className="feed-photo" onClick={() => void show()} aria-label="Open the photo" data-testid={`photo-${post.id}`}>
-        <img src={thumb} alt="" />
-      </button>
-      <Sheet open={open} onClose={() => setOpen(false)} title="Photo">
-        <div className="feed-photo-full">{post.photoId && !url ? <Spinner /> : <img src={url ?? thumb} alt="" />}</div>
-      </Sheet>
-    </>
+    <div className="feed-photo" ref={setBox}>
+      <WholePhoto src={url} placeholder={thumb} alt="" onOpen={() => setOpen(true)} testId={`photo-${post.id}`} />
+      <PhotoViewer open={open} src={post.photoId ? url : thumb} alt="Photo" onClose={() => setOpen(false)} onChangeSquare={changeSquare} />
+    </div>
   );
+}
+
+/**
+ * True once `el` has come within about a screen of the viewport, and true from then on. Where the
+ * browser has no IntersectionObserver (tests, old browsers) it is true at once.
+ */
+function useNearScreen(el: Element | null): boolean {
+  const [near, setNear] = useState(() => typeof IntersectionObserver === 'undefined');
+  useEffect(() => {
+    if (near || !el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [el, near]);
+  return near;
 }
 
 export function PostCard({ post, onDelete }: { post: Post; onDelete: (post: Post) => Promise<void> }) {
@@ -166,7 +197,7 @@ export function PostCard({ post, onDelete }: { post: Post; onDelete: (post: Post
       </div>
       {post.text ? <p className="feed-post__text">{post.text}</p> : null}
       <Video postId={post.id} video={post.video} />
-      <Photo post={post} />
+      <Photo post={post} mine={mine} />
       <PlantChips ids={post.plantIds ?? []} demo={demo} />
       <Attachment post={post} />
       <div className="feed-post__acts">

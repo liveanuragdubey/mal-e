@@ -548,6 +548,7 @@ describe('A sheet on a weak connection (phone-4)', () => {
     page.goOffline();
     fireEvent.click(screen.getByTestId('act-set-photo'));
     fireEvent.change(await screen.findByTestId('input-library-plant-photo'), { target: { files: [new File(['800x600'], 'leaf.jpg', { type: 'image/jpeg' })] } });
+    fireEvent.click(await screen.findByTestId('act-use-square'));
     expect(await screen.findByText(CONNECTION)).toBeTruthy();
     expect(page.fake.docs.has(`photos/${U}_0`)).toBe(true);
     expect(page.fake.docs.get(`${paths.plants(U)}/p1`)).toMatchObject({ photoId: `${U}_0` });

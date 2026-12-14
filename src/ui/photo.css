@@ -1,0 +1,76 @@
+/* Wave 26 (s62): the square chooser and the photo viewer. Colours from tokens.css only.
+   Layers: sheets 41, dialogs 42, the viewer 43, toasts 45 (over the viewer, so "Small picture
+   changed." shows), the chooser 46 and 47 (over the viewer it is opened from). No icon has a disc,
+   ring, outline or shadow behind it: buttons keep a 44 px tap area with only the glyph visible. */
+
+/* ---------- the chooser ---------- */
+.photo-square__scrim { z-index: 46; }
+.photo-square { z-index: 47; --square-stage-h: 46dvh; }
+@media (max-height: 600px) { .photo-square { --square-stage-h: 36dvh; } }
+
+.photo-square__stage {
+  position: relative; margin: 0 auto; max-width: 100%; overflow: hidden;
+  border-radius: var(--r-sm); background: var(--leaf);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.photo-square__img {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  pointer-events: none; -webkit-user-drag: none;
+}
+/* The frame: a white edge, and everything outside it washed with the light scrim. */
+.photo-square__frame {
+  position: absolute; box-sizing: border-box; cursor: grab;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 200vmax var(--scrim);
+}
+.photo-square__frame:active { cursor: grabbing; }
+.photo-square__frame:focus-visible { outline: 3px solid var(--focus); outline-offset: -5px; }
+.photo-square__hint { color: var(--soft); font-size: var(--fs-sm); text-align: center; }
+.photo-square__size {
+  display: flex; align-items: center; gap: var(--sp-3); min-height: var(--tap);
+  font-size: var(--fs-md); color: var(--ink);
+}
+.photo-square__size span { flex: none; }
+.photo-square__size input { flex: 1; min-width: 0; min-height: var(--tap); margin: 0; accent-color: var(--green); }
+.photo-square__error { color: var(--danger); font-size: var(--fs-md); }
+.photo-square__actions { display: flex; gap: var(--sp-2); }
+.photo-square__actions > * { flex: 1; }
+
+/* ---------- the viewer ---------- */
+.photo-viewer {
+  position: fixed; top: 0; bottom: 0; z-index: 43;
+  display: flex; flex-direction: column;
+  background: var(--surface); color: var(--ink);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overscroll-behavior: contain;
+  animation: ui-fade 0.15s ease-out;
+}
+.photo-viewer__bar {
+  display: flex; justify-content: flex-end; align-items: center;
+  min-height: var(--tap); padding: var(--sp-1) var(--sp-2);
+}
+.photo-viewer__stage {
+  position: relative; flex: 1; min-height: 0; overflow: hidden;
+  display: grid; place-items: center;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+/* The whole photo: contained in the stage, never cut. */
+.photo-viewer__img {
+  display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain;
+  transform-origin: center; will-change: transform; -webkit-user-drag: none;
+}
+.photo-viewer__foot { display: flex; justify-content: center; padding: var(--sp-2) var(--sp-4) var(--sp-3); }
+@media (prefers-reduced-motion: reduce) { .photo-viewer { animation: none; } }
+
+/* ---------- a photo shown large in a page ---------- */
+/* The box takes the photo's own shape and shows it whole, up to about 70% of the screen's height.
+   The button keeps its tap area; nothing is drawn around the picture but its rounded corners. */
+.photo-whole {
+  display: block; width: 100%; padding: 0; margin: 0; border: 0; background: transparent;
+  cursor: zoom-in; border-radius: var(--r-lg); overflow: hidden; min-height: var(--tap);
+}
+.photo-whole img {
+  display: block; width: 100%; height: auto; max-height: 70dvh; object-fit: contain;
+  background: var(--leaf);
+}
+.photo-whole:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

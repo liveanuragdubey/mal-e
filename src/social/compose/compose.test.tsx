@@ -81,6 +81,8 @@ async function pickPhoto() {
   const input = await screen.findByTestId('input-library-post-photo');
   const file = new File([new Uint8Array([1, 2, 3])], 'leaf.jpg', { type: 'image/jpeg' });
   fireEvent.change(input, { target: { files: [file] } });
+  // s62: the post picker asks for the square its small picture shows.
+  fireEvent.click(await screen.findByTestId('act-use-square'));
   await screen.findByTestId('post-photo-picked');
 }
 
@@ -381,7 +383,9 @@ describe('/social/new: photo', () => {
     post();
     await screen.findByTestId('feed-stub');
     expect(photos.save).toHaveBeenCalledTimes(1);
-    expect(photos.save.mock.calls[0]!.slice(1)).toEqual(['post', 'members']);
+    // s62: the fourth argument is the square from the chooser (the largest centred one, untouched).
+    expect(photos.save.mock.calls[0]!.slice(1, 3)).toEqual(['post', 'members']);
+    expect(photos.save.mock.calls[0]![3]).toEqual(expect.objectContaining({ size: 1 }));
     const [p] = await posts(store);
     expect(p!.photoId).toBe(`${UID}_0`);
     expect(p!.thumb).toBe(THUMB);

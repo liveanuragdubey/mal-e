@@ -9,6 +9,7 @@ import { LIMITS } from '../../config/app';
 import { paths } from '../../data/core/paths';
 import { useServices } from '../../data/core/services';
 import { newId } from '../../domain/ids';
+import type { PhotoSquare } from '../../domain/types';
 import { Button, Chip, Field, Form, PhotoPicker, PlantThumb, Screen, Sheet, TextArea, TextInput, TopBar, photoErrorText, savedText, useToast } from '../../ui';
 import { MAX_TAGS, attachKind, buildPost, hostOf, parseHttpsLink, textLength, textTooLong, type Attach } from './docs';
 import { VIDEO_ERROR, parseVideoUrl } from './video';
@@ -73,6 +74,8 @@ export function ComposeScreen() {
   const toast = useToast();
   const [draft, setDraft] = useState<Draft>(readDraft);
   const [photo, setPhoto] = useState<Blob | null>(null);
+  // s62: the square the post's small picture shows, chosen after the pick.
+  const [square, setSquare] = useState<PhotoSquare | undefined>();
   const [photoOpen, setPhotoOpen] = useState(false);
   const [tagOpen, setTagOpen] = useState(false);
   const [tagQuery, setTagQuery] = useState('');
@@ -133,7 +136,7 @@ export function ComposeScreen() {
     let saved: { photoId: string; thumb: string } | null = null;
     if (photo) {
       try {
-        saved = await photos.save(photo, 'post', 'members');
+        saved = square ? await photos.save(photo, 'post', 'members', square) : await photos.save(photo, 'post', 'members');
       } catch (e) {
         setBusy(false);
         return setError(photoErrorText(e));
@@ -275,8 +278,10 @@ export function ComposeScreen() {
       <Sheet open={photoOpen} onClose={() => setPhotoOpen(false)} title="Add a photo" testId="sheet-post-photo">
         <PhotoPicker
           testId="post-photo"
-          onPick={(file) => {
+          chooseSquare
+          onPick={(file, sq) => {
             setPhoto(file);
+            setSquare(sq);
             setPhotoOpen(false);
             setError(null);
           }}

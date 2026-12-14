@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { getPlant, searchPlants } from '../../catalog/core';
 import { useServices } from '../../data/core/services';
 import { oldPhotoGone } from '../../data/core/photos';
-import type { Listing, Seller } from '../../domain/types';
+import type { Listing, PhotoSquare, Seller } from '../../domain/types';
 import { Button, Chip, Field, Form, PhotoPicker, PlantThumb, Segmented, Select, Sheet, TextArea, TextInput, photoErrorText, savedText, useToast } from '../../ui';
 import { addListing, changeListingPhoto, editListing, removeListingPhoto } from './actions';
 import {
@@ -42,6 +42,7 @@ function ListingForm({ seller, listing, onDone }: { seller: Seller; listing: Lis
   const toast = useToast();
   const [d, setD] = useState<ListingDraft>(listing ? listingDraftOf(listing) : emptyListingDraft());
   const [file, setFile] = useState<Blob | null>(null);
+  const [square, setSquare] = useState<PhotoSquare | undefined>();
   const [plantQ, setPlantQ] = useState('');
   const [tried, setTried] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -59,10 +60,10 @@ function ListingForm({ seller, listing, onDone }: { seller: Seller; listing: Lis
     setBusy(true);
     try {
       if (!listing) {
-        await addListing(services, seller, d, file);
+        await addListing(services, seller, d, file, square);
       } else {
         await editListing(services, seller, listing, d);
-        if (file) await changeListingPhoto(services, listing, file);
+        if (file) await changeListingPhoto(services, listing, file, square);
       }
       toast.show(savedText(services.store, 'Listing saved.'));
       onDone();
@@ -164,7 +165,16 @@ function ListingForm({ seller, listing, onDone }: { seller: Seller; listing: Lis
             </Button>
           </div>
         ) : null}
-        <PhotoPicker onPick={setFile} disabled={busy} cameraLabel={shownThumb ? 'New photo' : 'Take a photo'} testId="listing-photo" />
+        <PhotoPicker
+          chooseSquare
+          onPick={(f, sq) => {
+            setFile(f);
+            setSquare(sq);
+          }}
+          disabled={busy}
+          cameraLabel={shownThumb ? 'New photo' : 'Take a photo'}
+          testId="listing-photo"
+        />
       </div>
 
       <div className="ui-field">

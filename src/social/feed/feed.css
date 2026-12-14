@@ -36,11 +36,11 @@
 .feed-insta__play::after { content: ''; position: absolute; left: 11px; top: 8px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent var(--on-pink); }
 .feed-video-text { margin: 0; color: var(--soft); font-size: var(--fs-sm); overflow-wrap: anywhere; }
 
-.feed-photo { all: unset; cursor: pointer; display: block; width: 100%; border-radius: var(--r-md); overflow: hidden; background: var(--leaf); aspect-ratio: 4 / 3; }
-.feed-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.feed-photo:focus-visible { outline: 3px solid var(--focus); }
-.feed-photo-full { display: grid; place-items: center; min-height: 160px; }
-.feed-photo-full img { max-width: 100%; max-height: 70vh; border-radius: var(--r-md); }
+/* s62: a post's photo is shown whole (never cut by a box), within a height limit; a tap opens the viewer. */
+.feed-photo { display: block; width: 100%; }
+.feed-photo .photo-whole { border-radius: var(--r-md); }
+.feed-photo .photo-whole img { max-height: min(60dvh, 520px); }
+.feed-photo .photo-whole:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .feed-plants { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .feed-plant { text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; }

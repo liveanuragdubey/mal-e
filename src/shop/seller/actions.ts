@@ -7,7 +7,7 @@ import { paths } from '../../data/core/paths';
 import { replacePhoto, type Repoint } from '../../data/core/photos';
 import type { Photos, Query, Store } from '../../data/core/store';
 import { newId } from '../../domain/ids';
-import type { Enquiry, Listing, Ms, Post, Seller } from '../../domain/types';
+import type { Enquiry, Listing, Ms, PhotoSquare, Post, Seller } from '../../domain/types';
 import {
   buildListing,
   buildSeller,
@@ -66,13 +66,16 @@ export async function saveSellerProfile(s: SellerServices, before: Seller, draft
   return { seller, updated };
 }
 
-/** A new listing. With a photo: the photo first, then the listing; if the listing write fails the photo goes. */
-export async function addListing(s: SellerPhotoServices, seller: Seller, draft: ListingDraft, file?: Blob | null): Promise<Listing> {
+/**
+ * A new listing. With a photo: the photo first, then the listing; if the listing write fails the photo goes.
+ * `square` (s62): the part of the photo its small picture shows.
+ */
+export async function addListing(s: SellerPhotoServices, seller: Seller, draft: ListingDraft, file?: Blob | null, square?: PhotoSquare): Promise<Listing> {
   needUid(s);
   const id = newId();
   const now = s.clock.now();
   buildListing({ id, seller, draft, now }); // checks the draft before a photo is saved
-  const photo = file ? await s.photos.save(file, 'listing', 'members') : undefined;
+  const photo = file ? (square ? await s.photos.save(file, 'listing', 'members', square) : await s.photos.save(file, 'listing', 'members')) : undefined;
   const listing = buildListing({ id, seller, draft, now, photo });
   try {
     await s.store.put(paths.listings, listing);
@@ -90,11 +93,24 @@ export async function editListing(s: SellerServices, seller: Seller, listing: Li
 }
 
 /** Puts a new photo on a saved listing (or its first one). Rejects with PhotoOldGone when the old one went and the new one did not save. */
-export async function changeListingPhoto(s: SellerPhotoServices, listing: Listing, file: Blob): Promise<{ photoId: string; thumb: string }> {
+export async function changeListingPhoto(s: SellerPhotoServices, listing: Listing, file: Blob, square?: PhotoSquare): Promise<{ photoId: string; thumb: string }> {
   needUid(s);
   const path = listingPath(listing.id);
   const repoint: Repoint = async (saved) => s.store.patch(path, photoPatch(saved, s.clock.now()));
-  return replacePhoto(s.photos, listing.photoId, { file, kind: 'listing', visibility: 'members' }, repoint);
+  return replacePhoto(s.photos, listing.photoId, { file, kind: 'listing', visibility: 'members', ...(square ? { square } : {}) }, repoint);
+}
+
+/**
+ * s62: a new small picture for a saved listing, cut at `square` from its stored photo. Only `thumb` and
+ * `updatedAt` change; the photo stays as it is. Returns the new thumb.
+ */
+export async function changeListingThumb(s: SellerPhotoServices, listing: Pick<Listing, 'id' | 'photoId'>, square: PhotoSquare): Promise<string> {
+  needUid(s);
+  if (!listing.photoId) throw new Error('This listing has no photo');
+  if (!s.photos.rethumb) throw new Error('Photos cannot cut a new small picture here');
+  const thumb = await s.photos.rethumb(listing.photoId, square);
+  await s.store.patch(listingPath(listing.id), { thumb, updatedAt: s.clock.now() });
+  return thumb;
 }
 
 /** Takes the photo off a listing: the pointer first, then the photo. */

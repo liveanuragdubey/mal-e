@@ -7,7 +7,7 @@ import { paths } from '../../data/core/paths';
 import { useServices } from '../../data/core/services';
 import { newId } from '../../domain/ids';
 import { rememberSpace } from '../../domain/spaces';
-import type { PlantEntry, PlantRequest } from '../../domain/types';
+import type { PhotoSquare, PlantEntry, PlantRequest } from '../../domain/types';
 import { addEntry } from '../../garden/actions';
 import { Button, Field, Form, PhotoPicker, Select, Sheet, TextArea, TextInput, photoErrorText, useToast } from '../../ui';
 import { SpaceChoice, useSpaceChoice } from './PlantPage';
@@ -22,6 +22,7 @@ export function RequestSheet({ open, onClose, initialName }: { open: boolean; on
   const [name, setName] = useState(initialName);
   const [note, setNote] = useState('');
   const [file, setFile] = useState<Blob | null>(null);
+  const [square, setSquare] = useState<PhotoSquare | undefined>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [type, setType] = useState(CUSTOM_TYPES[0]!.value);
@@ -52,7 +53,7 @@ export function RequestSheet({ open, onClose, initialName }: { open: boolean; on
     setError(null);
     try {
       let photoId: string | undefined;
-      if (file) photoId = (await services.photos.save(file, 'request', 'private')).photoId;
+      if (file) photoId = (square ? await services.photos.save(file, 'request', 'private', square) : await services.photos.save(file, 'request', 'private')).photoId;
       const now = services.clock.now();
       const t = note.trim().slice(0, 500);
       const req: PlantRequest = { id: newId(), by: services.uid, name: n, status: 'new', createdAt: now, updatedAt: now };
@@ -105,7 +106,17 @@ export function RequestSheet({ open, onClose, initialName }: { open: boolean; on
                 </Button>
               </div>
             ) : (
-              <PhotoPicker onPick={setFile} disabled={busy} testId="request-photo" cameraLabel="Take a photo" libraryLabel="Choose a photo" />
+              <PhotoPicker
+                chooseSquare
+                onPick={(f, sq) => {
+                  setFile(f);
+                  setSquare(sq);
+                }}
+                disabled={busy}
+                testId="request-photo"
+                cameraLabel="Take a photo"
+                libraryLabel="Choose a photo"
+              />
             )}
           </div>
           <Button type="submit" variant="main" block busy={busy} data-testid="act-send-request">

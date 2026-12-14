@@ -55,6 +55,7 @@ describe('A plant photo at 60 photos (data-6)', () => {
     );
     fireEvent.click(await screen.findByTestId('act-set-photo'));
     fireEvent.change(await screen.findByTestId('input-library-plant-photo'), { target: { files: [new File(['800x600'], 'leaf.jpg', { type: 'image/jpeg' })] } });
+    fireEvent.click(await screen.findByTestId('act-use-square'));
     expect(await screen.findByText('Photo saved.')).toBeTruthy();
     expect(replace).toHaveBeenCalledWith(`${U}_7`, expect.objectContaining({ kind: 'plant', visibility: 'private' }));
     const entry = await store.get<PlantEntry>(`${paths.plants(U)}/p1`);

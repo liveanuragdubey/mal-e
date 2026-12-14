@@ -1,9 +1,9 @@
-// Photos: shrink on the phone to JPEG (long edge 1280 px, at most 300,000 bytes), a 160 px thumbnail
-// as a data URL of at most 12 KB, and storage in `photos/` under slot ids `${uid}_${n}` (n 0 to 59).
+// Photos: shrink on the phone to JPEG (long edge 1280 px, at most 300,000 bytes), a 160 px square
+// thumbnail cut at the chosen square (wave 26) as a data URL of at most 12 KB, and storage in `photos/` under slot ids `${uid}_${n}` (n 0 to 59).
 // The image decoder and the JPEG encoder are injected (PhotoCodec) so the loop is testable in jsdom.
 
 import { LIMITS } from '../../config/app';
-import type { Ms, Photo } from '../../domain/types';
+import type { Ms, Photo, PhotoSquare } from '../../domain/types';
 import { paths } from './paths';
 import { hasCode, StoreError, type PhotoInput, type Photos, type ReadOptions, type Store } from './store';
 
@@ -63,11 +63,17 @@ export class PhotoOldGone extends Error {
 /** A decoded image: its size and whatever the encoder needs to draw it. */
 export type Decoded = { width: number; height: number; source: unknown; close?: () => void };
 
+/** A part of the source image in source pixels: top-left corner and size (wave 26). */
+export type Crop = { sx: number; sy: number; sw: number; sh: number };
+
 export interface PhotoCodec {
   /** Rejects when the image cannot be read (some HEIC files, very large images). */
   decode(blob: Blob): Promise<Decoded>;
-  /** Draws the image at w x h and encodes it as JPEG at the given quality (0 to 1). */
-  encode(src: Decoded, w: number, h: number, quality: number): Promise<Blob>;
+  /**
+   * Draws the image at w x h and encodes it as JPEG at the given quality (0 to 1). With `crop`, only
+   * that part of the source is drawn, scaled to w x h (the square thumbnail).
+   */
+  encode(src: Decoded, w: number, h: number, quality: number, crop?: Crop): Promise<Blob>;
 }
 
 /** Qualities the shrink loop tries, highest first. */
@@ -112,9 +118,9 @@ async function decodeOrThrow(blob: Blob, codec: PhotoCodec): Promise<Decoded> {
   }
 }
 
-async function encodeOrThrow(codec: PhotoCodec, src: Decoded, w: number, h: number, q: number): Promise<Blob> {
+async function encodeOrThrow(codec: PhotoCodec, src: Decoded, w: number, h: number, q: number, crop?: Crop): Promise<Blob> {
   try {
-    return await codec.encode(src, w, h, q);
+    return crop ? await codec.encode(src, w, h, q, crop) : await codec.encode(src, w, h, q);
   } catch {
     throw new PhotoUnreadable();
   }
@@ -142,7 +148,10 @@ export async function shrink(blob: Blob, opts: { maxEdge: number; maxBytes: numb
   }
 }
 
-/** A JPEG data URL of the image, long edge thumbEdge, at most thumbMaxBytes characters. */
+/**
+ * A JPEG data URL of the whole image, long edge thumbEdge, at most thumbMaxBytes characters. Since wave
+ * 26 saved photos use makeSquareThumb; this stays for callers that want the whole picture small.
+ */
 export async function makeThumb(
   src: Decoded,
   codec: PhotoCodec = browserCodec,
@@ -152,6 +161,66 @@ export async function makeThumb(
     const { w, h } = planResize(src.width, src.height, edge);
     for (const q of THUMB_QUALITIES) {
       const out = await encodeOrThrow(codec, src, w, h, q);
+      const url = 'data:image/jpeg;base64,' + toBase64(await blobBytes(out));
+      if (url.length <= opts.maxBytes) return url;
+    }
+  }
+  throw new PhotoTooLarge('The thumbnail does not fit');
+}
+
+// ---- Square thumbnails (wave 26).
+
+/** The smallest square side the app cuts, as a fraction of the shorter edge (a size at or below 0 becomes this). */
+export const MIN_SQUARE_SIZE = 0.05;
+
+/** The largest centred square: the default when no square was chosen. */
+export const CENTRED_SQUARE: PhotoSquare = { x: NaN, y: NaN, size: 1 };
+
+function clamp(v: number, lo: number, hi: number): number {
+  return Math.min(hi, Math.max(lo, v));
+}
+
+/**
+ * A square that fits the photo: `size` held to (0, 1] (at or below 0 becomes MIN_SQUARE_SIZE, above 1
+ * or not a number becomes 1), and a corner that would spill over an edge moved back inside. A corner
+ * that is not a number centres the square on that axis. `w` and `h` are the photo's size in pixels.
+ */
+export function fitSquare(w: number, h: number, square?: PhotoSquare | null): PhotoSquare {
+  const sq = square ?? CENTRED_SQUARE;
+  const size = !Number.isFinite(sq.size) || sq.size > 1 ? 1 : sq.size <= 0 ? MIN_SQUARE_SIZE : Math.max(sq.size, MIN_SQUARE_SIZE);
+  const short = Math.min(w, h);
+  const sideX = w > 0 ? (size * short) / w : 1; // the side as a fraction of the width
+  const sideY = h > 0 ? (size * short) / h : 1; // and of the height
+  const x = Number.isFinite(sq.x) ? clamp(sq.x, 0, 1 - sideX) : (1 - sideX) / 2;
+  const y = Number.isFinite(sq.y) ? clamp(sq.y, 0, 1 - sideY) : (1 - sideY) / 2;
+  return { x, y, size };
+}
+
+/** The square in source pixels, kept inside the image. */
+export function squareCrop(w: number, h: number, square?: PhotoSquare | null): Crop {
+  const fit = fitSquare(w, h, square);
+  const side = Math.max(1, Math.min(w, h, Math.round(fit.size * Math.min(w, h))));
+  const sx = clamp(Math.round(fit.x * w), 0, w - side);
+  const sy = clamp(Math.round(fit.y * h), 0, h - side);
+  return { sx, sy, sw: side, sh: side };
+}
+
+/**
+ * A square JPEG data URL of the image cut at `square` (the largest centred square without one): side
+ * thumbEdge px (never enlarged past the square's own pixels), at most thumbMaxBytes characters. The
+ * quality ladder steps down first, then the side (3/4, then 1/2).
+ */
+export async function makeSquareThumb(
+  src: Decoded,
+  codec: PhotoCodec = browserCodec,
+  square?: PhotoSquare | null,
+  opts: { edge: number; maxBytes: number } = { edge: LIMITS.thumbEdge, maxBytes: LIMITS.thumbMaxBytes },
+): Promise<string> {
+  const crop = squareCrop(src.width, src.height, square);
+  for (const edge of [opts.edge, Math.round(opts.edge * 0.75), Math.round(opts.edge * 0.5)]) {
+    const side = Math.max(1, Math.min(edge, crop.sw));
+    for (const q of THUMB_QUALITIES) {
+      const out = await encodeOrThrow(codec, src, side, side, q, crop);
       const url = 'data:image/jpeg;base64,' + toBase64(await blobBytes(out));
       if (url.length <= opts.maxBytes) return url;
     }
@@ -184,7 +253,7 @@ async function decodeInBrowser(blob: Blob): Promise<Decoded> {
   }
 }
 
-async function encodeInBrowser(src: Decoded, w: number, h: number, quality: number): Promise<Blob> {
+async function encodeInBrowser(src: Decoded, w: number, h: number, quality: number, crop?: Crop): Promise<Blob> {
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
@@ -193,7 +262,8 @@ async function encodeInBrowser(src: Decoded, w: number, h: number, quality: numb
   ctx.fillStyle = 'white'; // transparent PNG areas would turn black in a JPEG
   ctx.fillRect(0, 0, w, h);
   ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(src.source as CanvasImageSource, 0, 0, w, h);
+  if (crop) ctx.drawImage(src.source as CanvasImageSource, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, w, h);
+  else ctx.drawImage(src.source as CanvasImageSource, 0, 0, w, h);
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
   canvas.width = 0;
   canvas.height = 0;
@@ -329,11 +399,12 @@ export function createPhotos(opts: PhotosOptions): Photos & { replace: ReplaceWi
     }
   }
 
-  async function prepare(file: Blob): Promise<Prepared> {
+  async function prepare(file: Blob, square?: PhotoSquare): Promise<Prepared> {
     const src = await decodeOrThrow(file, codec);
     try {
       const shrunk = await shrinkDecoded(src, { maxEdge: LIMITS.photoMaxEdge, maxBytes: LIMITS.photoMaxBytes }, codec);
-      const thumb = await makeThumb(src, codec);
+      // The square is cut from the full decoded image; the stored photo stays whole.
+      const thumb = await makeSquareThumb(src, codec, square);
       return { shrunk, thumb };
     } finally {
       src.close?.();
@@ -386,12 +457,12 @@ export function createPhotos(opts: PhotosOptions): Photos & { replace: ReplaceWi
     }
   }
 
-  async function save(file: Blob, kind: Photo['kind'], visibility: Photo['visibility']) {
+  async function save(file: Blob, kind: Photo['kind'], visibility: Photo['visibility'], square?: PhotoSquare) {
     const uid = needUid();
     // Counts only: listing the person's photos would download every one of them (up to 60 x 300 KB).
     const p = await plan(uid);
     if (p.held >= LIMITS.photosPerUser) throw new PhotoCapReached();
-    const ready = await prepare(file);
+    const ready = await prepare(file, square);
     return store1(uid, p, ready, kind, visibility);
   }
 
@@ -402,13 +473,13 @@ export function createPhotos(opts: PhotosOptions): Photos & { replace: ReplaceWi
       const { repoint } = input;
       const uid = needUid();
       if (!oldId) {
-        const saved = await save(input.file, input.kind, input.visibility);
+        const saved = await save(input.file, input.kind, input.visibility, input.square);
         if (repoint) await pointOrDrop(saved, repoint);
         return saved;
       }
       const first = await plan(uid);
       // Read the image before anything is removed, so an unreadable file never costs the old photo.
-      const ready = await prepare(input.file);
+      const ready = await prepare(input.file, input.square);
       if (first.held < LIMITS.photosPerUser) {
         // Below the cap: the new photo is on the server, then the record points at it, then the old one goes.
         const saved = await store1(uid, first, ready, input.kind, input.visibility);
@@ -468,6 +539,18 @@ export function createPhotos(opts: PhotosOptions): Photos & { replace: ReplaceWi
       forget(photoId);
     },
 
+    // Wave 26: a new square thumbnail from the stored photo. Reads the photo, writes nothing.
+    async rethumb(photoId, square) {
+      const photo = await store.get<Photo>(paths.photo(photoId));
+      if (!photo) throw new StoreError('not-found', `No photo ${photoId}`);
+      const src = await decodeOrThrow(new Blob([new Uint8Array(photo.bytes)], { type: 'image/jpeg' }), codec);
+      try {
+        return await makeSquareThumb(src, codec, square);
+      } finally {
+        src.close?.();
+      }
+    },
+
     async forVision(file) {
       const src = await decodeOrThrow(file, codec);
       try {
@@ -507,7 +590,7 @@ export async function replacePhoto(
     if (!called) await repoint(saved);
     return saved;
   }
-  const saved = await photos.save(input.file, input.kind, input.visibility);
+  const saved = input.square ? await photos.save(input.file, input.kind, input.visibility, input.square) : await photos.save(input.file, input.kind, input.visibility);
   if (repoint) {
     try {
       await repoint(saved);

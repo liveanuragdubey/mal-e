@@ -157,6 +157,7 @@ describe('Plant photo on the plant screen (data-r2-2, part 1)', () => {
     );
     fireEvent.click(await screen.findByTestId('act-set-photo'));
     fireEvent.change(await screen.findByTestId('input-library-plant-photo'), { target: { files: [new File(['800x600'], 'leaf.jpg', { type: 'image/jpeg' })] } });
+    fireEvent.click(await screen.findByTestId('act-use-square'));
   }
   const entryPhoto = async (s: Store) => (await s.get<PlantEntry>(`${paths.plants(U)}/p1`))?.photoId ?? 'none';
 

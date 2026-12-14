@@ -20,6 +20,8 @@ async function addPhoto(mark: string, time?: string) {
   fireEvent.click(screen.getByTestId('act-add-lightphoto'));
   const sheet = await screen.findByTestId('sheet-light-photo');
   fireEvent.change(within(sheet).getByTestId('input-library-lightphoto'), { target: { files: [new File(['x'], 'light.jpg', { type: 'image/jpeg' })] } });
+  // s62: the light picker asks for the square its small picture shows.
+  fireEvent.click(await screen.findByTestId('act-use-square'));
   await within(sheet).findByTestId('light-photo-ready');
   if (time) fireEvent.change(within(sheet).getByTestId('input-light-time'), { target: { value: time } });
   fireEvent.click(within(sheet).getByTestId(`mark-${mark}`));

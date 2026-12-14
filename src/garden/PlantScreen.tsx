@@ -11,7 +11,7 @@ import { paths } from '../data/core/paths';
 import { replacePhoto } from '../data/core/photos';
 import { useCol, useDoc, useServices } from '../data/core/services';
 import { APP_NAME } from '../config/app';
-import type { PlantEntry, PlantRequest, Space } from '../domain/types';
+import type { PhotoSquare, PlantEntry, PlantRequest, Space } from '../domain/types';
 import {
   Button,
   Card,
@@ -21,13 +21,16 @@ import {
   Field,
   Form,
   PhotoPicker,
+  PhotoViewer,
   PlantThumb,
   Screen,
   Select,
   Sheet,
   TextInput,
   TopBar,
+  SQUARE_CHANGED,
   photoErrorText,
+  usePhotoUrl,
   useToast,
 } from '../ui';
 import { savedText } from '../ui/format';
@@ -172,6 +175,9 @@ export function PlantScreen() {
   const [sheet, setSheet] = useState<'edit' | 'move' | 'gone' | 'photo' | null>(null);
   const [confirm, setConfirm] = useState<'remove' | 'remove-photo' | null>(null);
   const [busy, setBusy] = useState(false);
+  // s62: the photo full screen and whole; the full picture loads once the viewer opens.
+  const [viewing, setViewing] = useState(false);
+  const fullPhoto = usePhotoUrl(photos, entry?.photoId, viewing);
 
   // Back to where the page was opened from: the list with its view, a space, the plan or Today.
   // A page opened straight from a link (no earlier screen in this app) goes to My garden.
@@ -253,7 +259,17 @@ export function PlantScreen() {
     void run(() => updateEntry(services, entry.id, { spaceId }), spaceId ? 'Moved.' : 'Taken out of its space.');
   };
 
-  const setPhoto = async (file: Blob) => {
+  // s62: a new small picture cut from the stored photo; only the entry's thumb changes.
+  const changeSquare =
+    entry.photoId && photos.rethumb
+      ? async (square: PhotoSquare) => {
+          const thumb = await photos.rethumb!(entry.photoId!, square);
+          await updateEntry(services, entry.id, { thumb });
+          toast.show(savedText(services.store, SQUARE_CHANGED));
+        }
+      : undefined;
+
+  const setPhoto = async (file: Blob, square?: PhotoSquare) => {
     setSheet(null);
     if (busy) return;
     setBusy(true);
@@ -264,7 +280,7 @@ export function PlantScreen() {
       // connection are refused before anything changes.
       const repoint = (saved: { photoId: string; thumb: string } | null) =>
         updateEntry(services, entry.id, saved ? { photoId: saved.photoId, thumb: saved.thumb } : { photoId: undefined, thumb: undefined });
-      await replacePhoto(photos, entry.photoId, { file, kind: 'plant', visibility: 'private' }, repoint);
+      await replacePhoto(photos, entry.photoId, { file, kind: 'plant', visibility: 'private', ...(square ? { square } : {}) }, repoint);
       toast.show('Photo saved.');
     } catch (e) {
       toast.show(photoErrorText(e), { tone: 'error' });
@@ -279,7 +295,13 @@ export function PlantScreen() {
       <div className="ui-body garden-body">
         <Card data-testid="plant-head">
           <div className="garden-head">
-            <PlantThumb thumb={entry.thumb} seed={entry.id} size={88} alt={name} />
+            {entry.photoId ? (
+              <button type="button" className="garden-head__photo" onClick={() => setViewing(true)} aria-label={`Open the photo of ${name}`} data-testid="act-open-plant-photo">
+                <PlantThumb thumb={entry.thumb} seed={entry.id} size={88} alt={name} />
+              </button>
+            ) : (
+              <PlantThumb thumb={entry.thumb} seed={entry.id} size={88} alt={name} />
+            )}
             <div className="garden-head__who">
               <h2 className="garden-head__name">{name}</h2>
               {english ? <p className="garden-head__hi">{english}</p> : null}
@@ -387,13 +409,14 @@ export function PlantScreen() {
         <SpaceChooser value={entry.spaceId} spaces={spaces} onChange={setSpace} />
       </Sheet>
       <Sheet open={sheet === 'photo'} onClose={() => setSheet(null)} title="Plant photo" testId="sheet-photo">
-        <PhotoPicker onPick={(f) => void setPhoto(f)} disabled={busy} testId="plant-photo" />
+        <PhotoPicker chooseSquare onPick={(f, sq) => void setPhoto(f, sq)} disabled={busy} testId="plant-photo" />
         {entry.photoId ? (
           <Button block onClick={() => setConfirm('remove-photo')} disabled={busy} data-testid="act-remove-plant-photo">
             Remove this photo
           </Button>
         ) : null}
       </Sheet>
+      <PhotoViewer open={viewing && !!entry.photoId} src={fullPhoto} alt={name} onClose={() => setViewing(false)} onChangeSquare={changeSquare} />
       <ConfirmDialog
         open={confirm === 'remove'}
         title={`Remove ${name}?`}

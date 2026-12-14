@@ -29,6 +29,8 @@ export {
   DemoLabel,
   Spinner,
 } from './components';
+export { SquarePicker, useLayerEscape, SQUARE_TITLE, SQUARE_HINT, SQUARE_MIN } from './SquarePicker';
+export { PhotoViewer, WholePhoto, usePhotoUrl, CHANGE_SQUARE_LABEL, CHANGE_SQUARE_FAILED, SQUARE_CHANGED } from './PhotoViewer';
 export { Toast, ToastProvider, useToast } from './toast';
 export { formatDay, relDay, dayDiff, formatRs, photoErrorText, SAVED_ON_PHONE, savedText } from './format';
 export { IconToday, IconGarden, IconSearch, IconCamera, IconImage, IconMenu, IconBack, IconClose, IconLeaf } from './icons';

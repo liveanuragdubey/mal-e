@@ -1,0 +1,113 @@
+{
+ "dir": "../../dist",
+ "device": "iphone",
+ "engine": "both",
+ "clock": "2026-12-14T10:00:00+05:30",
+ "blockExternal": true,
+ "timeout": 8000,
+ "name": "log-at-will",
+ "steps": [
+  {
+   "goto": "/garden/plant/demo-snake-plant?demo=1",
+   "note": "s63 (R-57): the demo's snake plant (Sentry) was watered recently, so its watering is not due"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-garden-plant\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"log-care\"] [data-testid=\"act-log-water\"]",
+   "note": "the Log care row shows on a plant at home"
+  },
+  {
+   "expect": "Log care",
+   "in": "[data-testid=\"plant-log\"]"
+  },
+  {
+   "shot": "plant-log-care",
+   "check": true
+  },
+  {
+   "tap": "[data-testid=\"act-log-water\"]"
+  },
+  {
+   "expect": "Log watering",
+   "in": "[data-testid=\"sheet-log-care\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"log-when-today\"][aria-checked=\"true\"]",
+   "note": "Today is chosen at first"
+  },
+  {
+   "tap": "[data-testid=\"log-when-yesterday\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"log-when-yesterday\"][aria-checked=\"true\"]"
+  },
+  {
+   "wait": 400,
+   "note": "integrator (wave 26): let the sheet's 0.2 s entry animation end, so the picture and the layout check see it settled"
+  },
+  {
+   "eval": "const ds=[...document.querySelectorAll('[role=\"dialog\"][aria-modal=\"true\"]')];const top=ds[ds.length-1];if(!top)throw new Error('no open modal');for(const el of [...document.body.children]){if(el!==top&&!el.contains(top)){el.inert=true;el.setAttribute('data-e2e-inert','')}}",
+   "note": "integrator (wave 26): the open sheet is modal, so the page under its scrim is covered by design; mark it inert for this shot so the layout check judges the top dialog"
+  },
+  {
+   "shot": "log-care-sheet",
+   "check": true
+  },
+  {
+   "eval": "for(const el of [...document.querySelectorAll('[data-e2e-inert]')]){el.inert=false;el.removeAttribute('data-e2e-inert')}",
+   "note": "integrator (wave 26): give the page back"
+  },
+  {
+   "tap": "[data-testid=\"act-save-log\"]"
+  },
+  {
+   "expect": "Logged: watered on 13 Dec.",
+   "in": "[data-testid=\"toast\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"log-item\"]:has-text(\"Watered\"):has-text(\"13 Dec\")",
+   "note": "the row is in the Log"
+  },
+  {
+   "tap": "[data-testid=\"act-log-fertilise\"]"
+  },
+  {
+   "expect": "Log feeding",
+   "in": "[data-testid=\"sheet-log-care\"]"
+  },
+  {
+   "tap": "[data-testid=\"act-save-log\"]"
+  },
+  {
+   "expect": "Logged: fed today.",
+   "in": "[data-testid=\"toast\"]"
+  },
+  {
+   "expect": "Fed",
+   "in": "[data-testid=\"log-item\"]:first-child",
+   "note": "Fed is at the top of the Log"
+  },
+  {
+   "expectSelector": "[data-testid=\"log-item\"]:first-child:has-text(\"14 Dec\")"
+  },
+  {
+   "tap": "[data-testid=\"nav-today\"]"
+  },
+  {
+   "expectSelector": "[data-testid=\"screen-today\"]"
+  },
+  {
+   "expectSelector": "[data-testid^=\"task-\"]",
+   "note": "Today's tasks have loaded (the demo has overdue waterings)"
+  },
+  {
+   "eval": "const cards=[...document.querySelectorAll('[data-testid=\"task-water\"]')];if(cards.some((c)=>/Sentry/.test(c.textContent||'')))throw new Error('Today still shows a watering for the snake plant');",
+   "note": "Today shows no watering task for that plant"
+  },
+  {
+   "noConsoleErrors": true
+  }
+ ]
+}

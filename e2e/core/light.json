@@ -68,6 +68,13 @@
       "note": "pick a photo"
     },
     {
+      "expectSelector": "[data-testid=\"sheet-square\"]",
+      "note": "s62: the picker asks for the square its small picture shows"
+    },
+    {
+      "tap": "[data-testid=\"act-use-square\"]"
+    },
+    {
       "expectSelector": "[data-testid=\"light-photo-ready\"]"
     },
     {
@@ -93,6 +100,13 @@
       "note": "pick a photo"
     },
     {
+      "expectSelector": "[data-testid=\"sheet-square\"]",
+      "note": "s62: the picker asks for the square its small picture shows"
+    },
+    {
+      "tap": "[data-testid=\"act-use-square\"]"
+    },
+    {
       "expectSelector": "[data-testid=\"light-photo-ready\"]"
     },
     {
@@ -116,6 +130,13 @@
     {
       "eval": "const c=document.createElement('canvas');c.width=320;c.height=240;const x=c.getContext('2d');x.fillStyle='#9fb3a8';x.fillRect(0,0,320,240);x.fillStyle='#e8d26a';x.fillRect(120,90,70,50);const b=await new Promise((r)=>c.toBlob(r,'image/jpeg',0.85));const f=new File([b],'photo.jpg',{type:'image/jpeg'});const i=document.querySelector(\"[data-testid=\\\"sheet-light-photo\\\"] [data-testid=\\\"input-library-lightphoto\\\"]\");if(!i)throw new Error('no file input '+\"[data-testid=\\\"sheet-light-photo\\\"] [data-testid=\\\"input-library-lightphoto\\\"]\");const d=new DataTransfer();d.items.add(f);i.files=d.files;i.dispatchEvent(new Event('change',{bubbles:true}));",
       "note": "pick a photo"
+    },
+    {
+      "expectSelector": "[data-testid=\"sheet-square\"]",
+      "note": "s62: the picker asks for the square its small picture shows"
+    },
+    {
+      "tap": "[data-testid=\"act-use-square\"]"
     },
     {
       "expectSelector": "[data-testid=\"light-photo-ready\"]"

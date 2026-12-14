@@ -37,6 +37,13 @@
       "note": "pick a photo"
     },
     {
+      "expectSelector": "[data-testid=\"sheet-square\"]",
+      "note": "s62: the picker asks for the square its small picture shows"
+    },
+    {
+      "tap": "[data-testid=\"act-use-square\"]"
+    },
+    {
       "expectSelector": "[data-testid=\"request-photo-chosen\"]"
     },
     {
