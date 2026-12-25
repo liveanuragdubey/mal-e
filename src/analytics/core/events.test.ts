@@ -4,9 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { EVENTS, GA_RESERVED_EVENTS } from './events';
 import { cleanParams, looksLikeEmail, looksLikePhone, pageLocation, QUERY_MAX } from './privacy';
 
-/** Reads CLAUDE.md's "Analytics events" table: event name -> parameter names. */
+/** Reads the "Analytics events" table in docs/analytics-events.md: event name -> parameter names. */
 function contractTable(): Map<string, string[]> {
-  const text = readFileSync(resolve(process.cwd(), 'CLAUDE.md'), 'utf8');
+  const text = readFileSync(resolve(process.cwd(), 'docs/analytics-events.md'), 'utf8');
   const start = text.indexOf('Analytics events (`src/analytics/core/events.ts`');
   expect(start).toBeGreaterThan(0);
   const out = new Map<string, string[]>();
@@ -29,7 +29,7 @@ function contractTable(): Map<string, string[]> {
   return out;
 }
 
-describe('EVENTS copies CLAUDE.md (R-54)', () => {
+describe('EVENTS copies docs/analytics-events.md (R-54)', () => {
   it('holds exactly the events of the table, with the same parameters', () => {
     const table = contractTable();
     expect(table.size).toBe(24);
